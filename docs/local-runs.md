@@ -43,8 +43,10 @@ robotouch evaluate --model my_policy.py --task lift_can --assets assets/lift_can
 The task flag overrides `TASK`. The asset folder comes from `--assets`,
 then `ROBOTOUCH_ASSETS`, then `assets/<task>`. A missing task or mismatched
 bundle stops the run. The CPU task `demo_contact` uses its own synthetic
-inputs. Use `--output` to name a new directory, or follow the printed
-`report.html` link. For checkpointing, supply both `--output` and
+inputs. Use `--output` to name a new directory. On a desktop, `--model`
+opens the finished `report.html` in your default browser. With `--no-open`,
+over SSH or in CI, the command still saves the page and prints its local
+link. For checkpointing, supply both `--output` and
 [`--run-id`](resume.md) on the first call.
 
 **Bringing your own task binding?** The CLI needs a factory that builds

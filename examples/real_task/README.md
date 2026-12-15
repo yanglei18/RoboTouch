@@ -122,7 +122,9 @@ Names are case sensitive. Each command selects one task.
 
 ## Read your results
 
-Open the printed **`report.html`** link. The page works offline.
+On a desktop, **`report.html`** opens automatically. The page works offline.
+Use `--no-open` to skip the browser. Over SSH, copy the printed results
+folder to your computer and open `report.html` there.
 
 1. **Matched** tells you how many starting states have all 15 valid
    outcomes. A failed insertion counts as an outcome. A missing run

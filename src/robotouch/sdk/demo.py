@@ -19,6 +19,7 @@ ACTION_SPEC = "qpos8_next_step"
 FPS = 60
 _SLOTS = ("left", "right")
 _STEPS = 10 * FPS
+_PAD_SIDE = 32
 
 
 class CenteringBackend:
@@ -97,7 +98,10 @@ class ContactSimulator(CenteringBackend):
 
     def __init__(self, rest):
         self.rest = rest
-        self.y, self.x = np.mgrid[:32, :32]
+        height, width = rest.payload_for(_SLOTS[0]).shape[:2]
+        # Keep the original contact path in pad coordinates at either resolution.
+        self.y = (np.arange(height) * _PAD_SIDE // height)[:, None]
+        self.x = (np.arange(width) * _PAD_SIDE // width)[None, :]
 
     def reset(self, context):
         receipt = super().reset(context)
@@ -160,10 +164,12 @@ class _BalancePolicy(StepPolicy):
         return api.ActionPlan(ACTION_SPEC, observation.step_index, target[None, :])
 
 
-def contact_assets():
+def contact_assets(*, scale: int = 1):
     """Return the two synthetic reference pads and their demo-only calibration."""
-    base = np.full((32, 32, 3), 96, dtype=np.uint8)
+    base = np.full((_PAD_SIDE, _PAD_SIDE, 3), 96, dtype=np.uint8)
     base[2::4, 2::4] = 164
+    if scale != 1:
+        base = base.repeat(scale, axis=0).repeat(scale, axis=1)
     rest = replace(
         make_synthetic_rest_references(),
         reference_id="demo-contact-rest",
@@ -182,7 +188,9 @@ def contact_assets():
 
 
 def _demo_plan(policy_factory: PolicyFactory | None = None) -> _Plan:
-    rest, calibration = contact_assets()
+    # Dynamic F5 requires at least 48 px. Doubling both axes preserves the
+    # original clean values and mean intensity without interpolating markers.
+    rest, calibration = contact_assets(scale=2)
     manifests = materialize_noise_contract(
         load_default_contract(), observation_horizon=1 + _STEPS, sample_period_s=1 / FPS,
         operator_seed=17, sensor_slots=_SLOTS, rest_reference_sha256=rest.sha256,

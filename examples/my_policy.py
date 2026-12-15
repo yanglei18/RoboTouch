@@ -1,6 +1,6 @@
 """One-file CPU example. Run: robotouch evaluate --model examples/my_policy.py
 
-This synthetic task has two 32 x 32 fingertip images and no cameras.
+This synthetic task has two 64 x 64 fingertip images and no cameras.
 See examples/real_task/README.md for a trained model in UniVTAC.
 """
 

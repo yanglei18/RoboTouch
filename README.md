@@ -75,7 +75,8 @@ It compares 406 fault conditions with 29 clean baselines.
    robotouch evaluate --model my_policy.py
    ```
 
-3. **Open `report.html`** using the link printed at the end. Compare Clean
+3. **Read the report.** On a desktop, `report.html` opens automatically.
+   The command also prints a link. Compare Clean
    success with each fault and see which one costs your model the most.
 
 The command runs one task from **100 starting states × 15 conditions**.
@@ -97,7 +98,8 @@ python -m pip install -e .
 robotouch evaluate --model examples/my_policy.py
 ```
 
-Open the printed **`report.html`** link in your browser. Look for
+The **`report.html`** page opens automatically on a desktop.
+Use `--no-open` to save it without opening a browser. Look for
 **Matched** first. A count of `1/1` means the starting state has a valid
 outcome for Clean and every fault. For `0/1`, check `exclusions` in
 `summary.json`. With one seed, each condition has just one outcome.

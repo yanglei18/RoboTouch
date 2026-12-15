@@ -69,7 +69,7 @@ simulator state outside the policy.
 
 | Field | What the policy receives |
 | --- | --- |
-| `observation.sensor("left").payload` and `.sensor("right").payload` | Each present image is an RGB `uint8` array of shape `[H, W, 3]`. The demo uses 32 × 32. Preserve slot order. |
+| `observation.sensor("left").payload` and `.sensor("right").payload` | Each present image is an RGB `uint8` array of shape `[H, W, 3]`. The centering pair uses 32 × 32 and the all-fault CPU example uses 64 × 64. Preserve slot order. |
 | `observation.vision` | Camera name to image array. The demo supplies an empty mapping. Use the camera names and views required by your checkpoint. |
 | `observation.proprio` | Robot state. The demo supplies eight positions. Use your model's own state layout, units and normalization. |
 | `observation.step_index` | The current observation index. The adapter attaches it to the action plan. |

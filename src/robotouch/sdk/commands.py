@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from contextlib import AbstractContextManager, nullcontext
 from importlib import import_module
@@ -37,6 +38,8 @@ def add_arguments(commands):
     evaluate.add_argument("--run-id", help="Stable digest of your external inputs for checkpointing")
     evaluate.add_argument("--resume", action="store_true", help="Continue matching unfinished progress")
     evaluate.add_argument("--quiet", action="store_true", help="Hide live condition progress")
+    evaluate.add_argument("--no-open", action="store_true",
+                          help="Save the --model report without opening a browser")
 
 
 def _unique(pairs):
@@ -159,6 +162,25 @@ def _evaluate(args):
             raise
 
 
+def _open_report(uri: str) -> None:
+    """Open a completed local report when a desktop is available."""
+    if any(os.environ.get(key) for key in ("SSH_CONNECTION", "SSH_TTY", "CI")):
+        return
+    if sys.platform not in {"darwin", "win32"} and not (
+        os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")
+    ):
+        return
+
+    import webbrowser
+
+    try:
+        if webbrowser.open_new_tab(uri):
+            return
+    except (OSError, webbrowser.Error):
+        pass
+    print("Could not open a browser. Use the report link above.", file=sys.stderr)
+
+
 def run(args):
     if args.command == "list-faults":
         from robotouch.benchmark import DIMENSIONS
@@ -196,5 +218,7 @@ def run(args):
         print("Inspect exclusions in summary.json and condition outcomes in per_seed.csv.",
               file=sys.stderr)
     location = results.report_path.resolve().as_uri() if model_file else results.report_path
-    print(f"Open {location}")
+    print(f"Open {location}", flush=True)
+    if model_file and not args.no_open:
+        _open_report(location)
     return 0
