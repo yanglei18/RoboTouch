@@ -60,12 +60,19 @@ class CenteringBackend:
             proprio=self.q,
         )
 
+    @property
+    def native_step_id(self) -> int:
+        return self.index
+
+    def step(self, action: np.ndarray) -> api.BackendSignal:
+        self.q = action.copy()
+        self.index += 1
+        return self._signal()
+
     def execute(self, actions: np.ndarray) -> api.ExecutionBatch:
         transitions = []
         for target in actions:
-            self.q = target.copy()
-            self.index += 1
-            signal = self._signal()
+            signal = self.step(target)
             transitions.append(api.BackendTransition(self.observe(), signal, self.index, {}))
             if signal is not api.BackendSignal.RUNNING:
                 break  # No extra actions or observations after a terminal state.
@@ -82,7 +89,7 @@ class CenteringBackend:
         pass  # This NumPy backend owns no external handles.
 
 
-class _ContactBackend(CenteringBackend):
+class ContactSimulator(CenteringBackend):
     """Move a contact across each pad, then release it before the task ends."""
 
     backend_id = "demo-contact-v1"
@@ -153,8 +160,8 @@ class _BalancePolicy(StepPolicy):
         return api.ActionPlan(ACTION_SPEC, observation.step_index, target[None, :])
 
 
-def evaluate_demo(*, output_dir: str | Path, policy_factory: PolicyFactory | None = None) -> dict:
-    """Exercise all 15 conditions on a synthetic contact, never a formal task."""
+def contact_assets():
+    """Return the two synthetic reference pads and their demo-only calibration."""
     base = np.full((32, 32, 3), 96, dtype=np.uint8)
     base[2::4, 2::4] = 164
     rest = replace(
@@ -171,18 +178,27 @@ def evaluate_demo(*, output_dir: str | Path, policy_factory: PolicyFactory | Non
             for s in _SLOTS
         },
     }
+    return rest, calibration
+
+
+def _demo_plan(policy_factory: PolicyFactory | None = None) -> _Plan:
+    rest, calibration = contact_assets()
     manifests = materialize_noise_contract(
         load_default_contract(), observation_horizon=1 + _STEPS, sample_period_s=1 / FPS,
         operator_seed=17, sensor_slots=_SLOTS, rest_reference_sha256=rest.sha256,
         spatial_calibration=calibration,
     )
     order = ("Clean", *(key for key in manifests if key != "Clean"))
-    plan = _Plan(
+    return _Plan(
         task="demo_contact", profile="synthetic", orders={17: order}, manifests=manifests,
         protocol_sha256=api.canonical_hash({key: m.sha256 if m else None for key, m in manifests.items()}),
         limits=api.EpisodeLimits(max_actions=_STEPS, max_queries=_STEPS),
         rest=rest, instruction="Balance the fingertip loads and hold through release.",
-        action_spec=ACTION_SPEC, backend_factory=lambda scope: _ContactBackend(rest),
+        action_spec=ACTION_SPEC, backend_factory=lambda scope: ContactSimulator(rest),
         policy_factory=policy_factory or (lambda scope: _BalancePolicy()),
     )
-    return _run([plan], Path(output_dir), "synthetic")
+
+
+def evaluate_demo(*, output_dir: str | Path, policy_factory: PolicyFactory | None = None) -> dict:
+    """Exercise all 15 conditions on a synthetic contact, never a formal task."""
+    return _run([_demo_plan(policy_factory)], Path(output_dir), "synthetic")

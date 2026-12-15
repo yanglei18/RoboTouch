@@ -1,0 +1,3 @@
+mode: benchmark
+factory: insert_hole:build_benchmark
+output: ../../robotouch-output/insert-hole

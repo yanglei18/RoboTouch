@@ -38,9 +38,11 @@ def preview_manifest(
     active_frames: int,
     rest: RestReferenceBundle | None,
     spatial_calibration: Mapping[str, Any] | None,
+    *,
+    _contract: dict | None = None,
 ) -> FaultManifest | None:
     """Keep reference timing and select just one operator for offline use."""
-    contract = load_default_contract()
+    contract = load_default_contract() if _contract is None else _contract
     label = "Clean" if code == "Clean" else f"{code}-s5"
     entries = {item["label"]: item for item in contract["live_conditions"]}
     if label not in entries:

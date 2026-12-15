@@ -16,10 +16,28 @@ from robotouch.observation_archive import rest_reference_from_dict
 from robotouch.protocol import MODEL_TERMINALS, FrozenProtocol, content_hash
 
 from ._profile import load_default_contract
+from .checkpoint import FATAL, checkpoint
 from .report import export_results
 
 PolicyFactory = Callable[[api.ResourceScope], api.ClosedLoopPolicy]
 BackendFactory = Callable[[api.ResourceScope], api.SimulationBackend]
+Progress = Callable[[dict], None]
+
+
+def _read_assets(protocol: str | Path, rest: str | Path) -> tuple[FrozenProtocol, RestReferenceBundle]:
+    frozen = FrozenProtocol.load(Path(protocol))
+    reference = rest_reference_from_dict(json.loads(Path(rest).read_text(encoding="utf-8")))
+    if reference is None:
+        raise ValueError("A complete task rest bundle is required")
+    return frozen, reference
+
+
+def _check_inputs(protocol: FrozenProtocol, rest: RestReferenceBundle) -> dict:
+    doc = protocol.document
+    baseline = require_baseline_protocol(doc)
+    if rest.sha256 != doc["semantics"]["rest_reference_sha256"]:
+        raise ValueError(f"{doc['tasks'][0]}: rest bundle differs from the task protocol")
+    return baseline
 
 
 @dataclass(frozen=True)
@@ -39,10 +57,7 @@ class BenchmarkTask:
         cls, *, protocol: str | Path, rest: str | Path, **bindings
     ) -> BenchmarkTask:
         """Bind a full single-task protocol and its original reference bundle."""
-        frozen = FrozenProtocol.load(Path(protocol))
-        reference = rest_reference_from_dict(json.loads(Path(rest).read_text(encoding="utf-8")))
-        if reference is None:
-            raise ValueError("A complete task rest bundle is required")
+        frozen, reference = _read_assets(protocol, rest)
         return cls(protocol=frozen, rest=reference, **bindings)
 
 
@@ -86,11 +101,9 @@ class _Plan:
 
 def _frozen_plan(task: BenchmarkTask) -> _Plan:
     doc = task.protocol.document
-    baseline = require_baseline_protocol(doc)
+    baseline = _check_inputs(task.protocol, task.rest)
     semantics = doc["semantics"]
     (name,) = doc["tasks"]
-    if task.rest.sha256 != semantics["rest_reference_sha256"]:
-        raise ValueError(f"{name}: rest bundle differs from the task protocol")
     if set(doc["conditions"]) != {"Clean", *FAULTS}:
         raise ValueError(f"{name}: expected Clean and all fourteen faults")
     orders = {
@@ -148,6 +161,17 @@ def _episode(
     row = {"task": plan.task, "seed": seed, "condition": label, "model": "",
            "policy_sha256": "", "outcome": "skipped", "status": "skipped", "error": ""}
 
+    def make_backend(scope):
+        backend = scope.own(plan.backend_factory(scope))
+        ids = {}
+        for field in ("backend_id", "success_predicate_id"):
+            value = getattr(backend, field, None)
+            ids[field] = value if isinstance(value, str) and value.strip() else None
+        if task_config.setdefault("backend", ids) != ids:
+            row["error"] = "backend_identity_changed"
+            raise ValueError(row["error"])
+        return backend
+
     def make_policy(scope):
         policy = scope.own(plan.policy_factory(scope))
         identity = policy.identity
@@ -175,7 +199,8 @@ def _episode(
         uuid4().hex, plan.task, seed, seed, plan.instruction, plan.action_spec
     )
     result = api.run_episode(
-        context=context, limits=plan.limits, backend_factory=plan.backend_factory,
+        context=context, limits=plan.limits,
+        backend_factory=make_backend if "run_id" in config else plan.backend_factory,
         policy_factory=make_policy, reset_validator=check_reset,
         fault=fault, rest_references=plan.rest if fault else None,
     )
@@ -200,7 +225,10 @@ def _episode(
     return row, detail
 
 
-def _run(plans: list[_Plan], directory: Path, mode: str) -> dict:
+def _run(
+    plans: list[_Plan], directory: Path, mode: str, *,
+    resume: bool = False, progress: Progress | None = None, run_id: str | None = None,
+) -> dict:
     if not plans or len({p.task for p in plans}) != len(plans):
         raise ValueError("Supply one or more distinct tasks")
     config = {
@@ -209,36 +237,58 @@ def _run(plans: list[_Plan], directory: Path, mode: str) -> dict:
         "tasks": {p.task: p.metadata() for p in plans},
         "formal_acceptance": False,
     }
-    directory.mkdir(parents=True, exist_ok=False)
-    rows = []
-    try:
-        for plan in plans:
-            for seed, order in plan.orders.items():
-                reference = None
-                for label in order:
-                    if label != "Clean" and reference is None:
-                        rows.append(dict(task=plan.task, seed=seed, condition=label,
-                                         status="skipped", outcome="skipped", error="clean_unavailable"))
-                        continue
+    schedule = [
+        (plan, seed, label) for plan in plans
+        for seed, order in plan.orders.items() for label in order
+    ]
+    rows: list[dict] = []
+    with checkpoint(directory, plans, schedule, config, rows, run_id=run_id, resume=resume) as append:
+        finalize = append is None
+        reference = None
+        try:
+            for index, (plan, seed, label) in enumerate(schedule):
+                if label == "Clean":
+                    reference = None
+                if index < len(rows):
+                    if label == "Clean" and rows[index]["status"] == "ok":
+                        reference = rows[index]["reset_sha256"]
+                    continue
+                if label != "Clean" and reference is None:
+                    row = dict(task=plan.task, seed=seed, condition=label,
+                               status="skipped", outcome="skipped", error="clean_unavailable")
+                    detail = ""
+                else:
                     row, detail = _episode(plan, seed, label, reference, config)
-                    rows.append(row)
-                    if label == "Clean" and row["status"] == "ok":
-                        reference = row["reset_sha256"]
-                    if row["status"] in {"execution_error", "cleanup_error"}:
-                        # Do not repeat a broken adapter setup across the entire cohort.
-                        message = f"{plan.task}/{seed}/{label}: {row['error']}"
-                        raise RuntimeError(f"{message} ({detail})" if detail else message)
-    finally:
-        # Preserve partial evidence on interruption. Incomplete pairs never score.
-        summary = export_results(directory, rows, config)
+                if append is not None:
+                    append(row)
+                rows.append(row)
+                if label == "Clean" and row["status"] == "ok":
+                    reference = row["reset_sha256"]
+                if row["status"] in FATAL:
+                    finalize = True
+                if progress is not None:
+                    progress(dict(completed=len(rows), total=len(schedule), task=plan.task,
+                                  seed=seed, condition=label, status=row["status"]))
+                if row["status"] in FATAL:
+                    message = f"{plan.task}/{seed}/{label}: {row['error']}"
+                    raise RuntimeError(f"{message} ({detail})" if detail else message)
+            finalize = True
+        finally:
+            if finalize:
+                summary = export_results(directory, rows, config, allow_progress=append is not None)
     return summary
 
 
-def evaluate_all(tasks: Iterable[BenchmarkTask], *, output_dir: str | Path) -> dict:
+def evaluate_all(
+    tasks: Iterable[BenchmarkTask], *, output_dir: str | Path,
+    resume: bool = False, progress: Progress | None = None, run_id: str | None = None,
+) -> dict:
     """Run each frozen task once in its recorded order and export matched local metrics.
 
     Each group has a single Clean reset and fourteen independent fault sessions.
+    A stable run_id enables local checkpoints. See docs/resume.md for its scope.
     No worker, ledger, job submission, automatic retry or formal acceptance.
     """
     plans = [_frozen_plan(task) for task in tasks]
-    return _run(plans, Path(output_dir), "frozen_local")
+    return _run(plans, Path(output_dir), "frozen_local",
+                resume=resume, progress=progress, run_id=run_id)

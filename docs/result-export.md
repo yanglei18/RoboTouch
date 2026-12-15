@@ -3,9 +3,24 @@
 After [running all conditions](evaluate-all.md), open `report.html` offline to see
 matched seed counts, the task-by-fault heatmap, task-equal fault drops and a
 breakdown of episode statuses. Check the mode and coverage before
-comparing scores. `synthetic` uses a synthetic setup. `frozen_local` describes
-a local run under the frozen protocol. Neither mode grants formal acceptance
-or updates historical results.
+comparing scores. `synthetic` uses the teaching setup. `custom` marks an
+exploratory task with user-supplied inputs. `frozen_local` uses the frozen
+task protocol. All three are local results, separate from campaign acceptance.
+
+Read an existing run with `robotouch report --input robotouch-output/contact`
+or load the saved files in Python.
+
+```python
+from robotouch import Results
+
+results = Results.load("robotouch-output/contact")
+print(results.summary()["coverage"])
+print(results.report_path)
+results.export("robotouch-output/share-contact")
+```
+
+Export copies only the six report files into a fresh directory. It leaves
+any local [checkpoint](resume.md) behind. No policy or simulator is created.
 
 ## Files in one run directory
 
@@ -76,5 +91,6 @@ per-condition drop.
 
 The runner calls `robotouch.sdk.report.export_results(directory, rows, config)`
 once for a single model and mode. It returns the contents of `summary.json`
-and requires an existing empty directory. Each output file is created
-exclusively to protect earlier results.
+and requires an existing empty directory for a one-shot run. With checkpointing
+enabled, only the runner's `progress.jsonl` may be present before export.
+Each output file is created exclusively to protect earlier results.

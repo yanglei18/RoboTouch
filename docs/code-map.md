@@ -5,11 +5,17 @@ interface that fits your inputs.
 
 | Your starting point | Entry point | What you supply |
 | --- | --- | --- |
+| First CPU run | [`robotouch evaluate --demo`](local-runs.md) | A new output path |
+| Offline fault preview | [`robotouch visualize`](visualize.md) | A fault code such as `F4` |
 | RGB arrays | [`robotouch.TactileFault`](data-format.md) | Synchronous finger pairs and any required calibration |
+| Custom task | [`robotouch.Policy` and `robotouch.Environment`](custom-task.md) | A predictor, a step-based simulator and task references |
+| Approved task files | [`robotouch.Benchmark`](local-runs.md#use-your-own-model) | Model and environment factories, the task instruction and task assets |
+| UniVTAC and Isaac Sim | [`insert_hole` binding](../examples/real_task/README.md) | An installed simulator, external assets and a QPOS8 policy |
 | Policy and simulator | [`robotouch.evaluate_pair`](policy-adapter.md) | Two adapter factories and an episode specification |
 | PyTorch checkpoint | [`robotouch.TorchPolicy`](pytorch.md) | A module, input transform, action decoder and identity |
 | Clean and all 14 faults | [`robotouch.evaluate_all`](evaluate-all.md) | One `BenchmarkTask` per task and a new output directory |
-| Local results | [Export guide](result-export.md) | Read the generated HTML, JSON or CSV files offline |
+| Interrupted local run | [`resume=True`](resume.md) | A matching run ID, inputs and unfinished checkpoint |
+| Local results | [`robotouch.Results.load`](result-export.md) | A directory of saved reports |
 | Existing deployment | [`robotouch`](reproducible-deployment.md) | A complete execution bundle |
 
 **Migration.** Use `robotouch` for the distribution, imports and CLI.

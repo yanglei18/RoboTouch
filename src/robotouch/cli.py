@@ -7,9 +7,18 @@ import json
 import sys
 from pathlib import Path
 
+from robotouch.sdk.commands import add_arguments
+
 
 def main() -> int:
-    parser = argparse.ArgumentParser(prog="robotouch")
+    parser = argparse.ArgumentParser(
+        prog="robotouch",
+        description="Evaluate a policy under tactile faults or inspect saved results.",
+        epilog=(
+            "Start on CPU with 'robotouch evaluate --demo --output robotouch-output/contact'. "
+            "Use 'robotouch report --input robotouch-output/contact' to reopen the summary."
+        ),
+    )
     commands = parser.add_subparsers(dest="command", required=True)
     demo = commands.add_parser(
         "demo", help="CPU synthetic all-fault pipeline, not formal results"
@@ -17,9 +26,12 @@ def main() -> int:
     demo.add_argument("--output", type=Path, required=True)
     demo.add_argument("--policy", choices=("step", "chunk", "both"), default="step")
     report = commands.add_parser(
-        "report", help="verify and read synthetic receipts without a running service"
+        "report", help="read local SDK reports or verify synthetic receipts offline"
     )
-    report.add_argument("--run", type=Path, required=True)
+    source = report.add_mutually_exclusive_group(required=True)
+    source.add_argument("--run", type=Path, help="Existing synthetic receipt directory")
+    source.add_argument("--input", type=Path, help="Local SDK results directory")
+    add_arguments(commands)
     score = commands.add_parser(
         "score",
         help="revalidate explicit publications and compute paired outcome statistics; no GPU or ledger",
@@ -239,6 +251,13 @@ def main() -> int:
     )
     noise.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if hasattr(args, "local_action") or (args.command == "report" and args.input is not None):
+        from robotouch.sdk.commands import run
+
+        try:
+            return run(args)
+        except (OSError, ValueError, KeyError, TypeError, ImportError, RuntimeError) as exc:
+            parser.error(str(exc))
     if args.command == "dashboard":
         from robotouch.dashboard.server import run
 

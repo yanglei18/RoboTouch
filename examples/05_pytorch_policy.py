@@ -1,7 +1,6 @@
 """CPU-only synthetic example. Run python examples/05_pytorch_policy.py."""
 
 import argparse
-from functools import partial
 from pathlib import Path
 
 import torch
@@ -42,6 +41,22 @@ def preprocess(obs: api.ObservationRecord, device: torch.device) -> dict[str, to
     }
 
 
+def make_identity(digest: str) -> api.PolicyIdentity:
+    return api.PolicyIdentity(
+        system_id="demo-torch-centering",
+        checkpoint_sha256=digest,
+        config_sha256=api.canonical_hash({
+            "model": "CenteringModel-v1",
+            "features": ["left_mean_rgb", "right_mean_rgb", "present", "qpos8"],
+            "missing": "hold",
+            "device": "cpu",
+        }),
+        action_spec=ACTION_SPEC,
+        consumes_tactile=True,
+        supports_structural_absence=True,
+    )
+
+
 def make_policy(scope: api.ResourceScope, *, checkpoint: Path | None = None) -> TorchPolicy:
     """Build a fresh module for every episode, including Clean."""
     model = CenteringModel()
@@ -51,19 +66,7 @@ def make_policy(scope: api.ResourceScope, *, checkpoint: Path | None = None) -> 
         digest = TorchPolicy.load_state_dict(model, checkpoint)
     return TorchPolicy(
         model,
-        identity=api.PolicyIdentity(
-            system_id="demo-torch-centering",
-            checkpoint_sha256=digest,
-            config_sha256=api.canonical_hash({
-                "model": "CenteringModel-v1",
-                "features": ["left_mean_rgb", "right_mean_rgb", "present", "qpos8"],
-                "missing": "hold",
-                "device": "cpu",
-            }),
-            action_spec=ACTION_SPEC,
-            consumes_tactile=True,
-            supports_structural_absence=True,
-        ),
+        identity=make_identity(digest),
         preprocess=preprocess,
         device="cpu",
         batched=True,
@@ -78,7 +81,12 @@ def main() -> None:
         help="Run Clean and all faults in the synthetic contact task and export a report.",
     )
     args = parser.parse_args()
-    factory = partial(make_policy, checkpoint=args.checkpoint)
+    factory = make_policy
+    if args.checkpoint is not None:
+        factory = TorchPolicy.from_checkpoint(
+            args.checkpoint, model_factory=CenteringModel,
+            identity=make_identity, preprocess=preprocess,
+        )
     if args.all_conditions is not None:
         summary = evaluate_demo(output_dir=args.all_conditions, policy_factory=factory)
         print("Synthetic coverage", summary["coverage"])

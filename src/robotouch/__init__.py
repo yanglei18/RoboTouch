@@ -9,7 +9,12 @@ if TYPE_CHECKING:
     from .kernel.contracts import ContactPhase as ContactPhase
     from .kernel.rest_references import RestReferenceBundle as RestReferenceBundle
     from .sdk._profile import load_default_contract as load_default_contract
+    from .sdk.adapters import Environment as Environment
+    from .sdk.adapters import Policy as Policy
+    from .sdk.benchmark import Benchmark as Benchmark
+    from .sdk.benchmark import inspect_assets as inspect_assets
     from .sdk.evaluation import evaluate_pair as evaluate_pair
+    from .sdk.report import Results as Results
     from .sdk.stream import DeliveredFrame as DeliveredFrame
     from .sdk.stream import TactileFault as TactileFault
     from .sdk.suite import BenchmarkTask as BenchmarkTask
@@ -20,14 +25,19 @@ __version__ = "0.1.0a3"
 
 # Keep CLI tools and workers light. The SDK and engine share the same types.
 _EXPORTS = {
+    "Benchmark": ".sdk.benchmark",
     "BenchmarkTask": ".sdk.suite",
     "ContactPhase": ".kernel.contracts",
     "DeliveredFrame": ".sdk.stream",
+    "Environment": ".sdk.adapters",
+    "Policy": ".sdk.adapters",
     "RestReferenceBundle": ".kernel.rest_references",
+    "Results": ".sdk.report",
     "TactileFault": ".sdk.stream",
     "TorchPolicy": ".sdk.torch_policy",
     "evaluate_all": ".sdk.suite",
     "evaluate_pair": ".sdk.evaluation",
+    "inspect_assets": ".sdk.benchmark",
     "load_default_contract": ".sdk._profile",
 }
 __all__ = [*_EXPORTS, "__version__", "api", "benchmark"]

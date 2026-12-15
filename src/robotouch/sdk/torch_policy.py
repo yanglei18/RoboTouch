@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import io
 from collections.abc import Callable
+from copy import deepcopy
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -22,6 +23,12 @@ def _torch():
             raise
         raise ImportError("TorchPolicy requires PyTorch. Run python -m pip install torch") from exc
     return torch
+
+
+def _read_weights(path: str | Path):
+    data = Path(path).read_bytes()
+    state = _torch().load(io.BytesIO(data), map_location="cpu", weights_only=True)
+    return state, hashlib.sha256(data).hexdigest()
 
 
 class TorchPolicy:
@@ -55,10 +62,42 @@ class TorchPolicy:
     @staticmethod
     def load_state_dict(model: torch.nn.Module, path: str | Path) -> str:
         """Load a trusted raw state_dict and return the digest of the exact bytes read."""
-        data = Path(path).read_bytes()
-        state = _torch().load(io.BytesIO(data), map_location="cpu", weights_only=True)
+        state, digest = _read_weights(path)
         model.load_state_dict(state, strict=True)
-        return hashlib.sha256(data).hexdigest()
+        return digest
+
+    @classmethod
+    def from_checkpoint(
+        cls,
+        path: str | Path,
+        *,
+        model_factory: Callable[[], torch.nn.Module],
+        identity: Callable[[str], api.PolicyIdentity],
+        preprocess: Callable[[api.ObservationRecord, torch.device], Any],
+        device: str | torch.device = "cpu",
+        batched: bool = True,
+        postprocess: Callable[[Any], torch.Tensor] | None = None,
+    ) -> Callable[[api.ResourceScope], TorchPolicy]:
+        """Read CPU weights once and return a factory for independent episodes.
+
+        Supply a fresh module constructor and stateless transforms. The identity
+        builder receives the SHA-256 of the file bytes used for this factory.
+        """
+        state, digest = _read_weights(path)
+        policy_id = identity(digest)
+        if not isinstance(policy_id, api.PolicyIdentity) or policy_id.checkpoint_sha256 != digest:
+            raise ValueError("Policy identity does not match the checkpoint bytes")
+
+        def make_policy(scope: api.ResourceScope) -> TorchPolicy:
+            model = model_factory()
+            # Custom loading hooks may mutate or retain their input tensors.
+            model.load_state_dict(deepcopy(state), strict=True)
+            return cls(
+                model, identity=policy_id, preprocess=preprocess, device=device,
+                batched=batched, postprocess=postprocess,
+            )
+
+        return make_policy
 
     def reset(self, context: api.PolicyEpisodeContext) -> None:
         if self.on_reset is not None:

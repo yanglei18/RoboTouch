@@ -4,7 +4,7 @@ After installing RoboTouch, run the [CPU example](../examples/05_pytorch_policy.
 from the repository root. Only PyTorch users need the extra dependency.
 
 ```sh
-python -m pip install torch
+python -m pip install -e '.[torch]'
 python examples/05_pytorch_policy.py
 ```
 
@@ -29,9 +29,8 @@ your simulator, protocol and rest reference.
 
 ## Replace the controller
 
-Copy the example and replace `CenteringModel`, `preprocess` and the identity
-in `make_policy`. Keep the factory signature so the same code works with
-`policy_factory=partial(make_policy, checkpoint=path)`. Use a backend matching
+Replace `CenteringModel`, `preprocess` and `make_identity` with your
+own implementations. Use a backend matching
 your observation and action spaces. See the [backend guide](policy-adapter.md).
 
 For example, a model trained on fingertips in left/right order with RGB in
@@ -39,6 +38,14 @@ For example, a model trained on fingertips in left/right order with RGB in
 adapter. This version requires both sensors.
 
 ```python
+from pathlib import Path
+
+import torch
+
+from robotouch import Benchmark, TorchPolicy, api
+from my_project import MyModel, make_backend  # Your architecture and backend factory.
+
+
 def preprocess(obs, device):
     images = []
     for name in ("left", "right"):
@@ -52,28 +59,39 @@ def preprocess(obs, device):
     }
 
 
-def make_policy(scope, *, checkpoint):
-    model = MyModel()  # Import your architecture in the example.
-    digest = TorchPolicy.load_state_dict(model, checkpoint)
-    return TorchPolicy(
-        model,
-        identity=api.PolicyIdentity(
-            system_id="my-model-v1",
-            checkpoint_sha256=digest,
-            config_sha256=api.canonical_hash({
-                "architecture": "MyModel-v1", "slots": ["left", "right"],
-                "rgb_scale": 255, "state": "raw", "output": "qpos8_next_step",
-            }),
-            action_spec="qpos8_next_step",
-            consumes_tactile=True,
-            supports_structural_absence=False,
-        ),
-        device="cpu",
-        preprocess=preprocess,
-        postprocess=lambda output: output["actions"],
-        batched=True,
+def make_identity(digest):
+    return api.PolicyIdentity(
+        system_id="my-model-v1",
+        checkpoint_sha256=digest,
+        config_sha256=api.canonical_hash({
+            "architecture": "MyModel-v1", "slots": ["left", "right"],
+            "rgb_scale": 255, "state": "raw", "output": "qpos8_next_step",
+            "device": "cpu", "output_key": "actions",
+        }),
+        action_spec="qpos8_next_step",
+        consumes_tactile=True,
+        supports_structural_absence=False,
     )
+
+
+factory = TorchPolicy.from_checkpoint(
+    Path("weights.pt"), model_factory=MyModel, identity=make_identity,
+    preprocess=preprocess, postprocess=lambda output: output["actions"],
+)
+benchmark = Benchmark(
+    model=factory, env=make_backend, task="insert_hole",
+    assets=Path("assets/insert_hole"),
+    instruction="Insert the peg into the hole.",
+    action_spec="qpos8_next_step",
+)
+results = benchmark.evaluate(output_dir=Path("../insert-hole-run"))
 ```
+
+Supply the exact instruction used by your task, its `protocol.json` and
+`rest-reference.json` in the assets directory, and a `make_backend(scope)`
+that returns a fresh simulator adapter. If your model supports missing
+fingertips, implement its trained missing-input handling and declare that
+capability in the identity.
 
 The adapter moves the module to `device`, calls `eval()`, and runs
 `preprocess(obs, device)`, `model(inputs)` and optional `postprocess(output)`
@@ -97,6 +115,15 @@ The episode context, backend and policy must agree on the action specification.
 ## Weights and episode state
 
 Use a trusted raw `torch.save(model.state_dict(), path)` checkpoint.
+`TorchPolicy.from_checkpoint` reads, hashes and decodes it once per factory,
+even for 1,500 episodes. The example's `--checkpoint` option uses this path.
+The factory keeps CPU weights alive until you release all references to it,
+including the benchmark. Recreate it to pick up a different file. Each call
+constructs a new model and strictly loads a private copy, so budget CPU
+memory for the cached weights, temporary copy and model. Use stateless
+preprocessing and decoding functions with this helper.
+
+For custom per-episode hooks, build a fresh `TorchPolicy` directly.
 `TorchPolicy.load_state_dict` reads the file into memory, loads on CPU with
 `weights_only=True` and `strict=True`, and returns the SHA-256 of those bytes.
 For the unmodified demo, `--checkpoint PATH` expects only a scalar buffer named

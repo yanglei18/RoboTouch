@@ -4,6 +4,9 @@ Use one policy and one simulator to compare all conditions at matching
 initial states. RoboTouch selects the default perturbation protocol. You do
 not need a version name, a severity flag or a loop over fault IDs.
 
+For a single command or a job file, start with the [local runner](local-runs.md).
+This guide covers the lower-level `BenchmarkTask` and `evaluate_all` APIs.
+
 ## Try the complete workflow on CPU
 
 Follow the [installation steps](../README.md#quick-start). Run either
@@ -129,8 +132,9 @@ print(summary["overall"]["mrd_pct"])
    from paired metrics. A model or backend execution error, identity
    mismatch or cleanup error stops the run and exports partial records.
 4. The runner exports all recorded rows and scores only complete groups.
-   Read `coverage` and `exclusions` alongside the scores. Output directories
-   cannot be reused. The runner does not retry episodes or resume a run.
+   Read `coverage` and `exclusions` alongside the scores. Start each run in
+   a fresh directory. To continue an interruption, enable [checkpoints](resume.md)
+   with `run_id` from the first call. The runner never retries recorded failures.
 
 `mode=frozen_local` identifies an in-process comparison using the frozen task
 inputs. It does not qualify a new model for the benchmark, establish

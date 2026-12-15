@@ -4,7 +4,7 @@
 
 December 2026 technical report · Developer preview
 
-[Quick start](#quick-start) · [Array API](docs/data-format.md) · [PyTorch](docs/pytorch.md) · [All 15 conditions](#evaluate-all-15-conditions) · [Gallery](#visualize-all-14-faults) · [Method guide](docs/benchmark.md)
+[Quick start](#quick-start) · [CLI and Python](docs/local-runs.md) · [Custom task](docs/custom-task.md) · [PyTorch](docs/pytorch.md) · [UniVTAC example](examples/real_task/README.md) · [Method](docs/benchmark.md)
 
 A robot grasps a bottle. Both fingertip images look plausible, but the left
 image comes from the right finger. Would the policy still hold the bottle?
@@ -45,6 +45,20 @@ cd RobTouch
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
+robotouch evaluate --demo --output robotouch-output/contact
+robotouch report --input robotouch-output/contact
+```
+
+Open `robotouch-output/contact/report.html`. The CPU example runs one
+synthetic contact task under Clean and 14 faults. Check the matched group
+count before reading the scores. Use a new output directory for another run.
+
+To see what a fault does to the two tactile images, pick a code and open
+the [offline preview](docs/visualize.md) in a browser.
+
+```sh
+robotouch list-faults
+robotouch visualize --fault F4 --output previews/f4.html
 ```
 
 **Swap two fingertips.** Feed the operator one RGB pair at each tactile
@@ -77,13 +91,24 @@ lists the operators that need contact phases, rest images or calibration.
 | `python examples/04_evaluate_policy.py` | See a fingertip swap reverse a decision, then [plug in your own policy](docs/policy-adapter.md). |
 | `python examples/05_pytorch_policy.py` | [Wrap a PyTorch module](docs/pytorch.md) and decode an action or action chunk. |
 | `python examples/06_evaluate_all.py --output ../contact-demo` | Run Clean and all 14 faults on a synthetic contact and [read the report](docs/result-export.md). |
+| `python examples/07_custom_task.py --output-dir robotouch-output/custom` | [Connect a NumPy policy and a simulator](docs/custom-task.md) using the same local runner. |
 
 ## Evaluate all 15 conditions
 
-Run the PyTorch demo on CPU with the packaged fault definitions.
+From Python, the same CPU example returns a handle to the saved results.
+
+```python
+import robotouch as rt
+
+results = rt.Benchmark.demo().evaluate()
+print(results.summary()["coverage"])
+print(results.report_path)
+```
+
+To try a PyTorch model on CPU, install the optional dependency.
 
 ```sh
-python -m pip install torch
+python -m pip install -e '.[torch]'
 python examples/05_pytorch_policy.py --all-conditions ../torch-demo
 ```
 
@@ -92,16 +117,19 @@ diagnostics. The same directory contains the run settings, per-seed rows
 and [CSV and JSON summaries](docs/result-export.md). Use a new directory
 for each run. Both demos use synthetic observations and one seed.
 
-For your own simulator, [bind your task and policy](docs/evaluate-all.md)
-in a Python module, then run the full frozen cohort in one command.
+For a real task, start with the [UniVTAC insert_hole example](examples/real_task/README.md).
+It requires your simulator, task files and model. For an existing project,
+expose a [benchmark factory](docs/local-runs.md#use-your-own-model) or
+[reuse a list of task bindings](docs/evaluate-all.md).
 
 ```sh
-python examples/06_evaluate_all.py --tasks my_project.robotouch_job --output ../my-run
+robotouch evaluate --factory my_project.job:build_benchmark --output ../my-run
 ```
 
 RoboTouch reads each task's approved timing, seeds and condition order.
 Only complete matched groups contribute to local scores. The local runner
-never submits jobs or changes the experiment ledger.
+never submits jobs or changes the experiment ledger. For long runs, enable
+[condition-level checkpoints](docs/resume.md) on the first invocation.
 
 ## Visualize all 14 faults
 

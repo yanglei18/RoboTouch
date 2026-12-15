@@ -17,6 +17,8 @@ __pycache__/
 # New evidence belongs in the sibling RoboTactile-next-artifacts directory.
 /runs
 /artifacts/
+/robotouch-output/
+/previews/
 
 # Local operation drafts and browser captures are not reusable source.
 /temp/

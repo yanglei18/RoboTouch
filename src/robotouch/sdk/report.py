@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import csv
 import json
+import shutil
 from collections import Counter, defaultdict
+from dataclasses import dataclass
 from html import escape
 from pathlib import Path
 
@@ -13,6 +15,56 @@ from robotouch.protocol import MODEL_TERMINALS
 
 _CONDITIONS = ("Clean", *FAULTS)
 _FIELDS = ("task", "seed", "condition", "status", "outcome", "error")
+_MODES = {"synthetic", "frozen_local", "custom"}
+_FILES = ("summary.json", "config.json", "per_seed.csv", "per_task.csv", "per_fault.csv", "report.html")
+
+
+@dataclass(frozen=True)
+class Results:
+    """Read or copy the six offline reports from a local run, without re-evaluation."""
+
+    directory: Path
+
+    @classmethod
+    def load(cls, directory: str | Path) -> Results:
+        root = Path(directory).resolve()
+        missing = [f for f in _FILES if not (root / f).is_file() or (root / f).is_symlink()]
+        if len(missing) == len(_FILES) and (root / "progress.jsonl").is_file():
+            raise ValueError(
+                f"No exported reports yet in {root}. If the run was interrupted, "
+                "use the original evaluate command with --resume after the process exits."
+            )
+        if missing:
+            raise ValueError(f"Incomplete local report at {root}. Missing regular files: {', '.join(missing)}")
+        obj = cls(root)
+        obj.summary()
+        return obj
+
+    @property
+    def report_path(self) -> Path:
+        return self.directory / "report.html"
+
+    def summary(self) -> dict:
+        data = json.loads((self.directory / "summary.json").read_text(encoding="utf-8"))
+        if (
+            not isinstance(data, dict)
+            or data.get("mode") not in _MODES
+            or not {"model", "overall", "tasks", "faults", "exclusions"}.issubset(data)
+            or not isinstance(data.get("coverage"), dict)
+            or not {"groups", "included_groups"}.issubset(data["coverage"])
+        ):
+            raise ValueError("Expected a local RoboTouch summary")
+        return data
+
+    def export(self, destination: str | Path) -> Path:
+        """Copy only published reports to a new directory, excluding checkpoints."""
+        target = Path(destination).resolve()
+        source = Results.load(self.directory)
+        target.mkdir(parents=True, exist_ok=False)
+        for name in _FILES:
+            with (source.directory / name).open("rb") as inp, (target / name).open("xb") as out:
+                shutil.copyfileobj(inp, out)
+        return target
 
 
 def _issues(group: list[dict], model: str) -> list[str]:
@@ -205,11 +257,13 @@ def _csv(path: Path, fields, rows):
         writer.writerows(rows)
 
 
-def export_results(directory: Path, rows: list[dict], config: dict) -> dict:
-    """Write a single run into an existing empty directory and return its summary."""
-    if any(directory.iterdir()):
+def export_results(
+    directory: Path, rows: list[dict], config: dict, *, allow_progress: bool = False
+) -> dict:
+    """Write one report set beside its optional progress log and return the summary."""
+    if any(not allow_progress or p.name != "progress.jsonl" for p in directory.iterdir()):
         raise FileExistsError(f"expected an empty output directory: {directory}")
-    if config["mode"] not in {"synthetic", "frozen_local"}:
+    if config["mode"] not in _MODES:
         raise ValueError("unknown local evaluation mode")
     summary = _summary(rows, config)
     for name, data in (("config.json", config), ("summary.json", summary)):
