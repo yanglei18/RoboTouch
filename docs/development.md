@@ -79,8 +79,10 @@ process needs its own deployed adapter and factory bindings. See the
 
 ## Run one closed-loop episode
 
-The [CPU example](../examples/03_closed_loop.py) runs a matched pair.
-For a native model, [adapt the policy callbacks](policy-adapter.md).
+[Example 03](../examples/03_closed_loop.py) traces a matched pair.
+[Example 04](../examples/04_evaluate_policy.py) runs a controller against a
+toy task with success and failure states. Follow the [adapter guide](policy-adapter.md)
+to replace its controller and simulator.
 Use the lower-level function below for explicit control over one episode.
 
 The following function is an integration example. Supply factories for

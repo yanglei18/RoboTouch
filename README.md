@@ -36,8 +36,8 @@ a sequence, or study how a policy responds in closed-loop simulation.
 
 ## Quick start
 
-Use Python 3.10+ on Linux or macOS. The first three examples use the CPU
-and the base installation. They need no simulator, model weights or FFmpeg.
+Use Python 3.10+ on Linux or macOS. All four examples run on the CPU with
+the base installation. They need no external simulator, model weights or FFmpeg.
 
 ```sh
 git clone https://github.com/yanglei18/RobTouch.git
@@ -74,7 +74,7 @@ lists the operators that need contact phases, rest images or calibration.
 | `python examples/01_apply_fault.py` | Follow both images through a sensor swap. |
 | `python examples/02_dynamic_sequence.py` | Track an imprint after contact ends at 120 Hz. |
 | `python examples/03_closed_loop.py` | Watch actions change the next robot state in a toy loop. |
-| [Adapt a policy](examples/04_evaluate_policy.py) | Connect your own model and simulator with the [adapter guide](docs/policy-adapter.md). |
+| `python examples/04_evaluate_policy.py` | See a fingertip swap reverse a decision, then [plug in your own policy](docs/policy-adapter.md). |
 
 ## Visualize all 14 faults
 
@@ -90,11 +90,17 @@ contact, then compare the two fingers under T3. The [gallery guide](examples/pre
 shows how to supply your own RGB sequence.
 
 The gallery and array API use the `v5-response-v2` template at S5, with onset
-at index 1. The gallery uses a 60 Hz synthetic source. The toy control loop
-has its own short teaching window. Use the task's frozen configuration
-for formal evaluations.
+at index 1. The gallery uses a 60 Hz synthetic source. Examples 03 and 04
+use short teaching windows. Use the task's frozen configuration for formal
+evaluations.
 
 ## Connect a policy
+
+Start with [example 04](examples/04_evaluate_policy.py). A toy gripper moves
+toward the center under Clean and reaches the boundary under C1. Both deliveries
+pass validation. Copy the file and replace `make_policy()` to load your model.
+The [integration guide](docs/policy-adapter.md) walks through input transforms,
+action chunks, reset handling and the switch to your own simulator.
 
 ```mermaid
 flowchart LR
