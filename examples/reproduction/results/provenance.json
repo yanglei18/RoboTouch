@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "export_date": "2026-11-15",
+  "evidence_type": "existing_measured_accepted_snapshot",
+  "canonical_contract_sha256": "e2b0346fff4a8f1b5b49d164438ed18e9e3308df39356ed209dac0d57a11ec2c",
+  "sources": [
+    {
+      "id": "three_model_report_20261112",
+      "path_relative_to_artifacts": "reports/robustness-v5-response-v2-20261112/全部模型-任务条件指标.csv",
+      "sha256": "9e7bd30ca8493760896942bd162bf7e51de0897f16db6fc0151ee2060843a137"
+    },
+    {
+      "id": "three_model_summary_20261112",
+      "path_relative_to_artifacts": "reports/robustness-v5-response-v2-20261112/summary.json",
+      "sha256": "be9d2996dc3874e6750f46d345361e2d97e0f103eeff5e176b13d075d8ae5d79"
+    },
+    {
+      "id": "three_model_provenance_20261112",
+      "path_relative_to_artifacts": "reports/robustness-v5-response-v2-20261112/数据来源与口径.json",
+      "sha256": "fe5507b598bedb01cf6009a70cc7eb7e2850ac00b9925b19e5ccb5b7fec8b7d2"
+    },
+    {
+      "id": "vtla_metrics_20261115",
+      "path_relative_to_artifacts": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1/control/h800-storage-release-20261112/vtla-measured-metrics-readonly-20261115-1794709332813002000.json",
+      "sha256": "ce01681296141b9a72d7eee2aa28fa979a5eef1a4796b87abf52926cb00d531c"
+    },
+    {
+      "id": "deletion_receipt",
+      "path_relative_to_artifacts": "permanent-deletion-20261115/final-deletion-receipt.json",
+      "sha256": "529d6398883fc4796551279fe5b7645eca3ab3fe1af4e0e6e8c40edc571f7c2a"
+    },
+    {
+      "id": "deletion_scope_explanation",
+      "path_relative_to_artifacts": "permanent-deletion-20261115/README.md",
+      "sha256": "8964da54f17f03f0674709e95bb113fa9083a1762633cf2fd58b3d324af0923f"
+    }
+  ],
+  "upstream_sources": [
+    {
+      "relative_to_artifacts": "reports/n0-twam-act-test100-20261026/accepted-results.json",
+      "sha256": "b3ba48be61cb1bbc07fe4635c3f09f671a18065319019420d190b891a8607932"
+    },
+    {
+      "relative_to_artifacts": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2/control/remote-central-mirror/status.json",
+      "sha256": "afd838ec6d2d53fb694082fb459f38bf331b041ceb960221143ac141ab95a2ef"
+    },
+    {
+      "relative_to_artifacts": "ftp1-univtac-v5-response-v2-120hz-index1-six-test100-20261027-v1/control/second-node-3396-20261110/metrics-20261112/dashboard-snapshot.json",
+      "sha256": "aee19cb860a1b3503b1cd50c56aa4e2f39ba48ee87c3e5130d6470b397a0fe37"
+    },
+    {
+      "relative_to_artifacts": "ftp1-univtac-v5-response-v2-120hz-index1-six-test100-20261027-v1/control/second-node-3396-20261110/metrics-20261112/summary.json",
+      "sha256": "0c6596d09a1e9d64f3a1ce225a4ff669817f29863a3e7d4e8fd4603b33f8d4da"
+    }
+  ],
+  "snapshot_basis": {
+    "N0-TWAM": "2026-10-26 20:42:42 UTC+8",
+    "ACT": "2026-10-28 10:56:33 UTC+8",
+    "FTP-1": "2026-11-12 累计结果快照；同日只读核对源 ledger 352 + 历史175 = 527",
+    "N0-VTLA mixed8": "2026-11-15T10:23:09.250719+08:00"
+  },
+  "vtla_snapshot_states": {
+    "accepted": 135,
+    "blocked": 10,
+    "finalizing": 6,
+    "retryable": 3,
+    "running": 6
+  },
+  "vtla_task_protocol_sha256": {
+    "grasp_classify": "fa4232575153f9c0588431d1248e2bebe63c95fc4ee412a1dbb2290e459041d0",
+    "insert_HDMI": "b0c729a5330718ca46ef0ea9c37a56062265f571f0c55b80c431b0b2f99705cf",
+    "insert_hole": "fe2e5b9172e50e9a36a75fd06b4ca68e8d7f833ab12261e12fdb52dd0bcba335",
+    "insert_tube": "b571b2587064a76756d9109affe839605516ff6896782d3d448274dd74899320",
+    "lift_bottle": "21224fb1a71bac1be2c928c0c9d626e040e7db675f5e5cec384e4fcf762d8ba7",
+    "lift_can": "eb45ebaf44a8551c95c4da70c40abe90cf65675b8bb45fa2990f0ff2ac75685a",
+    "pull_out_key": "f67bb3c5d1fcc50243f338c44255b38a880bb4351e21732621563a188e714986",
+    "put_bottle_in_shelf": "2daa353aabc9367e377abfdca0e2868b91a18b72f6b9300d645c4499a81591e7"
+  },
+  "limitations": [
+    "Snapshot times differ; not a final accepted inventory.",
+    "Unaccepted groups excluded, never counted as failures.",
+    "No cross-model common-seed estimate or statistical significance test.",
+    "FTP-1 covers six frozen tasks; two tasks outside that subset remain blank.",
+    "N0-VTLA mixed8 is not established as the Published clean checkpoint.",
+    "Selected A800 raw accepted outputs and frame/video evidence were permanently deleted on 2026-11-15; retained summaries cannot reconstruct them.",
+    "No paper-Clean-normalized estimates or 73% projected number are included."
+  ],
+  "exported_files": {
+    "measured-model-summary.csv": "d951b07864db805e0f8be157760727dafe4d659c69c9ab344abf3d122b18d70e",
+    "measured-task-matrix-percent.csv": "942053a9215be5847c510c991ffcb5b334ab37d1f945f432bf954d094512fa18",
+    "measured-task-condition.csv": "5bec5b31f57f74e3b3f1e8ba7f35dee8627998a80a3307b1689db42b146edd59"
+  },
+  "evidence_tier": "engineering",
+  "acceptance_interpretation": "Historical accepted status is preserved; it does not establish independent live-rollout qualification or surviving raw evidence.",
+  "models": {
+    "N0-TWAM": {
+      "snapshot": "2026-10-26 20:42:42 UTC+8",
+      "accepted_groups": 790,
+      "planned_groups": 800,
+      "unaccepted_groups": 10,
+      "source_id": "three_model_report_20261112",
+      "denominator": "n is accepted groups per task and condition; unaccepted groups excluded",
+      "evidence_tier": "engineering"
+    },
+    "ACT": {
+      "snapshot": "2026-10-28 10:56:33 UTC+8",
+      "accepted_groups": 793,
+      "planned_groups": 800,
+      "unaccepted_groups": 7,
+      "source_id": "three_model_report_20261112",
+      "denominator": "n is accepted groups per task and condition; unaccepted groups excluded",
+      "evidence_tier": "engineering"
+    },
+    "FTP-1": {
+      "snapshot": "2026-11-12 累计结果快照；同日只读核对源 ledger 352 + 历史175 = 527",
+      "accepted_groups": 527,
+      "planned_groups": 600,
+      "unaccepted_groups": 73,
+      "source_id": "three_model_report_20261112",
+      "denominator": "n is accepted groups per task and condition; unaccepted groups excluded",
+      "evidence_tier": "engineering"
+    },
+    "N0-VTLA mixed8": {
+      "snapshot": "2026-11-15T10:23:09.250719+08:00",
+      "accepted_groups": 135,
+      "planned_groups": 160,
+      "unaccepted_groups": 25,
+      "source_id": "vtla_metrics_20261115",
+      "denominator": "n is accepted groups per task and condition; unaccepted groups excluded",
+      "evidence_tier": "engineering"
+    }
+  }
+}

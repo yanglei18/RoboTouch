@@ -1,0 +1,1362 @@
+{
+  "schema": "robotactile_historical_map_excerpt_v1",
+  "baseline_git_commit": "bd34be80f26eb5bc815b02abaddb9cde59fa5951",
+  "scope": "Normalized partial historical records, not complete originals or independent upstream/copyright verification. Match status refers only to baseline Git bytes. Null source preserves an absent source in the historical record.",
+  "maps": [
+    {
+      "historical_file": "kernel-source-map.json",
+      "historical_file_sha256": "571a2f3a27a8db9b472930c3bd804dd8e5bfd36822c05ea1942ac14ac8460f57",
+      "files": [
+        {
+          "source": "src/robotactile_benchmark/closed_loop/delivery.py",
+          "source_sha256": "aaeece0991d5384465d5fa62fda9b4d831f5b7ae91d87b11d0c0764251eacc1c",
+          "target": "src/robotactile/kernel/closed_loop/delivery.py",
+          "historical_target_sha256": [
+            "adc753efdbe15b87ebd586d5addd25b342cead917b0e28fec097f2186b3b1594",
+            "55b11fe4beda0168de0b1b910e92eb07566e51a54ddd4a6b4aecd1bfa4f7010e"
+          ],
+          "baseline_target_sha256": "96edb5ca59a8f71d459cb55b3c983038fd38dad3135b1883e4b801ba55a753dd",
+          "baseline_match_status": "different_bytes"
+        },
+        {
+          "source": "src/robotactile_benchmark/closed_loop/validation.py",
+          "source_sha256": "a87a571c5a292e8f8b4a0d1cd7b8c511e37db234e011ba886d6a65b681bf908f",
+          "target": "src/robotactile/kernel/closed_loop/validation.py",
+          "historical_target_sha256": [
+            "6964cfd07935a3297a1a6b6a4640af04ac249542609defffbc2a467264649789",
+            "e54e97f67a47cd12baaaaf9e8bfc1900e461d454d7f9e796a573e5b51a2bd726"
+          ],
+          "baseline_target_sha256": "6964cfd07935a3297a1a6b6a4640af04ac249542609defffbc2a467264649789",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/constants.py",
+          "source_sha256": "e07164323be5e17a2ba6508bc70f1137c2a2c27b5728ecd2f9df3dccab5f88ea",
+          "target": "src/robotactile/kernel/constants.py",
+          "historical_target_sha256": [
+            "e07164323be5e17a2ba6508bc70f1137c2a2c27b5728ecd2f9df3dccab5f88ea",
+            "828b6242f0916da0b69fabf279e8f893df2e9bed37d8bfbdc58e4a8db990383b",
+            "4351cc91a63c3979d3c9cac5efa2e8551c3a75877f470fdcd6654153a257bf53"
+          ],
+          "baseline_target_sha256": "eaa2c5643fe5cb9ed744ca5fd01fd0400582a5b12802f402461ef0217e79fdbd",
+          "baseline_match_status": "different_bytes"
+        },
+        {
+          "source": "src/robotactile_benchmark/contracts.py",
+          "source_sha256": "de6cb554e84ec02bd1a74c2675effd694b1e216a6b9dfc2914954e19267b0d3e",
+          "target": "src/robotactile/kernel/contracts.py",
+          "historical_target_sha256": [
+            "8c7023e298cf2e6591b9be2cee7ea581e4dfdee9c84ae528f59e6137a5cd9550"
+          ],
+          "baseline_target_sha256": "8c7023e298cf2e6591b9be2cee7ea581e4dfdee9c84ae528f59e6137a5cd9550",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/fault_timing.py",
+          "source_sha256": "617b21542eb127a61b13c02305177d920fbf140d7f8d7e9ff93f526039b80db1",
+          "target": "src/robotactile/kernel/fault_timing.py",
+          "historical_target_sha256": [
+            "0a030dec5dc550b6db93452495784b6caac688aa37736ca56a85a5f26a4604a4"
+          ],
+          "baseline_target_sha256": "c4971e539a69ff0e51db6e4b44293ad1fd4bd9d61b5cd2434a1094dd692173de",
+          "baseline_match_status": "different_bytes"
+        },
+        {
+          "source": "src/robotactile_benchmark/fixtures.py",
+          "source_sha256": "81a6861785c308678dbe25edd2091a7d7cae10aa1f13554b84b4e3072efa9a65",
+          "target": "src/robotactile/kernel/fixtures.py",
+          "historical_target_sha256": [
+            "29e672d629d5149bdcd3905b86a1f7f62200f6825b849ed006065fbd82f262da"
+          ],
+          "baseline_target_sha256": "29e672d629d5149bdcd3905b86a1f7f62200f6825b849ed006065fbd82f262da",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/manifests.py",
+          "source_sha256": "3e24797a3e1435b73ece19e2c2f78d779374559592f1d4bb87b97a1f7f95da35",
+          "target": "src/robotactile/kernel/manifests.py",
+          "historical_target_sha256": [
+            "9f28d33ddf8e5e4f71129730ac8e32c070eff580cd054ec5aadbb20678592612",
+            "f47c8fc6ca81b5c308ce7dd7245d3be4b3708f23fe653c2971d97d6e80f271bf",
+            "cbfeee264289faa7a24c2fb5d114edaf4ef175e929eeb48bd47edfa97d8b426e"
+          ],
+          "baseline_target_sha256": "9f28d33ddf8e5e4f71129730ac8e32c070eff580cd054ec5aadbb20678592612",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/operator_parameters.py",
+          "source_sha256": "e9de13ad09981084f33c2aecf6a73fee6fe7aa5c42dc43d11c2e39959bcea84c",
+          "target": "src/robotactile/kernel/operator_parameters.py",
+          "historical_target_sha256": [
+            "f2dbea1cac4cd064ead08de7bbb0c2e06d7bcad49480f471f47d25adf1fcedc7",
+            "74a9ab63bf1e85d869a94b7b4f3a317979c99ce40f6b391b79d76d57d99462ec",
+            "f160ee122f3c9131f2bf450210d2068faa9853cbbcc69389146b3a2b4c2165f5",
+            "ef26ea75ea78625aafee13c8b5afa57f0410deef956dce0fd240f693ba17141f",
+            "548f480d3e9dc6692fc735f0a6fd410066524104922548aaeac81eefe5ac9385",
+            "f27f100430211b10a300b47bc8381cda2611c765f49ace47f28b77f264939a9d",
+            "d84c341249921e037f88cd457c348c375bd90ddb18649fa7d691ad8079dba734"
+          ],
+          "baseline_target_sha256": "0dd234dcda5398b64e09fbfcbfc68b67847f77761e7a19bc36b0752a31d80fd2",
+          "baseline_match_status": "different_bytes"
+        },
+        {
+          "source": "src/robotactile_benchmark/operator_validators.py",
+          "source_sha256": "f0e7bdaa7dc78696b50aba8b60f65e1ada2f50aad437ea7e53280b91dd679188",
+          "target": "src/robotactile/kernel/operator_validators.py",
+          "historical_target_sha256": [
+            "bf855ef31a29717a4315e01370c8ee183f333a09bee57a9db4c8895067bcc9d2"
+          ],
+          "baseline_target_sha256": "973e91449294117280e41fc390c14fdae70df36e3ee2ea4d100d2e86b1e3c7ba",
+          "baseline_match_status": "different_bytes"
+        },
+        {
+          "source": "src/robotactile_benchmark/operators/__init__.py",
+          "source_sha256": "848d77f06c46407033eb850d5cd3aeef68ab61e05684cf724ae98401816e92d5",
+          "target": "src/robotactile/kernel/operators/__init__.py",
+          "historical_target_sha256": [
+            "69249a7c7e26fddaf955003f0f1b1386befa6aac0ae87194c0ce3e29ecc3e7a0",
+            "610d0fbfd3645cdaf27c2e76ae94cd902dbc98d554413577dae2acbd6d585b68"
+          ],
+          "baseline_target_sha256": "610d0fbfd3645cdaf27c2e76ae94cd902dbc98d554413577dae2acbd6d585b68",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/operators/base.py",
+          "source_sha256": "5003da879f158feca9b86528405db11da13c1d3e4d878da2d8ebc213401d4774",
+          "target": "src/robotactile/kernel/operators/base.py",
+          "historical_target_sha256": [
+            "34d201ef22a4c6f282e5122d48b629fe60eb181d2e659ddc6a20f5459678612f",
+            "c17d28a0aae71b68d622ca07aa20b842e460cdc70f09a49d505dbc2fe144da92"
+          ],
+          "baseline_target_sha256": "c17d28a0aae71b68d622ca07aa20b842e460cdc70f09a49d505dbc2fe144da92",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/operators/fidelity_transforms.py",
+          "source_sha256": "dff00a2fb914b23bd829411de397fecc9b921705a88d927ca97502df506cbaa1",
+          "target": "src/robotactile/kernel/operators/fidelity_transforms.py",
+          "historical_target_sha256": [
+            "38fcebe7c557f8a586399bad8cc59cefe4a5fc8f9ea9ad30abb90ed5d1536cd1"
+          ],
+          "baseline_target_sha256": "38fcebe7c557f8a586399bad8cc59cefe4a5fc8f9ea9ad30abb90ed5d1536cd1",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/optical/__init__.py",
+          "source_sha256": "d9c35f6ac6c626746ec33874b440a71e4411e41d44f32c93c9da33b1a1a8163e",
+          "target": "src/robotactile/kernel/optical/__init__.py",
+          "historical_target_sha256": [
+            "d9c35f6ac6c626746ec33874b440a71e4411e41d44f32c93c9da33b1a1a8163e"
+          ],
+          "baseline_target_sha256": "d9c35f6ac6c626746ec33874b440a71e4411e41d44f32c93c9da33b1a1a8163e",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/optical/delivery.py",
+          "source_sha256": "7beec232516b99246e5c0fdca11863f3d9b9682b83c236a4ab665b4e3f1fa88d",
+          "target": "src/robotactile/kernel/optical/delivery.py",
+          "historical_target_sha256": [
+            "e876b2199d451fdbd5a71d773ec1e6a6a464ed0bd378339a63fd617e9bc24f7d"
+          ],
+          "baseline_target_sha256": "b9d0b763a511e3ed36ba73a297782efb9fe7388cd2ea7dce85ea4c9ffe95719d",
+          "baseline_match_status": "different_bytes"
+        },
+        {
+          "source": "src/robotactile_benchmark/optical/fields.py",
+          "source_sha256": "7787b9220fb82a11e259d95db2a35bebdfcfd13ad5c068dc36aa3a1a7bf37f73",
+          "target": "src/robotactile/kernel/optical/fields.py",
+          "historical_target_sha256": [
+            "78e9230a5ee7d0715c7eba8300a82a8d9cf425ee5a91d588ab936d3af9730ddd"
+          ],
+          "baseline_target_sha256": "78e9230a5ee7d0715c7eba8300a82a8d9cf425ee5a91d588ab936d3af9730ddd",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/optical/parameters.py",
+          "source_sha256": "d3a17c3d324d97159a2e8bdc24598eb0dd576d7293ff7651a150be46fea612ef",
+          "target": "src/robotactile/kernel/optical/parameters.py",
+          "historical_target_sha256": [
+            "a7f98a0f4d4f028fac52ba25981448251b418f15f067281e86820eb78294c171",
+            "22f11fec6321e0f9631c6eeb7e3b99c10169ac5e98e97c157e568b5801b78f9d"
+          ],
+          "baseline_target_sha256": "87a33217b7511aa522eca53243356688e53a4fd0810ee346a36cb92c2981add9",
+          "baseline_match_status": "different_bytes"
+        },
+        {
+          "source": "src/robotactile_benchmark/optical/stress_templates.py",
+          "source_sha256": "1b0922f1089c23e85f26bcd4657874d48d89ede51f5acfceacbfc2f8fafafcb8",
+          "target": "src/robotactile/kernel/optical/stress_templates.py",
+          "historical_target_sha256": [
+            "ae681bfe27927abdae51fdbc43ec6fdb1e1bc97d3c2d3592d8501a41827e7ea5"
+          ],
+          "baseline_target_sha256": "ae681bfe27927abdae51fdbc43ec6fdb1e1bc97d3c2d3592d8501a41827e7ea5",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/optical/validation.py",
+          "source_sha256": "61d70130909b778d34e447b3b65c9c5cbca91096bacb8c163d88c0421a0c5f6d",
+          "target": "src/robotactile/kernel/optical/validation.py",
+          "historical_target_sha256": [
+            "cf53d53130c93af587ae7f4c35dc4009c4fca257d62d4705ac5bf1e5a087460b"
+          ],
+          "baseline_target_sha256": "16922da49178e3f2f4c7b484751446a1cc3d5201529b760038e946de983f87ca",
+          "baseline_match_status": "different_bytes"
+        },
+        {
+          "source": "src/robotactile_benchmark/reference_signatures.py",
+          "source_sha256": "da2b40313c3ee4e6404a554a929c0bac45c13ffa9d5601bd8d4a255bc7c9043a",
+          "target": "src/robotactile/kernel/reference_signatures.py",
+          "historical_target_sha256": [
+            "f7ee7b23260f077d5775a92acea511205dee5f80718d0f973646c83f64671197"
+          ],
+          "baseline_target_sha256": "e55503167e0c0c6348bcd39a415d67104c34ef9fde45a2a099dedb526980dc68",
+          "baseline_match_status": "different_bytes"
+        },
+        {
+          "source": "src/robotactile_benchmark/rest_references.py",
+          "source_sha256": "06039a137ccafb68c69e4543a3817307b6cfcf739e7fa05250eb74001157fffb",
+          "target": "src/robotactile/kernel/rest_references.py",
+          "historical_target_sha256": [
+            "3a5279fe8ae3c2ad7a920759ee6429a834d80ffb2048ec03acfabdcc71ea1d2f"
+          ],
+          "baseline_target_sha256": "3a5279fe8ae3c2ad7a920759ee6429a834d80ffb2048ec03acfabdcc71ea1d2f",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/runtime.py",
+          "source_sha256": "f008909f3525d80977c5f650dc4b6b97893ed864fd41b7d82f838a544b470b40",
+          "target": "src/robotactile/kernel/runtime.py",
+          "historical_target_sha256": [
+            "703239bd99ce1b1d083f5e19a09906f678db30cdf87a266f3362818c045f4cfa",
+            "3130c6f1934b100018b99293fc5147109bbebf08ee5f79f0fbb1a9e88bca2f0a"
+          ],
+          "baseline_target_sha256": "ade6ee7aaf9f04b98b2b8c0ae5f81dbbac53bc9b7e2af3f3586075e489dd240d",
+          "baseline_match_status": "different_bytes"
+        },
+        {
+          "source": "src/robotactile_benchmark/severity.py",
+          "source_sha256": "c0a5e37f1045516e9f7472721e13de0817ffe15582c79dafb78be420bc790488",
+          "target": "src/robotactile/kernel/severity.py",
+          "historical_target_sha256": [
+            "009917927019d1e8efeebf18ad97021100c2e716e56a698efe0fbc834afd46bc",
+            "7d0d00096df238af9d8ddc3cf77203dc301d6d6effdc2d63fc6b0ddf3af2b4a9",
+            "230824c37ef15e750738569b6fc2d11d867a8e511c6c1519cba770ad9235bee0",
+            "8c8ede8ac1a3909a74c7f1e1f9e3935ce48951bc6132b4d6205c04745abb5d91",
+            "fc8ee441a1a64405233d243939eed8aaf5a6e6fea45a4581093cd4f16ac24be7",
+            "369e50bcb54021b3f93ebe6c0a32387ceaace11b669272b0d31211fadddb6643",
+            "1ffd0ac7cbacf1be871802972582a74ef18b74444069907764fb452644d0dc41"
+          ],
+          "baseline_target_sha256": "76683d41e92182238a7ea28d17403eb77877f60bf1792410a9852be27658b511",
+          "baseline_match_status": "different_bytes"
+        },
+        {
+          "source": "src/robotactile_benchmark/signature_validators.py",
+          "source_sha256": "110ca9de46ed418be5539bb9a81891aa0838e23d0b6e00470ecd298980bb6b0a",
+          "target": "src/robotactile/kernel/signature_validators.py",
+          "historical_target_sha256": [
+            "208579725482c7de937aedf193b2d7bcaa3f09584c441640caa7a9bb4817f761"
+          ],
+          "baseline_target_sha256": "b520a7f656650a7f942dc7b6ba548bf1c092ed5e46d5caae179031c2717e4f4e",
+          "baseline_match_status": "different_bytes"
+        },
+        {
+          "source": "src/robotactile_benchmark/streaming/__init__.py",
+          "source_sha256": "eec5defee83c481d4b81aca39fb096beaa741e8238c3ee960726f2abc7270d11",
+          "target": "src/robotactile/kernel/streaming/__init__.py",
+          "historical_target_sha256": [
+            "835849a00415feed69a42643c6ee961c4a7bac8d6cd969e48306dd766665dfaf"
+          ],
+          "baseline_target_sha256": "835849a00415feed69a42643c6ee961c4a7bac8d6cd969e48306dd766665dfaf",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/streaming/availability_context.py",
+          "source_sha256": "b65748b2de1fed2a5c01320c4b462b43a310b067e31edfb0843aff42617f7f34",
+          "target": "src/robotactile/kernel/streaming/availability_context.py",
+          "historical_target_sha256": [
+            "2b093ab774a3fd507613a0fd3aee2035144cc7c26505ce4a3f7b49e149e68e19"
+          ],
+          "baseline_target_sha256": "2b6676b5d42ba70e84d6918b3c0973e901c13847942ed3b3d457b27403c8b7f8",
+          "baseline_match_status": "different_bytes"
+        },
+        {
+          "source": "src/robotactile_benchmark/streaming/fidelity.py",
+          "source_sha256": "0c2e2d6db682fd7891eb40f72d0688dd4f625b2311c50e98091348179d27ac2d",
+          "target": "src/robotactile/kernel/streaming/fidelity.py",
+          "historical_target_sha256": [
+            "4c951eb5be855cd6f75f19661e48d536572e2e55ee1eb0dbb607334757142cf0"
+          ],
+          "baseline_target_sha256": "4c951eb5be855cd6f75f19661e48d536572e2e55ee1eb0dbb607334757142cf0",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/streaming/session.py",
+          "source_sha256": "a2b0e9ffeb46caa55728d33ab90a54597bdca7a8b0c274ac759fa9cdcbc08ed5",
+          "target": "src/robotactile/kernel/streaming/session.py",
+          "historical_target_sha256": [
+            "f4b081deb956b50c601cb2f1996f11ff7e4eb0664b8eeb163fc2588567392592",
+            "d47fd1c24dc1f29a6c610ad0f58dce49ddba861c3e17f4e0497d73c349babe45",
+            "5740c2ef52052d12c635e3afc8926c5a7d6b2b8d2a215246a457166ea346d431",
+            "1733c14d826ef8650003b71f2f824270531f1d41c27b3a6d226f85cf77e5b112",
+            "4fb0626b1f1f9ddf074e304da1ae173cbadb895ca3629a729d6a7e700b2ef921",
+            "69d383dd36ae36d5393eaa430afd4a9b4cb37f1b2accd86ae1c370548ea2837a",
+            "b1be45d5b2fb69c3778017056fdca34a1e22d45b87909c2a8bd035c27158310e",
+            "be7d26b40b2cfec126a94a25082e5ee34dbea15d91079b6b36840b8182841744",
+            "3878a2ec46aeba13978811db017c1971cb842655c68a519bdbe31dde067c793f"
+          ],
+          "baseline_target_sha256": "d3d5df93727daeefa97da83fdb56a512412104ad92c73fe8baf0f43d804b70ab",
+          "baseline_match_status": "different_bytes"
+        },
+        {
+          "source": "src/robotactile_benchmark/streaming/temporal.py",
+          "source_sha256": "203002c2026ab3cc504de694d57302b7467c06aaf087aae55672555d3119ce06",
+          "target": "src/robotactile/kernel/streaming/temporal.py",
+          "historical_target_sha256": [
+            "e07568d317f2bb378ebf5b5d4d895cf91b171b21af66f329257540694e4cd7fd"
+          ],
+          "baseline_target_sha256": "1e9dacd9b1fef93c01af472b02557e9a900679fe91f5adde0aeb5d467a16d742",
+          "baseline_match_status": "different_bytes"
+        },
+        {
+          "source": "src/robotactile_benchmark/validators.py",
+          "source_sha256": "c05745a27549965494bccd724e938151f36e976ec204d2d8dd35b634000658f2",
+          "target": "src/robotactile/kernel/validators.py",
+          "historical_target_sha256": [
+            "3df97d072a79e70cdc5d461a5084a007386af22976f0c5a4204e02fcf3471e27",
+            "0c06d13dc78c319cbdd6a91598721505cc19f9621875e5b234c716f4da9c70d1",
+            "0530baf7f687dae3edbbff371b8f721c4ba8a401d1e525d18da2e1014e60cff5",
+            "9adb628ade42042c6cd1715ad7d74530b9450efd46853defbd19bcfcb5eb00ab"
+          ],
+          "baseline_target_sha256": "3df97d072a79e70cdc5d461a5084a007386af22976f0c5a4204e02fcf3471e27",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "tests/test_operators.py",
+          "source_sha256": "3ca47abada90bbf6bfdffbd48b7a40669bf11cc9f664f82db1201818f0fbbf5a",
+          "target": "tests/kernel/test_operators.py",
+          "historical_target_sha256": [
+            "a06c3a25ccfe47353f9aeee964d851242dc356ba25d63260b4c99698ef656d08"
+          ],
+          "baseline_target_sha256": null,
+          "baseline_match_status": "missing_target"
+        },
+        {
+          "source": "tests/test_streaming_faults.py",
+          "source_sha256": "31ef39266795b1f57e4c8b7700d0aaac7887d5223a25341190a65b0a4121c90d",
+          "target": "tests/kernel/test_streaming_faults.py",
+          "historical_target_sha256": [
+            "65dd342f459ac927df008ddfbcedf45877c46619cd0be42f35980538f5a38a87",
+            "47c0acd803c8663392a8e8194939bd018ca829b217ac5bb8b2eb2a1ac4d03cae"
+          ],
+          "baseline_target_sha256": null,
+          "baseline_match_status": "missing_target"
+        },
+        {
+          "source": "tests/test_optical14_profile.py",
+          "source_sha256": "492824c3a6945b7fcf11dcbf0fc025567a7635bd7fb82704b0bb49aab94e4602",
+          "target": "tests/kernel/test_optical14_profile.py",
+          "historical_target_sha256": [
+            "00dfe382976e8db38dee95b7779091ae7bb4a262e638d0785d49306e59ce8ce5",
+            "2c2e620ae0772936cb858e5039488a04c9091f3cd92bc42587df570a66575c59",
+            "aaa5cca6fb2d2a5277f4898024524a13df310c8d4696289ea8f1fdc48ed2a325"
+          ],
+          "baseline_target_sha256": null,
+          "baseline_match_status": "missing_target"
+        },
+        {
+          "source": "tests/test_optical_field_support.py",
+          "source_sha256": "c7f58080ad7d24fd431e7fc713bdeec2dfee743cbeace513af9936b4a9bf93da",
+          "target": "tests/kernel/test_optical_field_support.py",
+          "historical_target_sha256": [
+            "233a913e94259475b0eed35c14ef605420a05ec8fe4969430e1c9a30c3c42595"
+          ],
+          "baseline_target_sha256": null,
+          "baseline_match_status": "missing_target"
+        },
+        {
+          "source": null,
+          "source_sha256": null,
+          "target": "src/robotactile/kernel/__init__.py",
+          "historical_target_sha256": [
+            "b6617234bb7b68217329eb2e34a98fad4c726b06882b140f6ae656e3f72e04e2"
+          ],
+          "baseline_target_sha256": "b6617234bb7b68217329eb2e34a98fad4c726b06882b140f6ae656e3f72e04e2",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": null,
+          "source_sha256": null,
+          "target": "src/robotactile/kernel/closed_loop/__init__.py",
+          "historical_target_sha256": [
+            "b6617234bb7b68217329eb2e34a98fad4c726b06882b140f6ae656e3f72e04e2"
+          ],
+          "baseline_target_sha256": "b6617234bb7b68217329eb2e34a98fad4c726b06882b140f6ae656e3f72e04e2",
+          "baseline_match_status": "matches_recorded_target"
+        }
+      ]
+    },
+    {
+      "historical_file": "model-resources-source-map.json",
+      "historical_file_sha256": "b72d8cdcac1748308f8598d5cd89ccd9f104eab172b0412c6f0e75ae7915f1a2",
+      "files": [
+        {
+          "source": "src/robotactile_benchmark/integrations/act/artifacts.py",
+          "source_sha256": "0c91978d402425704d30dfbf41b9a67480611bd1940697bca13cf41c638f8c61",
+          "target": "src/robotactile/model_support/assets/act.py",
+          "historical_target_sha256": [
+            "d67f435415de2a7fd33d7439d3aa568b7798a5765e9696a46e1ad9b254c3ae45"
+          ],
+          "baseline_target_sha256": "d67f435415de2a7fd33d7439d3aa568b7798a5765e9696a46e1ad9b254c3ae45",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/integrations/n0_vtla/artifacts.py",
+          "source_sha256": "524d759889766e15e658bad6d3b956d14b8b31714656614d603237cb84eda6a8",
+          "target": "src/robotactile/model_support/assets/n0_vtla.py",
+          "historical_target_sha256": [
+            "8ee519d74ca72b6caaabb3762153e51978918c556c075665974afcd8006335f1"
+          ],
+          "baseline_target_sha256": "8ee519d74ca72b6caaabb3762153e51978918c556c075665974afcd8006335f1",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/integrations/ftp1_policy/artifacts.py",
+          "source_sha256": "80f28200d02dba288b96f7cace166bf477f30cb811aa6297712d3ef676db0dc5",
+          "target": "src/robotactile/model_support/assets/ftp1.py",
+          "historical_target_sha256": [
+            "7cd4aedaf41e52ff5873c5409d1858283dfc03b212ec0cffcacbe4cad42e00c1"
+          ],
+          "baseline_target_sha256": "7cd4aedaf41e52ff5873c5409d1858283dfc03b212ec0cffcacbe4cad42e00c1",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/integrations/dream_tac/artifacts.py",
+          "source_sha256": "acca2b819904904b55c7831c936650b6e45ddc1603ac2d0d0caa3aaddd0aec38",
+          "target": "src/robotactile/model_support/assets/dream_tac.py",
+          "historical_target_sha256": [
+            "cdd20c92cdc2b633c4330bf7edbb6e803713de34b28f46198c52c9ed446ccb02"
+          ],
+          "baseline_target_sha256": "cdd20c92cdc2b633c4330bf7edbb6e803713de34b28f46198c52c9ed446ccb02",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/integrations/dream_tac/artifact_files.py",
+          "source_sha256": "06630355def78a5e9bde6610a8e7a57f3f95bcdc1a9710930ee03173399e72b3",
+          "target": "src/robotactile/model_support/assets/dream_files.py",
+          "historical_target_sha256": [
+            "7096c2ad48b945c3bb2d6909539b24ad7093dbe103b539ac902022405e98f956"
+          ],
+          "baseline_target_sha256": "7096c2ad48b945c3bb2d6909539b24ad7093dbe103b539ac902022405e98f956",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/policies/univtac_official_act.py",
+          "source_sha256": "921831259d7846c9ab6fd9b40d2467f6669f187a6cfcc67c7d31b70cd517f6ec",
+          "target": "src/robotactile/model_support/act_runtime.py",
+          "historical_target_sha256": [
+            "2880bbb6829cf20e2b5be842a4620366e6b19068e9afbd3da5abcb9710e987cf"
+          ],
+          "baseline_target_sha256": "2880bbb6829cf20e2b5be842a4620366e6b19068e9afbd3da5abcb9710e987cf",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": null,
+          "source_sha256": null,
+          "target": "src/robotactile/model_support/model_resources.py",
+          "historical_target_sha256": [
+            "7a49d391cf35dabf5f0c5112bf4537d9ea12f0c1d30ad23037e614de1ea2de44"
+          ],
+          "baseline_target_sha256": "7a49d391cf35dabf5f0c5112bf4537d9ea12f0c1d30ad23037e614de1ea2de44",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": null,
+          "source_sha256": null,
+          "target": "src/robotactile/model_support/assets/io.py",
+          "historical_target_sha256": [
+            "472ce3820c55fff27c075de3efb458759f84bc8e9e22a07509aef11d9f0bfc4b"
+          ],
+          "baseline_target_sha256": "472ce3820c55fff27c075de3efb458759f84bc8e9e22a07509aef11d9f0bfc4b",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": null,
+          "source_sha256": null,
+          "target": "src/robotactile/model_support/transport/_zmq.py",
+          "historical_target_sha256": [
+            "98a083c9a4bc60ab900dc4e260afdd3be2ad1ed570342e1e9044b0cb0a617fcd"
+          ],
+          "baseline_target_sha256": "98a083c9a4bc60ab900dc4e260afdd3be2ad1ed570342e1e9044b0cb0a617fcd",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/integrations/n0_vtla/transport.py",
+          "source_sha256": "78c438e9970d5e537318237c16ce24267d9e8cd80068b3cbb54376a460f8eb92",
+          "target": "src/robotactile/model_support/transport/n0_vtla.py",
+          "historical_target_sha256": [
+            "2a594b42b83358b4ad2648de84268d2af957320f6e35d1efa87c3fc06b7e05a1"
+          ],
+          "baseline_target_sha256": "2a594b42b83358b4ad2648de84268d2af957320f6e35d1efa87c3fc06b7e05a1",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/integrations/ftp1_policy/transport.py",
+          "source_sha256": "233936512da7beb6a4a6073ef54c20ec67119e9d957e8b2763a6b865a1814c4c",
+          "target": "src/robotactile/model_support/transport/ftp1.py",
+          "historical_target_sha256": [
+            "99eb52eb1ad156cc30968d931dd157f69173a8167950ef3b3a11ac2e53d21cde"
+          ],
+          "baseline_target_sha256": "99eb52eb1ad156cc30968d931dd157f69173a8167950ef3b3a11ac2e53d21cde",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/integrations/dream_tac/transport.py",
+          "source_sha256": "98e84c511019dadf9aa16ac3b5e8a027e48241e88d96bcde8cf114ee452389d7",
+          "target": "src/robotactile/model_support/transport/dream_tac.py",
+          "historical_target_sha256": [
+            "14e5f2573653362cb618b6917403ed4f96e6c5d9b9a47e856fc599d397550837"
+          ],
+          "baseline_target_sha256": "14e5f2573653362cb618b6917403ed4f96e6c5d9b9a47e856fc599d397550837",
+          "baseline_match_status": "matches_recorded_target"
+        }
+      ]
+    },
+    {
+      "historical_file": "model-source-map.json",
+      "historical_file_sha256": "86560532b1624a133ecb27d848005a5065a2af439818f7e26925f9d0bcbc2d24",
+      "files": [
+        {
+          "source": "src/robotactile_benchmark/action_specs.py",
+          "source_sha256": "573c0cd52b825fabf57736f7de7f7ecc915717b1a045fe7a34394ca5aa86a6e9",
+          "target": "src/robotactile/model_support/action_specs.py",
+          "historical_target_sha256": [
+            "573c0cd52b825fabf57736f7de7f7ecc915717b1a045fe7a34394ca5aa86a6e9"
+          ],
+          "baseline_target_sha256": "573c0cd52b825fabf57736f7de7f7ecc915717b1a045fe7a34394ca5aa86a6e9",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/closed_loop/contracts.py",
+          "source_sha256": "e9d3fdf0c83504ea045165e5f3c2674c37eec3fcca082d8ec3d96e6b337657be",
+          "target": "src/robotactile/model_support/closed_loop/contracts.py",
+          "historical_target_sha256": [
+            "84d44018d166c546bae95b561c3cb2b2d18efea855a8f6d76e1f9e0a43abb080",
+            "f531eea3a19ca55c7b109c144dd442befb7cf942def8467f41d599fcb5e8d1e2"
+          ],
+          "baseline_target_sha256": "f531eea3a19ca55c7b109c144dd442befb7cf942def8467f41d599fcb5e8d1e2",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/closed_loop/interfaces.py",
+          "source_sha256": "cd52c042c0e5618600dc656dba1e23c6ada40d90d6615f69a3a0f88b17551b7e",
+          "target": "src/robotactile/model_support/closed_loop/interfaces.py",
+          "historical_target_sha256": [
+            "9fc8a67122b70e13d5c00cd7d60808d71e059419d8e6fef8886c346a2978638d",
+            "49409e36b9ae81036d37273e064c09efa51d37253b40b1a805c274bbc64432c9"
+          ],
+          "baseline_target_sha256": "49409e36b9ae81036d37273e064c09efa51d37253b40b1a805c274bbc64432c9",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/policies/n0_official.py",
+          "source_sha256": "874759e298732e614e3c0b8fceef2f1193031fba76eca0c43b3dbcd7aaaccc33",
+          "target": "src/robotactile/model_support/policies/n0_official.py",
+          "historical_target_sha256": [
+            "580f76528134244d9ca7cdab3791d79f7f4953463996c7fa6f6ca5161fc98f11",
+            "cfb6128fc8636ee10e42329fb31ff38c2e688f53e335d26ab0e3973fb4010e8d",
+            "d71cfce7917b18329f03bce473b83d7fa355c4491a653d1f95b1688cb4d8d210"
+          ],
+          "baseline_target_sha256": "d71cfce7917b18329f03bce473b83d7fa355c4491a653d1f95b1688cb4d8d210",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/policies/n0_vtla.py",
+          "source_sha256": "d1fa0c6f3b8d5730ccdbde6aa8399be17fed74b6bf7a07418e6c0747f9bdfcc2",
+          "target": "src/robotactile/model_support/policies/n0_vtla.py",
+          "historical_target_sha256": [
+            "0045a34f8a37aa462681a0cfff8c9e98070ee9aaf9edc76c748ad73bc5e3b6ee",
+            "f0f7ad45673772def846f905660f2d27fc1d2b9621b64ed7257793a07ed13fdf",
+            "deec9e92f9680cef56af2e8ec66b11130af40026e485498ef6e742e043d416d5"
+          ],
+          "baseline_target_sha256": "deec9e92f9680cef56af2e8ec66b11130af40026e485498ef6e742e043d416d5",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/policies/dream_tac.py",
+          "source_sha256": "0bd082e6ed6a1c7bffc844fd27b308ce87a4d0d9f498f5ca6157050f73117433",
+          "target": "src/robotactile/model_support/policies/dream_tac.py",
+          "historical_target_sha256": [
+            "ad46d6dd9b5f099e4ea0ee4d94132a0b60c018dd28b52c013dd3e7c70904ae27",
+            "4fc0a1c384fa6a0ee864d81460896940de4075ec0728b124a4b3df161be254d8"
+          ],
+          "baseline_target_sha256": "4fc0a1c384fa6a0ee864d81460896940de4075ec0728b124a4b3df161be254d8",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/policies/ftp1_policy.py",
+          "source_sha256": "9699a4e4710373d0995b54efefb820ae2c7a0959fb611cfcad765b00f59457e5",
+          "target": "src/robotactile/model_support/policies/ftp1_policy.py",
+          "historical_target_sha256": [
+            "61116ac57af686ca2b3bffc6c0662408cb57ceae92b971d56a06cb994f1225c6",
+            "fb181a8816b4e881429fbdbe6ab2a68f69bad481b4ad4d20c57f93a9f2e9ab45"
+          ],
+          "baseline_target_sha256": "fb181a8816b4e881429fbdbe6ab2a68f69bad481b4ad4d20c57f93a9f2e9ab45",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/policies/n0_input_profile.py",
+          "source_sha256": "7238749a8cf2d9a2c1a48b647b188f313851a8dcc7729a3e476395a2eb7690ad",
+          "target": "src/robotactile/model_support/policies/n0_input_profile.py",
+          "historical_target_sha256": [
+            "7e698499f16fd94b89ebf528a5f61071039f7e7808982c2ee087e172b1fbb92a"
+          ],
+          "baseline_target_sha256": "7e698499f16fd94b89ebf528a5f61071039f7e7808982c2ee087e172b1fbb92a",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/policies/n0_vtla_execution.py",
+          "source_sha256": "c21a2968f608bfceafa580db6a5b7bb1101588f10a7ec189d936dae3c8381569",
+          "target": "src/robotactile/model_support/policies/n0_vtla_execution.py",
+          "historical_target_sha256": [
+            "c21a2968f608bfceafa580db6a5b7bb1101588f10a7ec189d936dae3c8381569"
+          ],
+          "baseline_target_sha256": "c21a2968f608bfceafa580db6a5b7bb1101588f10a7ec189d936dae3c8381569",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/policies/tactile_availability.py",
+          "source_sha256": "5aee59de0fa3a002e20874df4e766bcfdbcab9e5f0f90afc8fb0802da39c931a",
+          "target": "src/robotactile/model_support/policies/tactile_availability.py",
+          "historical_target_sha256": [
+            "7a44bcf42efa72137a2d013ebfc63201e677514f89292326f7231e0f27600c95"
+          ],
+          "baseline_target_sha256": "7a44bcf42efa72137a2d013ebfc63201e677514f89292326f7231e0f27600c95",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/policies/univtac_official_act.py",
+          "source_sha256": "921831259d7846c9ab6fd9b40d2467f6669f187a6cfcc67c7d31b70cd517f6ec",
+          "target": "src/robotactile/model_support/policies/univtac_official_act.py",
+          "historical_target_sha256": [
+            "037295da21d6f08fea30f9cc711c90d2aff00e98be59797564b0afc0d481813d",
+            "d23793c4c2faaed68117eaa6a492433a2476a7ceb86a07229f53e7646f1886c0"
+          ],
+          "baseline_target_sha256": "d23793c4c2faaed68117eaa6a492433a2476a7ceb86a07229f53e7646f1886c0",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/policies/act.py",
+          "source_sha256": "940605aec715351d7d765197e438c77ad49fabb4f318e550dfc1418119923443",
+          "target": "src/robotactile/model_support/policies/act.py",
+          "historical_target_sha256": [
+            "a51ea169dcd1ea4a48d79dd3251f366db8d26f76980c04a0fb63d2efaa097f16"
+          ],
+          "baseline_target_sha256": "a51ea169dcd1ea4a48d79dd3251f366db8d26f76980c04a0fb63d2efaa097f16",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/transport/n0_official.py",
+          "source_sha256": "94e1a44714aeebf9d9a15c1c51ea35a080fb4bee5844de12de3c717bf80620fb",
+          "target": "src/robotactile/model_support/transport/n0_official.py",
+          "historical_target_sha256": [
+            "6a4eecb1e4d8517d7467256fc2225876535b33e4c5f7710108ab6672e68923a2",
+            "606fbe0c481cf3569ba970ee65e8826fa7655f791ed4c0aeee6fed25c8d704c8"
+          ],
+          "baseline_target_sha256": "606fbe0c481cf3569ba970ee65e8826fa7655f791ed4c0aeee6fed25c8d704c8",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/policies/input_witness.py",
+          "source_sha256": "9c15f4a65870346de92c3b765fba041a95a7b5fb2261ce0c6860193abc62df9d",
+          "target": "src/robotactile/model_support/policies/input_witness.py",
+          "historical_target_sha256": [
+            "5a81275290a62171b779fe80f8e21acc891b3d91c5c290b5b42608a1d016ab65"
+          ],
+          "baseline_target_sha256": "5a81275290a62171b779fe80f8e21acc891b3d91c5c290b5b42608a1d016ab65",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/execution/contracts.py",
+          "source_sha256": "a6dbfc603eba4e1283a7cb0fc9dd97464e68da8c56003636bff0304e538c6116",
+          "target": "src/robotactile/model_support/execution/contracts.py",
+          "historical_target_sha256": [
+            "2c710ea311af5b8c98cb34d261945ba2de55e57f06353bf143373e39c7dab5c6",
+            "83c6e3ce612318cfb7e8dae85e7a6a2bed940547eb75dea1b060c5a6174560cf",
+            "8ca3db5bd79ed2ae5341d360f20cf7ba6823dafe2ab79f5bb6f45aaf1c9e0233"
+          ],
+          "baseline_target_sha256": "8ca3db5bd79ed2ae5341d360f20cf7ba6823dafe2ab79f5bb6f45aaf1c9e0233",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": null,
+          "source_sha256": null,
+          "target": "src/robotactile/model_support/__init__.py",
+          "historical_target_sha256": [
+            "5866ae909bee763b5c35141061ba0b35ac83e66976ab011ad3e1460c37d857e7"
+          ],
+          "baseline_target_sha256": "5866ae909bee763b5c35141061ba0b35ac83e66976ab011ad3e1460c37d857e7",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": null,
+          "source_sha256": null,
+          "target": "src/robotactile/model_support/closed_loop/__init__.py",
+          "historical_target_sha256": [
+            "5866ae909bee763b5c35141061ba0b35ac83e66976ab011ad3e1460c37d857e7"
+          ],
+          "baseline_target_sha256": "5866ae909bee763b5c35141061ba0b35ac83e66976ab011ad3e1460c37d857e7",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": null,
+          "source_sha256": null,
+          "target": "src/robotactile/model_support/policies/__init__.py",
+          "historical_target_sha256": [
+            "5866ae909bee763b5c35141061ba0b35ac83e66976ab011ad3e1460c37d857e7"
+          ],
+          "baseline_target_sha256": "5866ae909bee763b5c35141061ba0b35ac83e66976ab011ad3e1460c37d857e7",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": null,
+          "source_sha256": null,
+          "target": "src/robotactile/model_support/transport/__init__.py",
+          "historical_target_sha256": [
+            "5866ae909bee763b5c35141061ba0b35ac83e66976ab011ad3e1460c37d857e7"
+          ],
+          "baseline_target_sha256": "5866ae909bee763b5c35141061ba0b35ac83e66976ab011ad3e1460c37d857e7",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": null,
+          "source_sha256": null,
+          "target": "src/robotactile/model_support/execution/__init__.py",
+          "historical_target_sha256": [
+            "5866ae909bee763b5c35141061ba0b35ac83e66976ab011ad3e1460c37d857e7"
+          ],
+          "baseline_target_sha256": "5866ae909bee763b5c35141061ba0b35ac83e66976ab011ad3e1460c37d857e7",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "tests/test_n0_official_policy.py",
+          "source_sha256": "0cea099413c638ab0ad2f6f48302cd851390b5b59131abfc3e2a5019b1804901",
+          "target": "tests/model_support/test_n0_official_policy.py",
+          "historical_target_sha256": [
+            "50168ca48913a850c0ceaeac409de127e3272fb8e8e396a0f432e7b9aa5e4e97"
+          ],
+          "baseline_target_sha256": null,
+          "baseline_match_status": "missing_target"
+        },
+        {
+          "source": "tests/test_univtac_official_act_policy.py",
+          "source_sha256": "9e5e0d31f7c48eeb8e67a29ea91483fd6d0f3e86b3f0201e1a1ae55983d818d5",
+          "target": "tests/model_support/test_univtac_official_act_policy.py",
+          "historical_target_sha256": [
+            "243fab0b544d451a99af4c6d768fa7d8edd3747001d0d0acd49baa1ddf905bfb"
+          ],
+          "baseline_target_sha256": null,
+          "baseline_match_status": "missing_target"
+        },
+        {
+          "source": "tests/test_n0_vtla_integration.py",
+          "source_sha256": "cb7d8ae4538fc6d54f8d4857a3c83294c65aa1b0adc33a69e1f5228bf82b4c54",
+          "target": "tests/model_support/test_n0_vtla_integration.py",
+          "historical_target_sha256": [
+            "8e60c011f49b72bc1dcf28bf0a6c7b69be39072d9732179e9d9a3be3c4c6a1e1"
+          ],
+          "baseline_target_sha256": null,
+          "baseline_match_status": "missing_target"
+        },
+        {
+          "source": "tests/test_dream_tac_integration.py",
+          "source_sha256": "4f0d472efe055d78bc217fed247037467e0b22f9433126d84d55e3b4d96cdc81",
+          "target": "tests/model_support/test_dream_tac_integration.py",
+          "historical_target_sha256": [
+            "d7c2da7096bfeaa97310557d44eedeef2acf36102a24817f45c37f0a2c524430"
+          ],
+          "baseline_target_sha256": null,
+          "baseline_match_status": "missing_target"
+        },
+        {
+          "source": "tests/test_ftp1_policy_integration.py",
+          "source_sha256": "934f0690274e66c24a3ec9b3c36ffc52f04f80bf186137e6f9f7f7966efeca3f",
+          "target": "tests/model_support/test_ftp1_policy_integration.py",
+          "historical_target_sha256": [
+            "2b997d9128cc9ecc2fe3ace93d447bcbf18b2ea27e2d88ca2ef110c7b72d8aac"
+          ],
+          "baseline_target_sha256": null,
+          "baseline_match_status": "missing_target"
+        },
+        {
+          "source": "tests/test_tactile_availability.py",
+          "source_sha256": "aadc11d44ada018d2b0f10b3bbd0095de7f0baa8e5f34d2bd997c75259de1243",
+          "target": "tests/model_support/test_tactile_availability.py",
+          "historical_target_sha256": [
+            "654c3ab2e20db6d96eff4bc15cc56138ef3dd7aed08f70a0d4aae7b35b7f4a63"
+          ],
+          "baseline_target_sha256": null,
+          "baseline_match_status": "missing_target"
+        },
+        {
+          "source": "tests/test_formal_input_witness.py",
+          "source_sha256": "9c4a419e7d875e9ba4bb4e7943efdc93fd2fa8762c5b2afdec286d56d9d0dff0",
+          "target": "tests/model_support/test_formal_input_witness.py",
+          "historical_target_sha256": [
+            "2fe973013da81bf6af5cf57268c95896a70bbcf31d16cca0d23b74b8dcabf8b3"
+          ],
+          "baseline_target_sha256": null,
+          "baseline_match_status": "missing_target"
+        },
+        {
+          "source": null,
+          "source_sha256": null,
+          "target": "docs/model-migration.md",
+          "historical_target_sha256": [
+            "536a1c6142918ff7c7448013ea0d2b76a1e0098fb6a4e0f08bc6f8c6f0108413",
+            "2ea5ee2c9eab9d6a71472a66632a93c97c80a3773198b82c5e8442206b5b9942",
+            "9bd7513b7f73c1d607a33c08c1f5dec112a7c10653d98db1a3db195c37fdac1e",
+            "e2e837c8b28ced35fab25acd7b5de5e706ce784544b3839940d5e56b094d86d1",
+            "36b9f5a0cf5da1c75bdd57d7dde80877e13d565064d654b8a91087f304620a5d",
+            "c0abc8bf19fd4da46b220a223d0997a636c79b413be7e078549e05ea2ffbdbb0",
+            "f8f977f4cb569c6aceca99d748311ff9091a145f9b4f685043dbc84b13d77ec1",
+            "b3a3c8ed7157cf91dcae137fbe7e797173e7da9239532ac5ac89c985ddc38224",
+            "9e9cc5075a2534c575998fb7c78c0d81751975bbe97d5cdd495acc9411b709c5"
+          ],
+          "baseline_target_sha256": null,
+          "baseline_match_status": "missing_target"
+        },
+        {
+          "source": null,
+          "source_sha256": null,
+          "target": "tests/model_support/test_adapter_abort.py",
+          "historical_target_sha256": [
+            "ed6831c28ef61cf148a6733233eaf83ead3e3a65186702bac235d72a4a153a89"
+          ],
+          "baseline_target_sha256": null,
+          "baseline_match_status": "missing_target"
+        }
+      ]
+    },
+    {
+      "historical_file": "n0-deployment-source-map.json",
+      "historical_file_sha256": "97f7bb83cd7aa81fe154376d2de54e70888f4ba48cf2a691cf9cfe511a4d5629",
+      "files": [
+        {
+          "source": "src/robotactile_benchmark/integrations/n0_twam/artifacts.py",
+          "source_sha256": "c5e4d4c64c0ad2e857ca842e4d7dd9405af56ea9f28193070ee6d585e8dd8f13",
+          "target": "src/robotactile/model_support/n0_assets.py",
+          "historical_target_sha256": [
+            "5b7a4ef3105d39f803f0966d3262f0ebe2e52966eda8d33c724a7ad5183fe6ba"
+          ],
+          "baseline_target_sha256": "5b7a4ef3105d39f803f0966d3262f0ebe2e52966eda8d33c724a7ad5183fe6ba",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "scripts/n0_twam/serve_official.py",
+          "source_sha256": "a66acb5a3896fccb02c9f85386d7f63ff5ef370465afbbaa0d711b944067ec2f",
+          "target": "src/robotactile/model_support/n0_server.py",
+          "historical_target_sha256": [
+            "d527a8561574f25b4a0e1be0f644ef964826a9859c149cd8abffff1237d5c59c"
+          ],
+          "baseline_target_sha256": "d527a8561574f25b4a0e1be0f644ef964826a9859c149cd8abffff1237d5c59c",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": null,
+          "source_sha256": null,
+          "target": "src/robotactile/file_digest.py",
+          "historical_target_sha256": [
+            "e30cc3024520589258fb0b8cc0af940cbcfe1f3c9ea93ca986888ab8320b4435",
+            "b6cae4c1b2d673b7f65755a67bcabfb376ec6866050a20539d1c0880e14c31d1"
+          ],
+          "baseline_target_sha256": "b6cae4c1b2d673b7f65755a67bcabfb376ec6866050a20539d1c0880e14c31d1",
+          "baseline_match_status": "matches_recorded_target"
+        }
+      ]
+    },
+    {
+      "historical_file": "request-source-map.json",
+      "historical_file_sha256": "b57c882e90403e388df4c1ccb5d565c7e75be7ce6d1cd2d07551d20d42199767",
+      "files": [
+        {
+          "source": "src/robotactile_benchmark/execution/contracts.py",
+          "source_sha256": "a6dbfc603eba4e1283a7cb0fc9dd97464e68da8c56003636bff0304e538c6116",
+          "target": "src/robotactile/integrations/univtac_requests/contracts.py",
+          "historical_target_sha256": [
+            "937caa8df2ed41a991927a182027c3b7c08d81110bf3c19fa32740c42fabbe20"
+          ],
+          "baseline_target_sha256": "937caa8df2ed41a991927a182027c3b7c08d81110bf3c19fa32740c42fabbe20",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/execution/loading.py",
+          "source_sha256": "631c06d942c91df5ffb144a699797a507395ab2ff68064fb40a2dc13d286bc53",
+          "target": "src/robotactile/integrations/univtac_requests/loading.py",
+          "historical_target_sha256": [
+            "34c00c8f7b5be9f561c6dedb4797ba05519ab1f1f5d3d93a3f783e63e465217d"
+          ],
+          "baseline_target_sha256": "6f4c3fca572351acc632fc3c802aba331e49524ec45fa98e651c9292d7f186c9",
+          "baseline_match_status": "different_bytes"
+        },
+        {
+          "source": "src/robotactile_benchmark/execution/request_values.py",
+          "source_sha256": "cd2572b7c097a3aa5c251b826967f0f43817cb7cbfc3ef3c6b88966327e158c7",
+          "target": "src/robotactile/integrations/univtac_requests/values.py",
+          "historical_target_sha256": [
+            "13eeede2383fbc494b5651815445c1832fc17a4db4a33ead221969d1d83661c7"
+          ],
+          "baseline_target_sha256": "13eeede2383fbc494b5651815445c1832fc17a4db4a33ead221969d1d83661c7",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/trials.py",
+          "source_sha256": "9ee9ba5807b08395ec5adc9410ddc830c6fc05fb1b909ad2a7527ec4a5a37349",
+          "target": "src/robotactile/integrations/univtac_requests/trials.py",
+          "historical_target_sha256": [
+            "12f8396293dc29b994a6145591670acbce6319d69eea8f0baacdf25f1e22518d"
+          ],
+          "baseline_target_sha256": "12f8396293dc29b994a6145591670acbce6319d69eea8f0baacdf25f1e22518d",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/formal_protocol.py",
+          "source_sha256": "2dd9cb9a630428e0e90e9aafa85eb7de1aa60118b69c1c3011b0dda39f9c63a1",
+          "target": "src/robotactile/integrations/univtac_requests/identity.py",
+          "historical_target_sha256": [
+            "112ac45b5475f2ec4c2556f307bb73e751a227476b66fd7e18fc0443ede57fe6",
+            "8f8f4093e4b64a2131c95b08dd8b089c033861f6bc727e908abc354984ab4ad1",
+            "f32224d87f9ff07435da9062ed23ff9caf756e4d60f65983517cbdaf6e22318b"
+          ],
+          "baseline_target_sha256": "f32224d87f9ff07435da9062ed23ff9caf756e4d60f65983517cbdaf6e22318b",
+          "baseline_match_status": "matches_recorded_target"
+        }
+      ]
+    },
+    {
+      "historical_file": "univtac-backend-source-map.json",
+      "historical_file_sha256": "66fba3c0f9834e667e366780621809f4e5185367551e19de1e9e5ee353ad8da7",
+      "files": [
+        {
+          "source": "src/robotactile_benchmark/backends/univtac_pairing.py",
+          "source_sha256": "b5a8e6437d1fc5bd3a19ef7e91fec9b4db36fa771394acb05ef96eeb2af03a3f",
+          "target": "src/robotactile/integrations/univtac_backend/pairing.py",
+          "historical_target_sha256": [
+            "3eb34e72f5d793d29e9581f3ad76139eafcebebe429216ece499ef341aa48165"
+          ],
+          "baseline_target_sha256": "3eb34e72f5d793d29e9581f3ad76139eafcebebe429216ece499ef341aa48165",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/backends/univtac_isaac.py",
+          "source_sha256": "2e826d8c6efa496746aa7ad31c0308c335fd33ddef0c88260dfe56850d786fb5",
+          "target": "src/robotactile/integrations/univtac_backend/backend.py",
+          "historical_target_sha256": [
+            "aff75b8546cedb0c10e236a35381be5f4e90eeaabd127da4c14de9c238dc8988",
+            "8786a67d9bc20e6d559a89ad2dd9ebe3e2e7977f091513e41771c29b3f2ed617",
+            "b7e5f10480e1120d7b7688c205885edb5c2d161c5dbb9df62f38216d0b9696fe",
+            "272c0f595609151c7caf93d589d2ba1a6e7c11668824f4a95337d0a5bd0b823e"
+          ],
+          "baseline_target_sha256": "272c0f595609151c7caf93d589d2ba1a6e7c11668824f4a95337d0a5bd0b823e",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/backends/univtac_contracts.py",
+          "source_sha256": "e92f1059234b6af4a23d2994347d76657434665b4d42ae47a2cb1299e9310635",
+          "target": "src/robotactile/integrations/univtac_backend/contracts.py",
+          "historical_target_sha256": [
+            "0d14e7d2eee57f0e9346534ff5477ea5c67bcbe66f5df57289dcb06133a5daab",
+            "d1edc4d68761741c749f8e196f671a7de8040f6d5feb9ddbff1d81baf9a38460"
+          ],
+          "baseline_target_sha256": "d1edc4d68761741c749f8e196f671a7de8040f6d5feb9ddbff1d81baf9a38460",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/backends/univtac_conversion.py",
+          "source_sha256": "4889c8e387261edda0c791705a1b912947c656ab24c5db11a6ec94d0ba5ec902",
+          "target": "src/robotactile/integrations/univtac_backend/conversion.py",
+          "historical_target_sha256": [
+            "6b5a77e4515a1d0b5961ca41268dbd5f285f1b0c14ccd5f0c53eebe3fe607587"
+          ],
+          "baseline_target_sha256": "6b5a77e4515a1d0b5961ca41268dbd5f285f1b0c14ccd5f0c53eebe3fe607587",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/backends/univtac_reset_witness.py",
+          "source_sha256": "342def67a3c490c024224ebf1c587ecf410d1f39eb38535893e3fb6239810209",
+          "target": "src/robotactile/integrations/univtac_backend/reset.py",
+          "historical_target_sha256": [
+            "0c631c249e8736ef43360814dd11a9d142429447f422770e528d5056e970ef2c"
+          ],
+          "baseline_target_sha256": "0c631c249e8736ef43360814dd11a9d142429447f422770e528d5056e970ef2c",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/backends/univtac_signals.py",
+          "source_sha256": "e1c97c5062ed4fb37bd78f58bdfa5a1ed779c2bd99a26aa5f9dde1d4b8c765a7",
+          "target": "src/robotactile/integrations/univtac_backend/signals.py",
+          "historical_target_sha256": [
+            "958429f8fed493cf06f043a8267f40156d255ba3e8f55a3be9268d9ec93f04da",
+            "464d10a788756a3897d1106034ed492d3bf8d7e04e3484179fe3411217bdd64f",
+            "7ff87f5aaa0360551237d6849f4bec71302f10618f3c34bd0ad8e50cde6abc15"
+          ],
+          "baseline_target_sha256": "7ff87f5aaa0360551237d6849f4bec71302f10618f3c34bd0ad8e50cde6abc15",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/backends/univtac_success_profiles.py",
+          "source_sha256": "fc8284f79602a1b389552a08e017cd1239cd0da1884a4205d1d2b4ab8a3ba096",
+          "target": "src/robotactile/integrations/univtac_backend/success_profiles.py",
+          "historical_target_sha256": [
+            "43b735414a759119f6080fcd4b397bc868f654c8b10bdc4d13046caf5d78bea5"
+          ],
+          "baseline_target_sha256": "43b735414a759119f6080fcd4b397bc868f654c8b10bdc4d13046caf5d78bea5",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/backends/univtac_task_diagnostics.py",
+          "source_sha256": "9c045ef8b85d8e9841c485177d7827d241ba5427518e4388fbd971c38f649871",
+          "target": "src/robotactile/integrations/univtac_backend/task_diagnostics.py",
+          "historical_target_sha256": [
+            "21ef7ccf6ff8891dd14fefd0b76072a30b952600d0cf11aa5a9a9f85f4fcc086"
+          ],
+          "baseline_target_sha256": "21ef7ccf6ff8891dd14fefd0b76072a30b952600d0cf11aa5a9a9f85f4fcc086",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/backends/univtac_extended_task_diagnostics.py",
+          "source_sha256": "f2c206a6ecb58c4d189d512fabc2b4632f91bf531c5c3caef999fea12641eeec",
+          "target": "src/robotactile/integrations/univtac_backend/extended_task_diagnostics.py",
+          "historical_target_sha256": [
+            "a5ef4f7bd70e534a03aa7746ab095341565201285742af8ec9b66b60ae12026a"
+          ],
+          "baseline_target_sha256": "a5ef4f7bd70e534a03aa7746ab095341565201285742af8ec9b66b60ae12026a",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/backends/univtac_registry.py",
+          "source_sha256": "6e18f0b1d732942d093b93bd3a5001f2abea085047ad12b6e0c238879d11d6e8",
+          "target": "src/robotactile/integrations/univtac_backend/registry.py",
+          "historical_target_sha256": [
+            "f3bed1f707a20b76e4080334317c4809364ca68fe123fe2662009ac9fb010558"
+          ],
+          "baseline_target_sha256": "f3bed1f707a20b76e4080334317c4809364ca68fe123fe2662009ac9fb010558",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/adapters/univtac.py",
+          "source_sha256": "a066ac52dadbc8dda0ccb314a4c614f6acb9f8910555ee04c84b9099dfcc82d4",
+          "target": "src/robotactile/integrations/univtac_backend/observation.py",
+          "historical_target_sha256": [
+            "3a155f9f6c771f0c8662b0c78a941789a5a4efe94393a2ee6bbbaf4c0b100bed"
+          ],
+          "baseline_target_sha256": "3a155f9f6c771f0c8662b0c78a941789a5a4efe94393a2ee6bbbaf4c0b100bed",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/action_rejection.py",
+          "source_sha256": "9fcdb03519949fe546c721e2d864270e73f0a9e63d89012e25504aced431ab7b",
+          "target": "src/robotactile/integrations/univtac_backend/errors.py",
+          "historical_target_sha256": [
+            "70c85c156c111aef412733af34b0d85c026f74d935f2378ea1dc85a33e58dea4",
+            "b17cea27ca1e5416a7c0a3473c1a2e2b44544ae1cf0ed9b1815e05813223bea9"
+          ],
+          "baseline_target_sha256": "b17cea27ca1e5416a7c0a3473c1a2e2b44544ae1cf0ed9b1815e05813223bea9",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "configs/univtac/tasks_v1.json",
+          "source_sha256": "6f8d58b8efce09f1c8d3f1a97a9780ba722b748b0d23086b7051a8bf75272084",
+          "target": "src/robotactile/integrations/univtac_backend/tasks_v1.json",
+          "historical_target_sha256": [
+            "6f8d58b8efce09f1c8d3f1a97a9780ba722b748b0d23086b7051a8bf75272084"
+          ],
+          "baseline_target_sha256": "6f8d58b8efce09f1c8d3f1a97a9780ba722b748b0d23086b7051a8bf75272084",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/execution/live_univtac.py",
+          "source_sha256": "a17372423363f3c1fb955bd3e6ca8c69cc7a55f56565502d3bf34f75f9ceb6d1",
+          "target": "src/robotactile/integrations/univtac_backend/preflight.py",
+          "historical_target_sha256": [
+            "741fc09b00159df0b3cfc6974325872a0362d9c81341275e9bb6e59f858d9ceb"
+          ],
+          "baseline_target_sha256": "741fc09b00159df0b3cfc6974325872a0362d9c81341275e9bb6e59f858d9ceb",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "tests/test_univtac_backend.py",
+          "source_sha256": "f7dbaeaefe8fae2eb3321c4a496fe111fb3ec6245786ee0c7755978fe348eaba",
+          "target": "tests/test_univtac_backend.py",
+          "historical_target_sha256": [
+            "fb2b00a8f96d912c863a3bad78b00c407323b80daae483207be7c6b5e68b3f3c",
+            "98aed57daa5b45343fed8bbf47b6b554bbd693680187dbfee1c5008c702e3cf3"
+          ],
+          "baseline_target_sha256": null,
+          "baseline_match_status": "missing_target"
+        },
+        {
+          "source": "tests/test_univtac_conversion.py",
+          "source_sha256": "396a09d09bfc7368c65e219bcdf2b728f715431003de9a68937bafb2ec533daf",
+          "target": "tests/test_univtac_conversion.py",
+          "historical_target_sha256": [
+            "2d979720991a757003664007e1361797cc729719e4cfde308652c799ddb03975"
+          ],
+          "baseline_target_sha256": null,
+          "baseline_match_status": "missing_target"
+        },
+        {
+          "source": "tests/test_univtac_reset_witness.py",
+          "source_sha256": "aed761f3340d96a4bf8be81dd0b0a15fa4f29ea24fd32f0f0da0c2544755e58a",
+          "target": "tests/test_univtac_reset_witness.py",
+          "historical_target_sha256": [
+            "273c5e3e4e35bd5b34e5d1948f49519cab18e7f09469adc116ad19923e92d5e3"
+          ],
+          "baseline_target_sha256": null,
+          "baseline_match_status": "missing_target"
+        },
+        {
+          "source": "tests/test_univtac_task_diagnostics.py",
+          "source_sha256": "decf5a1f97e03d14424fe4512d3a80f6fc559bc2d75b4d704ce2006255e4f8d3",
+          "target": "tests/test_univtac_task_diagnostics.py",
+          "historical_target_sha256": [
+            "a5794ca4fe7585738b2d7698ea11edec1ca2b69559f834d53a6f7ebe3b6a0c89"
+          ],
+          "baseline_target_sha256": null,
+          "baseline_match_status": "missing_target"
+        },
+        {
+          "source": "tests/test_univtac_backend_contracts.py",
+          "source_sha256": "f42606f57a403cc09ad92479c85ebd34962477780d60130ba33d1ef188f1cf33",
+          "target": "tests/test_univtac_backend_contracts.py",
+          "historical_target_sha256": [
+            "40b7fe3e9901c637bf7e6ab7112c9cd96becfef5ee6b0b6399cf4c1473beffd3"
+          ],
+          "baseline_target_sha256": null,
+          "baseline_match_status": "missing_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/backends/qualification_fakes.py",
+          "source_sha256": "1cbe5cacb56bb5b65962e026ac2b2e197e6aa71fd281382dde9e7a7dc621ee9d",
+          "target": "tests/univtac_support.py",
+          "historical_target_sha256": [
+            "38109855c0149f31b2a0d16881bf52b310e3527a28baa0d447ba94c7b3e41a6a"
+          ],
+          "baseline_target_sha256": null,
+          "baseline_match_status": "missing_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/backends/univtac_factory.py",
+          "source_sha256": "4037a9702aa6839a7f9af487c979493947085eb879726bf8dedf2c16f27a2431",
+          "target": "src/robotactile/integrations/univtac_backend/factory.py",
+          "historical_target_sha256": [
+            "1be03dee105ebb6cd6851e1c9853f672d07904c0eeef3348b6be54900405eea7",
+            "4860ee8b7e529ff49801c16a84c63aeca543c6bb6134b72afba183853c940319"
+          ],
+          "baseline_target_sha256": "4860ee8b7e529ff49801c16a84c63aeca543c6bb6134b72afba183853c940319",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/backends/univtac_host.py",
+          "source_sha256": "fc6f30de2c8be3290f16973dbb551cfff4d7862d7756e8c4f17ce59e6d7f92f4",
+          "target": "src/robotactile/integrations/univtac_backend/host.py",
+          "historical_target_sha256": [
+            "4bf2421cd80808ecd31e55af405e8b451132db3e2030728fcd228057bea3442b"
+          ],
+          "baseline_target_sha256": "4bf2421cd80808ecd31e55af405e8b451132db3e2030728fcd228057bea3442b",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/backends/univtac_lifecycle.py",
+          "source_sha256": "2642fd7edf2c3e38f2e31fa0abb8b085d047e89a2a595226a20dde3df10fbabe",
+          "target": "src/robotactile/integrations/univtac_backend/lifecycle.py",
+          "historical_target_sha256": [
+            "a6137f4cc367670c4c90ab1806d04a2e4f119ee6eb9ac83f5aa768a4ce16a273"
+          ],
+          "baseline_target_sha256": "a6137f4cc367670c4c90ab1806d04a2e4f119ee6eb9ac83f5aa768a4ce16a273",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/backends/univtac_reuse.py",
+          "source_sha256": "591ee6f2b6e3af81b402fe0b2d4957a2d422afbcc40f8ef84d308578fa131f75",
+          "target": "src/robotactile/integrations/univtac_backend/reuse.py",
+          "historical_target_sha256": [
+            "0cfdb31d40eaaa1b8caf6004a892c765bb2eec30cca6f26abcf5f71bc15a86d4"
+          ],
+          "baseline_target_sha256": "0cfdb31d40eaaa1b8caf6004a892c765bb2eec30cca6f26abcf5f71bc15a86d4",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/backends/univtac_snapshot.py",
+          "source_sha256": "3dec966baa6b3f65210c9aa5ec6442cdb928910ef5c0405a560fccc0917b4f8c",
+          "target": "src/robotactile/integrations/univtac_backend/snapshot.py",
+          "historical_target_sha256": [
+            "3f5c42f15dc56c45b06d132130c498e0b2ea1f09713d1e770f8ab6f9b88327d6"
+          ],
+          "baseline_target_sha256": "3f5c42f15dc56c45b06d132130c498e0b2ea1f09713d1e770f8ab6f9b88327d6",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/backends/univtac_diagnostics.py",
+          "source_sha256": "df6e4548b4d899fc671e8467126cd336ed27df14a285c3ce7102a58dab315bff",
+          "target": "src/robotactile/integrations/univtac_backend/hooks/diagnostics.py",
+          "historical_target_sha256": [
+            "c2facc27ffbe687fc94302930acd86e2440bb3b872a3d1e0afe712db1005fcb6"
+          ],
+          "baseline_target_sha256": "c2facc27ffbe687fc94302930acd86e2440bb3b872a3d1e0afe712db1005fcb6",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/backends/univtac_grasp_initialization.py",
+          "source_sha256": "80ca14720f7c90e49e125d81de5eac1dc24022849ad54848d8875d316cf2ad6a",
+          "target": "src/robotactile/integrations/univtac_backend/hooks/grasp.py",
+          "historical_target_sha256": [
+            "16f38a3d300d6c653b606ef0c708c3439b8ed755db7884abdce6e27405cc38ff"
+          ],
+          "baseline_target_sha256": "16f38a3d300d6c653b606ef0c708c3439b8ed755db7884abdce6e27405cc38ff",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/backends/univtac_n0_cadence.py",
+          "source_sha256": "db97125ca868c9deea7b2b2894de9d067bee980a5843e8074b1435fc335f0bbc",
+          "target": "src/robotactile/integrations/univtac_backend/hooks/cadence_ee.py",
+          "historical_target_sha256": [
+            "67ab0d68186a50287c226c135946812fd8c5b4a09f412951554957dcac67342a"
+          ],
+          "baseline_target_sha256": "67ab0d68186a50287c226c135946812fd8c5b4a09f412951554957dcac67342a",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/backends/univtac_qpos_cadence.py",
+          "source_sha256": "3194695f088aec288e199cba9255ff51a7732cf85e46f22d52ac23bf0a206647",
+          "target": "src/robotactile/integrations/univtac_backend/hooks/cadence_qpos.py",
+          "historical_target_sha256": [
+            "3521b1f753f9583e97d4f96b04c962913537b7e1ae1b461573296ac27fbd4b84"
+          ],
+          "baseline_target_sha256": "3521b1f753f9583e97d4f96b04c962913537b7e1ae1b461573296ac27fbd4b84",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/backends/univtac_placement_compatibility.py",
+          "source_sha256": "c50bbb60454954f69796b576ac863877b052b9ae1d64577d777d23d802a5d910",
+          "target": "src/robotactile/integrations/univtac_backend/hooks/placement.py",
+          "historical_target_sha256": [
+            "ba7f983fc6be6173aa66cc9ed65673dd0214032ff5466d0d0b01e3493113e71c"
+          ],
+          "baseline_target_sha256": "ba7f983fc6be6173aa66cc9ed65673dd0214032ff5466d0d0b01e3493113e71c",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/backends/univtac_planner_compatibility.py",
+          "source_sha256": "703faacd18798e6274e1ab9bbf1595b8bcf61f2225985fa32c814182f08d9211",
+          "target": "src/robotactile/integrations/univtac_backend/hooks/planner.py",
+          "historical_target_sha256": [
+            "42566c47286e35788ea35afb4a459e4d1a7d3e856c83355625b39fb1c17ec073"
+          ],
+          "baseline_target_sha256": "42566c47286e35788ea35afb4a459e4d1a7d3e856c83355625b39fb1c17ec073",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "src/robotactile_benchmark/backends/univtac_tactile_attachment.py",
+          "source_sha256": "ff2d414515787e80b62d87fdf9eec5dadf77218071c55f3da8cd138dd100b5b8",
+          "target": "src/robotactile/integrations/univtac_backend/hooks/tactile.py",
+          "historical_target_sha256": [
+            "07130fb25dfb0e324acdc2a0b769a5ee501bd9003fafc9f2115c578eb709b33e"
+          ],
+          "baseline_target_sha256": "07130fb25dfb0e324acdc2a0b769a5ee501bd9003fafc9f2115c578eb709b33e",
+          "baseline_match_status": "matches_recorded_target"
+        },
+        {
+          "source": "tests/test_univtac_factory.py",
+          "source_sha256": "2cb0f5460fdc963afac5934b2a431d6f02e4aa68351e7e96e24cdee507f9887e",
+          "target": "tests/test_univtac_factory.py",
+          "historical_target_sha256": [
+            "e53ad477cf17525ea6149bca6794a7f5e78787b7c1bbd314dc82d74ef071334e",
+            "437fa9fbf668a7c06bd8d50552a5969d9f7b9c9d6f21a5bf2598aa4d1b86fe7e"
+          ],
+          "baseline_target_sha256": null,
+          "baseline_match_status": "missing_target"
+        },
+        {
+          "source": "tests/test_univtac_host.py",
+          "source_sha256": "c60fbbe5956bbef80e6944a69b56eb978b86495ce927d02e7714e2446386576f",
+          "target": "tests/test_univtac_host.py",
+          "historical_target_sha256": [
+            "5250f46d2f44573dd74818ee62bce00ea06673d73a2db2bff52015fb4c5d82f4"
+          ],
+          "baseline_target_sha256": null,
+          "baseline_match_status": "missing_target"
+        },
+        {
+          "source": "tests/test_univtac_lifecycle.py",
+          "source_sha256": "07b4ca0c0016ffacbbc8c982622c902a287e8ae6a56426c327fa0b6a2de3c88a",
+          "target": "tests/test_univtac_lifecycle.py",
+          "historical_target_sha256": [
+            "4a370a516f2e960e44540985ba187efde63e8323e62245cc02052ea8c81f2ed4"
+          ],
+          "baseline_target_sha256": null,
+          "baseline_match_status": "missing_target"
+        },
+        {
+          "source": "tests/test_univtac_reuse.py",
+          "source_sha256": "a484ee8074e854aa561aa32f5955f13f37ae0c400ce1a675cf85dd923bf2005f",
+          "target": "tests/test_univtac_reuse.py",
+          "historical_target_sha256": [
+            "5453f9a402b67d165c4427ab34a20f2681959f5cad80c2e43db93d919440763f"
+          ],
+          "baseline_target_sha256": null,
+          "baseline_match_status": "missing_target"
+        },
+        {
+          "source": "tests/test_univtac_n0_cadence.py",
+          "source_sha256": "234d3f9fed21d974ab51a2455999b0739b4625776e2826d59e64d7248e3a35e6",
+          "target": "tests/test_univtac_n0_cadence.py",
+          "historical_target_sha256": [
+            "772fe0fcb57906dff421ccecb2f08234378717aeb6ad28560d501e312938d0a4"
+          ],
+          "baseline_target_sha256": null,
+          "baseline_match_status": "missing_target"
+        },
+        {
+          "source": "tests/test_univtac_grasp_initialization.py",
+          "source_sha256": "0e4b0df03334d0df458742fa177a366892e473c49212ff67355d2efd9837f321",
+          "target": "tests/test_univtac_grasp_initialization.py",
+          "historical_target_sha256": [
+            "32f12010c9738b5af358e0e593ec452313bbbc51b1a4dbdbfa515ea1adabc876"
+          ],
+          "baseline_target_sha256": null,
+          "baseline_match_status": "missing_target"
+        },
+        {
+          "source": "tests/test_univtac_tactile_attachment.py",
+          "source_sha256": "c0169f5a58637f7353aae7ef2b6fe486acba7ca6d2eee0ef593f4893ceab0058",
+          "target": "tests/test_univtac_tactile_attachment.py",
+          "historical_target_sha256": [
+            "7a2c396b4de3b344e435eb2ef6f61d88af0c10e63bc5e3dca2c8a0fc75664816"
+          ],
+          "baseline_target_sha256": null,
+          "baseline_match_status": "missing_target"
+        },
+        {
+          "source": "tests/test_univtac_diagnostics.py",
+          "source_sha256": "7f3838977fbdc4fe046c103aebb7b60bc6ba6279868827546ad2d30b009ae4e3",
+          "target": "tests/test_univtac_diagnostics.py",
+          "historical_target_sha256": [
+            "e42ee456bd056ccd57ac6665c524590e922f9a34d82a16a0dc937f04f5bf418c"
+          ],
+          "baseline_target_sha256": null,
+          "baseline_match_status": "missing_target"
+        },
+        {
+          "source": "tests/test_univtac_planner_compatibility.py",
+          "source_sha256": "cf12e37dbcecb7c39512261905351f17459ac13acb30e7cf5de9fdb5a52806a9",
+          "target": "tests/test_univtac_planner_compatibility.py",
+          "historical_target_sha256": [
+            "555f24b9514349af379d2c3bca73a4c5b4c1ffdcb976add336dfc2a98aa71800"
+          ],
+          "baseline_target_sha256": null,
+          "baseline_match_status": "missing_target"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2833 @@
+{
+  "schema": "robotactile.historical-source-records.v1",
+  "scope": "Complete JSON contents of six retained pre-standalone migration maps, with normalized serialization. Original hashes are the historical identities already recorded in docs/provenance.md, not hashes of the normalized payload. Paths and validation statements describe their historical tree. No upstream, licensing, runtime or current-source verification is implied; missing records remain missing.",
+  "records": [
+    {
+      "name": "kernel-source-map.json",
+      "original_sha256": "571a2f3a27a8db9b472930c3bd804dd8e5bfd36822c05ea1942ac14ac8460f57",
+      "record": {
+        "schema": "robotactile_kernel_extraction_v1",
+        "source_project": "RoboTactile",
+        "allowed_changes": [
+          "Python import prefix rewrite only; algorithm, constants and hash namespace literals preserved",
+          "new inert package initializers",
+          "Ruff import sorting, unused import cleanup and formatting",
+          "Explicit zip strict=False retains original zip behavior"
+        ],
+        "runtime_resources": [],
+        "files": [
+          {
+            "source": "src/robotactile_benchmark/closed_loop/delivery.py",
+            "target": "src/robotactile/kernel/closed_loop/delivery.py",
+            "source_sha256": "aaeece0991d5384465d5fa62fda9b4d831f5b7ae91d87b11d0c0764251eacc1c",
+            "target_sha256": "adc753efdbe15b87ebd586d5addd25b342cead917b0e28fec097f2186b3b1594",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel",
+              "ruff import sorting, unused import cleanup and formatting; no algorithm changes",
+              "explicit zip strict=False preserves original truncating behavior"
+            ],
+            "pre_cleanup_target_sha256": "1f52781076f0decf9d5b7d4aea22034d97fa2b973ad1cdbb31cc79e6f593fad7",
+            "revisions": [
+              {
+                "parent_sha256": "adc753efdbe15b87ebd586d5addd25b342cead917b0e28fec097f2186b3b1594",
+                "target_sha256": "55b11fe4beda0168de0b1b910e92eb07566e51a54ddd4a6b4aecd1bfa4f7010e",
+                "changes": [
+                  "P2 resource-gate follow-up deduplicates manifest serialization within this delivery layer; each frame still checks full SHA256 and exact descriptor equality, with subclass SHA override fallback and no reference-identity fast path.",
+                  "No experiment configuration, scientific acceptance, or native qualification changes."
+                ],
+                "pre_p2_evidence": {
+                  "archive": "runs/dynamic-temporal-p2-development-20261007/pre-p2-source.tar.gz",
+                  "archive_sha256": "a218a2ca0cc27b81ef1834bbe988f7999213c201e5a5c75693ef3ff9c630655c",
+                  "member": "src/robotactile/kernel/closed_loop/delivery.py",
+                  "member_sha256": "adc753efdbe15b87ebd586d5addd25b342cead917b0e28fec097f2186b3b1594"
+                }
+              }
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/closed_loop/validation.py",
+            "target": "src/robotactile/kernel/closed_loop/validation.py",
+            "source_sha256": "a87a571c5a292e8f8b4a0d1cd7b8c511e37db234e011ba886d6a65b681bf908f",
+            "target_sha256": "6964cfd07935a3297a1a6b6a4640af04ac249542609defffbc2a467264649789",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ],
+            "revisions": [
+              {
+                "parent_sha256": "6964cfd07935a3297a1a6b6a4640af04ac249542609defffbc2a467264649789",
+                "target_sha256": "e54e97f67a47cd12baaaaf9e8bfc1900e461d454d7f9e796a573e5b51a2bd726",
+                "changes": [
+                  "P2 dispatches explicit dynamic registry episodes to independent dynamic validation while preserving the legacy validator branch.",
+                  "Local implementation revision only; no GPU/SSH execution, native qualification, or historical result reclassification."
+                ],
+                "pre_revision_evidence": {
+                  "archive": "runs/dynamic-temporal-p2-development-20261007/pre-p2-source.tar.gz",
+                  "archive_sha256": "a218a2ca0cc27b81ef1834bbe988f7999213c201e5a5c75693ef3ff9c630655c",
+                  "member": "src/robotactile/kernel/closed_loop/validation.py",
+                  "member_sha256": "6964cfd07935a3297a1a6b6a4640af04ac249542609defffbc2a467264649789"
+                }
+              }
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/constants.py",
+            "target": "src/robotactile/kernel/constants.py",
+            "source_sha256": "e07164323be5e17a2ba6508bc70f1137c2a2c27b5728ecd2f9df3dccab5f88ea",
+            "target_sha256": "e07164323be5e17a2ba6508bc70f1137c2a2c27b5728ecd2f9df3dccab5f88ea",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ],
+            "revisions": [
+              {
+                "parent_sha256": "e07164323be5e17a2ba6508bc70f1137c2a2c27b5728ecd2f9df3dccab5f88ea",
+                "target_sha256": "828b6242f0916da0b69fabf279e8f893df2e9bed37d8bfbdc58e4a8db990383b",
+                "changes": [
+                  "Record pre-existing source bytes verified in pre-development archive 47d446387465a352afaf5ba44f90bbf03191dd15164ce5fe1376231c881f3a58; this is a provenance-gap observation, not a claim that the prior edits were made in P1."
+                ]
+              },
+              {
+                "parent_sha256": "828b6242f0916da0b69fabf279e8f893df2e9bed37d8bfbdc58e4a8db990383b",
+                "target_sha256": "4351cc91a63c3979d3c9cac5efa2e8551c3a75877f470fdcd6654153a257bf53",
+                "changes": [
+                  "Add independent dynamic registry without changing old IDs.",
+                  "P0/P1 dynamic T2 development; legacy golden/archived-baseline regression required."
+                ]
+              }
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/contracts.py",
+            "target": "src/robotactile/kernel/contracts.py",
+            "source_sha256": "de6cb554e84ec02bd1a74c2675effd694b1e216a6b9dfc2914954e19267b0d3e",
+            "target_sha256": "8c7023e298cf2e6591b9be2cee7ea581e4dfdee9c84ae528f59e6137a5cd9550",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/fault_timing.py",
+            "target": "src/robotactile/kernel/fault_timing.py",
+            "source_sha256": "617b21542eb127a61b13c02305177d920fbf140d7f8d7e9ff93f526039b80db1",
+            "target_sha256": "0a030dec5dc550b6db93452495784b6caac688aa37736ca56a85a5f26a4604a4",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/fixtures.py",
+            "target": "src/robotactile/kernel/fixtures.py",
+            "source_sha256": "81a6861785c308678dbe25edd2091a7d7cae10aa1f13554b84b4e3072efa9a65",
+            "target_sha256": "29e672d629d5149bdcd3905b86a1f7f62200f6825b849ed006065fbd82f262da",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/manifests.py",
+            "target": "src/robotactile/kernel/manifests.py",
+            "source_sha256": "3e24797a3e1435b73ece19e2c2f78d779374559592f1d4bb87b97a1f7f95da35",
+            "target_sha256": "9f28d33ddf8e5e4f71129730ac8e32c070eff580cd054ec5aadbb20678592612",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ],
+            "revisions": [
+              {
+                "parent_sha256": "9f28d33ddf8e5e4f71129730ac8e32c070eff580cd054ec5aadbb20678592612",
+                "target_sha256": "f47c8fc6ca81b5c308ce7dd7245d3be4b3708f23fe653c2971d97d6e80f271bf",
+                "changes": [
+                  "Record pre-existing source bytes verified in pre-development archive 47d446387465a352afaf5ba44f90bbf03191dd15164ce5fe1376231c881f3a58; this is a provenance-gap observation, not a claim that the prior edits were made in P1."
+                ]
+              },
+              {
+                "parent_sha256": "f47c8fc6ca81b5c308ce7dd7245d3be4b3708f23fe653c2971d97d6e80f271bf",
+                "target_sha256": "cbfeee264289faa7a24c2fb5d114edaf4ef175e929eeb48bd47edfa97d8b426e",
+                "changes": [
+                  "Require blind observability only for the new dynamic registry.",
+                  "P0/P1 dynamic T2 development; legacy golden/archived-baseline regression required."
+                ]
+              }
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/operator_parameters.py",
+            "target": "src/robotactile/kernel/operator_parameters.py",
+            "source_sha256": "e9de13ad09981084f33c2aecf6a73fee6fe7aa5c42dc43d11c2e39959bcea84c",
+            "target_sha256": "f2dbea1cac4cd064ead08de7bbb0c2e06d7bcad49480f471f47d25adf1fcedc7",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel",
+              "ruff import sorting, unused import cleanup and formatting; no algorithm changes"
+            ],
+            "pre_cleanup_target_sha256": "085e7c7aaa7ff04aee8a108d0bc7f5478dc919a37920d4a3092e21e25d1674c3",
+            "revisions": [
+              {
+                "parent_sha256": "f2dbea1cac4cd064ead08de7bbb0c2e06d7bcad49480f471f47d25adf1fcedc7",
+                "target_sha256": "74a9ab63bf1e85d869a94b7b4f3a317979c99ce40f6b391b79d76d57d99462ec",
+                "changes": [
+                  "Record pre-existing source bytes verified in pre-development archive 47d446387465a352afaf5ba44f90bbf03191dd15164ce5fe1376231c881f3a58; this is a provenance-gap observation, not a claim that the prior edits were made in P1."
+                ]
+              },
+              {
+                "parent_sha256": "74a9ab63bf1e85d869a94b7b4f3a317979c99ce40f6b391b79d76d57d99462ec",
+                "target_sha256": "f160ee122f3c9131f2bf450210d2068faa9853cbbcc69389146b3a2b4c2165f5",
+                "changes": [
+                  "Dispatch new dynamic materialization; preserve trajectory identity and seed inputs.",
+                  "P0/P1 dynamic T2 development; legacy golden/archived-baseline regression required."
+                ]
+              },
+              {
+                "parent_sha256": "f160ee122f3c9131f2bf450210d2068faa9853cbbcc69389146b3a2b4c2165f5",
+                "target_sha256": "ef26ea75ea78625aafee13c8b5afa57f0410deef956dce0fd240f693ba17141f",
+                "changes": [
+                  "P3 adds explicit state-profile dispatch and bound rest validation; retains legacy implementations and frozen manifests.",
+                  "Dynamic rematerialization preserves versioned temporal/state inputs; scoped formatting only outside new branches. No native experiment or scientific acceptance changes."
+                ],
+                "pre_revision_evidence": {
+                  "archive": "runs/dynamic-response-p3-development-20261008/pre-p3-source.tar.gz",
+                  "archive_sha256": "91650e1a809d525b475a6c1e560a1efceb6f3a6fa65dc7a2171d09437bffb802",
+                  "member": "src/robotactile/kernel/operator_parameters.py",
+                  "member_sha256": "f160ee122f3c9131f2bf450210d2068faa9853cbbcc69389146b3a2b4c2165f5"
+                }
+              },
+              {
+                "parent_sha256": "ef26ea75ea78625aafee13c8b5afa57f0410deef956dce0fd240f693ba17141f",
+                "target_sha256": "548f480d3e9dc6692fc735f0a6fd410066524104922548aaeac81eefe5ac9385",
+                "changes": [
+                  "P4 explicit spatial_tactile_instance_v1 dispatch, rematerialization and F2/F3/F4 severity allowlist; legacy branches, scientific protocols and hash namespace unchanged.",
+                  "Formatting limited to touched integration files."
+                ],
+                "pre_p4_evidence": {
+                  "archive": "runs/dynamic-spatial-p4-development-20261008/pre-p4-source.tar.gz",
+                  "archive_sha256": "bc2c48d12bf2499db1cbc58bceac605901d134be9247df03eb64be48ca0e4dbc",
+                  "member": "src/robotactile/kernel/operator_parameters.py",
+                  "member_sha256": "ef26ea75ea78625aafee13c8b5afa57f0410deef956dce0fd240f693ba17141f"
+                }
+              },
+              {
+                "parent_sha256": "548f480d3e9dc6692fc735f0a6fd410066524104922548aaeac81eefe5ac9385",
+                "target_sha256": "f27f100430211b10a300b47bc8381cda2611c765f49ace47f28b77f264939a9d",
+                "changes": [
+                  "P5 explicit contact profile integration only; legacy parameters, dispatch branches, registry namespaces and evidence remain unchanged.",
+                  "No native execution or historical result reclassification."
+                ],
+                "pre_p5_evidence": {
+                  "archive": "runs/dynamic-contact-p5-p6-development-20261008/pre-p5-source.tar.gz",
+                  "archive_sha256": "cd1d8ca2552062784e7fe72f76b3ca7dfa60c7df5eb0fc41b92bbdcb7088f10d",
+                  "member": "src/robotactile/kernel/operator_parameters.py",
+                  "member_sha256": "548f480d3e9dc6692fc735f0a6fd410066524104922548aaeac81eefe5ac9385"
+                }
+              },
+              {
+                "parent_sha256": "f27f100430211b10a300b47bc8381cda2611c765f49ace47f28b77f264939a9d",
+                "target_sha256": "d84c341249921e037f88cd457c348c375bd90ddb18649fa7d691ad8079dba734",
+                "changes": [
+                  "2026-10-09 provenance reconciliation of existing source, not a new operator change: add ultra_tactile_instance_v1 to the static_parameter_view and rematerialization_inputs dispatch sets.",
+                  "Exact archived-to-current diff is these two inserted dispatch literals only. Preserve all prior revisions, frozen manifests and historical experimental evidence."
+                ],
+                "pre_revision_evidence": {
+                  "archive": "runs/noise14-ultra-20261008/pre-ultra-source.tar.gz",
+                  "archive_sha256": "593fe49c35553ee1fe35aee6c7f43a5fe60128540467ee3aa1bd3430b057789e",
+                  "member": "src/robotactile/kernel/operator_parameters.py",
+                  "member_sha256": "f27f100430211b10a300b47bc8381cda2611c765f49ace47f28b77f264939a9d"
+                }
+              }
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/operator_validators.py",
+            "target": "src/robotactile/kernel/operator_validators.py",
+            "source_sha256": "f0e7bdaa7dc78696b50aba8b60f65e1ada2f50aad437ea7e53280b91dd679188",
+            "target_sha256": "bf855ef31a29717a4315e01370c8ee183f333a09bee57a9db4c8895067bcc9d2",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/operators/__init__.py",
+            "target": "src/robotactile/kernel/operators/__init__.py",
+            "source_sha256": "848d77f06c46407033eb850d5cd3aeef68ab61e05684cf724ae98401816e92d5",
+            "target_sha256": "69249a7c7e26fddaf955003f0f1b1386befa6aac0ae87194c0ce3e29ecc3e7a0",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ],
+            "revisions": [
+              {
+                "parent_sha256": "69249a7c7e26fddaf955003f0f1b1386befa6aac0ae87194c0ce3e29ecc3e7a0",
+                "target_sha256": "610d0fbfd3645cdaf27c2e76ae94cd902dbc98d554413577dae2acbd6d585b68",
+                "changes": [
+                  "Remove duplicate class factory and eager batch implementation imports; retain canonical family lookup"
+                ]
+              }
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/operators/base.py",
+            "target": "src/robotactile/kernel/operators/base.py",
+            "source_sha256": "5003da879f158feca9b86528405db11da13c1d3e4d878da2d8ebc213401d4774",
+            "target_sha256": "34d201ef22a4c6f282e5122d48b629fe60eb181d2e659ddc6a20f5459678612f",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ],
+            "revisions": [
+              {
+                "parent_sha256": "34d201ef22a4c6f282e5122d48b629fe60eb181d2e659ddc6a20f5459678612f",
+                "target_sha256": "c17d28a0aae71b68d622ca07aa20b842e460cdc70f09a49d505dbc2fe144da92",
+                "changes": [
+                  "Remove unused batch protocol and metadata classes; preserve numerical and provenance helpers"
+                ]
+              }
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/operators/fidelity_transforms.py",
+            "target": "src/robotactile/kernel/operators/fidelity_transforms.py",
+            "source_sha256": "dff00a2fb914b23bd829411de397fecc9b921705a88d927ca97502df506cbaa1",
+            "target_sha256": "38fcebe7c557f8a586399bad8cc59cefe4a5fc8f9ea9ad30abb90ed5d1536cd1",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/optical/__init__.py",
+            "target": "src/robotactile/kernel/optical/__init__.py",
+            "source_sha256": "d9c35f6ac6c626746ec33874b440a71e4411e41d44f32c93c9da33b1a1a8163e",
+            "target_sha256": "d9c35f6ac6c626746ec33874b440a71e4411e41d44f32c93c9da33b1a1a8163e",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/optical/delivery.py",
+            "target": "src/robotactile/kernel/optical/delivery.py",
+            "source_sha256": "7beec232516b99246e5c0fdca11863f3d9b9682b83c236a4ab665b4e3f1fa88d",
+            "target_sha256": "e876b2199d451fdbd5a71d773ec1e6a6a464ed0bd378339a63fd617e9bc24f7d",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/optical/fields.py",
+            "target": "src/robotactile/kernel/optical/fields.py",
+            "source_sha256": "7787b9220fb82a11e259d95db2a35bebdfcfd13ad5c068dc36aa3a1a7bf37f73",
+            "target_sha256": "78e9230a5ee7d0715c7eba8300a82a8d9cf425ee5a91d588ab936d3af9730ddd",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/optical/parameters.py",
+            "target": "src/robotactile/kernel/optical/parameters.py",
+            "source_sha256": "d3a17c3d324d97159a2e8bdc24598eb0dd576d7293ff7651a150be46fea612ef",
+            "target_sha256": "a7f98a0f4d4f028fac52ba25981448251b418f15f067281e86820eb78294c171",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ],
+            "revisions": [
+              {
+                "parent_sha256": "a7f98a0f4d4f028fac52ba25981448251b418f15f067281e86820eb78294c171",
+                "target_sha256": "22f11fec6321e0f9631c6eeb7e3b99c10169ac5e98e97c157e568b5801b78f9d",
+                "changes": [
+                  "Pre-existing unrecorded change observed in the pre-P2 snapshot; implementation origin unverified. This revision records byte evidence, not authorship, scientific qualification, or a source edit in P2."
+                ],
+                "evidence": {
+                  "archive": "runs/dynamic-temporal-p2-development-20261007/pre-p2-source.tar.gz",
+                  "archive_sha256": "a218a2ca0cc27b81ef1834bbe988f7999213c201e5a5c75693ef3ff9c630655c",
+                  "member": "src/robotactile/kernel/optical/parameters.py",
+                  "member_sha256": "22f11fec6321e0f9631c6eeb7e3b99c10169ac5e98e97c157e568b5801b78f9d"
+                }
+              }
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/optical/stress_templates.py",
+            "target": "src/robotactile/kernel/optical/stress_templates.py",
+            "source_sha256": "1b0922f1089c23e85f26bcd4657874d48d89ede51f5acfceacbfc2f8fafafcb8",
+            "target_sha256": "ae681bfe27927abdae51fdbc43ec6fdb1e1bc97d3c2d3592d8501a41827e7ea5",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/optical/validation.py",
+            "target": "src/robotactile/kernel/optical/validation.py",
+            "source_sha256": "61d70130909b778d34e447b3b65c9c5cbca91096bacb8c163d88c0421a0c5f6d",
+            "target_sha256": "cf53d53130c93af587ae7f4c35dc4009c4fca257d62d4705ac5bf1e5a087460b",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel",
+              "ruff import sorting, unused import cleanup and formatting; no algorithm changes",
+              "explicit zip strict=False preserves original truncating behavior"
+            ],
+            "pre_cleanup_target_sha256": "6bdf5de51c5ab0aa713822da9a96669273570355e14d8e40dc4ba2bfede30df9"
+          },
+          {
+            "source": "src/robotactile_benchmark/reference_signatures.py",
+            "target": "src/robotactile/kernel/reference_signatures.py",
+            "source_sha256": "da2b40313c3ee4e6404a554a929c0bac45c13ffa9d5601bd8d4a255bc7c9043a",
+            "target_sha256": "f7ee7b23260f077d5775a92acea511205dee5f80718d0f973646c83f64671197",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/rest_references.py",
+            "target": "src/robotactile/kernel/rest_references.py",
+            "source_sha256": "06039a137ccafb68c69e4543a3817307b6cfcf739e7fa05250eb74001157fffb",
+            "target_sha256": "3a5279fe8ae3c2ad7a920759ee6429a834d80ffb2048ec03acfabdcc71ea1d2f",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/runtime.py",
+            "target": "src/robotactile/kernel/runtime.py",
+            "source_sha256": "f008909f3525d80977c5f650dc4b6b97893ed864fd41b7d82f838a544b470b40",
+            "target_sha256": "703239bd99ce1b1d083f5e19a09906f678db30cdf87a266f3362818c045f4cfa",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ],
+            "revisions": [
+              {
+                "parent_sha256": "703239bd99ce1b1d083f5e19a09906f678db30cdf87a266f3362818c045f4cfa",
+                "target_sha256": "3130c6f1934b100018b99293fc5147109bbebf08ee5f79f0fbb1a9e88bca2f0a",
+                "changes": [
+                  "All finite batches now consume the online StreamingFaultSession; preserve window, A2, rest checks and validators; validated against 140 frozen pre-convergence traces"
+                ]
+              }
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/severity.py",
+            "target": "src/robotactile/kernel/severity.py",
+            "source_sha256": "c0a5e37f1045516e9f7472721e13de0817ffe15582c79dafb78be420bc790488",
+            "target_sha256": "009917927019d1e8efeebf18ad97021100c2e716e56a698efe0fbc834afd46bc",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ],
+            "revisions": [
+              {
+                "parent_sha256": "009917927019d1e8efeebf18ad97021100c2e716e56a698efe0fbc834afd46bc",
+                "target_sha256": "7d0d00096df238af9d8ddc3cf77203dc301d6d6effdc2d63fc6b0ddf3af2b4a9",
+                "changes": [
+                  "Record pre-existing source bytes verified in pre-development archive 47d446387465a352afaf5ba44f90bbf03191dd15164ce5fe1376231c881f3a58; this is a provenance-gap observation, not a claim that the prior edits were made in P1."
+                ]
+              },
+              {
+                "parent_sha256": "7d0d00096df238af9d8ddc3cf77203dc301d6d6effdc2d63fc6b0ddf3af2b4a9",
+                "target_sha256": "230824c37ef15e750738569b6fc2d11d867a8e511c6c1519cba770ad9235bee0",
+                "changes": [
+                  "Describe only new dynamic T2 engineering dose; preserve legacy doses.",
+                  "P0/P1 dynamic T2 development; legacy golden/archived-baseline regression required."
+                ]
+              },
+              {
+                "parent_sha256": "230824c37ef15e750738569b6fc2d11d867a8e511c6c1519cba770ad9235bee0",
+                "target_sha256": "8c8ede8ac1a3909a74c7f1e1f9e3935ce48951bc6132b4d6205c04745abb5d91",
+                "changes": [
+                  "P2 registers level-5 temporal-suite operator lookup while preserving the legacy T2 dose descriptor; explicit profile materialization enforces each mechanism.",
+                  "Local implementation revision only; no GPU/SSH execution, native qualification, or historical result reclassification."
+                ],
+                "pre_revision_evidence": {
+                  "archive": "runs/dynamic-temporal-p2-development-20261007/pre-p2-source.tar.gz",
+                  "archive_sha256": "a218a2ca0cc27b81ef1834bbe988f7999213c201e5a5c75693ef3ff9c630655c",
+                  "member": "src/robotactile/kernel/severity.py",
+                  "member_sha256": "230824c37ef15e750738569b6fc2d11d867a8e511c6c1519cba770ad9235bee0"
+                }
+              },
+              {
+                "parent_sha256": "8c8ede8ac1a3909a74c7f1e1f9e3935ce48951bc6132b4d6205c04745abb5d91",
+                "target_sha256": "fc8ee441a1a64405233d243939eed8aaf5a6e6fea45a4581093cd4f16ac24be7",
+                "changes": [
+                  "P3 adds explicit state-profile dispatch and bound rest validation; retains legacy implementations and frozen manifests.",
+                  "Dynamic rematerialization preserves versioned temporal/state inputs; scoped formatting only outside new branches. No native experiment or scientific acceptance changes."
+                ],
+                "pre_revision_evidence": {
+                  "archive": "runs/dynamic-response-p3-development-20261008/pre-p3-source.tar.gz",
+                  "archive_sha256": "91650e1a809d525b475a6c1e560a1efceb6f3a6fa65dc7a2171d09437bffb802",
+                  "member": "src/robotactile/kernel/severity.py",
+                  "member_sha256": "8c8ede8ac1a3909a74c7f1e1f9e3935ce48951bc6132b4d6205c04745abb5d91"
+                }
+              },
+              {
+                "parent_sha256": "fc8ee441a1a64405233d243939eed8aaf5a6e6fea45a4581093cd4f16ac24be7",
+                "target_sha256": "369e50bcb54021b3f93ebe6c0a32387ceaace11b669272b0d31211fadddb6643",
+                "changes": [
+                  "P4 explicit spatial_tactile_instance_v1 dispatch, rematerialization and F2/F3/F4 severity allowlist; legacy branches, scientific protocols and hash namespace unchanged.",
+                  "Formatting limited to touched integration files."
+                ],
+                "pre_p4_evidence": {
+                  "archive": "runs/dynamic-spatial-p4-development-20261008/pre-p4-source.tar.gz",
+                  "archive_sha256": "bc2c48d12bf2499db1cbc58bceac605901d134be9247df03eb64be48ca0e4dbc",
+                  "member": "src/robotactile/kernel/severity.py",
+                  "member_sha256": "fc8ee441a1a64405233d243939eed8aaf5a6e6fea45a4581093cd4f16ac24be7"
+                }
+              },
+              {
+                "parent_sha256": "369e50bcb54021b3f93ebe6c0a32387ceaace11b669272b0d31211fadddb6643",
+                "target_sha256": "1ffd0ac7cbacf1be871802972582a74ef18b74444069907764fb452644d0dc41",
+                "changes": [
+                  "P5 explicit contact profile integration only; legacy parameters, dispatch branches, registry namespaces and evidence remain unchanged.",
+                  "No native execution or historical result reclassification."
+                ],
+                "pre_p5_evidence": {
+                  "archive": "runs/dynamic-contact-p5-p6-development-20261008/pre-p5-source.tar.gz",
+                  "archive_sha256": "cd1d8ca2552062784e7fe72f76b3ca7dfa60c7df5eb0fc41b92bbdcb7088f10d",
+                  "member": "src/robotactile/kernel/severity.py",
+                  "member_sha256": "369e50bcb54021b3f93ebe6c0a32387ceaace11b669272b0d31211fadddb6643"
+                }
+              }
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/signature_validators.py",
+            "target": "src/robotactile/kernel/signature_validators.py",
+            "source_sha256": "110ca9de46ed418be5539bb9a81891aa0838e23d0b6e00470ecd298980bb6b0a",
+            "target_sha256": "208579725482c7de937aedf193b2d7bcaa3f09584c441640caa7a9bb4817f761",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/streaming/__init__.py",
+            "target": "src/robotactile/kernel/streaming/__init__.py",
+            "source_sha256": "eec5defee83c481d4b81aca39fb096beaa741e8238c3ee960726f2abc7270d11",
+            "target_sha256": "835849a00415feed69a42643c6ee961c4a7bac8d6cd969e48306dd766665dfaf",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/streaming/availability_context.py",
+            "target": "src/robotactile/kernel/streaming/availability_context.py",
+            "source_sha256": "b65748b2de1fed2a5c01320c4b462b43a310b067e31edfb0843aff42617f7f34",
+            "target_sha256": "2b093ab774a3fd507613a0fd3aee2035144cc7c26505ce4a3f7b49e149e68e19",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/streaming/fidelity.py",
+            "target": "src/robotactile/kernel/streaming/fidelity.py",
+            "source_sha256": "0c2e2d6db682fd7891eb40f72d0688dd4f625b2311c50e98091348179d27ac2d",
+            "target_sha256": "4c951eb5be855cd6f75f19661e48d536572e2e55ee1eb0dbb607334757142cf0",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/streaming/session.py",
+            "target": "src/robotactile/kernel/streaming/session.py",
+            "source_sha256": "a2b0e9ffeb46caa55728d33ab90a54597bdca7a8b0c274ac759fa9cdcbc08ed5",
+            "target_sha256": "f4b081deb956b50c601cb2f1996f11ff7e4eb0664b8eeb163fc2588567392592",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ],
+            "revisions": [
+              {
+                "parent_sha256": "f4b081deb956b50c601cb2f1996f11ff7e4eb0664b8eeb163fc2588567392592",
+                "target_sha256": "d47fd1c24dc1f29a6c610ad0f58dce49ddba861c3e17f4e0497d73c349babe45",
+                "changes": [
+                  "Read canonical family metadata without importing or instantiating batch operators"
+                ]
+              },
+              {
+                "parent_sha256": "d47fd1c24dc1f29a6c610ad0f58dce49ddba861c3e17f4e0497d73c349babe45",
+                "target_sha256": "5740c2ef52052d12c635e3afc8926c5a7d6b2b8d2a215246a457166ea346d431",
+                "changes": [
+                  "Dispatch episode-local repeated T2 independently; clarify existing manifest hashing cost.",
+                  "P0/P1 dynamic T2 development; legacy golden/archived-baseline regression required."
+                ]
+              },
+              {
+                "parent_sha256": "5740c2ef52052d12c635e3afc8926c5a7d6b2b8d2a215246a457166ea346d431",
+                "target_sha256": "1733c14d826ef8650003b71f2f824270531f1d41c27b3a6d226f85cf77e5b112",
+                "changes": [
+                  "P2 sizes temporal dynamic history from declared routing indices and preserves raw source timing for bounded causal streaming delivery.",
+                  "Local implementation revision only; no GPU/SSH execution, native qualification, or historical result reclassification."
+                ],
+                "pre_revision_evidence": {
+                  "archive": "runs/dynamic-temporal-p2-development-20261007/pre-p2-source.tar.gz",
+                  "archive_sha256": "a218a2ca0cc27b81ef1834bbe988f7999213c201e5a5c75693ef3ff9c630655c",
+                  "member": "src/robotactile/kernel/streaming/session.py",
+                  "member_sha256": "5740c2ef52052d12c635e3afc8926c5a7d6b2b8d2a215246a457166ea346d431"
+                }
+              },
+              {
+                "parent_sha256": "1733c14d826ef8650003b71f2f824270531f1d41c27b3a6d226f85cf77e5b112",
+                "target_sha256": "4fb0626b1f1f9ddf074e304da1ae173cbadb895ca3629a729d6a7e700b2ef921",
+                "changes": [
+                  "P2 resource-gate follow-up deduplicates manifest serialization within this delivery layer; each frame still checks full SHA256 and exact descriptor equality, with subclass SHA override fallback and no reference-identity fast path.",
+                  "No experiment configuration, scientific acceptance, or native qualification changes."
+                ],
+                "pre_p2_evidence": {
+                  "archive": "runs/dynamic-temporal-p2-development-20261007/pre-p2-source.tar.gz",
+                  "archive_sha256": "a218a2ca0cc27b81ef1834bbe988f7999213c201e5a5c75693ef3ff9c630655c",
+                  "member": "src/robotactile/kernel/streaming/session.py",
+                  "member_sha256": "5740c2ef52052d12c635e3afc8926c5a7d6b2b8d2a215246a457166ea346d431"
+                }
+              },
+              {
+                "parent_sha256": "4fb0626b1f1f9ddf074e304da1ae173cbadb895ca3629a729d6a7e700b2ef921",
+                "target_sha256": "69d383dd36ae36d5393eaa430afd4a9b4cb37f1b2accd86ae1c370548ea2837a",
+                "changes": [
+                  "P3 adds explicit state-profile dispatch and bound rest validation; retains legacy implementations and frozen manifests.",
+                  "Dynamic rematerialization preserves versioned temporal/state inputs; scoped formatting only outside new branches. No native experiment or scientific acceptance changes."
+                ],
+                "pre_revision_evidence": {
+                  "archive": "runs/dynamic-response-p3-development-20261008/pre-p3-source.tar.gz",
+                  "archive_sha256": "91650e1a809d525b475a6c1e560a1efceb6f3a6fa65dc7a2171d09437bffb802",
+                  "member": "src/robotactile/kernel/streaming/session.py",
+                  "member_sha256": "4fb0626b1f1f9ddf074e304da1ae173cbadb895ca3629a729d6a7e700b2ef921"
+                }
+              },
+              {
+                "parent_sha256": "69d383dd36ae36d5393eaa430afd4a9b4cb37f1b2accd86ae1c370548ea2837a",
+                "target_sha256": "b1be45d5b2fb69c3778017056fdca34a1e22d45b87909c2a8bd035c27158310e",
+                "changes": [
+                  "P4 explicit spatial_tactile_instance_v1 dispatch, rematerialization and F2/F3/F4 severity allowlist; legacy branches, scientific protocols and hash namespace unchanged.",
+                  "Formatting limited to touched integration files."
+                ],
+                "pre_p4_evidence": {
+                  "archive": "runs/dynamic-spatial-p4-development-20261008/pre-p4-source.tar.gz",
+                  "archive_sha256": "bc2c48d12bf2499db1cbc58bceac605901d134be9247df03eb64be48ca0e4dbc",
+                  "member": "src/robotactile/kernel/streaming/session.py",
+                  "member_sha256": "69d383dd36ae36d5393eaa430afd4a9b4cb37f1b2accd86ae1c370548ea2837a"
+                }
+              },
+              {
+                "parent_sha256": "b1be45d5b2fb69c3778017056fdca34a1e22d45b87909c2a8bd035c27158310e",
+                "target_sha256": "be7d26b40b2cfec126a94a25082e5ee34dbea15d91079b6b36840b8182841744",
+                "changes": [
+                  "P5 explicit contact profile integration only; legacy parameters, dispatch branches, registry namespaces and evidence remain unchanged.",
+                  "No native execution or historical result reclassification."
+                ],
+                "pre_p5_evidence": {
+                  "archive": "runs/dynamic-contact-p5-p6-development-20261008/pre-p5-source.tar.gz",
+                  "archive_sha256": "cd1d8ca2552062784e7fe72f76b3ca7dfa60c7df5eb0fc41b92bbdcb7088f10d",
+                  "member": "src/robotactile/kernel/streaming/session.py",
+                  "member_sha256": "b1be45d5b2fb69c3778017056fdca34a1e22d45b87909c2a8bd035c27158310e"
+                }
+              },
+              {
+                "parent_sha256": "be7d26b40b2cfec126a94a25082e5ee34dbea15d91079b6b36840b8182841744",
+                "target_sha256": "3878a2ec46aeba13978811db017c1971cb842655c68a519bdbe31dde067c793f",
+                "changes": [
+                  "2026-10-09 provenance reconciliation of pre-existing versioned integration: import and dispatch ResponseRegistrationDelivery, ContactShapeDelivery and UltraDelivery before the unchanged ContactDelivery chain.",
+                  "Use UltraDelivery.maximum_source_age alongside TemporalDelivery for its causal history bound; archived-to-current diff contains only these imports, explicit profile branches and type guard.",
+                  "This records the observed P5-to-current aggregate difference without inventing intermediate revision hashes or editing noise implementation, frozen protocols or results."
+                ],
+                "pre_revision_evidence": {
+                  "archive": "runs/dynamic-contact-p5-p6-development-20261008/dist-final/robotactile_next-0.1.0a8.tar.gz",
+                  "archive_sha256": "2b6fabd8a676fd40c08d06fb848cbd9b300b62985df9be5ee9813289bfa5821b",
+                  "member": "robotactile_next-0.1.0a8/src/robotactile/kernel/streaming/session.py",
+                  "member_sha256": "be7d26b40b2cfec126a94a25082e5ee34dbea15d91079b6b36840b8182841744"
+                }
+              }
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/streaming/temporal.py",
+            "target": "src/robotactile/kernel/streaming/temporal.py",
+            "source_sha256": "203002c2026ab3cc504de694d57302b7467c06aaf087aae55672555d3119ce06",
+            "target_sha256": "e07568d317f2bb378ebf5b5d4d895cf91b171b21af66f329257540694e4cd7fd",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel",
+              "ruff import sorting, unused import cleanup and formatting; no algorithm changes",
+              "explicit zip strict=False preserves original truncating behavior"
+            ],
+            "pre_cleanup_target_sha256": "6c9fa84b8da4014d43ac8e82b95fe8661542d09048bb4e6bffda58be10a22d1d"
+          },
+          {
+            "source": "src/robotactile_benchmark/validators.py",
+            "target": "src/robotactile/kernel/validators.py",
+            "source_sha256": "c05745a27549965494bccd724e938151f36e976ec204d2d8dd35b634000658f2",
+            "target_sha256": "3df97d072a79e70cdc5d461a5084a007386af22976f0c5a4204e02fcf3471e27",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel",
+              "ruff import sorting, unused import cleanup and formatting; no algorithm changes",
+              "explicit zip strict=False preserves original truncating behavior"
+            ],
+            "pre_cleanup_target_sha256": "1a693b699fa586eb01e81837fc01ed8a5dcd4c8cf406f7c8a008abddd87fe0b4",
+            "revisions": [
+              {
+                "parent_sha256": "3df97d072a79e70cdc5d461a5084a007386af22976f0c5a4204e02fcf3471e27",
+                "target_sha256": "0c06d13dc78c319cbdd6a91598721505cc19f9621875e5b234c716f4da9c70d1",
+                "changes": [
+                  "Record pre-existing source bytes verified in pre-development archive 47d446387465a352afaf5ba44f90bbf03191dd15164ce5fe1376231c881f3a58; this is a provenance-gap observation, not a claim that the prior edits were made in P1."
+                ]
+              },
+              {
+                "parent_sha256": "0c06d13dc78c319cbdd6a91598721505cc19f9621875e5b234c716f4da9c70d1",
+                "target_sha256": "0530baf7f687dae3edbbff371b8f721c4ba8a401d1e525d18da2e1014e60cff5",
+                "changes": [
+                  "Route only dynamic registry to independently written T2 oracle.",
+                  "P0/P1 dynamic T2 development; legacy golden/archived-baseline regression required."
+                ]
+              },
+              {
+                "parent_sha256": "0530baf7f687dae3edbbff371b8f721c4ba8a401d1e525d18da2e1014e60cff5",
+                "target_sha256": "9adb628ade42042c6cd1715ad7d74530b9450efd46853defbd19bcfcb5eb00ab",
+                "changes": [
+                  "P3 adds explicit state-profile dispatch and bound rest validation; retains legacy implementations and frozen manifests.",
+                  "Dynamic rematerialization preserves versioned temporal/state inputs; scoped formatting only outside new branches. No native experiment or scientific acceptance changes."
+                ],
+                "pre_revision_evidence": {
+                  "archive": "runs/dynamic-response-p3-development-20261008/pre-p3-source.tar.gz",
+                  "archive_sha256": "91650e1a809d525b475a6c1e560a1efceb6f3a6fa65dc7a2171d09437bffb802",
+                  "member": "src/robotactile/kernel/validators.py",
+                  "member_sha256": "0530baf7f687dae3edbbff371b8f721c4ba8a401d1e525d18da2e1014e60cff5"
+                }
+              }
+            ]
+          },
+          {
+            "source": "tests/test_operators.py",
+            "target": "tests/kernel/test_operators.py",
+            "source_sha256": "3ca47abada90bbf6bfdffbd48b7a40669bf11cc9f664f82db1201818f0fbbf5a",
+            "target_sha256": "a06c3a25ccfe47353f9aeee964d851242dc356ba25d63260b4c99698ef656d08",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ]
+          },
+          {
+            "source": "tests/test_streaming_faults.py",
+            "target": "tests/kernel/test_streaming_faults.py",
+            "source_sha256": "31ef39266795b1f57e4c8b7700d0aaac7887d5223a25341190a65b0a4121c90d",
+            "target_sha256": "65dd342f459ac927df008ddfbcedf45877c46619cd0be42f35980538f5a38a87",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ],
+            "revisions": [
+              {
+                "parent_sha256": "65dd342f459ac927df008ddfbcedf45877c46619cd0be42f35980538f5a38a87",
+                "target_sha256": "47c0acd803c8663392a8e8194939bd018ca829b217ac5bb8b2eb2a1ac4d03cae",
+                "changes": [
+                  "Replace deleted batch class monkeypatch with shared session one-pass and fresh-instance assertion"
+                ]
+              }
+            ]
+          },
+          {
+            "source": "tests/test_optical14_profile.py",
+            "target": "tests/kernel/test_optical14_profile.py",
+            "source_sha256": "492824c3a6945b7fcf11dcbf0fc025567a7635bd7fb82704b0bb49aab94e4602",
+            "target_sha256": "00dfe382976e8db38dee95b7779091ae7bb4a262e638d0785d49306e59ce8ce5",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel",
+              "ruff import sorting, unused import cleanup and formatting; no algorithm changes",
+              "explicit zip strict=False preserves original truncating behavior"
+            ],
+            "pre_cleanup_target_sha256": "848d69151cdfe14dfdc9505ea004723dc26631055e47db9b010b7fc14526e097",
+            "revisions": [
+              {
+                "parent_sha256": "00dfe382976e8db38dee95b7779091ae7bb4a262e638d0785d49306e59ce8ce5",
+                "target_sha256": "2c2e620ae0772936cb858e5039488a04c9091f3cd92bc42587df570a66575c59",
+                "changes": [
+                  "Clarify that stream/batch roundtrip tests interface parity, not an independent numerical oracle"
+                ]
+              },
+              {
+                "parent_sha256": "2c2e620ae0772936cb858e5039488a04c9091f3cd92bc42587df570a66575c59",
+                "target_sha256": "aaa5cca6fb2d2a5277f4898024524a13df310c8d4696289ea8f1fdc48ed2a325",
+                "changes": [
+                  "Pre-existing unrecorded change observed in the pre-P2 snapshot; implementation origin unverified. This revision records byte evidence, not authorship, scientific qualification, or a source edit in P2."
+                ],
+                "evidence": {
+                  "archive": "runs/dynamic-temporal-p2-development-20261007/pre-p2-source.tar.gz",
+                  "archive_sha256": "a218a2ca0cc27b81ef1834bbe988f7999213c201e5a5c75693ef3ff9c630655c",
+                  "member": "tests/kernel/test_optical14_profile.py",
+                  "member_sha256": "aaa5cca6fb2d2a5277f4898024524a13df310c8d4696289ea8f1fdc48ed2a325"
+                }
+              }
+            ]
+          },
+          {
+            "source": "tests/test_optical_field_support.py",
+            "target": "tests/kernel/test_optical_field_support.py",
+            "source_sha256": "c7f58080ad7d24fd431e7fc713bdeec2dfee743cbeace513af9936b4a9bf93da",
+            "target_sha256": "233a913e94259475b0eed35c14ef605420a05ec8fe4969430e1c9a30c3c42595",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel",
+              "ruff import sorting, unused import cleanup and formatting; no algorithm changes"
+            ],
+            "pre_cleanup_target_sha256": "c1d1eb7d6d0a142e63172f9855522156bc6de1264e3f596d0db74ba297c1812c"
+          },
+          {
+            "source": null,
+            "target": "src/robotactile/kernel/__init__.py",
+            "target_sha256": "b6617234bb7b68217329eb2e34a98fad4c726b06882b140f6ae656e3f72e04e2",
+            "changes": [
+              "new_empty_package_initializer"
+            ]
+          },
+          {
+            "source": null,
+            "target": "src/robotactile/kernel/closed_loop/__init__.py",
+            "target_sha256": "b6617234bb7b68217329eb2e34a98fad4c726b06882b140f6ae656e3f72e04e2",
+            "changes": [
+              "new_empty_package_initializer"
+            ]
+          }
+        ],
+        "quality_cleanup": {
+          "kind": "mechanical_migration_baseline_cleanup",
+          "algorithm_changes": false,
+          "zip_behavior": "strict=False, matching the original default",
+          "source_tree_modified": false
+        },
+        "retired_files": [
+          {
+            "source": "src/robotactile_benchmark/operators/availability.py",
+            "target": "src/robotactile/kernel/operators/availability.py",
+            "source_sha256": "eb3fb88a747b85c046524b192730e503f908dac705557b94c327764104763867",
+            "target_sha256": "68a744c0a27879d24e9d516c6cc129eae102769405476c31a76bd1670615c73d",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ],
+            "retirement": {
+              "reason": "Removed duplicate batch production implementation; historical source remains in the original project, frozen traces preserve regression evidence",
+              "superseded_by": [
+                "src/robotactile/kernel/streaming/session.py",
+                "src/robotactile/kernel/operators/__init__.py"
+              ],
+              "regression_fixture": "tests/fixtures/core_batch_golden_v1.json",
+              "regression_fixture_sha256": "1badc9a63a76288630dee141821d64cbef228bad1182b924040ab1673c950e72"
+            }
+          },
+          {
+            "source": "src/robotactile_benchmark/operators/context.py",
+            "target": "src/robotactile/kernel/operators/context.py",
+            "source_sha256": "946d74e2b9d4b37df27d9811b9e544630834261b7bd85d88cda58397db934be8",
+            "target_sha256": "25a4174c6a28c336743c2fdf2bc1131f5f84994c7d8f7fed9a9287e13bcfbe0f",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ],
+            "retirement": {
+              "reason": "Removed duplicate batch production implementation; historical source remains in the original project, frozen traces preserve regression evidence",
+              "superseded_by": [
+                "src/robotactile/kernel/streaming/session.py",
+                "src/robotactile/kernel/operators/__init__.py"
+              ],
+              "regression_fixture": "tests/fixtures/core_batch_golden_v1.json",
+              "regression_fixture_sha256": "1badc9a63a76288630dee141821d64cbef228bad1182b924040ab1673c950e72"
+            }
+          },
+          {
+            "source": "src/robotactile_benchmark/operators/fidelity.py",
+            "target": "src/robotactile/kernel/operators/fidelity.py",
+            "source_sha256": "8758f0930af7b3d9630a0dc8b519b9e9a3b6c389d0b7947a741212562f25e92f",
+            "target_sha256": "2241d232ddb01a8cc67923ac1aa6bd1125b4817cebe6185188512deea21aa4ce",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ],
+            "retirement": {
+              "reason": "Removed duplicate batch production implementation; historical source remains in the original project, frozen traces preserve regression evidence",
+              "superseded_by": [
+                "src/robotactile/kernel/streaming/session.py",
+                "src/robotactile/kernel/operators/__init__.py"
+              ],
+              "regression_fixture": "tests/fixtures/core_batch_golden_v1.json",
+              "regression_fixture_sha256": "1badc9a63a76288630dee141821d64cbef228bad1182b924040ab1673c950e72"
+            }
+          },
+          {
+            "source": "src/robotactile_benchmark/operators/registry.py",
+            "target": "src/robotactile/kernel/operators/registry.py",
+            "source_sha256": "a673801a55af0d06d9eba0cf792584ecdcca3b355c4ea6f471b8f298c4e967bc",
+            "target_sha256": "db3377495c182b76ed539b2f9415facafe7941da9daa1a2147be5eeb68d34a2c",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel"
+            ],
+            "retirement": {
+              "reason": "Removed duplicate batch production implementation; historical source remains in the original project, frozen traces preserve regression evidence",
+              "superseded_by": [
+                "src/robotactile/kernel/streaming/session.py",
+                "src/robotactile/kernel/operators/__init__.py"
+              ],
+              "regression_fixture": "tests/fixtures/core_batch_golden_v1.json",
+              "regression_fixture_sha256": "1badc9a63a76288630dee141821d64cbef228bad1182b924040ab1673c950e72"
+            }
+          },
+          {
+            "source": "src/robotactile_benchmark/operators/temporal.py",
+            "target": "src/robotactile/kernel/operators/temporal.py",
+            "source_sha256": "a2e46c77298e15b14d97c0ee612fd53af3ab9b42d1c6b6e5d6e34e1f435be87d",
+            "target_sha256": "6c5f5f0098633b7f9f5d3afa2d0c8d36e667a24c0746f802db38b28c282c1055",
+            "changes": [
+              "import_prefix:robotactile_benchmark->robotactile.kernel",
+              "ruff import sorting, unused import cleanup and formatting; no algorithm changes"
+            ],
+            "pre_cleanup_target_sha256": "8bf9258ed38ce9c692a78a006ab67123ad599250d7215e759f4d05fb071439a0",
+            "retirement": {
+              "reason": "Removed duplicate batch production implementation; historical source remains in the original project, frozen traces preserve regression evidence",
+              "superseded_by": [
+                "src/robotactile/kernel/streaming/session.py",
+                "src/robotactile/kernel/operators/__init__.py"
+              ],
+              "regression_fixture": "tests/fixtures/core_batch_golden_v1.json",
+              "regression_fixture_sha256": "1badc9a63a76288630dee141821d64cbef228bad1182b924040ab1673c950e72"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "model-resources-source-map.json",
+      "original_sha256": "b72d8cdcac1748308f8598d5cd89ccd9f104eab172b0412c6f0e75ae7915f1a2",
+      "record": {
+        "files": [
+          {
+            "source": "src/robotactile_benchmark/integrations/act/artifacts.py",
+            "source_sha256": "0c91978d402425704d30dfbf41b9a67480611bd1940697bca13cf41c638f8c61",
+            "target": "src/robotactile/model_support/assets/act.py",
+            "target_sha256": "d67f435415de2a7fd33d7439d3aa568b7798a5765e9696a46e1ad9b254c3ae45",
+            "changes": [
+              "preserve released schema/protocol; remove legacy loader imports; share file or connection lifecycle"
+            ],
+            "additional_sources": [
+              {
+                "source": "src/robotactile_benchmark/policies/univtac_official_act_manifest.py",
+                "source_sha256": "d188ac9e78f13132d80b85ee88e486bd20f676d575e8aee285d18cc04970a1aa"
+              }
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/integrations/n0_vtla/artifacts.py",
+            "source_sha256": "524d759889766e15e658bad6d3b956d14b8b31714656614d603237cb84eda6a8",
+            "target": "src/robotactile/model_support/assets/n0_vtla.py",
+            "target_sha256": "8ee519d74ca72b6caaabb3762153e51978918c556c075665974afcd8006335f1",
+            "changes": [
+              "preserve released schema/protocol; remove legacy loader imports; share file or connection lifecycle"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/integrations/ftp1_policy/artifacts.py",
+            "source_sha256": "80f28200d02dba288b96f7cace166bf477f30cb811aa6297712d3ef676db0dc5",
+            "target": "src/robotactile/model_support/assets/ftp1.py",
+            "target_sha256": "7cd4aedaf41e52ff5873c5409d1858283dfc03b212ec0cffcacbe4cad42e00c1",
+            "changes": [
+              "preserve released schema/protocol; remove legacy loader imports; share file or connection lifecycle"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/integrations/dream_tac/artifacts.py",
+            "source_sha256": "acca2b819904904b55c7831c936650b6e45ddc1603ac2d0d0caa3aaddd0aec38",
+            "target": "src/robotactile/model_support/assets/dream_tac.py",
+            "target_sha256": "cdd20c92cdc2b633c4330bf7edbb6e803713de34b28f46198c52c9ed446ccb02",
+            "changes": [
+              "preserve released schema/protocol; remove legacy loader imports; share file or connection lifecycle"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/integrations/dream_tac/artifact_files.py",
+            "source_sha256": "06630355def78a5e9bde6610a8e7a57f3f95bcdc1a9710930ee03173399e72b3",
+            "target": "src/robotactile/model_support/assets/dream_files.py",
+            "target_sha256": "7096c2ad48b945c3bb2d6909539b24ad7093dbe103b539ac902022405e98f956",
+            "changes": [
+              "preserve released schema/protocol; remove legacy loader imports; share file or connection lifecycle"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/policies/univtac_official_act.py",
+            "source_sha256": "921831259d7846c9ab6fd9b40d2467f6669f187a6cfcc67c7d31b70cd517f6ec",
+            "target": "src/robotactile/model_support/act_runtime.py",
+            "target_sha256": "2880bbb6829cf20e2b5be842a4620366e6b19068e9afbd3da5abcb9710e987cf",
+            "changes": [
+              "preserve released schema/protocol; remove legacy loader imports; share file or connection lifecycle"
+            ],
+            "additional_sources": [
+              {
+                "source": "src/robotactile_benchmark/policies/univtac_official_act_validation.py",
+                "source_sha256": "b3ec65234f7a77a86e5eeeb15bb9565c941fd6ef95784949d60bec3f572a98fc"
+              },
+              {
+                "source": "src/robotactile_benchmark/policies/univtac_official_act_loading.py",
+                "source_sha256": "0ce7e6a24a683f26504f701266bd6946637b3829715c3ca38b3cac77892483f3"
+              }
+            ]
+          },
+          {
+            "source": null,
+            "source_sha256": null,
+            "target": "src/robotactile/model_support/model_resources.py",
+            "target_sha256": "7a49d391cf35dabf5f0c5112bf4537d9ea12f0c1d30ad23037e614de1ea2de44",
+            "changes": [
+              "shared explicit resource responsibility; no new runner, retry or model implementation"
+            ]
+          },
+          {
+            "source": null,
+            "source_sha256": null,
+            "target": "src/robotactile/model_support/assets/io.py",
+            "target_sha256": "472ce3820c55fff27c075de3efb458759f84bc8e9e22a07509aef11d9f0bfc4b",
+            "changes": [
+              "shared explicit resource responsibility; no new runner, retry or model implementation"
+            ],
+            "additional_sources": [
+              {
+                "source": "integrations/integrations.lock.json",
+                "source_sha256": "ca3b6864357f042219dc74f3b32fb93ca945836e0ded92139f4f7fe3416735de"
+              }
+            ]
+          },
+          {
+            "source": null,
+            "source_sha256": null,
+            "target": "src/robotactile/model_support/transport/_zmq.py",
+            "target_sha256": "98a083c9a4bc60ab900dc4e260afdd3be2ad1ed570342e1e9044b0cb0a617fcd",
+            "changes": [
+              "shared explicit resource responsibility; no new runner, retry or model implementation"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/integrations/n0_vtla/transport.py",
+            "source_sha256": "78c438e9970d5e537318237c16ce24267d9e8cd80068b3cbb54376a460f8eb92",
+            "target": "src/robotactile/model_support/transport/n0_vtla.py",
+            "target_sha256": "2a594b42b83358b4ad2648de84268d2af957320f6e35d1efa87c3fc06b7e05a1",
+            "changes": [
+              "preserve released schema/protocol; remove legacy loader imports; share file or connection lifecycle"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/integrations/ftp1_policy/transport.py",
+            "source_sha256": "233936512da7beb6a4a6073ef54c20ec67119e9d957e8b2763a6b865a1814c4c",
+            "target": "src/robotactile/model_support/transport/ftp1.py",
+            "target_sha256": "99eb52eb1ad156cc30968d931dd157f69173a8167950ef3b3a11ac2e53d21cde",
+            "changes": [
+              "preserve released schema/protocol; remove legacy loader imports; share file or connection lifecycle"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/integrations/dream_tac/transport.py",
+            "source_sha256": "98e84c511019dadf9aa16ac3b5e8a027e48241e88d96bcde8cf114ee452389d7",
+            "target": "src/robotactile/model_support/transport/dream_tac.py",
+            "target_sha256": "14e5f2573653362cb618b6917403ed4f96e6c5d9b9a47e856fc599d397550837",
+            "changes": [
+              "preserve released schema/protocol; remove legacy loader imports; share file or connection lifecycle"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "model-source-map.json",
+      "original_sha256": "86560532b1624a133ecb27d848005a5065a2af439818f7e26925f9d0bcbc2d24",
+      "record": {
+        "schema": "robotactile_model_extraction_v1",
+        "source_project": "RoboTactile",
+        "files": [
+          {
+            "source": "src/robotactile_benchmark/action_specs.py",
+            "target": "src/robotactile/model_support/action_specs.py",
+            "source_sha256": "573c0cd52b825fabf57736f7de7f7ecc915717b1a045fe7a34394ca5aa86a6e9",
+            "target_sha256": "573c0cd52b825fabf57736f7de7f7ecc915717b1a045fe7a34394ca5aa86a6e9",
+            "changes": [
+              "route imports to kernel or model_support"
+            ],
+            "source_ranges": null
+          },
+          {
+            "source": "src/robotactile_benchmark/closed_loop/contracts.py",
+            "target": "src/robotactile/model_support/closed_loop/contracts.py",
+            "source_sha256": "e9d3fdf0c83504ea045165e5f3c2674c37eec3fcca082d8ec3d96e6b337657be",
+            "target_sha256": "84d44018d166c546bae95b561c3cb2b2d18efea855a8f6d76e1f9e0a43abb080",
+            "changes": [
+              "route imports to kernel or model_support",
+              "ruff import sorting, unused import cleanup and formatting; no algorithm changes",
+              "explicit zip strict=False preserves original truncating behavior"
+            ],
+            "source_ranges": null,
+            "pre_cleanup_target_sha256": "528fe4b03b0735aacec12143a7cb9a50118867c9972a1d336fb0e07e2687f1b9",
+            "revisions": [
+              {
+                "parent_sha256": "84d44018d166c546bae95b561c3cb2b2d18efea855a8f6d76e1f9e0a43abb080",
+                "target_sha256": "f531eea3a19ca55c7b109c144dd442befb7cf942def8467f41d599fcb5e8d1e2",
+                "changes": [
+                  "Record the pre-existing shared ExecutionRejection and additive ExecutionBatch.rejection contract; source unchanged by the fleet recovery implementation."
+                ]
+              }
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/closed_loop/interfaces.py",
+            "target": "src/robotactile/model_support/closed_loop/interfaces.py",
+            "source_sha256": "cd52c042c0e5618600dc656dba1e23c6ada40d90d6615f69a3a0f88b17551b7e",
+            "target_sha256": "9fc8a67122b70e13d5c00cd7d60808d71e059419d8e6fef8886c346a2978638d",
+            "changes": [
+              "route imports to kernel or model_support",
+              "ruff import sorting, unused import cleanup and formatting; no algorithm changes"
+            ],
+            "source_ranges": null,
+            "pre_cleanup_target_sha256": "e3298df480882ba687e2910ee45cab6518b40bcb0e98b039dc6757fb16b2433e",
+            "revisions": [
+              {
+                "parent_sha256": "9fc8a67122b70e13d5c00cd7d60808d71e059419d8e6fef8886c346a2978638d",
+                "target_sha256": "49409e36b9ae81036d37273e064c09efa51d37253b40b1a805c274bbc64432c9",
+                "changes": [
+                  "Record the pre-existing execute interface documentation for real transitions and explicit refusal; source unchanged in this batch."
+                ]
+              }
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/policies/n0_official.py",
+            "target": "src/robotactile/model_support/policies/n0_official.py",
+            "source_sha256": "874759e298732e614e3c0b8fceef2f1193031fba76eca0c43b3dbcd7aaaccc33",
+            "target_sha256": "580f76528134244d9ca7cdab3791d79f7f4953463996c7fa6f6ca5161fc98f11",
+            "changes": [
+              "route imports to kernel or model_support",
+              "ruff import sorting, unused import cleanup and formatting; no algorithm changes"
+            ],
+            "source_ranges": null,
+            "pre_cleanup_target_sha256": "262b11815afea07d462af08256f91f09b13a374688d46f2f3f68a2d7c1677092",
+            "revisions": [
+              {
+                "parent_sha256": "580f76528134244d9ca7cdab3791d79f7f4953463996c7fa6f6ca5161fc98f11",
+                "target_sha256": "cfb6128fc8636ee10e42329fb31ff38c2e688f53e335d26ab0e3973fb4010e8d",
+                "changes": [
+                  "add adapter-owned explicit config declaration"
+                ]
+              },
+              {
+                "parent_sha256": "cfb6128fc8636ee10e42329fb31ff38c2e688f53e335d26ab0e3973fb4010e8d",
+                "target_sha256": "d71cfce7917b18329f03bce473b83d7fa355c4491a653d1f95b1688cb4d8d210",
+                "changes": [
+                  "declare JSON-facing enum default"
+                ]
+              }
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/policies/n0_vtla.py",
+            "target": "src/robotactile/model_support/policies/n0_vtla.py",
+            "source_sha256": "d1fa0c6f3b8d5730ccdbde6aa8399be17fed74b6bf7a07418e6c0747f9bdfcc2",
+            "target_sha256": "0045a34f8a37aa462681a0cfff8c9e98070ee9aaf9edc76c748ad73bc5e3b6ee",
+            "changes": [
+              "route imports to kernel or model_support",
+              "ruff import sorting, unused import cleanup and formatting; no algorithm changes"
+            ],
+            "source_ranges": null,
+            "pre_cleanup_target_sha256": "0a7b256de7ca495a42e676e8e8daa3b2779b6d4c47ce47633a5bb8d4569df3ce",
+            "revisions": [
+              {
+                "parent_sha256": "0045a34f8a37aa462681a0cfff8c9e98070ee9aaf9edc76c748ad73bc5e3b6ee",
+                "target_sha256": "f0f7ad45673772def846f905660f2d27fc1d2b9621b64ed7257793a07ed13fdf",
+                "changes": [
+                  "add adapter-owned explicit config declaration"
+                ]
+              },
+              {
+                "parent_sha256": "f0f7ad45673772def846f905660f2d27fc1d2b9621b64ed7257793a07ed13fdf",
+                "target_sha256": "deec9e92f9680cef56af2e8ec66b11130af40026e485498ef6e742e043d416d5",
+                "changes": [
+                  "declare JSON-facing enum default"
+                ]
+              }
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/policies/dream_tac.py",
+            "target": "src/robotactile/model_support/policies/dream_tac.py",
+            "source_sha256": "0bd082e6ed6a1c7bffc844fd27b308ce87a4d0d9f498f5ca6157050f73117433",
+            "target_sha256": "ad46d6dd9b5f099e4ea0ee4d94132a0b60c018dd28b52c013dd3e7c70904ae27",
+            "changes": [
+              "route imports to kernel or model_support",
+              "ruff import sorting, unused import cleanup and formatting; no algorithm changes"
+            ],
+            "source_ranges": null,
+            "pre_cleanup_target_sha256": "d45b4767d7e5237f45f0a43a13d5cacb2d2e9c338672c02f0bf9af5d94e936e6",
+            "revisions": [
+              {
+                "parent_sha256": "ad46d6dd9b5f099e4ea0ee4d94132a0b60c018dd28b52c013dd3e7c70904ae27",
+                "target_sha256": "4fc0a1c384fa6a0ee864d81460896940de4075ec0728b124a4b3df161be254d8",
+                "changes": [
+                  "add adapter-owned explicit config declaration"
+                ]
+              }
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/policies/ftp1_policy.py",
+            "target": "src/robotactile/model_support/policies/ftp1_policy.py",
+            "source_sha256": "9699a4e4710373d0995b54efefb820ae2c7a0959fb611cfcad765b00f59457e5",
+            "target_sha256": "61116ac57af686ca2b3bffc6c0662408cb57ceae92b971d56a06cb994f1225c6",
+            "changes": [
+              "route imports to kernel or model_support",
+              "ruff import sorting, unused import cleanup and formatting; no algorithm changes"
+            ],
+            "source_ranges": null,
+            "pre_cleanup_target_sha256": "5fd2c7c815aa88f6e0970ee942083b90ed15135bdf8636a0a7ca4f0464d604e1",
+            "revisions": [
+              {
+                "parent_sha256": "61116ac57af686ca2b3bffc6c0662408cb57ceae92b971d56a06cb994f1225c6",
+                "target_sha256": "fb181a8816b4e881429fbdbe6ab2a68f69bad481b4ad4d20c57f93a9f2e9ab45",
+                "changes": [
+                  "add adapter-owned explicit config declaration"
+                ]
+              }
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/policies/n0_input_profile.py",
+            "target": "src/robotactile/model_support/policies/n0_input_profile.py",
+            "source_sha256": "7238749a8cf2d9a2c1a48b647b188f313851a8dcc7729a3e476395a2eb7690ad",
+            "target_sha256": "7e698499f16fd94b89ebf528a5f61071039f7e7808982c2ee087e172b1fbb92a",
+            "changes": [
+              "route imports to kernel or model_support"
+            ],
+            "source_ranges": null
+          },
+          {
+            "source": "src/robotactile_benchmark/policies/n0_vtla_execution.py",
+            "target": "src/robotactile/model_support/policies/n0_vtla_execution.py",
+            "source_sha256": "c21a2968f608bfceafa580db6a5b7bb1101588f10a7ec189d936dae3c8381569",
+            "target_sha256": "c21a2968f608bfceafa580db6a5b7bb1101588f10a7ec189d936dae3c8381569",
+            "changes": [
+              "route imports to kernel or model_support"
+            ],
+            "source_ranges": null
+          },
+          {
+            "source": "src/robotactile_benchmark/policies/tactile_availability.py",
+            "target": "src/robotactile/model_support/policies/tactile_availability.py",
+            "source_sha256": "5aee59de0fa3a002e20874df4e766bcfdbcab9e5f0f90afc8fb0802da39c931a",
+            "target_sha256": "7a44bcf42efa72137a2d013ebfc63201e677514f89292326f7231e0f27600c95",
+            "changes": [
+              "route imports to kernel or model_support",
+              "ruff import sorting, unused import cleanup and formatting; no algorithm changes"
+            ],
+            "source_ranges": null,
+            "pre_cleanup_target_sha256": "bacceb08e92c6229ab2f43c976cdbaa89d4d445ab3e943c0a1ca59872d7ea7bf"
+          },
+          {
+            "source": "src/robotactile_benchmark/policies/univtac_official_act.py",
+            "target": "src/robotactile/model_support/policies/univtac_official_act.py",
+            "source_sha256": "921831259d7846c9ab6fd9b40d2467f6669f187a6cfcc67c7d31b70cd517f6ec",
+            "target_sha256": "037295da21d6f08fea30f9cc711c90d2aff00e98be59797564b0afc0d481813d",
+            "changes": [
+              "route imports to kernel or model_support",
+              "select pure adapter definitions; omit runtime/campaign helpers",
+              "ruff import sorting, unused import cleanup and formatting; no algorithm changes"
+            ],
+            "source_ranges": [
+              [
+                1,
+                6
+              ],
+              [
+                8,
+                8
+              ],
+              [
+                10,
+                10
+              ],
+              [
+                11,
+                11
+              ],
+              [
+                12,
+                12
+              ],
+              [
+                13,
+                13
+              ],
+              [
+                14,
+                14
+              ],
+              [
+                15,
+                15
+              ],
+              [
+                16,
+                16
+              ],
+              [
+                17,
+                17
+              ],
+              [
+                18,
+                18
+              ],
+              [
+                20,
+                20
+              ],
+              [
+                22,
+                28
+              ],
+              [
+                29,
+                29
+              ],
+              [
+                30,
+                30
+              ],
+              [
+                33,
+                37
+              ],
+              [
+                40,
+                45
+              ],
+              [
+                48,
+                63
+              ],
+              [
+                64,
+                75
+              ],
+              [
+                78,
+                83
+              ],
+              [
+                86,
+                86
+              ],
+              [
+                89,
+                94
+              ],
+              [
+                97,
+                98
+              ],
+              [
+                328,
+                467
+              ],
+              [
+                470,
+                470
+              ]
+            ],
+            "pre_cleanup_target_sha256": "31f38b5fad519cb3312f4ca5bcd1f52025cd4602212b0c1c9bd4a8e787618bdf",
+            "revisions": [
+              {
+                "parent_sha256": "037295da21d6f08fea30f9cc711c90d2aff00e98be59797564b0afc0d481813d",
+                "target_sha256": "d23793c4c2faaed68117eaa6a492433a2476a7ceb86a07229f53e7646f1886c0",
+                "changes": [
+                  "add adapter-owned explicit config declaration"
+                ]
+              }
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/policies/act.py",
+            "target": "src/robotactile/model_support/policies/act.py",
+            "source_sha256": "940605aec715351d7d765197e438c77ad49fabb4f318e550dfc1418119923443",
+            "target_sha256": "a51ea169dcd1ea4a48d79dd3251f366db8d26f76980c04a0fb63d2efaa097f16",
+            "changes": [
+              "route imports to kernel or model_support",
+              "select pure adapter definitions; omit runtime/campaign helpers",
+              "ruff import sorting, unused import cleanup and formatting; no algorithm changes"
+            ],
+            "source_ranges": [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                6,
+                6
+              ],
+              [
+                7,
+                7
+              ],
+              [
+                9,
+                9
+              ],
+              [
+                11,
+                17
+              ],
+              [
+                18,
+                18
+              ],
+              [
+                20,
+                20
+              ],
+              [
+                21,
+                21
+              ],
+              [
+                24,
+                35
+              ],
+              [
+                38,
+                38
+              ],
+              [
+                41,
+                46
+              ],
+              [
+                49,
+                50
+              ],
+              [
+                53,
+                60
+              ],
+              [
+                63,
+                75
+              ],
+              [
+                78,
+                86
+              ],
+              [
+                89,
+                96
+              ],
+              [
+                99,
+                104
+              ]
+            ],
+            "pre_cleanup_target_sha256": "0986872766d506c32131a6c2ffaeee62f9a5fb723b2aabc41b289da315f439ab"
+          },
+          {
+            "source": "src/robotactile_benchmark/transport/n0_official.py",
+            "target": "src/robotactile/model_support/transport/n0_official.py",
+            "source_sha256": "94e1a44714aeebf9d9a15c1c51ea35a080fb4bee5844de12de3c717bf80620fb",
+            "target_sha256": "6a4eecb1e4d8517d7467256fc2225876535b33e4c5f7710108ab6672e68923a2",
+            "changes": [
+              "route imports to kernel or model_support",
+              "select pure adapter definitions; omit runtime/campaign helpers",
+              "ruff import sorting, unused import cleanup and formatting; no algorithm changes"
+            ],
+            "source_ranges": [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                6,
+                6
+              ],
+              [
+                7,
+                7
+              ],
+              [
+                8,
+                8
+              ],
+              [
+                9,
+                9
+              ],
+              [
+                10,
+                10
+              ],
+              [
+                11,
+                11
+              ],
+              [
+                13,
+                13
+              ],
+              [
+                15,
+                15
+              ],
+              [
+                17,
+                17
+              ],
+              [
+                20,
+                24
+              ],
+              [
+                27,
+                30
+              ],
+              [
+                33,
+                40
+              ],
+              [
+                43,
+                48
+              ],
+              [
+                51,
+                54
+              ],
+              [
+                57,
+                60
+              ],
+              [
+                63,
+                240
+              ]
+            ],
+            "pre_cleanup_target_sha256": "da1b58b882e015075956977620c40d4b11a64a29acdb74236ead34bba29bad44",
+            "revisions": [
+              {
+                "parent_sha256": "6a4eecb1e4d8517d7467256fc2225876535b33e4c5f7710108ab6672e68923a2",
+                "target_sha256": "606fbe0c481cf3569ba970ee65e8826fa7655f791ed4c0aeee6fed25c8d704c8",
+                "changes": [
+                  "migrate explicit source-bound upstream RPC loader from legacy lines 243-296; preserve websocket protocol and client state machine"
+                ]
+              }
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/policies/input_witness.py",
+            "target": "src/robotactile/model_support/policies/input_witness.py",
+            "source_sha256": "9c15f4a65870346de92c3b765fba041a95a7b5fb2261ce0c6860193abc62df9d",
+            "target_sha256": "5a81275290a62171b779fe80f8e21acc891b3d91c5c290b5b42608a1d016ab65",
+            "changes": [
+              "route imports to kernel or model_support",
+              "select pure adapter definitions; omit runtime/campaign helpers",
+              "ruff import sorting, unused import cleanup and formatting; no algorithm changes"
+            ],
+            "source_ranges": [
+              [
+                1,
+                5
+              ],
+              [
+                7,
+                7
+              ],
+              [
+                9,
+                9
+              ],
+              [
+                10,
+                10
+              ],
+              [
+                11,
+                11
+              ],
+              [
+                12,
+                12
+              ],
+              [
+                13,
+                13
+              ],
+              [
+                14,
+                14
+              ],
+              [
+                16,
+                16
+              ],
+              [
+                18,
+                20
+              ],
+              [
+                21,
+                21
+              ],
+              [
+                24,
+                33
+              ],
+              [
+                36,
+                40
+              ],
+              [
+                43,
+                98
+              ],
+              [
+                101,
+                104
+              ],
+              [
+                152,
+                153
+              ]
+            ],
+            "pre_cleanup_target_sha256": "6810b79cb00c36d72d965e0645c16cd54db5665997575e6ff5778d0a5a853b9c"
+          },
+          {
+            "source": "src/robotactile_benchmark/execution/contracts.py",
+            "target": "src/robotactile/model_support/execution/contracts.py",
+            "source_sha256": "a6dbfc603eba4e1283a7cb0fc9dd97464e68da8c56003636bff0304e538c6116",
+            "target_sha256": "2c710ea311af5b8c98cb34d261945ba2de55e57f06353bf143373e39c7dab5c6",
+            "changes": [
+              "route imports to kernel or model_support",
+              "select pure adapter definitions; omit runtime/campaign helpers",
+              "ruff import sorting, unused import cleanup and formatting; no algorithm changes"
+            ],
+            "source_ranges": [
+              [
+                9,
+                9
+              ],
+              [
+                75,
+                79
+              ]
+            ],
+            "pre_cleanup_target_sha256": "2d424a90406893e5397f9ad28beae86bad0a3a8c609011570eb5a1a104bec485",
+            "revisions": [
+              {
+                "parent_sha256": "2c710ea311af5b8c98cb34d261945ba2de55e57f06353bf143373e39c7dab5c6",
+                "target_sha256": "83c6e3ce612318cfb7e8dae85e7a6a2bed940547eb75dea1b060c5a6174560cf",
+                "changes": [
+                  "W3 adds shared BackendBoundaryError, BackendConversionError and ActionBoundsRejected with immutable diagnostics; engine can preserve stable failure codes without importing backend-private exceptions, while frozen bounds and rejection semantics remain unchanged"
+                ]
+              },
+              {
+                "parent_sha256": "83c6e3ce612318cfb7e8dae85e7a6a2bed940547eb75dea1b060c5a6174560cf",
+                "target_sha256": "8ca3db5bd79ed2ae5341d360f20cf7ba6823dafe2ab79f5bb6f45aaf1c9e0233",
+                "changes": [
+                  "Record the pre-existing rejection prefix, bounds and native continuity witness validation; source unchanged in this batch."
+                ]
+              }
+            ]
+          },
+          {
+            "source": null,
+            "target": "src/robotactile/model_support/__init__.py",
+            "source_sha256": null,
+            "target_sha256": "5866ae909bee763b5c35141061ba0b35ac83e66976ab011ad3e1460c37d857e7",
+            "changes": [
+              "route imports to kernel or model_support",
+              "new inert initializer"
+            ],
+            "source_ranges": null
+          },
+          {
+            "source": null,
+            "target": "src/robotactile/model_support/closed_loop/__init__.py",
+            "source_sha256": null,
+            "target_sha256": "5866ae909bee763b5c35141061ba0b35ac83e66976ab011ad3e1460c37d857e7",
+            "changes": [
+              "route imports to kernel or model_support",
+              "new inert initializer"
+            ],
+            "source_ranges": null
+          },
+          {
+            "source": null,
+            "target": "src/robotactile/model_support/policies/__init__.py",
+            "source_sha256": null,
+            "target_sha256": "5866ae909bee763b5c35141061ba0b35ac83e66976ab011ad3e1460c37d857e7",
+            "changes": [
+              "route imports to kernel or model_support",
+              "new inert initializer"
+            ],
+            "source_ranges": null
+          },
+          {
+            "source": null,
+            "target": "src/robotactile/model_support/transport/__init__.py",
+            "source_sha256": null,
+            "target_sha256": "5866ae909bee763b5c35141061ba0b35ac83e66976ab011ad3e1460c37d857e7",
+            "changes": [
+              "route imports to kernel or model_support",
+              "new inert initializer"
+            ],
+            "source_ranges": null
+          },
+          {
+            "source": null,
+            "target": "src/robotactile/model_support/execution/__init__.py",
+            "source_sha256": null,
+            "target_sha256": "5866ae909bee763b5c35141061ba0b35ac83e66976ab011ad3e1460c37d857e7",
+            "changes": [
+              "route imports to kernel or model_support",
+              "new inert initializer"
+            ],
+            "source_ranges": null
+          },
+          {
+            "source": "tests/test_n0_official_policy.py",
+            "target": "tests/model_support/test_n0_official_policy.py",
+            "source_sha256": "0cea099413c638ab0ad2f6f48302cd851390b5b59131abfc3e2a5019b1804901",
+            "target_sha256": "50168ca48913a850c0ceaeac409de127e3272fb8e8e396a0f432e7b9aa5e4e97",
+            "changes": [
+              "route imports to kernel or model_support",
+              "ruff import sorting, unused import cleanup and formatting; no algorithm changes"
+            ],
+            "source_ranges": null,
+            "pre_cleanup_target_sha256": "ce6d81872daf929f678f62ea09b26a10b27b8f37f9cdeeabdfd6a3ed47b4d9d5"
+          },
+          {
+            "source": "tests/test_univtac_official_act_policy.py",
+            "target": "tests/model_support/test_univtac_official_act_policy.py",
+            "source_sha256": "9e5e0d31f7c48eeb8e67a29ea91483fd6d0f3e86b3f0201e1a1ae55983d818d5",
+            "target_sha256": "243fab0b544d451a99af4c6d768fa7d8edd3747001d0d0acd49baa1ddf905bfb",
+            "changes": [
+              "route imports to kernel or model_support",
+              "omit old package export/loader test",
+              "ruff import sorting, unused import cleanup and formatting; no algorithm changes"
+            ],
+            "source_ranges": null,
+            "pre_cleanup_target_sha256": "efa16fc33c3811e43e2c807ae40ca00b626acf56f5d57c40fa7c144327c7f76d"
+          },
+          {
+            "source": "tests/test_n0_vtla_integration.py",
+            "target": "tests/model_support/test_n0_vtla_integration.py",
+            "source_sha256": "cb7d8ae4538fc6d54f8d4857a3c83294c65aa1b0adc33a69e1f5228bf82b4c54",
+            "target_sha256": "8e60c011f49b72bc1dcf28bf0a6c7b69be39072d9732179e9d9a3be3c4c6a1e1",
+            "changes": [
+              "route imports to kernel or model_support",
+              "select pure fake-client adapter tests",
+              "ruff import sorting, unused import cleanup and formatting; no algorithm changes"
+            ],
+            "source_ranges": [
+              [
+                3,
+                3
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                7,
+                7
+              ],
+              [
+                8,
+                8
+              ],
+              [
+                10,
+                10
+              ],
+              [
+                12,
+                17
+              ],
+              [
+                18,
+                18
+              ],
+              [
+                31,
+                31
+              ],
+              [
+                33,
+                33
+              ],
+              [
+                36,
+                53
+              ],
+              [
+                56,
+                64
+              ],
+              [
+                67,
+                75
+              ],
+              [
+                78,
+                89
+              ],
+              [
+                92,
+                104
+              ],
+              [
+                122,
+                143
+              ],
+              [
+                146,
+                159
+              ]
+            ],
+            "pre_cleanup_target_sha256": "016fffe031b06f3d7d613fb580a703c0e075392e812708b4f7b1e2fedf84e718"
+          },
+          {
+            "source": "tests/test_dream_tac_integration.py",
+            "target": "tests/model_support/test_dream_tac_integration.py",
+            "source_sha256": "4f0d472efe055d78bc217fed247037467e0b22f9433126d84d55e3b4d96cdc81",
+            "target_sha256": "d7c2da7096bfeaa97310557d44eedeef2acf36102a24817f45c37f0a2c524430",
+            "changes": [
+              "route imports to kernel or model_support",
+              "select pure conversion/lifecycle tests",
+              "replace artifact factory fixtures with explicit hash identity and direct policy constructor",
+              "ruff import sorting, unused import cleanup and formatting; no algorithm changes",
+              "test fixture annotation uses actual SimpleNamespace instead of omitted artifact type"
+            ],
+            "source_ranges": [
+              [
+                3,
+                3
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                6,
+                6
+              ],
+              [
+                7,
+                7
+              ],
+              [
+                8,
+                8
+              ],
+              [
+                9,
+                9
+              ],
+              [
+                10,
+                10
+              ],
+              [
+                12,
+                12
+              ],
+              [
+                13,
+                13
+              ],
+              [
+                15,
+                15
+              ],
+              [
+                18,
+                23
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                39,
+                50
+              ],
+              [
+                53,
+                53
+              ],
+              [
+                54,
+                54
+              ],
+              [
+                55,
+                55
+              ],
+              [
+                56,
+                56
+              ],
+              [
+                59,
+                81
+              ],
+              [
+                84,
+                95
+              ],
+              [
+                98,
+                110
+              ],
+              [
+                113,
+                121
+              ],
+              [
+                163,
+                171
+              ],
+              [
+                174,
+                201
+              ],
+              [
+                204,
+                214
+              ],
+              [
+                217,
+                223
+              ],
+              [
+                226,
+                233
+              ],
+              [
+                236,
+                247
+              ],
+              [
+                250,
+                273
+              ],
+              [
+                276,
+                292
+              ],
+              [
+                295,
+                339
+              ],
+              [
+                342,
+                403
+              ]
+            ],
+            "pre_cleanup_target_sha256": "bd12eb467b888b8717cc182cbe91f66bfe14e42f4bbfcbb98c6a966fd53f646d"
+          },
+          {
+            "source": "tests/test_ftp1_policy_integration.py",
+            "target": "tests/model_support/test_ftp1_policy_integration.py",
+            "source_sha256": "934f0690274e66c24a3ec9b3c36ffc52f04f80bf186137e6f9f7f7966efeca3f",
+            "target_sha256": "2b997d9128cc9ecc2fe3ace93d447bcbf18b2ea27e2d88ca2ef110c7b72d8aac",
+            "changes": [
+              "route imports to kernel or model_support",
+              "select pure lifecycle test",
+              "replace artifact factory fixtures with explicit hash identity and direct policy constructor",
+              "ruff import sorting, unused import cleanup and formatting; no algorithm changes",
+              "test fixture annotation uses actual SimpleNamespace instead of omitted artifact type"
+            ],
+            "source_ranges": [
+              [
+                3,
+                3
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                6,
+                6
+              ],
+              [
+                8,
+                8
+              ],
+              [
+                9,
+                9
+              ],
+              [
+                11,
+                11
+              ],
+              [
+                12,
+                17
+              ],
+              [
+                18,
+                18
+              ],
+              [
+                20,
+                20
+              ],
+              [
+                40,
+                40
+              ],
+              [
+                44,
+                59
+              ],
+              [
+                111,
+                119
+              ],
+              [
+                122,
+                133
+              ],
+              [
+                136,
+                148
+              ],
+              [
+                179,
+                213
+              ]
+            ],
+            "pre_cleanup_target_sha256": "8fea5b4c907f44d1520f64c0e1e1cc2a8ccc1a16c6679f5232120485e9c79296"
+          },
+          {
+            "source": "tests/test_tactile_availability.py",
+            "target": "tests/model_support/test_tactile_availability.py",
+            "source_sha256": "aadc11d44ada018d2b0f10b3bbd0095de7f0baa8e5f34d2bd997c75259de1243",
+            "target_sha256": "654c3ab2e20db6d96eff4bc15cc56138ef3dd7aed08f70a0d4aae7b35b7f4a63",
+            "changes": [
+              "route imports to kernel or model_support",
+              "select pure availability adapter tests",
+              "ruff import sorting, unused import cleanup and formatting; no algorithm changes"
+            ],
+            "source_ranges": [
+              [
+                3,
+                3
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                6,
+                6
+              ],
+              [
+                7,
+                7
+              ],
+              [
+                11,
+                11
+              ],
+              [
+                24,
+                24
+              ],
+              [
+                25,
+                27
+              ],
+              [
+                28,
+                31
+              ],
+              [
+                36,
+                42
+              ],
+              [
+                45,
+                61
+              ],
+              [
+                64,
+                76
+              ],
+              [
+                79,
+                92
+              ],
+              [
+                95,
+                101
+              ],
+              [
+                104,
+                124
+              ]
+            ],
+            "pre_cleanup_target_sha256": "b9a717e056547a08f5b213c6d8333ca74f1496c8fdf52e46ff7d8b65e0b22e04"
+          },
+          {
+            "source": "tests/test_formal_input_witness.py",
+            "target": "tests/model_support/test_formal_input_witness.py",
+            "source_sha256": "9c4a419e7d875e9ba4bb4e7943efdc93fd2fa8762c5b2afdec286d56d9d0dff0",
+            "target_sha256": "2fe973013da81bf6af5cf57268c95896a70bbcf31d16cca0d23b74b8dcabf8b3",
+            "changes": [
+              "route imports to kernel or model_support",
+              "select two pure passive-witness tests and required imports",
+              "ruff import sorting, unused import cleanup and formatting; no algorithm changes"
+            ],
+            "source_ranges": [
+              [
+                119,
+                135
+              ],
+              [
+                138,
+                149
+              ]
+            ],
+            "pre_cleanup_target_sha256": "ca28afecec18f87121f641f0985161ef240aa73881514962e58892c834adca01"
+          },
+          {
+            "source": null,
+            "target": "docs/model-migration.md",
+            "source_sha256": null,
+            "target_sha256": "536a1c6142918ff7c7448013ea0d2b76a1e0098fb6a4e0f08bc6f8c6f0108413",
+            "changes": [
+              "new migration documentation"
+            ],
+            "source_ranges": null,
+            "revisions": [
+              {
+                "parent_sha256": "536a1c6142918ff7c7448013ea0d2b76a1e0098fb6a4e0f08bc6f8c6f0108413",
+                "target_sha256": "2ea5ee2c9eab9d6a71472a66632a93c97c80a3773198b82c5e8442206b5b9942",
+                "changes": [
+                  "document adapter-declared native configuration entry"
+                ]
+              },
+              {
+                "parent_sha256": "2ea5ee2c9eab9d6a71472a66632a93c97c80a3773198b82c5e8442206b5b9942",
+                "target_sha256": "9bd7513b7f73c1d607a33c08c1f5dec112a7c10653d98db1a3db195c37fdac1e",
+                "changes": [
+                  "document shared model resource assembly and explicit legacy versus public factory installation boundaries"
+                ]
+              },
+              {
+                "parent_sha256": "9bd7513b7f73c1d607a33c08c1f5dec112a7c10653d98db1a3db195c37fdac1e",
+                "target_sha256": "e2e837c8b28ced35fab25acd7b5de5e706ce784544b3839940d5e56b094d86d1",
+                "changes": [
+                  "document packaged N0 asset and serving path, cache behavior, retained compatibility and native verification limits"
+                ]
+              },
+              {
+                "parent_sha256": "e2e837c8b28ced35fab25acd7b5de5e706ce784544b3839940d5e56b094d86d1",
+                "target_sha256": "36b9f5a0cf5da1c75bdd57d7dde80877e13d565064d654b8a91087f304620a5d",
+                "changes": [
+                  "four-model packaged asset/client/native resource chain; document retained request/simulator compatibility and optional ZMQ dependency"
+                ]
+              },
+              {
+                "parent_sha256": "36b9f5a0cf5da1c75bdd57d7dde80877e13d565064d654b8a91087f304620a5d",
+                "target_sha256": "c0abc8bf19fd4da46b220a223d0997a636c79b413be7e078549e05ea2ffbdbb0",
+                "changes": [
+                  "document packaged native backend/reset and remaining app-host compatibility; no inherited native qualification"
+                ]
+              },
+              {
+                "parent_sha256": "c0abc8bf19fd4da46b220a223d0997a636c79b413be7e078549e05ea2ffbdbb0",
+                "target_sha256": "f8f977f4cb569c6aceca99d748311ff9091a145f9b4f685043dbc84b13d77ec1",
+                "changes": [
+                  "packaged native host uses one physical resource owner; update associated contracts, tests and migration documentation"
+                ]
+              },
+              {
+                "parent_sha256": "f8f977f4cb569c6aceca99d748311ff9091a145f9b4f685043dbc84b13d77ec1",
+                "target_sha256": "b3a3c8ed7157cf91dcae137fbe7e797173e7da9239532ac5ac89c985ddc38224",
+                "changes": [
+                  "document standalone frozen-request loading and distinguish completed native batch snapshots from the current CPU-verified revision"
+                ]
+              },
+              {
+                "parent_sha256": "b3a3c8ed7157cf91dcae137fbe7e797173e7da9239532ac5ac89c985ddc38224",
+                "target_sha256": "9e9cc5075a2534c575998fb7c78c0d81751975bbe97d5cdd495acc9411b709c5",
+                "changes": [
+                  "Record the pre-existing migration documentation revision; no model source or experiment configuration changed in this batch."
+                ]
+              }
+            ]
+          },
+          {
+            "source": null,
+            "target": "tests/model_support/test_adapter_abort.py",
+            "source_sha256": null,
+            "target_sha256": "ed6831c28ef61cf148a6733233eaf83ead3e3a65186702bac235d72a4a153a89",
+            "changes": [
+              "new five-model abort/close lifecycle regression",
+              "ruff import sorting, unused import cleanup and formatting; no algorithm changes"
+            ],
+            "source_ranges": null,
+            "pre_cleanup_target_sha256": "c2a093b7bba3cd2c5b6ba9a8825f61fb7e64e20fc3040f9626a410ad770576ef"
+          }
+        ],
+        "notes": [
+          "No runtime loading, integration artifact validation, backend, campaign, or real-model qualification is included.",
+          "ObservationRecord and hash namespaces are shared with kernel."
+        ],
+        "validation": {
+          "model_support_tests": 39,
+          "subtests": 5,
+          "runtime_import_isolation": [
+            "robotactile_benchmark",
+            "scripts",
+            "torch",
+            "isaacsim",
+            "isaaclab"
+          ]
+        },
+        "quality_cleanup": {
+          "kind": "mechanical_migration_baseline_cleanup",
+          "algorithm_changes": false,
+          "zip_behavior": "strict=False, matching the original default",
+          "source_tree_modified": false
+        }
+      }
+    },
+    {
+      "name": "n0-deployment-source-map.json",
+      "original_sha256": "97f7bb83cd7aa81fe154376d2de54e70888f4ba48cf2a691cf9cfe511a4d5629",
+      "record": {
+        "files": [
+          {
+            "source": "src/robotactile_benchmark/integrations/n0_twam/artifacts.py",
+            "source_sha256": "c5e4d4c64c0ad2e857ca842e4d7dd9405af56ea9f28193070ee6d585e8dd8f13",
+            "target": "src/robotactile/model_support/n0_assets.py",
+            "target_sha256": "5b7a4ef3105d39f803f0966d3262f0ebe2e52966eda8d33c724a7ad5183fe6ba",
+            "changes": [
+              "rewrite released v3 asset reader without legacy runtime imports",
+              "bind native loading paths to released preparation layout; preserve existing manifest, hashes and release pins"
+            ]
+          },
+          {
+            "source": "scripts/n0_twam/serve_official.py",
+            "source_sha256": "a66acb5a3896fccb02c9f85386d7f63ff5ef370465afbbaa0d711b944067ec2f",
+            "target": "src/robotactile/model_support/n0_server.py",
+            "target_sha256": "d527a8561574f25b4a0e1be0f644ef964826a9859c149cd8abffff1237d5c59c",
+            "changes": [
+              "new plain/observed composition delegates to one upstream native.run",
+              "preserve single-rank torchrun; reject unsupported optional overlays; do not copy third-party model implementation"
+            ]
+          },
+          {
+            "source": null,
+            "source_sha256": null,
+            "target": "src/robotactile/file_digest.py",
+            "target_sha256": "e30cc3024520589258fb0b8cc0af940cbcfe1f3c9ea93ca986888ab8320b4435",
+            "changes": [
+              "new streaming file digest with opt-in per-file private metadata cache; no legacy cache compatibility or root requirement"
+            ],
+            "revisions": [
+              {
+                "parent_sha256": "e30cc3024520589258fb0b8cc0af940cbcfe1f3c9ea93ca986888ab8320b4435",
+                "target_sha256": "b6cae4c1b2d673b7f65755a67bcabfb376ec6866050a20539d1c0880e14c31d1",
+                "changes": [
+                  "FD-stable snapshot with bounded identity-race retries; preserve symlink rejection and caller manifest SHA verification"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "request-source-map.json",
+      "original_sha256": "b57c882e90403e388df4c1ccb5d565c7e75be7ce6d1cd2d07551d20d42199767",
+      "record": {
+        "files": [
+          {
+            "source": "src/robotactile_benchmark/execution/contracts.py",
+            "source_sha256": "a6dbfc603eba4e1283a7cb0fc9dd97464e68da8c56003636bff0304e538c6116",
+            "target": "src/robotactile/integrations/univtac_requests/contracts.py",
+            "target_sha256": "937caa8df2ed41a991927a182027c3b7c08d81110bf3c19fa32740c42fabbe20",
+            "changes": [
+              "extract request dataclass, enums and validation; omit artifact export status and execution error classes",
+              "retarget imports to existing installed contracts; Ruff import cleanup and formatting only"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/execution/loading.py",
+            "source_sha256": "631c06d942c91df5ffb144a699797a507395ab2ff68064fb40a2dc13d286bc53",
+            "target": "src/robotactile/integrations/univtac_requests/loading.py",
+            "target_sha256": "34c00c8f7b5be9f561c6dedb4797ba05519ab1f1f5d3d93a3f783e63e465217d",
+            "changes": [
+              "preserve strict parser and pure config/trial identity assembly; local missing-artifact error retains code",
+              "retarget imports to existing installed contracts; Ruff import cleanup and formatting only"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/execution/request_values.py",
+            "source_sha256": "cd2572b7c097a3aa5c251b826967f0f43817cb7cbfc3ef3c6b88966327e158c7",
+            "target": "src/robotactile/integrations/univtac_requests/values.py",
+            "target_sha256": "13eeede2383fbc494b5651815445c1832fc17a4db4a33ead221969d1d83661c7",
+            "changes": [
+              "preserve historical field omission and serialization",
+              "retarget imports to existing installed contracts; Ruff import cleanup and formatting only"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/trials.py",
+            "source_sha256": "9ee9ba5807b08395ec5adc9410ddc830c6fc05fb1b909ad2a7527ec4a5a37349",
+            "target": "src/robotactile/integrations/univtac_requests/trials.py",
+            "target_sha256": "12f8396293dc29b994a6145591670acbce6319d69eea8f0baacdf25f1e22518d",
+            "changes": [
+              "extract only Condition, TrialManifest and identity helpers; omit terminal outcomes and paired-grid generation",
+              "retarget imports to existing installed contracts; Ruff import cleanup and formatting only"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/formal_protocol.py",
+            "source_sha256": "2dd9cb9a630428e0e90e9aafa85eb7de1aa60118b69c1c3011b0dda39f9c63a1",
+            "target": "src/robotactile/integrations/univtac_requests/identity.py",
+            "target_sha256": "112ac45b5475f2ec4c2556f307bb73e751a227476b66fd7e18fc0443ede57fe6",
+            "changes": [
+              "retain only existing wrapper identity dictionary; no profile selection, cohort, fault parameters or campaign execution",
+              "retarget imports to existing installed contracts; Ruff import cleanup and formatting only"
+            ],
+            "revisions": [
+              {
+                "parent_sha256": "112ac45b5475f2ec4c2556f307bb73e751a227476b66fd7e18fc0443ede57fe6",
+                "target_sha256": "8f8f4093e4b64a2131c95b08dd8b089c033861f6bc727e908abc354984ab4ad1",
+                "changes": [
+                  "record existing frozen index0/index5 availability profile lookup and explicit zero-fill native shape binding; source was already present before this infrastructure refactor",
+                  "no request identity source edit, protocol change or frozen campaign hash refresh in this revision"
+                ]
+              },
+              {
+                "parent_sha256": "8f8f4093e4b64a2131c95b08dd8b089c033861f6bc727e908abc354984ab4ad1",
+                "target_sha256": "f32224d87f9ff07435da9062ed23ff9caf756e4d60f65983517cbdaf6e22318b",
+                "changes": [
+                  "Pre-existing unrecorded change observed in the pre-P2 snapshot; implementation origin unverified. This revision records byte evidence, not authorship, scientific qualification, or a source edit in P2."
+                ],
+                "evidence": {
+                  "archive": "runs/dynamic-temporal-p2-development-20261007/pre-p2-source.tar.gz",
+                  "archive_sha256": "a218a2ca0cc27b81ef1834bbe988f7999213c201e5a5c75693ef3ff9c630655c",
+                  "member": "src/robotactile/integrations/univtac_requests/identity.py",
+                  "member_sha256": "f32224d87f9ff07435da9062ed23ff9caf756e4d60f65983517cbdaf6e22318b"
+                }
+              }
+            ]
+          }
+        ],
+        "additional_sources": [
+          {
+            "source": "src/robotactile_benchmark/integrations/n0_twam/official_protocol.py",
+            "source_sha256": "437bd675d67faaec2ce5e7ed5274b5a1b69967ac693e8a6f84074111c6954803",
+            "target": "src/robotactile/integrations/univtac_requests/identity.py",
+            "changes": [
+              "retain released N0 request check only; no formal Clean-claim validator"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "univtac-backend-source-map.json",
+      "original_sha256": "66fba3c0f9834e667e366780621809f4e5185367551e19de1e9e5ee353ad8da7",
+      "record": {
+        "files": [
+          {
+            "source": "src/robotactile_benchmark/backends/univtac_pairing.py",
+            "target": "src/robotactile/integrations/univtac_backend/pairing.py",
+            "changes": [
+              "Extract only historical reset coordinator and witness contracts; adapt package imports without copying a runner, backend session or ACT trajectory replay"
+            ],
+            "source_sha256": "b5a8e6437d1fc5bd3a19ef7e91fec9b4db36fa771394acb05ef96eeb2af03a3f",
+            "target_sha256": "3eb34e72f5d793d29e9581f3ad76139eafcebebe429216ece499ef341aa48165"
+          },
+          {
+            "source": "src/robotactile_benchmark/backends/univtac_isaac.py",
+            "target": "src/robotactile/integrations/univtac_backend/backend.py",
+            "changes": [
+              "package-owned native adapter uses shared new contracts; preserve frozen simulator behavior and explicit old host provenance"
+            ],
+            "source_sha256": "2e826d8c6efa496746aa7ad31c0308c335fd33ddef0c88260dfe56850d786fb5",
+            "target_sha256": "aff75b8546cedb0c10e236a35381be5f4e90eeaabd127da4c14de9c238dc8988",
+            "revisions": [
+              {
+                "parent_sha256": "aff75b8546cedb0c10e236a35381be5f4e90eeaabd127da4c14de9c238dc8988",
+                "target_sha256": "8786a67d9bc20e6d559a89ad2dd9ebe3e2e7977f091513e41771c29b3f2ed617",
+                "changes": [
+                  "W3 records native continuity before/after IDs, actual deltas, frozen cadence and native terminal facts in shared typed boundary errors; retains strict transition validation without zero-action terminal or policy changes"
+                ]
+              },
+              {
+                "parent_sha256": "8786a67d9bc20e6d559a89ad2dd9ebe3e2e7977f091513e41771c29b3f2ed617",
+                "target_sha256": "b7e5f10480e1120d7b7688c205885edb5c2d161c5dbb9df62f38216d0b9696fe",
+                "changes": [
+                  "Record the pre-existing conversion of native planner/bounds refusals into shared ExecutionRejection with exact executed prefixes; source unchanged in this batch."
+                ]
+              },
+              {
+                "parent_sha256": "b7e5f10480e1120d7b7688c205885edb5c2d161c5dbb9df62f38216d0b9696fe",
+                "target_sha256": "272c0f595609151c7caf93d589d2ba1a6e7c11668824f4a95337d0a5bd0b823e",
+                "changes": [
+                  "Pre-existing unrecorded change observed in the pre-P2 snapshot; implementation origin unverified. This revision records byte evidence, not authorship, scientific qualification, or a source edit in P2."
+                ],
+                "evidence": {
+                  "archive": "runs/dynamic-temporal-p2-development-20261007/pre-p2-source.tar.gz",
+                  "archive_sha256": "a218a2ca0cc27b81ef1834bbe988f7999213c201e5a5c75693ef3ff9c630655c",
+                  "member": "src/robotactile/integrations/univtac_backend/backend.py",
+                  "member_sha256": "272c0f595609151c7caf93d589d2ba1a6e7c11668824f4a95337d0a5bd0b823e"
+                }
+              }
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/backends/univtac_contracts.py",
+            "target": "src/robotactile/integrations/univtac_backend/contracts.py",
+            "changes": [
+              "package-owned native adapter uses shared new contracts; preserve frozen simulator behavior and explicit old host provenance"
+            ],
+            "source_sha256": "e92f1059234b6af4a23d2994347d76657434665b4d42ae47a2cb1299e9310635",
+            "target_sha256": "0d14e7d2eee57f0e9346534ff5477ea5c67bcbe66f5df57289dcb06133a5daab",
+            "revisions": [
+              {
+                "parent_sha256": "0d14e7d2eee57f0e9346534ff5477ea5c67bcbe66f5df57289dcb06133a5daab",
+                "target_sha256": "d1edc4d68761741c749f8e196f671a7de8040f6d5feb9ddbff1d81baf9a38460",
+                "changes": [
+                  "packaged native host uses one physical resource owner; update associated contracts, tests and migration documentation"
+                ]
+              }
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/backends/univtac_conversion.py",
+            "target": "src/robotactile/integrations/univtac_backend/conversion.py",
+            "changes": [
+              "package-owned native adapter uses shared new contracts; preserve frozen simulator behavior and explicit old host provenance"
+            ],
+            "source_sha256": "4889c8e387261edda0c791705a1b912947c656ab24c5db11a6ec94d0ba5ec902",
+            "target_sha256": "6b5a77e4515a1d0b5961ca41268dbd5f285f1b0c14ccd5f0c53eebe3fe607587"
+          },
+          {
+            "source": "src/robotactile_benchmark/backends/univtac_reset_witness.py",
+            "target": "src/robotactile/integrations/univtac_backend/reset.py",
+            "changes": [
+              "package-owned native adapter uses shared new contracts; preserve frozen simulator behavior and explicit old host provenance"
+            ],
+            "source_sha256": "342def67a3c490c024224ebf1c587ecf410d1f39eb38535893e3fb6239810209",
+            "target_sha256": "0c631c249e8736ef43360814dd11a9d142429447f422770e528d5056e970ef2c",
+            "additional_sources": [
+              {
+                "source": "src/robotactile_benchmark/closed_loop/runner.py",
+                "source_sha256": "18ce01bfd333bf8529671fa0cb4c093bb90ea0d8d6007064e0f94c510083b466"
+              }
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/backends/univtac_signals.py",
+            "target": "src/robotactile/integrations/univtac_backend/signals.py",
+            "changes": [
+              "package-owned native adapter uses shared new contracts; preserve frozen simulator behavior and explicit old host provenance"
+            ],
+            "source_sha256": "e1c97c5062ed4fb37bd78f58bdfa5a1ed779c2bd99a26aa5f9dde1d4b8c765a7",
+            "target_sha256": "958429f8fed493cf06f043a8267f40156d255ba3e8f55a3be9268d9ec93f04da",
+            "revisions": [
+              {
+                "parent_sha256": "958429f8fed493cf06f043a8267f40156d255ba3e8f55a3be9268d9ec93f04da",
+                "target_sha256": "464d10a788756a3897d1106034ed492d3bf8d7e04e3484179fe3411217bdd64f",
+                "changes": [
+                  "W3 captures actual success/plan/early-stop predicate facts on rejected native calls; unavailable predicates remain unknown with explicit errors rather than authorizing a terminal verdict"
+                ]
+              },
+              {
+                "parent_sha256": "464d10a788756a3897d1106034ed492d3bf8d7e04e3484179fe3411217bdd64f",
+                "target_sha256": "7ff87f5aaa0360551237d6849f4bec71302f10618f3c34bd0ad8e50cde6abc15",
+                "changes": [
+                  "Record the pre-existing passive native control facts and explicit uncertainty handling used by rejection witnesses; source unchanged in this batch."
+                ]
+              }
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/backends/univtac_success_profiles.py",
+            "target": "src/robotactile/integrations/univtac_backend/success_profiles.py",
+            "changes": [
+              "package-owned native adapter uses shared new contracts; preserve frozen simulator behavior and explicit old host provenance"
+            ],
+            "source_sha256": "fc8284f79602a1b389552a08e017cd1239cd0da1884a4205d1d2b4ab8a3ba096",
+            "target_sha256": "43b735414a759119f6080fcd4b397bc868f654c8b10bdc4d13046caf5d78bea5"
+          },
+          {
+            "source": "src/robotactile_benchmark/backends/univtac_task_diagnostics.py",
+            "target": "src/robotactile/integrations/univtac_backend/task_diagnostics.py",
+            "changes": [
+              "package-owned native adapter uses shared new contracts; preserve frozen simulator behavior and explicit old host provenance"
+            ],
+            "source_sha256": "9c045ef8b85d8e9841c485177d7827d241ba5427518e4388fbd971c38f649871",
+            "target_sha256": "21ef7ccf6ff8891dd14fefd0b76072a30b952600d0cf11aa5a9a9f85f4fcc086"
+          },
+          {
+            "source": "src/robotactile_benchmark/backends/univtac_extended_task_diagnostics.py",
+            "target": "src/robotactile/integrations/univtac_backend/extended_task_diagnostics.py",
+            "changes": [
+              "package-owned native adapter uses shared new contracts; preserve frozen simulator behavior and explicit old host provenance"
+            ],
+            "source_sha256": "f2c206a6ecb58c4d189d512fabc2b4632f91bf531c5c3caef999fea12641eeec",
+            "target_sha256": "a5ef4f7bd70e534a03aa7746ab095341565201285742af8ec9b66b60ae12026a"
+          },
+          {
+            "source": "src/robotactile_benchmark/backends/univtac_registry.py",
+            "target": "src/robotactile/integrations/univtac_backend/registry.py",
+            "changes": [
+              "package-owned native adapter uses shared new contracts; preserve frozen simulator behavior and explicit old host provenance"
+            ],
+            "source_sha256": "6e18f0b1d732942d093b93bd3a5001f2abea085047ad12b6e0c238879d11d6e8",
+            "target_sha256": "f3bed1f707a20b76e4080334317c4809364ca68fe123fe2662009ac9fb010558"
+          },
+          {
+            "source": "src/robotactile_benchmark/adapters/univtac.py",
+            "target": "src/robotactile/integrations/univtac_backend/observation.py",
+            "changes": [
+              "package-owned native adapter uses shared new contracts; preserve frozen simulator behavior and explicit old host provenance"
+            ],
+            "source_sha256": "a066ac52dadbc8dda0ccb314a4c614f6acb9f8910555ee04c84b9099dfcc82d4",
+            "target_sha256": "3a155f9f6c771f0c8662b0c78a941789a5a4efe94393a2ee6bbbaf4c0b100bed"
+          },
+          {
+            "source": "src/robotactile_benchmark/action_rejection.py",
+            "target": "src/robotactile/integrations/univtac_backend/errors.py",
+            "changes": [
+              "package-owned native adapter uses shared new contracts; preserve frozen simulator behavior and explicit old host provenance"
+            ],
+            "source_sha256": "9fcdb03519949fe546c721e2d864270e73f0a9e63d89012e25504aced431ab7b",
+            "target_sha256": "70c85c156c111aef412733af34b0d85c026f74d935f2378ea1dc85a33e58dea4",
+            "revisions": [
+              {
+                "parent_sha256": "70c85c156c111aef412733af34b0d85c026f74d935f2378ea1dc85a33e58dea4",
+                "target_sha256": "b17cea27ca1e5416a7c0a3473c1a2e2b44544ae1cf0ed9b1815e05813223bea9",
+                "changes": [
+                  "W3 replaces backend-private boundary classes with same-object compatibility aliases to shared BackendConversionError and ActionBoundsRejected; preserves bounds rejection without clipping or changed limits"
+                ]
+              }
+            ]
+          },
+          {
+            "source": "configs/univtac/tasks_v1.json",
+            "target": "src/robotactile/integrations/univtac_backend/tasks_v1.json",
+            "changes": [
+              "include exact frozen registry bytes as package resource; remove checkout fallback"
+            ],
+            "source_sha256": "6f8d58b8efce09f1c8d3f1a97a9780ba722b748b0d23086b7051a8bf75272084",
+            "target_sha256": "6f8d58b8efce09f1c8d3f1a97a9780ba722b748b0d23086b7051a8bf75272084"
+          },
+          {
+            "source": "src/robotactile_benchmark/execution/live_univtac.py",
+            "target": "src/robotactile/integrations/univtac_backend/preflight.py",
+            "changes": [
+              "extract only Linux and Isaac availability check, preserve failure codes; no old execution import"
+            ],
+            "source_sha256": "a17372423363f3c1fb955bd3e6ca8c69cc7a55f56565502d3bf34f75f9ceb6d1",
+            "target_sha256": "741fc09b00159df0b3cfc6974325872a0362d9c81341275e9bb6e59f858d9ceb"
+          },
+          {
+            "source": "tests/test_univtac_backend.py",
+            "target": "tests/test_univtac_backend.py",
+            "changes": [
+              "point native CPU contract tests at packaged implementation and test-only doubles"
+            ],
+            "source_sha256": "f7dbaeaefe8fae2eb3321c4a496fe111fb3ec6245786ee0c7755978fe348eaba",
+            "target_sha256": "fb2b00a8f96d912c863a3bad78b00c407323b80daae483207be7c6b5e68b3f3c",
+            "revisions": [
+              {
+                "parent_sha256": "fb2b00a8f96d912c863a3bad78b00c407323b80daae483207be7c6b5e68b3f3c",
+                "target_sha256": "98aed57daa5b45343fed8bbf47b6b554bbd693680187dbfee1c5008c702e3cf3",
+                "changes": [
+                  "Pre-existing unrecorded change observed in the pre-P2 snapshot; implementation origin unverified. This revision records byte evidence, not authorship, scientific qualification, or a source edit in P2."
+                ],
+                "evidence": {
+                  "archive": "runs/dynamic-temporal-p2-development-20261007/pre-p2-source.tar.gz",
+                  "archive_sha256": "a218a2ca0cc27b81ef1834bbe988f7999213c201e5a5c75693ef3ff9c630655c",
+                  "member": "tests/test_univtac_backend.py",
+                  "member_sha256": "98aed57daa5b45343fed8bbf47b6b554bbd693680187dbfee1c5008c702e3cf3"
+                }
+              }
+            ]
+          },
+          {
+            "source": "tests/test_univtac_conversion.py",
+            "target": "tests/test_univtac_conversion.py",
+            "changes": [
+              "point native CPU contract tests at packaged implementation and test-only doubles"
+            ],
+            "source_sha256": "396a09d09bfc7368c65e219bcdf2b728f715431003de9a68937bafb2ec533daf",
+            "target_sha256": "2d979720991a757003664007e1361797cc729719e4cfde308652c799ddb03975"
+          },
+          {
+            "source": "tests/test_univtac_reset_witness.py",
+            "target": "tests/test_univtac_reset_witness.py",
+            "changes": [
+              "point native CPU contract tests at packaged implementation and test-only doubles"
+            ],
+            "source_sha256": "aed761f3340d96a4bf8be81dd0b0a15fa4f29ea24fd32f0f0da0c2544755e58a",
+            "target_sha256": "273c5e3e4e35bd5b34e5d1948f49519cab18e7f09469adc116ad19923e92d5e3"
+          },
+          {
+            "source": "tests/test_univtac_task_diagnostics.py",
+            "target": "tests/test_univtac_task_diagnostics.py",
+            "changes": [
+              "point native CPU contract tests at packaged implementation and test-only doubles"
+            ],
+            "source_sha256": "decf5a1f97e03d14424fe4512d3a80f6fc559bc2d75b4d704ce2006255e4f8d3",
+            "target_sha256": "a5794ca4fe7585738b2d7698ea11edec1ca2b69559f834d53a6f7ebe3b6a0c89"
+          },
+          {
+            "source": "tests/test_univtac_backend_contracts.py",
+            "target": "tests/test_univtac_backend_contracts.py",
+            "changes": [
+              "point native CPU contract tests at packaged implementation and test-only doubles"
+            ],
+            "source_sha256": "f42606f57a403cc09ad92479c85ebd34962477780d60130ba33d1ef188f1cf33",
+            "target_sha256": "40b7fe3e9901c637bf7e6ab7112c9cd96becfef5ee6b0b6399cf4c1473beffd3"
+          },
+          {
+            "source": "src/robotactile_benchmark/backends/qualification_fakes.py",
+            "target": "tests/univtac_support.py",
+            "changes": [
+              "retain CPU doubles only in tests; extract context/action helpers without qualification runner"
+            ],
+            "source_sha256": "1cbe5cacb56bb5b65962e026ac2b2e197e6aa71fd281382dde9e7a7dc621ee9d",
+            "target_sha256": "38109855c0149f31b2a0d16881bf52b310e3527a28baa0d447ba94c7b3e41a6a",
+            "additional_sources": [
+              {
+                "source": "src/robotactile_benchmark/backends/qualification_checks.py",
+                "source_sha256": "99cdbf48f7aef70c21ea1854f2efa6f3b17136ce951ac72b1e335624d36f1fdc"
+              }
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/backends/univtac_factory.py",
+            "target": "src/robotactile/integrations/univtac_backend/factory.py",
+            "source_sha256": "4037a9702aa6839a7f9af487c979493947085eb879726bf8dedf2c16f27a2431",
+            "target_sha256": "1be03dee105ebb6cd6851e1c9853f672d07904c0eeef3348b6be54900405eea7",
+            "changes": [
+              "package imports and common contracts; host-only physical cleanup ownership; preserve frozen hooks and exclude unused one-shot and trajectory paths"
+            ],
+            "revisions": [
+              {
+                "parent_sha256": "1be03dee105ebb6cd6851e1c9853f672d07904c0eeef3348b6be54900405eea7",
+                "target_sha256": "4860ee8b7e529ff49801c16a84c63aeca543c6bb6134b72afba183853c940319",
+                "changes": [
+                  "Pre-existing unrecorded change observed in the pre-P2 snapshot; implementation origin unverified. This revision records byte evidence, not authorship, scientific qualification, or a source edit in P2."
+                ],
+                "evidence": {
+                  "archive": "runs/dynamic-temporal-p2-development-20261007/pre-p2-source.tar.gz",
+                  "archive_sha256": "a218a2ca0cc27b81ef1834bbe988f7999213c201e5a5c75693ef3ff9c630655c",
+                  "member": "src/robotactile/integrations/univtac_backend/factory.py",
+                  "member_sha256": "4860ee8b7e529ff49801c16a84c63aeca543c6bb6134b72afba183853c940319"
+                }
+              }
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/backends/univtac_host.py",
+            "target": "src/robotactile/integrations/univtac_backend/host.py",
+            "source_sha256": "fc6f30de2c8be3290f16973dbb551cfff4d7862d7756e8c4f17ce59e6d7f92f4",
+            "target_sha256": "4bf2421cd80808ecd31e55af405e8b451132db3e2030728fcd228057bea3442b",
+            "changes": [
+              "package imports and common contracts; host-only physical cleanup ownership; preserve frozen hooks and exclude unused one-shot and trajectory paths"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/backends/univtac_lifecycle.py",
+            "target": "src/robotactile/integrations/univtac_backend/lifecycle.py",
+            "source_sha256": "2642fd7edf2c3e38f2e31fa0abb8b085d047e89a2a595226a20dde3df10fbabe",
+            "target_sha256": "a6137f4cc367670c4c90ab1806d04a2e4f119ee6eb9ac83f5aa768a4ce16a273",
+            "changes": [
+              "package imports and common contracts; host-only physical cleanup ownership; preserve frozen hooks and exclude unused one-shot and trajectory paths"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/backends/univtac_reuse.py",
+            "target": "src/robotactile/integrations/univtac_backend/reuse.py",
+            "source_sha256": "591ee6f2b6e3af81b402fe0b2d4957a2d422afbcc40f8ef84d308578fa131f75",
+            "target_sha256": "0cfdb31d40eaaa1b8caf6004a892c765bb2eec30cca6f26abcf5f71bc15a86d4",
+            "changes": [
+              "package imports and common contracts; host-only physical cleanup ownership; preserve frozen hooks and exclude unused one-shot and trajectory paths"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/backends/univtac_snapshot.py",
+            "target": "src/robotactile/integrations/univtac_backend/snapshot.py",
+            "source_sha256": "3dec966baa6b3f65210c9aa5ec6442cdb928910ef5c0405a560fccc0917b4f8c",
+            "target_sha256": "3f5c42f15dc56c45b06d132130c498e0b2ea1f09713d1e770f8ab6f9b88327d6",
+            "changes": [
+              "package imports and common contracts; host-only physical cleanup ownership; preserve frozen hooks and exclude unused one-shot and trajectory paths"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/backends/univtac_diagnostics.py",
+            "target": "src/robotactile/integrations/univtac_backend/hooks/diagnostics.py",
+            "source_sha256": "df6e4548b4d899fc671e8467126cd336ed27df14a285c3ce7102a58dab315bff",
+            "target_sha256": "c2facc27ffbe687fc94302930acd86e2440bb3b872a3d1e0afe712db1005fcb6",
+            "changes": [
+              "package imports and common contracts; host-only physical cleanup ownership; preserve frozen hooks and exclude unused one-shot and trajectory paths"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/backends/univtac_grasp_initialization.py",
+            "target": "src/robotactile/integrations/univtac_backend/hooks/grasp.py",
+            "source_sha256": "80ca14720f7c90e49e125d81de5eac1dc24022849ad54848d8875d316cf2ad6a",
+            "target_sha256": "16f38a3d300d6c653b606ef0c708c3439b8ed755db7884abdce6e27405cc38ff",
+            "changes": [
+              "package imports and common contracts; host-only physical cleanup ownership; preserve frozen hooks and exclude unused one-shot and trajectory paths"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/backends/univtac_n0_cadence.py",
+            "target": "src/robotactile/integrations/univtac_backend/hooks/cadence_ee.py",
+            "source_sha256": "db97125ca868c9deea7b2b2894de9d067bee980a5843e8074b1435fc335f0bbc",
+            "target_sha256": "67ab0d68186a50287c226c135946812fd8c5b4a09f412951554957dcac67342a",
+            "changes": [
+              "package imports and common contracts; host-only physical cleanup ownership; preserve frozen hooks and exclude unused one-shot and trajectory paths"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/backends/univtac_qpos_cadence.py",
+            "target": "src/robotactile/integrations/univtac_backend/hooks/cadence_qpos.py",
+            "source_sha256": "3194695f088aec288e199cba9255ff51a7732cf85e46f22d52ac23bf0a206647",
+            "target_sha256": "3521b1f753f9583e97d4f96b04c962913537b7e1ae1b461573296ac27fbd4b84",
+            "changes": [
+              "package imports and common contracts; host-only physical cleanup ownership; preserve frozen hooks and exclude unused one-shot and trajectory paths"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/backends/univtac_placement_compatibility.py",
+            "target": "src/robotactile/integrations/univtac_backend/hooks/placement.py",
+            "source_sha256": "c50bbb60454954f69796b576ac863877b052b9ae1d64577d777d23d802a5d910",
+            "target_sha256": "ba7f983fc6be6173aa66cc9ed65673dd0214032ff5466d0d0b01e3493113e71c",
+            "changes": [
+              "package imports and common contracts; host-only physical cleanup ownership; preserve frozen hooks and exclude unused one-shot and trajectory paths"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/backends/univtac_planner_compatibility.py",
+            "target": "src/robotactile/integrations/univtac_backend/hooks/planner.py",
+            "source_sha256": "703faacd18798e6274e1ab9bbf1595b8bcf61f2225985fa32c814182f08d9211",
+            "target_sha256": "42566c47286e35788ea35afb4a459e4d1a7d3e856c83355625b39fb1c17ec073",
+            "changes": [
+              "package imports and common contracts; host-only physical cleanup ownership; preserve frozen hooks and exclude unused one-shot and trajectory paths"
+            ]
+          },
+          {
+            "source": "src/robotactile_benchmark/backends/univtac_tactile_attachment.py",
+            "target": "src/robotactile/integrations/univtac_backend/hooks/tactile.py",
+            "source_sha256": "ff2d414515787e80b62d87fdf9eec5dadf77218071c55f3da8cd138dd100b5b8",
+            "target_sha256": "07130fb25dfb0e324acdc2a0b769a5ee501bd9003fafc9f2115c578eb709b33e",
+            "changes": [
+              "package imports and common contracts; host-only physical cleanup ownership; preserve frozen hooks and exclude unused one-shot and trajectory paths"
+            ]
+          },
+          {
+            "source": "tests/test_univtac_factory.py",
+            "target": "tests/test_univtac_factory.py",
+            "source_sha256": "2cb0f5460fdc963afac5934b2a431d6f02e4aa68351e7e96e24cdee507f9887e",
+            "target_sha256": "e53ad477cf17525ea6149bca6794a7f5e78787b7c1bbd314dc82d74ef071334e",
+            "changes": [
+              "package imports and common contracts; host-only physical cleanup ownership; preserve frozen hooks and exclude unused one-shot and trajectory paths"
+            ],
+            "revisions": [
+              {
+                "parent_sha256": "e53ad477cf17525ea6149bca6794a7f5e78787b7c1bbd314dc82d74ef071334e",
+                "target_sha256": "437fa9fbf668a7c06bd8d50552a5969d9f7b9c9d6f21a5bf2598aa4d1b86fe7e",
+                "changes": [
+                  "Pre-existing unrecorded change observed in the pre-P2 snapshot; implementation origin unverified. This revision records byte evidence, not authorship, scientific qualification, or a source edit in P2."
+                ],
+                "evidence": {
+                  "archive": "runs/dynamic-temporal-p2-development-20261007/pre-p2-source.tar.gz",
+                  "archive_sha256": "a218a2ca0cc27b81ef1834bbe988f7999213c201e5a5c75693ef3ff9c630655c",
+                  "member": "tests/test_univtac_factory.py",
+                  "member_sha256": "437fa9fbf668a7c06bd8d50552a5969d9f7b9c9d6f21a5bf2598aa4d1b86fe7e"
+                }
+              }
+            ]
+          },
+          {
+            "source": "tests/test_univtac_host.py",
+            "target": "tests/test_univtac_host.py",
+            "source_sha256": "c60fbbe5956bbef80e6944a69b56eb978b86495ce927d02e7714e2446386576f",
+            "target_sha256": "5250f46d2f44573dd74818ee62bce00ea06673d73a2db2bff52015fb4c5d82f4",
+            "changes": [
+              "package imports and common contracts; host-only physical cleanup ownership; preserve frozen hooks and exclude unused one-shot and trajectory paths"
+            ]
+          },
+          {
+            "source": "tests/test_univtac_lifecycle.py",
+            "target": "tests/test_univtac_lifecycle.py",
+            "source_sha256": "07b4ca0c0016ffacbbc8c982622c902a287e8ae6a56426c327fa0b6a2de3c88a",
+            "target_sha256": "4a370a516f2e960e44540985ba187efde63e8323e62245cc02052ea8c81f2ed4",
+            "changes": [
+              "package imports and common contracts; host-only physical cleanup ownership; preserve frozen hooks and exclude unused one-shot and trajectory paths"
+            ]
+          },
+          {
+            "source": "tests/test_univtac_reuse.py",
+            "target": "tests/test_univtac_reuse.py",
+            "source_sha256": "a484ee8074e854aa561aa32f5955f13f37ae0c400ce1a675cf85dd923bf2005f",
+            "target_sha256": "5453f9a402b67d165c4427ab34a20f2681959f5cad80c2e43db93d919440763f",
+            "changes": [
+              "package imports and common contracts; host-only physical cleanup ownership; preserve frozen hooks and exclude unused one-shot and trajectory paths"
+            ]
+          },
+          {
+            "source": "tests/test_univtac_n0_cadence.py",
+            "target": "tests/test_univtac_n0_cadence.py",
+            "source_sha256": "234d3f9fed21d974ab51a2455999b0739b4625776e2826d59e64d7248e3a35e6",
+            "target_sha256": "772fe0fcb57906dff421ccecb2f08234378717aeb6ad28560d501e312938d0a4",
+            "changes": [
+              "package imports and common contracts; host-only physical cleanup ownership; preserve frozen hooks and exclude unused one-shot and trajectory paths"
+            ]
+          },
+          {
+            "source": "tests/test_univtac_grasp_initialization.py",
+            "target": "tests/test_univtac_grasp_initialization.py",
+            "source_sha256": "0e4b0df03334d0df458742fa177a366892e473c49212ff67355d2efd9837f321",
+            "target_sha256": "32f12010c9738b5af358e0e593ec452313bbbc51b1a4dbdbfa515ea1adabc876",
+            "changes": [
+              "package imports and common contracts; host-only physical cleanup ownership; preserve frozen hooks and exclude unused one-shot and trajectory paths"
+            ]
+          },
+          {
+            "source": "tests/test_univtac_tactile_attachment.py",
+            "target": "tests/test_univtac_tactile_attachment.py",
+            "source_sha256": "c0169f5a58637f7353aae7ef2b6fe486acba7ca6d2eee0ef593f4893ceab0058",
+            "target_sha256": "7a2c396b4de3b344e435eb2ef6f61d88af0c10e63bc5e3dca2c8a0fc75664816",
+            "changes": [
+              "package imports and common contracts; host-only physical cleanup ownership; preserve frozen hooks and exclude unused one-shot and trajectory paths"
+            ]
+          },
+          {
+            "source": "tests/test_univtac_diagnostics.py",
+            "target": "tests/test_univtac_diagnostics.py",
+            "source_sha256": "7f3838977fbdc4fe046c103aebb7b60bc6ba6279868827546ad2d30b009ae4e3",
+            "target_sha256": "e42ee456bd056ccd57ac6665c524590e922f9a34d82a16a0dc937f04f5bf418c",
+            "changes": [
+              "package imports and common contracts; host-only physical cleanup ownership; preserve frozen hooks and exclude unused one-shot and trajectory paths"
+            ]
+          },
+          {
+            "source": "tests/test_univtac_planner_compatibility.py",
+            "target": "tests/test_univtac_planner_compatibility.py",
+            "source_sha256": "cf12e37dbcecb7c39512261905351f17459ac13acb30e7cf5de9fdb5a52806a9",
+            "target_sha256": "555f24b9514349af379d2c3bca73a4c5b4c1ffdcb976add336dfc2a98aa71800",
+            "changes": [
+              "package imports and common contracts; host-only physical cleanup ownership; preserve frozen hooks and exclude unused one-shot and trajectory paths"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

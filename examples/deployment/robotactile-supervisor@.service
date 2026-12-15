@@ -1,0 +1,31 @@
+# Reference template only: review users, permissions, paths and quotas before
+# installation. Nothing in the Python package installs or enables this unit.
+[Unit]
+Description=RoboTactile single-node reference controller (%i)
+After=local-fs.target
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=notify
+NotifyAccess=main
+User=root
+UMask=0077
+ExecStart=/opt/robotactile/venv/bin/robotactile-next supervise --config /etc/robotactile/%i.json --watch
+# After isolated qualification, administrators may add --recover-boot to retire
+# prior-boot attempts automatically on this enrolled machine. It never reboots
+# the host or relaunches an old attempt; cloned machine IDs/state are unsupported.
+Restart=on-failure
+RestartSec=10
+WatchdogSec=30
+TimeoutStopSec=15
+KillMode=control-group
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/robotactile /var/spool/robotactile
+# Workers/probes run in independent units with distinct non-root identities.
+# Their hard deadlines remain active if this controller stops. Do not grant
+# worker users access to controller state or systemd management permissions.
+
+[Install]
+WantedBy=multi-user.target

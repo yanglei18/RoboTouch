@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "robotactile-next"
+version = "0.1.0a3"
+description = "Shared, reproducible tactile-fault experiment infrastructure"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
+dependencies = ["numpy>=1.24,<2.3", "typing-extensions>=4.7"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "ruff>=0.8", "hatchling==1.27.0"]
+gpu = ["nvidia-ml-py==13.610.43"]
+zmq = ["pyzmq>=25,<28", "msgpack>=1,<2"]
+preview = ["ijson>=3.3,<4", "Pillow>=10,<13", "opencv-python-headless>=4.10,<5"]
+
+[project.scripts]
+robotactile-next = "robotactile.cli:main"
+
+[tool.hatch.build]
+# Never distribute machine-local secrets, weights, runtime state or experiment data.
+exclude = [
+  "/.venv", "/.uv-cache", "/.pytest_cache", "/.ruff_cache", "/.mypy_cache",
+  "/runs", "/artifacts", "/build", "/dist",
+  "/temp", "/tmp", "/.playwright-cli", "/.codex", "/.claude", "/.agents",
+  "/outputs", "/logs", "/checkpoints", "/downloads", "/AGENTS.md",
+  "**/__pycache__", "**/*.py[cod]", "**/.ssh", "**/.DS_Store",
+  "**/.env", "**/.env.*", "**/node-tokens.json", "**/node-token",
+  "**/id_rsa", "**/id_ed25519", "**/*.pem", "**/*.key", "**/*.p12", "**/*.pfx",
+  "**/*.sqlite", "**/*.sqlite-*", "**/*.ckpt", "**/*.pt", "**/*.pth",
+  "**/*.safetensors", "**/*.npz", "**/*.npy",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/robotactile"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "docs", "examples", "scripts", ".github", ".gitignore", ".editorconfig", ".gitattributes", "pyproject.toml", "uv.lock", "README.md", "CONTRIBUTING.md", "SECURITY.md", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "SIM"]
+ignore = ["E501"]

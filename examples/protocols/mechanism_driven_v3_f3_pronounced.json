@@ -1,0 +1,130 @@
+{
+  "schema": "robotactile_shared_noise_contract_v5",
+  "source_canonical_id": "mechanism_driven_s5_index5_v3_f3_pronounced_v1",
+  "severity_level": 5,
+  "fault_timing": {
+    "start_index": 5,
+    "stop": "observation_horizon",
+    "profile": "ramp_then_hold_v1",
+    "f1_rise_duration_frames": 6,
+    "temporal_startup_policy": "hold_first",
+    "t2_hold_duration_frames": 48
+  },
+  "live_conditions": [
+    {
+      "label": "Clean",
+      "registry": null,
+      "operator": null
+    },
+    {
+      "label": "F1-s5",
+      "registry": "optical_contact_stress_v2",
+      "operator": "F1_global_response_drift",
+      "dose": 0.04,
+      "gain_rgb": [
+        0.04,
+        0.12,
+        0.3
+      ],
+      "offset_rgb": [
+        0,
+        0.01,
+        -0.03
+      ]
+    },
+    {
+      "label": "F2-s5",
+      "registry": "optical_decision_stress_v1",
+      "operator": "F2_spatial_sensitivity_loss",
+      "dose": 0.005
+    },
+    {
+      "label": "F3-s5",
+      "registry": "optical_contact_stress_v2",
+      "operator": "F3_persistent_surface_artifact",
+      "dose": 0.85,
+      "task_bound_spatial_calibration": true,
+      "f3_intensity_variant": "pronounced_boundary_v1"
+    },
+    {
+      "label": "F4-s5",
+      "registry": "sensor_fullframe_stress_v1",
+      "operator": "F4_local_nonresponsive_patch",
+      "dose": 0.9
+    },
+    {
+      "label": "F5-s5",
+      "registry": "optical_decision_stress_v1",
+      "operator": "F5_contact_shape_distortion",
+      "dose": 0.2
+    },
+    {
+      "label": "F6-s5",
+      "registry": "optical_decision_stress_v1",
+      "operator": "F6_history_residual_imprint",
+      "dose": 0.97
+    },
+    {
+      "label": "F7-s5",
+      "registry": "optical_decision_stress_v1",
+      "operator": "F7_high_load_saturation",
+      "dose": 0.002
+    },
+    {
+      "label": "T1-s5",
+      "registry": "optical_contact_stress_v2",
+      "operator": "T1_fixed_source_delay",
+      "dose": 360
+    },
+    {
+      "label": "T2-s5",
+      "registry": "optical_decision_stress_v1",
+      "operator": "T2_held_last_freeze",
+      "dose": 48
+    },
+    {
+      "label": "T3-s5",
+      "registry": "optical_contact_stress_v2",
+      "operator": "T3_inter_sensor_skew",
+      "dose": 360
+    },
+    {
+      "label": "C1-s5",
+      "registry": "optical_decision_stress_v1",
+      "operator": "C1_sensor_identity_misrouting",
+      "dose": 1
+    },
+    {
+      "label": "C2-s5",
+      "registry": "optical_decision_stress_v1",
+      "operator": "C2_frame_misregistration",
+      "dose": 96
+    },
+    {
+      "label": "A1-s5",
+      "registry": "optical_decision_stress_v1",
+      "operator": "A1_stream_absence",
+      "dose": 1
+    },
+    {
+      "label": "A2-s5",
+      "registry": "optical_decision_stress_v1",
+      "operator": "A2_frame_erasure",
+      "dose": 0.98
+    }
+  ],
+  "unsupported_conditions": [],
+  "formal_profile": "mechanism_driven_v3",
+  "availability": {
+    "mode": "zero_fill_v1",
+    "shape_policy": "explicit_native_rgb_shape_v1",
+    "baseline_policy": "preserve_model_native_v1",
+    "a2_end_policy": "episode_censored_v1"
+  },
+  "input_evidence": {
+    "schema": "robotactile_policy_input_witness_v1",
+    "required": true,
+    "scope": "policy_infer_and_commit_boundary"
+  }
+}
+

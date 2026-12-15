@@ -1,0 +1,8 @@
+{
+  "F3": {"manifest_sha256": "f7728e7d0a39634474dc2d0b19fdcc50818d88a88376eb138343942b5daf80b4", "trace_sha256": "defb182fedf02d352ab57ed5beaae9b1e503c5b2284f5d53fd2763037a4255b3", "failure_codes": []},
+  "F4": {"manifest_sha256": "aff55cf346f2675bd6cfb4d51191f3dd7e5e35f8122c7f92cfb1250fe8ec2612", "trace_sha256": "2a69f20bc83fe1539d49b04e1cc51b202b86d1a9ddf3587083f6d85d1f5f3cc9", "failure_codes": []},
+  "F5": {"manifest_sha256": "7926cfe5b0bc166c30377f672cc9d9eba255e08125f53e02dd07f9e804ea6515", "trace_sha256": "12203e9292f4bb3621624c0805531e2349924f86df7a823c08781840efa57b27", "failure_codes": []},
+  "F6": {"manifest_sha256": "6600413a22cb15c347d765e44dbe2a7ea3994dc740af5da192ede45e372dd866", "trace_sha256": "e92288a6bd1626f467c5ecd4ae64a1641d5f18d59de3e40e1d1f774fa20991f9", "failure_codes": []},
+  "F7": {"manifest_sha256": "da2e19cc16aeca4d30bb19e3d55a59047c9b25a675fe843e5138e7e2f7a0284a", "trace_sha256": "34454882a505cf7511e932017a1c7aca05eee174f1cbf5a7fa8c75f5febc6f8c", "failure_codes": []},
+  "T1": {"manifest_sha256": "5c9230dce78c0dfc61b74e3c982e4bdd2c1deb4ebb5f45e5140ebe89a2a8222c", "trace_sha256": "305e23a1e70c30cac38ad2c4cec089b5c3c1919e6dbb486c363a2f1ee81ddd94", "failure_codes": []}
+}

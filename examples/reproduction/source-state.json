@@ -1,0 +1,10 @@
+{
+  "schema": "robotactile.paper-source-state.v1",
+  "date": "2026-11-15",
+  "base_git_commit": "bde9af3ca63cd5b53054d563c1769fa4a2271d47",
+  "contains_uncommitted_changes": true,
+  "historical_execution_identity": false,
+  "candidate_identity": "Use the source snapshot archive manifest SHA256; base commit alone does not contain these working-tree changes.",
+  "frozen_contract_sha256": "e2b0346fff4a8f1b5b49d164438ed18e9e3308df39356ed209dac0d57a11ec2c",
+  "new_commit_tag_build_or_runtime_validation": false
+}

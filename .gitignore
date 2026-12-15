@@ -1,0 +1,63 @@
+# Local interpreters and tool caches; never part of source or release artifacts.
+/.venv/
+/.uv-cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+/htmlcov/
+/build/
+/dist/
+*.egg-info/
+
+# Historical runs is a read-only symlink in this checkout. Preserve its target.
+# New evidence belongs in the sibling RoboTactile-next-artifacts directory.
+/runs
+/artifacts/
+
+# Local operation drafts and browser captures are not reusable source.
+/temp/
+/tmp/
+/.playwright-cli/
+/.codex/
+/.claude/
+/.agents/
+/outputs/
+/logs/
+/checkpoints/
+/downloads/
+
+# Machine-local credentials/settings. Explicit templates may be committed.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.ssh/
+id_rsa
+id_ed25519
+node-tokens.json
+node-token
+.DS_Store
+
+# Model assets and runtime state belong outside the source checkout.
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.npz
+*.npy
+*.sqlite
+*.sqlite-*
+
+# Editor scratch/merge leftovers.
+*.swp
+*.swo
+*~
+*.orig
+*.rej

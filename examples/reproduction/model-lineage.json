@@ -1,0 +1,1988 @@
+{
+  "schema": "robotactile.paper-model-lineage.v1",
+  "prepared_date": "2026-11-15",
+  "evidence_paths_base": "RoboTactile-next-artifacts/",
+  "scope": "Existing local metadata transcription, not new execution or qualification.",
+  "limitations": [
+    "Known source/worker versions are non-exhaustive; no per-accepted-group source mapping is established.",
+    "Archive SHA256 is not a Git commit or release tag.",
+    "Original engineering evidence_tier is preserved, not promoted to independent live qualification.",
+    "Weights and full execution assets are external, not bundled; hashes do not establish public availability or redistribution permission."
+  ],
+  "models": {
+    "n0_twam": {
+      "display_name": "N0-TWAM",
+      "campaign_id": "n0-twam-v5-response-v2-index1-all8-test100-20261013-v1",
+      "campaign_manifest": {
+        "path": "n0-twam-v5-response-v2-index1-all8-test100-20261013-v1/manifest.json",
+        "file_sha256": "6ca4385cf6d4d0b324b495b0f11bc9f89bc867124ca932b9388cc6397fded2d7"
+      },
+      "tasks": {
+        "grasp_classify": {
+          "protocol": {
+            "path": "n0-twam-v5-response-v2-index1-all8-test100-20261013-v1/tasks/grasp_classify/protocol.json",
+            "file_sha256": "2684e7476250a3555a4e0d54b71b89ab46f296773870a2be9b4824bf1db56a67",
+            "id": "n0-twam-v5-response-v2-index1-all8-test100-20261013-v1-grasp_classify",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101120,
+              "count": 100,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "3a473f3b6417e892e1d65534b1d6f1323ee351d997e6bd53f5ac13c8122c6ec7",
+            "source_sampling": null
+          },
+          "checkpoint": {
+            "filename": null,
+            "source_repository": null,
+            "source_revision": null,
+            "model_code_commit": "c43a2160dd31c449d92b28eab52c0e2f09e4738a",
+            "evidence": {
+              "path": "n0-twam-v5-response-v2-index1-all8-test100-20261013-v1/tasks/grasp_classify/control/seed-2026101021/request.json",
+              "file_sha256": "86468e904384aeb6ff11299cab629b9473b9136e6040aeea56f695799af35c67"
+            },
+            "checkpoint_sha256": "40dd6c5f1506c938ce73ba0ffb0bdae402cc03e8a3bf0d9123dec8b9028c100b",
+            "config_sha256": "2af516dc1427e4fb403d52a58de8f240aafb52f4d4db37054d60722bb4973b1e",
+            "n0_normalizer_sha256": "f23521acf7b5dd019226a0447379ef02d3bed0aa1120aff4c339d0bffb4afa9e",
+            "n0_prompt_manifest_sha256": "2c0b212b51546ccac4c6d4a958cd89727d0adbbbe8284ca8c41365dd2ed68d21",
+            "n0_serve_bundle_sha256": "0339d8269ef1040d3eb61ce3bbe0f49cfc3729eedcd354f0b5a71bb8f66a9489",
+            "dataset_sha256": "365bf1d241ab37ae659c1817f48eae892a340f477edb9f5cd99e11d22c1daf32"
+          }
+        },
+        "insert_HDMI": {
+          "protocol": {
+            "path": "n0-twam-v5-response-v2-index1-all8-test100-20261013-v1/tasks/insert_HDMI/protocol.json",
+            "file_sha256": "d28a408f183064b100979a0e69da1080735db5eca219724cceee542e5cbd7b68",
+            "id": "n0-twam-v5-response-v2-index1-all8-test100-20261013-v1-insert_HDMI",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101120,
+              "count": 100,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "c9f0af12554fc11b67ff64679700ed7da9d512b593a12501818a4cdbd493d9f6",
+            "source_sampling": null
+          },
+          "checkpoint": {
+            "filename": null,
+            "source_repository": null,
+            "source_revision": null,
+            "model_code_commit": "c43a2160dd31c449d92b28eab52c0e2f09e4738a",
+            "evidence": {
+              "path": "n0-twam-v5-response-v2-index1-all8-test100-20261013-v1/tasks/insert_HDMI/control/seed-2026101021/request.json",
+              "file_sha256": "be691a405279bedd1c69b12d50893316a0110873b2ca9fd2f998081c11ae592c"
+            },
+            "checkpoint_sha256": "40dd6c5f1506c938ce73ba0ffb0bdae402cc03e8a3bf0d9123dec8b9028c100b",
+            "config_sha256": "2af516dc1427e4fb403d52a58de8f240aafb52f4d4db37054d60722bb4973b1e",
+            "n0_normalizer_sha256": "a8f53b6d14eb9040cdc84b8e98e0348669ec2b05d5b1bcb608a00d1de0605986",
+            "n0_prompt_manifest_sha256": "2c0b212b51546ccac4c6d4a958cd89727d0adbbbe8284ca8c41365dd2ed68d21",
+            "n0_serve_bundle_sha256": "75c46abe53b28fb4c98c3617af15b6251dca881ee994338da8614703477ad87d",
+            "dataset_sha256": "365bf1d241ab37ae659c1817f48eae892a340f477edb9f5cd99e11d22c1daf32"
+          }
+        },
+        "insert_hole": {
+          "protocol": {
+            "path": "n0-twam-v5-response-v2-index1-all8-test100-20261013-v1/tasks/insert_hole/protocol.json",
+            "file_sha256": "f39f990b9de0e27ab906cc8cba00752757af26f6c11e98afbff1921a125dc34a",
+            "id": "n0-twam-v5-response-v2-index1-all8-test100-20261013-v1-insert_hole",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101120,
+              "count": 100,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "86d324888ea927e1f4f6178d52bb2dc5811ead8696c93ffdf5a59c84416dc2b9",
+            "source_sampling": null
+          },
+          "checkpoint": {
+            "filename": null,
+            "source_repository": null,
+            "source_revision": null,
+            "model_code_commit": "c43a2160dd31c449d92b28eab52c0e2f09e4738a",
+            "evidence": {
+              "path": "n0-twam-v5-response-v2-index1-all8-test100-20261013-v1/tasks/insert_hole/control/seed-2026101021/request.json",
+              "file_sha256": "1943f58c407382055056f6c56b001fa3c76d4ccc30624377603286e18b63418e"
+            },
+            "checkpoint_sha256": "40dd6c5f1506c938ce73ba0ffb0bdae402cc03e8a3bf0d9123dec8b9028c100b",
+            "config_sha256": "2af516dc1427e4fb403d52a58de8f240aafb52f4d4db37054d60722bb4973b1e",
+            "n0_normalizer_sha256": "648b7f0659d6a435a01b2aaf8e401d4f3324695ef8bf5e417644365effbf31fd",
+            "n0_prompt_manifest_sha256": "2c0b212b51546ccac4c6d4a958cd89727d0adbbbe8284ca8c41365dd2ed68d21",
+            "n0_serve_bundle_sha256": "d43da257eb945b837bd71e9667d066b0eeee26eeff95973c1f1e7f56d80a2a07",
+            "dataset_sha256": "365bf1d241ab37ae659c1817f48eae892a340f477edb9f5cd99e11d22c1daf32"
+          }
+        },
+        "insert_tube": {
+          "protocol": {
+            "path": "n0-twam-v5-response-v2-index1-all8-test100-20261013-v1/tasks/insert_tube/protocol.json",
+            "file_sha256": "acea65a229eb3e3051f0ed243bfd4b92a5c2b7adfd607cee6fc09b5c99ab0349",
+            "id": "n0-twam-v5-response-v2-index1-all8-test100-20261013-v1-insert_tube",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101120,
+              "count": 100,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "b7ebaed13afda132a57a111c2f658f92c871e3633bb9df642bff2234797601fb",
+            "source_sampling": null
+          },
+          "checkpoint": {
+            "filename": null,
+            "source_repository": null,
+            "source_revision": null,
+            "model_code_commit": "c43a2160dd31c449d92b28eab52c0e2f09e4738a",
+            "evidence": {
+              "path": "n0-twam-v5-response-v2-index1-all8-test100-20261013-v1/tasks/insert_tube/control/seed-2026101021/request.json",
+              "file_sha256": "f652f51fc1411ff11d1b440fbe2d5b7345a727fb03b21b788c7671aa1f9fb00b"
+            },
+            "checkpoint_sha256": "40dd6c5f1506c938ce73ba0ffb0bdae402cc03e8a3bf0d9123dec8b9028c100b",
+            "config_sha256": "2af516dc1427e4fb403d52a58de8f240aafb52f4d4db37054d60722bb4973b1e",
+            "n0_normalizer_sha256": "c251ef89608c40ae98225a3581208a0dea76fe3f03a96de89132c9f3b51cdf36",
+            "n0_prompt_manifest_sha256": "2c0b212b51546ccac4c6d4a958cd89727d0adbbbe8284ca8c41365dd2ed68d21",
+            "n0_serve_bundle_sha256": "45a406ffb1e42162242e34895f23ac847abefbb032ed82308b3a70eb6b385cc9",
+            "dataset_sha256": "365bf1d241ab37ae659c1817f48eae892a340f477edb9f5cd99e11d22c1daf32"
+          }
+        },
+        "lift_bottle": {
+          "protocol": {
+            "path": "n0-twam-v5-response-v2-index1-all8-test100-20261013-v1/tasks/lift_bottle/protocol.json",
+            "file_sha256": "e0856844c55e55ca2edc35323bc147f845a2d4ac36d5d03173ba6277aff8c302",
+            "id": "n0-twam-v5-response-v2-index1-all8-test100-20261013-v1-lift_bottle",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101120,
+              "count": 100,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "ce35bc60813fc519c333978c6c205163e8f026a0528df8a62d3dec425960361a",
+            "source_sampling": null
+          },
+          "checkpoint": {
+            "filename": null,
+            "source_repository": null,
+            "source_revision": null,
+            "model_code_commit": "c43a2160dd31c449d92b28eab52c0e2f09e4738a",
+            "evidence": {
+              "path": "n0-twam-v5-response-v2-index1-all8-test100-20261013-v1/tasks/lift_bottle/control/seed-2026101021/request.json",
+              "file_sha256": "831e0a5c2f905f2b6940ffebf504a3f9bc552f9c46fbc2c57ab102e78db046ab"
+            },
+            "checkpoint_sha256": "40dd6c5f1506c938ce73ba0ffb0bdae402cc03e8a3bf0d9123dec8b9028c100b",
+            "config_sha256": "2af516dc1427e4fb403d52a58de8f240aafb52f4d4db37054d60722bb4973b1e",
+            "n0_normalizer_sha256": "434ead6073055eaf003b488f5f1f365a4dac1a2790c932d780c460360a12dee6",
+            "n0_prompt_manifest_sha256": "2c0b212b51546ccac4c6d4a958cd89727d0adbbbe8284ca8c41365dd2ed68d21",
+            "n0_serve_bundle_sha256": "6a5bf0e8b99f7583654308f33cc3de038131bbffcc75a405dc55b68023495457",
+            "dataset_sha256": "365bf1d241ab37ae659c1817f48eae892a340f477edb9f5cd99e11d22c1daf32"
+          }
+        },
+        "lift_can": {
+          "protocol": {
+            "path": "n0-twam-v5-response-v2-index1-all8-test100-20261013-v1/tasks/lift_can/protocol.json",
+            "file_sha256": "71d0156c1983dc6a36f890c44b42e9fabb79785070eadd08fecbe64f5fcc31f7",
+            "id": "n0-twam-v5-response-v2-index1-all8-test100-20261013-v1-lift_can",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101120,
+              "count": 100,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "12681c600d33bbd28a810c80f528916c6e95260036b0e942fa2cc52ac89a6d3f",
+            "source_sampling": null
+          },
+          "checkpoint": {
+            "filename": null,
+            "source_repository": null,
+            "source_revision": null,
+            "model_code_commit": "c43a2160dd31c449d92b28eab52c0e2f09e4738a",
+            "evidence": {
+              "path": "n0-twam-v5-response-v2-index1-all8-test100-20261013-v1/tasks/lift_can/control/seed-2026101021/request.json",
+              "file_sha256": "534268385b5b17ee4ace94c5633fc5344e1533304c5d43f1b5d27eb72aadcc96"
+            },
+            "checkpoint_sha256": "40dd6c5f1506c938ce73ba0ffb0bdae402cc03e8a3bf0d9123dec8b9028c100b",
+            "config_sha256": "2af516dc1427e4fb403d52a58de8f240aafb52f4d4db37054d60722bb4973b1e",
+            "n0_normalizer_sha256": "b4a45fa2395217ab0c955518d7065f4e1ca34fe66c1e52e8625fe55dbf8192ea",
+            "n0_prompt_manifest_sha256": "2c0b212b51546ccac4c6d4a958cd89727d0adbbbe8284ca8c41365dd2ed68d21",
+            "n0_serve_bundle_sha256": "0cb42103b68030d26fd8460fcde804d06d5a45daf0fcd3ff3e8b7b9946d85028",
+            "dataset_sha256": "365bf1d241ab37ae659c1817f48eae892a340f477edb9f5cd99e11d22c1daf32"
+          }
+        },
+        "pull_out_key": {
+          "protocol": {
+            "path": "n0-twam-v5-response-v2-index1-all8-test100-20261013-v1/tasks/pull_out_key/protocol.json",
+            "file_sha256": "7577341165e6d3f061ebba25b35a7018d1316ace2de8d2a1d9661af88c51c302",
+            "id": "n0-twam-v5-response-v2-index1-all8-test100-20261013-v1-pull_out_key",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101120,
+              "count": 100,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "f6c2e9779bf7dbca9939c04f81952b3b7a61ec64293a7a3ea9c861fa238ecf30",
+            "source_sampling": null
+          },
+          "checkpoint": {
+            "filename": null,
+            "source_repository": null,
+            "source_revision": null,
+            "model_code_commit": "c43a2160dd31c449d92b28eab52c0e2f09e4738a",
+            "evidence": {
+              "path": "n0-twam-v5-response-v2-index1-all8-test100-20261013-v1/tasks/pull_out_key/control/seed-2026101021/request.json",
+              "file_sha256": "c2cb5aebdc81cc46be280673db532fa2a87dcc0828777066549efe118cffa07e"
+            },
+            "checkpoint_sha256": "40dd6c5f1506c938ce73ba0ffb0bdae402cc03e8a3bf0d9123dec8b9028c100b",
+            "config_sha256": "2af516dc1427e4fb403d52a58de8f240aafb52f4d4db37054d60722bb4973b1e",
+            "n0_normalizer_sha256": "b868e19d7b9ea3925e7b5a20ec16b0c0fe9986937931bd37578d010342137f9a",
+            "n0_prompt_manifest_sha256": "2c0b212b51546ccac4c6d4a958cd89727d0adbbbe8284ca8c41365dd2ed68d21",
+            "n0_serve_bundle_sha256": "7e73c822a580d8d05ab2254652763fed327337960d4129cf77d7330d3b014f39",
+            "dataset_sha256": "365bf1d241ab37ae659c1817f48eae892a340f477edb9f5cd99e11d22c1daf32"
+          }
+        },
+        "put_bottle_in_shelf": {
+          "protocol": {
+            "path": "n0-twam-v5-response-v2-index1-all8-test100-20261013-v1/tasks/put_bottle_in_shelf/protocol.json",
+            "file_sha256": "7b2c29635d767d94400e8c6f5acb494a85d5cdd604ff10f99f73867dfb3b87ce",
+            "id": "n0-twam-v5-response-v2-index1-all8-test100-20261013-v1-put_bottle_in_shelf",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101120,
+              "count": 100,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "8be258194e9c412ca661f340ab1b7878ccba96273e2cfaa46b2fa452dd6520bb",
+            "source_sampling": null
+          },
+          "checkpoint": {
+            "filename": null,
+            "source_repository": null,
+            "source_revision": null,
+            "model_code_commit": "c43a2160dd31c449d92b28eab52c0e2f09e4738a",
+            "evidence": {
+              "path": "n0-twam-v5-response-v2-index1-all8-test100-20261013-v1/tasks/put_bottle_in_shelf/control/seed-2026101021/request.json",
+              "file_sha256": "0f9aee23d83bae2926055c2bd6721b15c0abd43b44995c1dadb5720590ce243c"
+            },
+            "checkpoint_sha256": "40dd6c5f1506c938ce73ba0ffb0bdae402cc03e8a3bf0d9123dec8b9028c100b",
+            "config_sha256": "2af516dc1427e4fb403d52a58de8f240aafb52f4d4db37054d60722bb4973b1e",
+            "n0_normalizer_sha256": "1fe4b298ae01bf44fa30676fd623a045b7a20dc0502e5fbf815e02175c27427a",
+            "n0_prompt_manifest_sha256": "2c0b212b51546ccac4c6d4a958cd89727d0adbbbe8284ca8c41365dd2ed68d21",
+            "n0_serve_bundle_sha256": "b227056e66a348c20b784bbdc7cc09bad3be5f5a23364ec8245880aef54573d1",
+            "dataset_sha256": "365bf1d241ab37ae659c1817f48eae892a340f477edb9f5cd99e11d22c1daf32"
+          }
+        }
+      },
+      "known_sources": [
+        {
+          "role": "campaign_manifest_recorded_archive",
+          "sha256": "edd61a0e4f31ea2a663016d87d8cc80e3ec9c4b86214e99f92cfb83b0156bd04",
+          "evidence_path": "n0-twam-v5-response-v2-index1-all8-test100-20261013-v1/manifest.json",
+          "coverage": "Recorded source only; no whole-campaign coverage assertion."
+        },
+        {
+          "role": "later_controller_deployment_archive",
+          "sha256": "908654276a52021792c50bf8612663023b0eb128ea8a604c9d3f7d6a950238fc",
+          "evidence_path": "n0-twam-v5-response-v2-index1-all8-test100-20261013-v1/control/restored-63f-single-node-deployment-20261017/deployment.json",
+          "coverage": "Specific recorded deployment/preparation only."
+        }
+      ],
+      "available": [
+        "Local protocol and model identity metadata"
+      ],
+      "missing": [
+        "Per-accepted-group source mapping",
+        "Public redistributable complete execution bundle",
+        "Verified public weight download/redistribution permission",
+        "Checkpoint filename/repository/public revision in selected metadata"
+      ],
+      "availability_status": "external_execution_assets_required",
+      "redistribution_license": {
+        "status": "not_established_from_selected_evidence",
+        "permission_to_redistribute_asserted": false
+      },
+      "sampling_profile": "60hz_frozen_parent",
+      "normalization": {
+        "base_sha256": "91e1f3ec548168c2522f0ffec706d71d358a009dc46eb6e520b69bfc134553fe",
+        "sha256": "d2c0218d2cbfb5e864772bc94a1eb38d2d951ef10e0b49bf3d69e841709133d6",
+        "revision": "uint8_fixed_255_v1"
+      },
+      "frozen_science_reference": {
+        "path": "frozen/n0_twam.json",
+        "file_sha256": "604b08f5794820291b53f7611ee30117aa993cbd29b4402c284b7e06b5c36443",
+        "is_launchable_protocol": false
+      },
+      "result_reference": {
+        "path": "results/measured-task-condition.csv",
+        "model_field": "N0-TWAM",
+        "snapshot": "2026-10-26 20:42:42 UTC+8",
+        "accepted_groups": 790,
+        "planned_groups": 800,
+        "unaccepted_groups": 10,
+        "source_id": "three_model_report_20261112",
+        "denominator": "n is accepted groups per task and condition; unaccepted groups excluded",
+        "evidence_tier": "engineering",
+        "per_group_runtime_source_mapping": "not_established"
+      }
+    },
+    "act": {
+      "display_name": "ACT",
+      "campaign_id": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2",
+      "campaign_manifest": {
+        "path": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2/manifest.json",
+        "file_sha256": "2eebd4d77f853de95b6daff3bccf2b383948368d2be012b18a56bba4773abff1"
+      },
+      "tasks": {
+        "grasp_classify": {
+          "protocol": {
+            "path": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2/tasks/grasp_classify/protocol.json",
+            "file_sha256": "c292c9a71f9f864b48799f92dcc62b8c3ce32ae163b50c906e241b0cc3e806c2",
+            "id": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2-grasp_classify",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101120,
+              "count": 100,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "3a473f3b6417e892e1d65534b1d6f1323ee351d997e6bd53f5ac13c8122c6ec7",
+            "source_sampling": null
+          },
+          "checkpoint": {
+            "filename": "policy_last.ckpt",
+            "checkpoint_sha256": "0220023a804f418cf247e84f76d7f4b9280220d605c25b4521987af84ef17576",
+            "source_repository": null,
+            "source_revision": null,
+            "model_code_commit": "05bcd3edb92237107efa40105292a24f1a9fd761",
+            "evidence": {
+              "path": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2/assets.json",
+              "file_sha256": "6dd7437d858dbfa6ee489c510e97b9705748a87c3dfd55d33be6dbe0d06e3fbc"
+            },
+            "artifact_family": "official_univtac_policy_last",
+            "source_sha256": "9e622713ebefa199dc0e80ca8ceb40db61d65162c2d5d753f4776e516d3b3cb1",
+            "config_sha256": "acdab30e50fa7280918804c4a196f75a6db6e854a3c7a86a0ddd84791c533397",
+            "stats_sha256": "3bd8d4df70e1129d944462445470dc9d7706471423a5e6df9998afa641a7a335",
+            "encoder_sha256": "28097c91a1a1d051f65266fc7fdd84420dc184da9dcfc2006aa40af144cf15bf"
+          }
+        },
+        "insert_HDMI": {
+          "protocol": {
+            "path": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2/tasks/insert_HDMI/protocol.json",
+            "file_sha256": "eb63016d441cc2384792d37d11eeb05ab17187cfe4c1b2d561684bd69e730011",
+            "id": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2-insert_HDMI",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101120,
+              "count": 100,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "c9f0af12554fc11b67ff64679700ed7da9d512b593a12501818a4cdbd493d9f6",
+            "source_sampling": null
+          },
+          "checkpoint": {
+            "filename": "policy_last.ckpt",
+            "checkpoint_sha256": "05893cadc6700904b3fed144ed234e7adf4e057a1b37d6474209f078ab03427f",
+            "source_repository": null,
+            "source_revision": null,
+            "model_code_commit": "05bcd3edb92237107efa40105292a24f1a9fd761",
+            "evidence": {
+              "path": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2/assets.json",
+              "file_sha256": "6dd7437d858dbfa6ee489c510e97b9705748a87c3dfd55d33be6dbe0d06e3fbc"
+            },
+            "artifact_family": "official_univtac_policy_last",
+            "source_sha256": "9e622713ebefa199dc0e80ca8ceb40db61d65162c2d5d753f4776e516d3b3cb1",
+            "config_sha256": "acdab30e50fa7280918804c4a196f75a6db6e854a3c7a86a0ddd84791c533397",
+            "stats_sha256": "8d08577d488442c3833c1d21ed9d6b6f1602af336043714c05d734f73de31114",
+            "encoder_sha256": "28097c91a1a1d051f65266fc7fdd84420dc184da9dcfc2006aa40af144cf15bf"
+          }
+        },
+        "insert_hole": {
+          "protocol": {
+            "path": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2/tasks/insert_hole/protocol.json",
+            "file_sha256": "430b9ad7ce208b9fee52d7c635c97f80abf4a43858df61e52b7610664e33741b",
+            "id": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2-insert_hole",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101120,
+              "count": 100,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "86d324888ea927e1f4f6178d52bb2dc5811ead8696c93ffdf5a59c84416dc2b9",
+            "source_sampling": null
+          },
+          "checkpoint": {
+            "filename": "policy_last.ckpt",
+            "checkpoint_sha256": "f0110759fe9a7d2a09fca033aa9b32045732ee25ba721a94b93c4b8305379c7d",
+            "source_repository": null,
+            "source_revision": null,
+            "model_code_commit": "05bcd3edb92237107efa40105292a24f1a9fd761",
+            "evidence": {
+              "path": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2/assets.json",
+              "file_sha256": "6dd7437d858dbfa6ee489c510e97b9705748a87c3dfd55d33be6dbe0d06e3fbc"
+            },
+            "artifact_family": "official_univtac_policy_last",
+            "source_sha256": "9e622713ebefa199dc0e80ca8ceb40db61d65162c2d5d753f4776e516d3b3cb1",
+            "config_sha256": "acdab30e50fa7280918804c4a196f75a6db6e854a3c7a86a0ddd84791c533397",
+            "stats_sha256": "4f28a439f82ab8bfc0d112e75d915c08b415b6aa27e7ebda18945e2d4a3d0cc5",
+            "encoder_sha256": "28097c91a1a1d051f65266fc7fdd84420dc184da9dcfc2006aa40af144cf15bf"
+          }
+        },
+        "insert_tube": {
+          "protocol": {
+            "path": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2/tasks/insert_tube/protocol.json",
+            "file_sha256": "cac67021b3429ec5412cc0af5ac132d43941f0d17fdf9165acf102c2cf3cef1a",
+            "id": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2-insert_tube",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101120,
+              "count": 100,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "b7ebaed13afda132a57a111c2f658f92c871e3633bb9df642bff2234797601fb",
+            "source_sampling": null
+          },
+          "checkpoint": {
+            "filename": "policy_last.ckpt",
+            "checkpoint_sha256": "6260aa3f5e4e89089099e89912dddda7ddd2eb1979efd6186835826f1feddb39",
+            "source_repository": null,
+            "source_revision": null,
+            "model_code_commit": "05bcd3edb92237107efa40105292a24f1a9fd761",
+            "evidence": {
+              "path": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2/assets.json",
+              "file_sha256": "6dd7437d858dbfa6ee489c510e97b9705748a87c3dfd55d33be6dbe0d06e3fbc"
+            },
+            "artifact_family": "official_univtac_policy_last",
+            "source_sha256": "9e622713ebefa199dc0e80ca8ceb40db61d65162c2d5d753f4776e516d3b3cb1",
+            "config_sha256": "acdab30e50fa7280918804c4a196f75a6db6e854a3c7a86a0ddd84791c533397",
+            "stats_sha256": "a1eee654c1e643e49e3bda25f78f0d5f4543fa16da7c816b008de5a0d27952ea",
+            "encoder_sha256": "28097c91a1a1d051f65266fc7fdd84420dc184da9dcfc2006aa40af144cf15bf"
+          }
+        },
+        "lift_bottle": {
+          "protocol": {
+            "path": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2/tasks/lift_bottle/protocol.json",
+            "file_sha256": "291c9008633cf5aa98878e2f59b0c634373e789c915e2ce6035b01fa6b0d6ed1",
+            "id": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2-lift_bottle",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101120,
+              "count": 100,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "ce35bc60813fc519c333978c6c205163e8f026a0528df8a62d3dec425960361a",
+            "source_sampling": null
+          },
+          "checkpoint": {
+            "filename": "policy_last.ckpt",
+            "checkpoint_sha256": "a6d5d8c0513357fdbafa1cc658cde03770d434a0dd08993697203e89b0f5d14a",
+            "source_repository": null,
+            "source_revision": null,
+            "model_code_commit": "05bcd3edb92237107efa40105292a24f1a9fd761",
+            "evidence": {
+              "path": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2/assets.json",
+              "file_sha256": "6dd7437d858dbfa6ee489c510e97b9705748a87c3dfd55d33be6dbe0d06e3fbc"
+            },
+            "artifact_family": "official_univtac_policy_last",
+            "source_sha256": "9e622713ebefa199dc0e80ca8ceb40db61d65162c2d5d753f4776e516d3b3cb1",
+            "config_sha256": "acdab30e50fa7280918804c4a196f75a6db6e854a3c7a86a0ddd84791c533397",
+            "stats_sha256": "d0839807c19dadac83188ad8f451d29e1b6b8a9c4212ccf002859f57b3f1af36",
+            "encoder_sha256": "28097c91a1a1d051f65266fc7fdd84420dc184da9dcfc2006aa40af144cf15bf"
+          }
+        },
+        "lift_can": {
+          "protocol": {
+            "path": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2/tasks/lift_can/protocol.json",
+            "file_sha256": "ca4a0b0c569d5f6fa5a4f42cc83a8516fdd3f423ddd4ea28240ec495188f3e11",
+            "id": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2-lift_can",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101120,
+              "count": 100,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "12681c600d33bbd28a810c80f528916c6e95260036b0e942fa2cc52ac89a6d3f",
+            "source_sampling": null
+          },
+          "checkpoint": {
+            "filename": "policy_last.ckpt",
+            "checkpoint_sha256": "524eec391e404ddeca28e753eab31a5e3b17f633f8dff0310266726461e9358c",
+            "source_repository": null,
+            "source_revision": null,
+            "model_code_commit": "05bcd3edb92237107efa40105292a24f1a9fd761",
+            "evidence": {
+              "path": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2/assets.json",
+              "file_sha256": "6dd7437d858dbfa6ee489c510e97b9705748a87c3dfd55d33be6dbe0d06e3fbc"
+            },
+            "artifact_family": "official_univtac_policy_last",
+            "source_sha256": "9e622713ebefa199dc0e80ca8ceb40db61d65162c2d5d753f4776e516d3b3cb1",
+            "config_sha256": "acdab30e50fa7280918804c4a196f75a6db6e854a3c7a86a0ddd84791c533397",
+            "stats_sha256": "408e1cda38c2fdc8bdb40797f79de921f55ee2b9790ba5ecabbc42e527336c7d",
+            "encoder_sha256": "28097c91a1a1d051f65266fc7fdd84420dc184da9dcfc2006aa40af144cf15bf"
+          }
+        },
+        "pull_out_key": {
+          "protocol": {
+            "path": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2/tasks/pull_out_key/protocol.json",
+            "file_sha256": "d6e77084e56823287a2d9aabfb6567d729c0c6efd4591b650164ba33a3ad8e26",
+            "id": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2-pull_out_key",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101120,
+              "count": 100,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "f6c2e9779bf7dbca9939c04f81952b3b7a61ec64293a7a3ea9c861fa238ecf30",
+            "source_sampling": null
+          },
+          "checkpoint": {
+            "filename": "policy_last.ckpt",
+            "checkpoint_sha256": "2973ec8eb78beba9b1a636783921935470be051a675538d63b4fe2c5fd416404",
+            "source_repository": null,
+            "source_revision": null,
+            "model_code_commit": "05bcd3edb92237107efa40105292a24f1a9fd761",
+            "evidence": {
+              "path": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2/assets.json",
+              "file_sha256": "6dd7437d858dbfa6ee489c510e97b9705748a87c3dfd55d33be6dbe0d06e3fbc"
+            },
+            "artifact_family": "official_univtac_policy_last",
+            "source_sha256": "9e622713ebefa199dc0e80ca8ceb40db61d65162c2d5d753f4776e516d3b3cb1",
+            "config_sha256": "acdab30e50fa7280918804c4a196f75a6db6e854a3c7a86a0ddd84791c533397",
+            "stats_sha256": "cb8e34b7101e1a9bf2c0a09c64d2f8038ba0a276014e22822ffbe8e7364a73b3",
+            "encoder_sha256": "28097c91a1a1d051f65266fc7fdd84420dc184da9dcfc2006aa40af144cf15bf"
+          }
+        },
+        "put_bottle_in_shelf": {
+          "protocol": {
+            "path": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2/tasks/put_bottle_in_shelf/protocol.json",
+            "file_sha256": "d139676d2df455cb8a02a8a54f3e31a604fb64f0e2fa71bbb360268f53e3148f",
+            "id": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2-put_bottle_in_shelf",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101120,
+              "count": 100,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "8be258194e9c412ca661f340ab1b7878ccba96273e2cfaa46b2fa452dd6520bb",
+            "source_sampling": null
+          },
+          "checkpoint": {
+            "filename": "policy_last.ckpt",
+            "checkpoint_sha256": "f46fdc26bc52ee0e5580c86c09291ee32eb50a5b9b56f555f35b25e40bdd2ce0",
+            "source_repository": null,
+            "source_revision": null,
+            "model_code_commit": "05bcd3edb92237107efa40105292a24f1a9fd761",
+            "evidence": {
+              "path": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2/assets.json",
+              "file_sha256": "6dd7437d858dbfa6ee489c510e97b9705748a87c3dfd55d33be6dbe0d06e3fbc"
+            },
+            "artifact_family": "official_univtac_policy_last",
+            "source_sha256": "9e622713ebefa199dc0e80ca8ceb40db61d65162c2d5d753f4776e516d3b3cb1",
+            "config_sha256": "acdab30e50fa7280918804c4a196f75a6db6e854a3c7a86a0ddd84791c533397",
+            "stats_sha256": "32e8fa1ba0f764e4e37c952895e5e7693e81f7f4d7cf94f1e439e5331ae3e13d",
+            "encoder_sha256": "28097c91a1a1d051f65266fc7fdd84420dc184da9dcfc2006aa40af144cf15bf"
+          }
+        }
+      },
+      "known_sources": [
+        {
+          "role": "campaign_manifest_recorded_archive",
+          "sha256": "879d07ffb0979dc8af6c0ac2fb25dd5be74f1d2a8558b12f4f1f4d7019153d13",
+          "evidence_path": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2/manifest.json",
+          "coverage": "Recorded source only; no whole-campaign coverage assertion."
+        },
+        {
+          "role": "later_publication_validation_controller",
+          "sha256": "719b7a724878f6c860db12927d03ee04908000ce00db9eed00013a8936207d11",
+          "evidence_path": "act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2/control/publication-validation-20261022/launch-spec.json",
+          "coverage": "Specific recorded deployment/preparation only."
+        }
+      ],
+      "available": [
+        "Local protocol and model identity metadata"
+      ],
+      "missing": [
+        "Per-accepted-group source mapping",
+        "Public redistributable complete execution bundle",
+        "Verified public weight download/redistribution permission",
+        "Public checkpoint repository/revision in selected metadata"
+      ],
+      "availability_status": "external_execution_assets_required",
+      "redistribution_license": {
+        "status": "not_established_from_selected_evidence",
+        "permission_to_redistribute_asserted": false
+      },
+      "sampling_profile": "physical_60_to_120hz_v1",
+      "frozen_science_reference": {
+        "path": "frozen/act.json",
+        "file_sha256": "5e8f0b16025a7c9999f943e7ad2b951198bfe0555e6063e0640512cad3349157",
+        "is_launchable_protocol": false
+      },
+      "result_reference": {
+        "path": "results/measured-task-condition.csv",
+        "model_field": "ACT",
+        "snapshot": "2026-10-28 10:56:33 UTC+8",
+        "accepted_groups": 793,
+        "planned_groups": 800,
+        "unaccepted_groups": 7,
+        "source_id": "three_model_report_20261112",
+        "denominator": "n is accepted groups per task and condition; unaccepted groups excluded",
+        "evidence_tier": "engineering",
+        "per_group_runtime_source_mapping": "not_established"
+      }
+    },
+    "ftp1": {
+      "display_name": "FTP-1",
+      "campaign_id": "ftp1-univtac-v5-response-v2-120hz-index1-six-test100-20261027-v1",
+      "campaign_manifest": {
+        "path": "ftp1-univtac-v5-response-v2-120hz-index1-six-test100-20261027-v1/manifest.json",
+        "file_sha256": "f1cd738127e2a81f1cf142d3179f22c6b710cc1fe262b63d4203d196629c53a9"
+      },
+      "tasks": {
+        "insert_hole": {
+          "protocol": {
+            "path": "ftp1-univtac-v5-response-v2-120hz-index1-six-test100-20261027-v1/tasks/insert_hole/protocol.json",
+            "file_sha256": "4ba407c9dd2ac4cf73f60beea3172978a52017343ee8f03307662a92999e8104",
+            "id": "ftp1-univtac-v5-response-v2-120hz-index1-six-test100-20261027-v1-insert_hole",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101120,
+              "count": 100,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "86d324888ea927e1f4f6178d52bb2dc5811ead8696c93ffdf5a59c84416dc2b9",
+            "source_sampling": null
+          },
+          "checkpoint": {
+            "filename": "model.safetensors",
+            "checkpoint_sha256": "bd6a75220a5c7de5e9704b898e204ad4b259e38660c6a25e34802ef432025e10",
+            "source_repository": "MJJJJ1064/ftp1_univtac_finetune",
+            "source_revision": "620ac69b4fffd2341300cfef1b1d224d56710ed3",
+            "model_code_commit": "89fa681d6c014cce28300946b7526db808e0b1c1",
+            "evidence": {
+              "path": "ftp1-univtac-v5-response-v2-120hz-index1-six-test100-20261027-v1/assets.json",
+              "file_sha256": "8d6565ebb1b57caa5c07e8aa2d556b0111887529117387ad7e55678a66da4f33"
+            },
+            "checkpoint_name": "FTP1_UniVTAC_insert_hole_expert_gsmall_ftp1",
+            "checkpoint_step": 19999,
+            "hpt_gelsight_sha256": "ab274f2e6c9db997b624edcbb9d5eaef198c4b46806d65d394ffaf00817def41",
+            "hpt_shared_sha256": "2ebdffd58a831b0418283cdc51aa2edde4ab04b2daaeb763c120e064b3837528",
+            "model_config_sha256": "157393b0680bcbf3d8da9c145c93178cc72beb0ad727ec0c9e316223cceace1a",
+            "normalization_tree_sha256": "95f5379b3737600780e88492db7758cc9b37e48aaff1e974aaac2126c9b56e5b",
+            "tactile_config_sha256": "0c4f6f367f1e1089e182da6f2e1e8699a809cdd1a3825f289748f8ef9e75a0f8",
+            "train_config_sha256": "d052d8a09636faaaba5dc00e5691266f5c2d7e69c1e4485ae2b7db04eaa2b2ff",
+            "weight_license_status": "upstream_unspecified",
+            "gemma_terms_uri": "https://ai.google.dev/gemma/terms",
+            "normalization_files": [
+              {
+                "path": "action_group_frequency_stats_train.json",
+                "sha256": "09708de1d79f51bc0b46c42a334b3b6473dec3e7fed5e97beffe8a48f61bdc3e"
+              },
+              {
+                "path": "dataset_stats.json",
+                "sha256": "46b6dc0aea655883443c00117068ca9bd03d36f074847c0ddcc27c8255520a62"
+              },
+              {
+                "path": "UniVTAC_insert_hole/contact_detection_thresholds.json",
+                "sha256": "7f9e366e8ac4c56fdacd7fdb2aa04ff7144f231e4db8ab1c403bde0d0fc22b41"
+              },
+              {
+                "path": "UniVTAC_insert_hole/independent_norm_stats_all_t0_zscore.json",
+                "sha256": "ad917cf673825dd99209dbdbb6b6c7af0062ad39d079442ee5cd661e62814566"
+              },
+              {
+                "path": "UniVTAC_insert_hole/train_val_split.json",
+                "sha256": "1f66069eaf37f0b23d43e166edc8667bd3c68a0c2c4f5811e8cf03a0fcf2c8ad"
+              },
+              {
+                "path": "norm_params_snapshot.json",
+                "sha256": "260351ce7d6da81c511abb0ad5092cc16ac2d15d677c922d693e57088fce5a3c"
+              },
+              {
+                "path": "share_norm_stats_all_t0_zscore.json",
+                "sha256": "9d8893778ea1e4928b0c62f4af1aaf4d26875762d83efa68c2361da5493f8f04"
+              }
+            ]
+          }
+        },
+        "insert_tube": {
+          "protocol": {
+            "path": "ftp1-univtac-v5-response-v2-120hz-index1-six-test100-20261027-v1/tasks/insert_tube/protocol.json",
+            "file_sha256": "df9f2ef230d8c23962f335d2dc1d638c358b7fcd12fa7b651a20a3c55ee45e82",
+            "id": "ftp1-univtac-v5-response-v2-120hz-index1-six-test100-20261027-v1-insert_tube",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101120,
+              "count": 100,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "b7ebaed13afda132a57a111c2f658f92c871e3633bb9df642bff2234797601fb",
+            "source_sampling": null
+          },
+          "checkpoint": {
+            "filename": "model.safetensors",
+            "checkpoint_sha256": "b6ee8109ca9e9d780e6f2630b8f3a37a6eca5d883430e8a26a401c880704199b",
+            "source_repository": "MJJJJ1064/ftp1_univtac_finetune",
+            "source_revision": "620ac69b4fffd2341300cfef1b1d224d56710ed3",
+            "model_code_commit": "89fa681d6c014cce28300946b7526db808e0b1c1",
+            "evidence": {
+              "path": "ftp1-univtac-v5-response-v2-120hz-index1-six-test100-20261027-v1/assets.json",
+              "file_sha256": "8d6565ebb1b57caa5c07e8aa2d556b0111887529117387ad7e55678a66da4f33"
+            },
+            "checkpoint_name": "FTP1_UniVTAC_insert_tube_expert_gsmall_ftp1",
+            "checkpoint_step": 19999,
+            "hpt_gelsight_sha256": "bedeb2fa5f51a574f7a43eabf91aeb480b3bbc5899f6e257e4ed0b0948111a3e",
+            "hpt_shared_sha256": "443d4f37e9d6e73902bb842a45f700886a6d5339696b77787e5e640f8d806437",
+            "model_config_sha256": "157393b0680bcbf3d8da9c145c93178cc72beb0ad727ec0c9e316223cceace1a",
+            "normalization_tree_sha256": "33d674974d9e7050f1636d7df55d37ce8fd83fbe4ec7c549b27b5218a6edb005",
+            "tactile_config_sha256": "2b64b898832e82288f47d6cc1134fe067a031a1e2c43f76f0d62d20a1b10046d",
+            "train_config_sha256": "c4d580fc27e6c726104797dccf3ee34ed960cce0c9d6175992900fbe2c84ce55",
+            "weight_license_status": "upstream_unspecified",
+            "gemma_terms_uri": "https://ai.google.dev/gemma/terms",
+            "normalization_files": [
+              {
+                "path": "action_group_frequency_stats_train.json",
+                "sha256": "1b798f4111f9185df8f9077ec47a325bf4e651863d32ad5284490ece6917454c"
+              },
+              {
+                "path": "dataset_stats.json",
+                "sha256": "39aff8199890fa568236190d715869e7035c5e65c3433d4d6e8a397dc65804f4"
+              },
+              {
+                "path": "UniVTAC_insert_tube/contact_detection_thresholds.json",
+                "sha256": "c61cbec661e8ada64040c2d34f6f29df48b39f7e4b66de974403118df0bc5cea"
+              },
+              {
+                "path": "UniVTAC_insert_tube/independent_norm_stats_all_t0_zscore.json",
+                "sha256": "c76f4b3da95f813a02fe56f67cbe50485c1893a869648478142dcd39c099b159"
+              },
+              {
+                "path": "UniVTAC_insert_tube/train_val_split.json",
+                "sha256": "1f66069eaf37f0b23d43e166edc8667bd3c68a0c2c4f5811e8cf03a0fcf2c8ad"
+              },
+              {
+                "path": "norm_params_snapshot.json",
+                "sha256": "1460941d448e3849874d3a055f0e94205128e7369911757442d4eb8d74b1db59"
+              },
+              {
+                "path": "share_norm_stats_all_t0_zscore.json",
+                "sha256": "9d8893778ea1e4928b0c62f4af1aaf4d26875762d83efa68c2361da5493f8f04"
+              }
+            ]
+          }
+        },
+        "lift_bottle": {
+          "protocol": {
+            "path": "ftp1-univtac-v5-response-v2-120hz-index1-six-test100-20261027-v1/tasks/lift_bottle/protocol.json",
+            "file_sha256": "db7f5e37255c53e4ec3e2b6e8ec2ac6be6033cf088898ead0eaccec73c5eaa3a",
+            "id": "ftp1-univtac-v5-response-v2-120hz-index1-six-test100-20261027-v1-lift_bottle",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101120,
+              "count": 100,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "ce35bc60813fc519c333978c6c205163e8f026a0528df8a62d3dec425960361a",
+            "source_sampling": null
+          },
+          "checkpoint": {
+            "filename": "model.safetensors",
+            "checkpoint_sha256": "87534dd13263481b12daa303c12291cf2e72e07266f7d3056aad58f9426fe35a",
+            "source_repository": "MJJJJ1064/ftp1_univtac_finetune",
+            "source_revision": "620ac69b4fffd2341300cfef1b1d224d56710ed3",
+            "model_code_commit": "89fa681d6c014cce28300946b7526db808e0b1c1",
+            "evidence": {
+              "path": "ftp1-univtac-v5-response-v2-120hz-index1-six-test100-20261027-v1/assets.json",
+              "file_sha256": "8d6565ebb1b57caa5c07e8aa2d556b0111887529117387ad7e55678a66da4f33"
+            },
+            "checkpoint_name": "FTP1_UniVTAC_lift_bottle_expert_gsmall_ftp1",
+            "checkpoint_step": 19999,
+            "hpt_gelsight_sha256": "657955e80a6888d0dd7a5731a5a3a279dcf65157fac165e82fa320f43b94c207",
+            "hpt_shared_sha256": "9453d7b49b9c3ff65858629c9d375aa37516801ad954fe2d28a2efd7794ab29e",
+            "model_config_sha256": "157393b0680bcbf3d8da9c145c93178cc72beb0ad727ec0c9e316223cceace1a",
+            "normalization_tree_sha256": "4af519b01878075ddbd34fbeec0a0ecf6c2a4ab382c3baba01f0961603ef0534",
+            "tactile_config_sha256": "08c3ca3b6a75765e16a05a2ebefa91b324a4e68abdc73191d99823b9ed2223a9",
+            "train_config_sha256": "7acd19a540397c390a1c1c332b33280e1c1aefa6700d6dbe99a7587ee405bed8",
+            "weight_license_status": "upstream_unspecified",
+            "gemma_terms_uri": "https://ai.google.dev/gemma/terms",
+            "normalization_files": [
+              {
+                "path": "action_group_frequency_stats_train.json",
+                "sha256": "8e1d66f57d4ec75b369de09a410bdcef4e74e6a6be023088ba2173b0b2a6c858"
+              },
+              {
+                "path": "dataset_stats.json",
+                "sha256": "ddfe26b2c5ec53027dea13402426e7a3bc8451839821b0c40a892ab245991d2a"
+              },
+              {
+                "path": "UniVTAC_lift_bottle/contact_detection_thresholds.json",
+                "sha256": "381ea08fe779444032e3f1a7650ef40b98256ee9089108237031e529be540d99"
+              },
+              {
+                "path": "UniVTAC_lift_bottle/independent_norm_stats_all_t0_zscore.json",
+                "sha256": "a109951bcaf284fe874ccb9f964602775a313229c7a033d48a9666e6f3e0ca4e"
+              },
+              {
+                "path": "UniVTAC_lift_bottle/train_val_split.json",
+                "sha256": "1f66069eaf37f0b23d43e166edc8667bd3c68a0c2c4f5811e8cf03a0fcf2c8ad"
+              },
+              {
+                "path": "norm_params_snapshot.json",
+                "sha256": "23c775b63aebf20bea73718acca77dc23c0dd5192b606871fa1ee6bcc4dce99a"
+              },
+              {
+                "path": "share_norm_stats_all_t0_zscore.json",
+                "sha256": "9d8893778ea1e4928b0c62f4af1aaf4d26875762d83efa68c2361da5493f8f04"
+              }
+            ]
+          }
+        },
+        "lift_can": {
+          "protocol": {
+            "path": "ftp1-univtac-v5-response-v2-120hz-index1-six-test100-20261027-v1/tasks/lift_can/protocol.json",
+            "file_sha256": "a9e01ea892f7f9a4d50e338f3c6a313e989769d2d3b268784b6bb3afdc88b96c",
+            "id": "ftp1-univtac-v5-response-v2-120hz-index1-six-test100-20261027-v1-lift_can",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101120,
+              "count": 100,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "12681c600d33bbd28a810c80f528916c6e95260036b0e942fa2cc52ac89a6d3f",
+            "source_sampling": null
+          },
+          "checkpoint": {
+            "filename": "model.safetensors",
+            "checkpoint_sha256": "1ac648344041cfee74a13c4d81d9dac5d989fa38fc127869825bc8652ecb5484",
+            "source_repository": "MJJJJ1064/ftp1_univtac_finetune",
+            "source_revision": "620ac69b4fffd2341300cfef1b1d224d56710ed3",
+            "model_code_commit": "89fa681d6c014cce28300946b7526db808e0b1c1",
+            "evidence": {
+              "path": "ftp1-univtac-v5-response-v2-120hz-index1-six-test100-20261027-v1/assets.json",
+              "file_sha256": "8d6565ebb1b57caa5c07e8aa2d556b0111887529117387ad7e55678a66da4f33"
+            },
+            "checkpoint_name": "FTP1_UniVTAC_lift_can_expert_gsmall_ftp1",
+            "checkpoint_step": 19999,
+            "hpt_gelsight_sha256": "13a2b11271ca66bad8880b7fd4b09a02f448317e46acc6dba3fc197d32105305",
+            "hpt_shared_sha256": "f405bf62810701124ae503b1d5d7fba7d10af68bd350ef15b34890696b48c2d2",
+            "model_config_sha256": "157393b0680bcbf3d8da9c145c93178cc72beb0ad727ec0c9e316223cceace1a",
+            "normalization_tree_sha256": "d59ca5f5b233db082c572b58b0be6950c2717cafff60fc1c323c14636f86636f",
+            "tactile_config_sha256": "0646dc09099c520e97956a20116f63972f86ba26c5bcf3c6a6dd67cd18895bc0",
+            "train_config_sha256": "ebe93375f4e3ef8ec336990cde9891cbca79c5af87f194fc029bc30571cae6c1",
+            "weight_license_status": "upstream_unspecified",
+            "gemma_terms_uri": "https://ai.google.dev/gemma/terms",
+            "normalization_files": [
+              {
+                "path": "action_group_frequency_stats_train.json",
+                "sha256": "e79d64d26684aa8ca8968af83e593ecb4392cdd8a3214e92985ad64a9e8db671"
+              },
+              {
+                "path": "dataset_stats.json",
+                "sha256": "edecb2aea2e3ac4eeea8891475c756988349907cae04f57f7c0d38c52a6bbe80"
+              },
+              {
+                "path": "UniVTAC_lift_can/contact_detection_thresholds.json",
+                "sha256": "29f86035c6f855862a4370484271412d089a9e173220e2b182abb74952937811"
+              },
+              {
+                "path": "UniVTAC_lift_can/independent_norm_stats_all_t0_zscore.json",
+                "sha256": "5dc93c001fa4f453210d1ada6d180c0d36a895bfe0e2385274a3865cd2369d1d"
+              },
+              {
+                "path": "UniVTAC_lift_can/train_val_split.json",
+                "sha256": "1f66069eaf37f0b23d43e166edc8667bd3c68a0c2c4f5811e8cf03a0fcf2c8ad"
+              },
+              {
+                "path": "norm_params_snapshot.json",
+                "sha256": "10f832b029276ae5629a508fbc7daaa000fda6909256e144f7979bcb7deab960"
+              },
+              {
+                "path": "share_norm_stats_all_t0_zscore.json",
+                "sha256": "9d8893778ea1e4928b0c62f4af1aaf4d26875762d83efa68c2361da5493f8f04"
+              }
+            ]
+          }
+        },
+        "pull_out_key": {
+          "protocol": {
+            "path": "ftp1-univtac-v5-response-v2-120hz-index1-six-test100-20261027-v1/tasks/pull_out_key/protocol.json",
+            "file_sha256": "b6e602ed9d369ea6dfa119fc8caa066ca401994dc22d693fc85c5dfca2a18e6d",
+            "id": "ftp1-univtac-v5-response-v2-120hz-index1-six-test100-20261027-v1-pull_out_key",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101120,
+              "count": 100,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "f6c2e9779bf7dbca9939c04f81952b3b7a61ec64293a7a3ea9c861fa238ecf30",
+            "source_sampling": null
+          },
+          "checkpoint": {
+            "filename": "model.safetensors",
+            "checkpoint_sha256": "e369066d7ee272d6fe405d7b64a11c03e8b927ad7347ec5ba978f5609c14c9c5",
+            "source_repository": "MJJJJ1064/ftp1_univtac_finetune",
+            "source_revision": "620ac69b4fffd2341300cfef1b1d224d56710ed3",
+            "model_code_commit": "89fa681d6c014cce28300946b7526db808e0b1c1",
+            "evidence": {
+              "path": "ftp1-univtac-v5-response-v2-120hz-index1-six-test100-20261027-v1/assets.json",
+              "file_sha256": "8d6565ebb1b57caa5c07e8aa2d556b0111887529117387ad7e55678a66da4f33"
+            },
+            "checkpoint_name": "FTP1_UniVTAC_pull_out_key_expert_gsmall_ftp1",
+            "checkpoint_step": 19999,
+            "hpt_gelsight_sha256": "d0ad7652c02f065871295c17e5a709c6563a12ef5ba4f7df04443a38417eec9b",
+            "hpt_shared_sha256": "6ea5e278c96bce9dd6a55768eb5e1ba9f49c9a8b1b38b54d9e342524281d72b0",
+            "model_config_sha256": "157393b0680bcbf3d8da9c145c93178cc72beb0ad727ec0c9e316223cceace1a",
+            "normalization_tree_sha256": "a47f5a5760a9f982962454b2fe89f52e3981eb0e5214594e3ebc1cb8f5aa0908",
+            "tactile_config_sha256": "c3aa90074e73a534edc1e19d637013a3af4b213866b672fe1dd56ec07fb035e7",
+            "train_config_sha256": "950523c6adccfc1a978a084532c51de7264c69c921e352b4cdca9ebc9d85e536",
+            "weight_license_status": "upstream_unspecified",
+            "gemma_terms_uri": "https://ai.google.dev/gemma/terms",
+            "normalization_files": [
+              {
+                "path": "action_group_frequency_stats_train.json",
+                "sha256": "7f29bdeb1aac879ef3703c122c2a2d6dc3c68c0aca8afd21734ea188f0e3169b"
+              },
+              {
+                "path": "dataset_stats.json",
+                "sha256": "e7da8577037e3b1c32464fa72ec2fd4ebaf1f933c5ee0cf55405d9577f9b3d09"
+              },
+              {
+                "path": "UniVTAC_pull_out_key/contact_detection_thresholds.json",
+                "sha256": "cf0fd2ee4d56e097c38c08f2c070823506b341c6bd3844b6a68f8c08c5235219"
+              },
+              {
+                "path": "UniVTAC_pull_out_key/independent_norm_stats_all_t0_zscore.json",
+                "sha256": "ba7a00d6c9674757f4b511f51cf12ece1cb3744aafa9ff2a554cac1a3eedd244"
+              },
+              {
+                "path": "UniVTAC_pull_out_key/train_val_split.json",
+                "sha256": "1f66069eaf37f0b23d43e166edc8667bd3c68a0c2c4f5811e8cf03a0fcf2c8ad"
+              },
+              {
+                "path": "norm_params_snapshot.json",
+                "sha256": "35cff47f921e302aa3d77bad59d92475fe679e5d5fd423734ec95fdef7a8e577"
+              },
+              {
+                "path": "share_norm_stats_all_t0_zscore.json",
+                "sha256": "9d8893778ea1e4928b0c62f4af1aaf4d26875762d83efa68c2361da5493f8f04"
+              }
+            ]
+          }
+        },
+        "put_bottle_in_shelf": {
+          "protocol": {
+            "path": "ftp1-univtac-v5-response-v2-120hz-index1-six-test100-20261027-v1/tasks/put_bottle_in_shelf/protocol.json",
+            "file_sha256": "94e4636e7e8dd45c796c231a195e387552c4947ea5c43ea4d225a81bd1b76bb6",
+            "id": "ftp1-univtac-v5-response-v2-120hz-index1-six-test100-20261027-v1-put_bottle_in_shelf",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101120,
+              "count": 100,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "8be258194e9c412ca661f340ab1b7878ccba96273e2cfaa46b2fa452dd6520bb",
+            "source_sampling": null
+          },
+          "checkpoint": {
+            "filename": "model.safetensors",
+            "checkpoint_sha256": "7a5ba5b292f3ae1836437e3da5e46a29bb2e0be612a50430315effb35b41f656",
+            "source_repository": "MJJJJ1064/ftp1_univtac_finetune",
+            "source_revision": "620ac69b4fffd2341300cfef1b1d224d56710ed3",
+            "model_code_commit": "89fa681d6c014cce28300946b7526db808e0b1c1",
+            "evidence": {
+              "path": "ftp1-univtac-v5-response-v2-120hz-index1-six-test100-20261027-v1/assets.json",
+              "file_sha256": "8d6565ebb1b57caa5c07e8aa2d556b0111887529117387ad7e55678a66da4f33"
+            },
+            "checkpoint_name": "FTP1_UniVTAC_put_bottle_expert_gsmall_ftp1",
+            "checkpoint_step": 19999,
+            "hpt_gelsight_sha256": "9218aed70d255fe634aa164d771c1d359907c20b669e7d889081894980ecee9f",
+            "hpt_shared_sha256": "2e024f3bd16d944e6584735ecbd2311cb46e47f40853ae73de168faa15a1e5ef",
+            "model_config_sha256": "157393b0680bcbf3d8da9c145c93178cc72beb0ad727ec0c9e316223cceace1a",
+            "normalization_tree_sha256": "9bcb7ec2a83c31de7e6e268d7d29d804f5ad0c5294ad624d49e310eaa00cf6c6",
+            "tactile_config_sha256": "0b2817fcaba14d010422c64aaf023a3248db4e2653f67902fe3e38bda4c77fbc",
+            "train_config_sha256": "82d73ccf0040e9251a01ff010cd38530aad1333dda7de1007f291b1ed05a7ab0",
+            "weight_license_status": "upstream_unspecified",
+            "gemma_terms_uri": "https://ai.google.dev/gemma/terms",
+            "normalization_files": [
+              {
+                "path": "action_group_frequency_stats_train.json",
+                "sha256": "6d945c1741ceffedf392108bc9777a68b8dcb00e489954bfc0f33a71a880593d"
+              },
+              {
+                "path": "dataset_stats.json",
+                "sha256": "e3d7b7844a0c9373f75594a6728d914431e50bb7c5aa00ea19a8e060f401a6a7"
+              },
+              {
+                "path": "UniVTAC_put_bottle/contact_detection_thresholds.json",
+                "sha256": "182965c8765c7d688ed6c2a8e21a2475f348dc8842a88a6845681ce4a8867b95"
+              },
+              {
+                "path": "UniVTAC_put_bottle/independent_norm_stats_all_t0_zscore.json",
+                "sha256": "cff4e78d444223b79026edfe93b24e55dec61f81fdf241120393cf43dc4f2135"
+              },
+              {
+                "path": "UniVTAC_put_bottle/train_val_split.json",
+                "sha256": "1f66069eaf37f0b23d43e166edc8667bd3c68a0c2c4f5811e8cf03a0fcf2c8ad"
+              },
+              {
+                "path": "norm_params_snapshot.json",
+                "sha256": "819b03acd22ff7cf8d7c39303d30054b8273fa9b24680cf26ef763cfac839103"
+              },
+              {
+                "path": "share_norm_stats_all_t0_zscore.json",
+                "sha256": "9d8893778ea1e4928b0c62f4af1aaf4d26875762d83efa68c2361da5493f8f04"
+              }
+            ]
+          }
+        }
+      },
+      "known_sources": [
+        {
+          "role": "campaign_manifest_recorded_archive",
+          "sha256": "0bf900ea37efc0982958a8789b318e7144e4a2a7773e1aaa1e89410e4e1aec55",
+          "evidence_path": "ftp1-univtac-v5-response-v2-120hz-index1-six-test100-20261027-v1/manifest.json",
+          "coverage": "Recorded source only; no whole-campaign coverage assertion."
+        },
+        {
+          "role": "reset_session_controller_handoff",
+          "sha256": "0bf900ea37efc0982958a8789b318e7144e4a2a7773e1aaa1e89410e4e1aec55",
+          "evidence_path": "ftp1-univtac-v5-response-v2-120hz-index1-six-test100-20261027-v1/control/reset-session-repair-20261028/handoff-receipt.json",
+          "coverage": "Specific recorded deployment/preparation only."
+        },
+        {
+          "role": "endpoint_worker_base_source",
+          "sha256": "e116a135bcc9e6065cf612ba4254d88a279ed842f33ff458fc61c44180c5f658",
+          "evidence_path": "ftp1-univtac-v5-response-v2-120hz-index1-six-test100-20261027-v1/control/endpoint-worker-20261028/prepared.json",
+          "coverage": "Specific recorded deployment/preparation only."
+        },
+        {
+          "role": "endpoint_worker_archive",
+          "sha256": "541d0da59e824e7507519a09023840e356b86687b119de989718051ca2e66c61",
+          "evidence_path": "ftp1-univtac-v5-response-v2-120hz-index1-six-test100-20261027-v1/control/endpoint-worker-20261028/prepared.json",
+          "coverage": "Specific recorded deployment/preparation only."
+        }
+      ],
+      "available": [
+        "Local protocol and model identity metadata"
+      ],
+      "missing": [
+        "Per-accepted-group source mapping",
+        "Public redistributable complete execution bundle",
+        "Verified public weight download/redistribution permission"
+      ],
+      "availability_status": "external_execution_assets_required",
+      "redistribution_license": {
+        "status": "upstream_unspecified",
+        "permission_to_redistribute_asserted": false
+      },
+      "sampling_profile": "native_120hz_act_manifests_copied_without_retiming",
+      "cohort_note": "Original six tasks x 100 seeds; current manifest planned_groups547 is a later execution queue.",
+      "excluded_tasks": [
+        "grasp_classify",
+        "insert_HDMI"
+      ],
+      "checkpoint_note": "Official task-specific step19999, not historical retrained joint8 step159999.",
+      "frozen_science_reference": {
+        "path": "frozen/ftp1.json",
+        "file_sha256": "1812d0c7d4a88ff543e13216bf9043aa2d11fcde363649a3c51e708da4823db8",
+        "is_launchable_protocol": false
+      },
+      "result_reference": {
+        "path": "results/measured-task-condition.csv",
+        "model_field": "FTP-1",
+        "snapshot": "2026-11-12 累计结果快照；同日只读核对源 ledger 352 + 历史175 = 527",
+        "accepted_groups": 527,
+        "planned_groups": 600,
+        "unaccepted_groups": 73,
+        "source_id": "three_model_report_20261112",
+        "denominator": "n is accepted groups per task and condition; unaccepted groups excluded",
+        "evidence_tier": "engineering",
+        "per_group_runtime_source_mapping": "not_established"
+      }
+    },
+    "n0_vtla": {
+      "display_name": "N0-VTLA mixed8",
+      "campaign_id": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1",
+      "campaign_manifest": {
+        "path": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1/manifest.json",
+        "file_sha256": "7771b17e703a842ad6cef0c3334fb03f0afb726ed739f5641fad5decdd763bb1"
+      },
+      "tasks": {
+        "grasp_classify": {
+          "protocol": {
+            "path": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1/tasks/grasp_classify/protocol.json",
+            "file_sha256": "843f5c2099db545e38e30eb3ec612cb4b033b146a9defd91178a6b3611565862",
+            "id": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1-grasp_classify",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101040,
+              "count": 20,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "3a473f3b6417e892e1d65534b1d6f1323ee351d997e6bd53f5ac13c8122c6ec7",
+            "source_sampling": {
+              "action_hz": 10,
+              "physics_steps_per_source": 2,
+              "profile": "independent_tactile_60hz_action10hz_v1",
+              "sim_hz": 120,
+              "source_hz": 60,
+              "source_samples_per_action": 6
+            }
+          },
+          "checkpoint": {
+            "filename": "model.safetensors",
+            "source_repository": null,
+            "source_revision": null,
+            "model_code_commit": "03a0ce4d7091ca2354864796770715aa212601b7",
+            "evidence": {
+              "path": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1/preparation/grasp_classify/binding.json",
+              "file_sha256": "d9defed66ef44fc0b2688e22c2c028bc000873539760df5ab7ed122e60d3b0f1"
+            },
+            "asset_id": "univtac_mixed8_train759_qpos8",
+            "training_step": 160000,
+            "checkpoint_sha256": "412dc5591ab8c92644291e87311fcd28bd87cc1c91762d6dcd896eac289543c3",
+            "normalizer_sha256": "b0d83db2c00a6d46505eb3018e7dba2b156dc506f48225237fe1c688eed7db71",
+            "dataset_sha256": "365bf1d241ab37ae659c1817f48eae892a340f477edb9f5cd99e11d22c1daf32"
+          }
+        },
+        "insert_HDMI": {
+          "protocol": {
+            "path": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1/tasks/insert_HDMI/protocol.json",
+            "file_sha256": "8558edd743f26b05a138647471a722f48142dcbdb6981474d0a301052fde9156",
+            "id": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1-insert_HDMI",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101040,
+              "count": 20,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "c9f0af12554fc11b67ff64679700ed7da9d512b593a12501818a4cdbd493d9f6",
+            "source_sampling": {
+              "action_hz": 10,
+              "physics_steps_per_source": 2,
+              "profile": "independent_tactile_60hz_action10hz_v1",
+              "sim_hz": 120,
+              "source_hz": 60,
+              "source_samples_per_action": 6
+            }
+          },
+          "checkpoint": {
+            "filename": "model.safetensors",
+            "source_repository": null,
+            "source_revision": null,
+            "model_code_commit": "03a0ce4d7091ca2354864796770715aa212601b7",
+            "evidence": {
+              "path": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1/preparation/insert_HDMI/binding.json",
+              "file_sha256": "316a4f31ef41149ae720c58f650eb6291b04975f78402ec7c35f59c330a6bfdd"
+            },
+            "asset_id": "univtac_mixed8_train759_qpos8",
+            "training_step": 160000,
+            "checkpoint_sha256": "412dc5591ab8c92644291e87311fcd28bd87cc1c91762d6dcd896eac289543c3",
+            "normalizer_sha256": "b0d83db2c00a6d46505eb3018e7dba2b156dc506f48225237fe1c688eed7db71",
+            "dataset_sha256": "365bf1d241ab37ae659c1817f48eae892a340f477edb9f5cd99e11d22c1daf32"
+          }
+        },
+        "insert_hole": {
+          "protocol": {
+            "path": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1/tasks/insert_hole/protocol.json",
+            "file_sha256": "9fe17fbc052265aae57676f3759db11d06192dc5221aaf71bd2476bb70ab638a",
+            "id": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1-insert_hole",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101040,
+              "count": 20,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "86d324888ea927e1f4f6178d52bb2dc5811ead8696c93ffdf5a59c84416dc2b9",
+            "source_sampling": {
+              "action_hz": 10,
+              "physics_steps_per_source": 2,
+              "profile": "independent_tactile_60hz_action10hz_v1",
+              "sim_hz": 120,
+              "source_hz": 60,
+              "source_samples_per_action": 6
+            }
+          },
+          "checkpoint": {
+            "filename": "model.safetensors",
+            "source_repository": null,
+            "source_revision": null,
+            "model_code_commit": "03a0ce4d7091ca2354864796770715aa212601b7",
+            "evidence": {
+              "path": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1/preparation/insert_hole/binding.json",
+              "file_sha256": "762f6930fd256b252a44f4fbfe3fc5a20883f34d3ab623c5a6b52b6d2e0786f1"
+            },
+            "asset_id": "univtac_mixed8_train759_qpos8",
+            "training_step": 160000,
+            "checkpoint_sha256": "412dc5591ab8c92644291e87311fcd28bd87cc1c91762d6dcd896eac289543c3",
+            "normalizer_sha256": "b0d83db2c00a6d46505eb3018e7dba2b156dc506f48225237fe1c688eed7db71",
+            "dataset_sha256": "365bf1d241ab37ae659c1817f48eae892a340f477edb9f5cd99e11d22c1daf32"
+          }
+        },
+        "insert_tube": {
+          "protocol": {
+            "path": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1/tasks/insert_tube/protocol.json",
+            "file_sha256": "1b7ea4ec95f1a84dbfacb91640a66243389bf80723851310973429e045780cad",
+            "id": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1-insert_tube",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101040,
+              "count": 20,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "b7ebaed13afda132a57a111c2f658f92c871e3633bb9df642bff2234797601fb",
+            "source_sampling": {
+              "action_hz": 10,
+              "physics_steps_per_source": 2,
+              "profile": "independent_tactile_60hz_action10hz_v1",
+              "sim_hz": 120,
+              "source_hz": 60,
+              "source_samples_per_action": 6
+            }
+          },
+          "checkpoint": {
+            "filename": "model.safetensors",
+            "source_repository": null,
+            "source_revision": null,
+            "model_code_commit": "03a0ce4d7091ca2354864796770715aa212601b7",
+            "evidence": {
+              "path": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1/preparation/insert_tube/binding.json",
+              "file_sha256": "13b12f8da86c6a93cafb21c90435c8d1c6eaa79e862416f5c6dddca2a6f6c746"
+            },
+            "asset_id": "univtac_mixed8_train759_qpos8",
+            "training_step": 160000,
+            "checkpoint_sha256": "412dc5591ab8c92644291e87311fcd28bd87cc1c91762d6dcd896eac289543c3",
+            "normalizer_sha256": "b0d83db2c00a6d46505eb3018e7dba2b156dc506f48225237fe1c688eed7db71",
+            "dataset_sha256": "365bf1d241ab37ae659c1817f48eae892a340f477edb9f5cd99e11d22c1daf32"
+          }
+        },
+        "lift_bottle": {
+          "protocol": {
+            "path": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1/tasks/lift_bottle/protocol.json",
+            "file_sha256": "fc199673a1cc5a7b27db5b74347d2edb3509799862eac4a9b7b4d9e27e242b52",
+            "id": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1-lift_bottle",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101040,
+              "count": 20,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "ce35bc60813fc519c333978c6c205163e8f026a0528df8a62d3dec425960361a",
+            "source_sampling": {
+              "action_hz": 10,
+              "physics_steps_per_source": 2,
+              "profile": "independent_tactile_60hz_action10hz_v1",
+              "sim_hz": 120,
+              "source_hz": 60,
+              "source_samples_per_action": 6
+            }
+          },
+          "checkpoint": {
+            "filename": "model.safetensors",
+            "source_repository": null,
+            "source_revision": null,
+            "model_code_commit": "03a0ce4d7091ca2354864796770715aa212601b7",
+            "evidence": {
+              "path": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1/preparation/lift_bottle/binding.json",
+              "file_sha256": "8b56a988559834389073fb67ab7804011b4d1cd980e9fce0796888395620a9d8"
+            },
+            "asset_id": "univtac_mixed8_train759_qpos8",
+            "training_step": 160000,
+            "checkpoint_sha256": "412dc5591ab8c92644291e87311fcd28bd87cc1c91762d6dcd896eac289543c3",
+            "normalizer_sha256": "b0d83db2c00a6d46505eb3018e7dba2b156dc506f48225237fe1c688eed7db71",
+            "dataset_sha256": "365bf1d241ab37ae659c1817f48eae892a340f477edb9f5cd99e11d22c1daf32"
+          }
+        },
+        "lift_can": {
+          "protocol": {
+            "path": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1/tasks/lift_can/protocol.json",
+            "file_sha256": "13879a5343aa7a0dc4577a4397581dbeb6ed400aeb119de42f8af69a1391f5bc",
+            "id": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1-lift_can",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101040,
+              "count": 20,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "12681c600d33bbd28a810c80f528916c6e95260036b0e942fa2cc52ac89a6d3f",
+            "source_sampling": {
+              "action_hz": 10,
+              "physics_steps_per_source": 2,
+              "profile": "independent_tactile_60hz_action10hz_v1",
+              "sim_hz": 120,
+              "source_hz": 60,
+              "source_samples_per_action": 6
+            }
+          },
+          "checkpoint": {
+            "filename": "model.safetensors",
+            "source_repository": null,
+            "source_revision": null,
+            "model_code_commit": "03a0ce4d7091ca2354864796770715aa212601b7",
+            "evidence": {
+              "path": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1/preparation/lift_can/binding.json",
+              "file_sha256": "491153e518463df293c510c2013d349b86648d00846cb6f0be41ad2271403d70"
+            },
+            "asset_id": "univtac_mixed8_train759_qpos8",
+            "training_step": 160000,
+            "checkpoint_sha256": "412dc5591ab8c92644291e87311fcd28bd87cc1c91762d6dcd896eac289543c3",
+            "normalizer_sha256": "b0d83db2c00a6d46505eb3018e7dba2b156dc506f48225237fe1c688eed7db71",
+            "dataset_sha256": "365bf1d241ab37ae659c1817f48eae892a340f477edb9f5cd99e11d22c1daf32"
+          }
+        },
+        "pull_out_key": {
+          "protocol": {
+            "path": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1/tasks/pull_out_key/protocol.json",
+            "file_sha256": "3a38523c04b744184ada5afc7ac411cf3cd84bc69133bb9c6fb55f7317665c44",
+            "id": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1-pull_out_key",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101040,
+              "count": 20,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "f6c2e9779bf7dbca9939c04f81952b3b7a61ec64293a7a3ea9c861fa238ecf30",
+            "source_sampling": {
+              "action_hz": 10,
+              "physics_steps_per_source": 2,
+              "profile": "independent_tactile_60hz_action10hz_v1",
+              "sim_hz": 120,
+              "source_hz": 60,
+              "source_samples_per_action": 6
+            }
+          },
+          "checkpoint": {
+            "filename": "model.safetensors",
+            "source_repository": null,
+            "source_revision": null,
+            "model_code_commit": "03a0ce4d7091ca2354864796770715aa212601b7",
+            "evidence": {
+              "path": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1/preparation/pull_out_key/binding.json",
+              "file_sha256": "b9b4ffdc5ae627017b6010b84ad2623cc9d83ee1954676e81441b10e4b5d34c0"
+            },
+            "asset_id": "univtac_mixed8_train759_qpos8",
+            "training_step": 160000,
+            "checkpoint_sha256": "412dc5591ab8c92644291e87311fcd28bd87cc1c91762d6dcd896eac289543c3",
+            "normalizer_sha256": "b0d83db2c00a6d46505eb3018e7dba2b156dc506f48225237fe1c688eed7db71",
+            "dataset_sha256": "365bf1d241ab37ae659c1817f48eae892a340f477edb9f5cd99e11d22c1daf32"
+          }
+        },
+        "put_bottle_in_shelf": {
+          "protocol": {
+            "path": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1/tasks/put_bottle_in_shelf/protocol.json",
+            "file_sha256": "b8a236d2746a1c7fb188082f7b8fea11b29c23d7a97f68673acbb4818aa67596",
+            "id": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1-put_bottle_in_shelf",
+            "evidence_tier": "engineering",
+            "seeds": {
+              "first": 2026101021,
+              "last": 2026101040,
+              "count": 20,
+              "consecutive": true
+            },
+            "conditions": [
+              "A1-s5",
+              "A2-s5",
+              "C1-s5",
+              "C2-s5",
+              "Clean",
+              "F1-s5",
+              "F2-s5",
+              "F3-s5",
+              "F4-s5",
+              "F5-s5",
+              "F6-s5",
+              "F7-s5",
+              "T1-s5",
+              "T2-s5",
+              "T3-s5"
+            ],
+            "rest_reference_sha256": "8be258194e9c412ca661f340ab1b7878ccba96273e2cfaa46b2fa452dd6520bb",
+            "source_sampling": {
+              "action_hz": 10,
+              "physics_steps_per_source": 2,
+              "profile": "independent_tactile_60hz_action10hz_v1",
+              "sim_hz": 120,
+              "source_hz": 60,
+              "source_samples_per_action": 6
+            }
+          },
+          "checkpoint": {
+            "filename": "model.safetensors",
+            "source_repository": null,
+            "source_revision": null,
+            "model_code_commit": "03a0ce4d7091ca2354864796770715aa212601b7",
+            "evidence": {
+              "path": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1/preparation/put_bottle_in_shelf/binding.json",
+              "file_sha256": "da90e1ddca691836d490454eabb9191781d62b48f833a19cf6ea0d48331c377a"
+            },
+            "asset_id": "univtac_mixed8_train759_qpos8",
+            "training_step": 160000,
+            "checkpoint_sha256": "412dc5591ab8c92644291e87311fcd28bd87cc1c91762d6dcd896eac289543c3",
+            "normalizer_sha256": "b0d83db2c00a6d46505eb3018e7dba2b156dc506f48225237fe1c688eed7db71",
+            "dataset_sha256": "365bf1d241ab37ae659c1817f48eae892a340f477edb9f5cd99e11d22c1daf32"
+          }
+        }
+      },
+      "known_sources": [
+        {
+          "role": "campaign_manifest_recorded_archive",
+          "sha256": "f1ff403496ad74b1c882497e1a49a306ba9b4583af6b42e6499af2fb3c462f13",
+          "evidence_path": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1/manifest.json",
+          "coverage": "Recorded source only; no whole-campaign coverage assertion."
+        },
+        {
+          "role": "additional_topology_preparation_source",
+          "sha256": "f1ff403496ad74b1c882497e1a49a306ba9b4583af6b42e6499af2fb3c462f13",
+          "evidence_path": "n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1/control/h800-20lane-20261112/topology-preparation-receipt.json",
+          "coverage": "Specific recorded deployment/preparation only."
+        }
+      ],
+      "available": [
+        "Local protocol and model identity metadata"
+      ],
+      "missing": [
+        "Per-accepted-group source mapping",
+        "Public redistributable complete execution bundle",
+        "Verified public weight download/redistribution permission",
+        "Original training-run public location and weight download revision"
+      ],
+      "availability_status": "external_execution_assets_required",
+      "redistribution_license": {
+        "status": "not_established_from_selected_evidence",
+        "permission_to_redistribute_asserted": false
+      },
+      "sampling_profile": "independent_tactile_60hz_action10hz_v1",
+      "frozen_science_reference": {
+        "path": "frozen/n0_vtla.json",
+        "file_sha256": "55a3909d2ac3cdc23d1edd161bad67fbc0080637a2e8a6e5f29e299897595b52",
+        "is_launchable_protocol": false
+      },
+      "result_reference": {
+        "path": "results/measured-task-condition.csv",
+        "model_field": "N0-VTLA mixed8",
+        "snapshot": "2026-11-15T10:23:09.250719+08:00",
+        "accepted_groups": 135,
+        "planned_groups": 160,
+        "unaccepted_groups": 25,
+        "source_id": "vtla_metrics_20261115",
+        "denominator": "n is accepted groups per task and condition; unaccepted groups excluded",
+        "evidence_tier": "engineering",
+        "per_group_runtime_source_mapping": "not_established"
+      }
+    }
+  }
+}

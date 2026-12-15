@@ -1,0 +1,90 @@
+{
+  "schema": "robotactile.paper-missing-materials.v1",
+  "date": "2026-11-15",
+  "scope": "local documentation of existing records; no new experiments or verification runs",
+  "shared": [
+    {
+      "id": "complete-execution-bundle",
+      "status": "not_in_public_source",
+      "impact": "Full GPU rerun needs trusted requests, component/runtime pins, assets, calibration, node deployment and fresh complete queue."
+    },
+    {
+      "id": "external-runtime-lock",
+      "status": "incomplete",
+      "impact": "uv.lock does not freeze all Isaac/CUDA/driver/model environments."
+    },
+    {
+      "id": "accepted-to-worker-version-map",
+      "status": "not_established_for_all_groups",
+      "impact": "Known source archives must not be attributed to the entire accepted cohort."
+    },
+    {
+      "id": "original-raw-artifacts",
+      "status": "a800_named_stores_deleted_by_authorization_20261115",
+      "impact": "Full raw re-scoring/frame evidence unavailable from this package; H800 was outside that deletion scope, not asserted to be a complete backup."
+    },
+    {
+      "id": "public-license-and-download-handoff",
+      "status": "incomplete",
+      "impact": "Metadata hashes are not a license or a verified public download."
+    },
+    {
+      "id": "independent-install-and-runtime-validation",
+      "status": "not_performed_by_request",
+      "impact": "Candidate source and launch entry are not a validated reproducible release."
+    }
+  ],
+  "models": {
+    "n0_twam": {
+      "missing": [
+        "Per-accepted-group source mapping",
+        "Public redistributable complete execution bundle",
+        "Verified public weight download/redistribution permission",
+        "Checkpoint filename/repository/public revision in selected metadata"
+      ],
+      "redistribution_license": {
+        "status": "not_established_from_selected_evidence",
+        "permission_to_redistribute_asserted": false
+      },
+      "availability_status": "external_execution_assets_required"
+    },
+    "act": {
+      "missing": [
+        "Per-accepted-group source mapping",
+        "Public redistributable complete execution bundle",
+        "Verified public weight download/redistribution permission",
+        "Public checkpoint repository/revision in selected metadata"
+      ],
+      "redistribution_license": {
+        "status": "not_established_from_selected_evidence",
+        "permission_to_redistribute_asserted": false
+      },
+      "availability_status": "external_execution_assets_required"
+    },
+    "ftp1": {
+      "missing": [
+        "Per-accepted-group source mapping",
+        "Public redistributable complete execution bundle",
+        "Verified public weight download/redistribution permission"
+      ],
+      "redistribution_license": {
+        "status": "upstream_unspecified",
+        "permission_to_redistribute_asserted": false
+      },
+      "availability_status": "external_execution_assets_required"
+    },
+    "n0_vtla": {
+      "missing": [
+        "Per-accepted-group source mapping",
+        "Public redistributable complete execution bundle",
+        "Verified public weight download/redistribution permission",
+        "Original training-run public location and weight download revision"
+      ],
+      "redistribution_license": {
+        "status": "not_established_from_selected_evidence",
+        "permission_to_redistribute_asserted": false
+      },
+      "availability_status": "external_execution_assets_required"
+    }
+  }
+}

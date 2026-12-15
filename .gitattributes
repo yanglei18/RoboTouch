@@ -1,0 +1,17 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.service text eol=lf
+*.png -text
+*.jpg -text
+*.gif -text
+*.woff2 -text
+# Preserve recorded CSV bytes and their provenance SHA256 across platforms.
+examples/reproduction/results/*.csv -text

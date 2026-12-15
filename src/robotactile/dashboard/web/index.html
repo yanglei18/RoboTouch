@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RoboTactile Paper Experiments</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css?v=live-rollout-20261111">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">ROBOTACTILE · PAPER EVIDENCE</p>
+          <h1>实验战情室</h1>
+          <p id="campaign-id" class="campaign">正在读取 campaign…</p>
+        </div>
+        <div class="live-state" aria-live="polite">
+          <span id="state-dot" class="state-dot"></span>
+          <div>
+            <strong id="manifest-status">连接中</strong>
+            <span id="updated-at">尚无快照</span>
+          </div>
+        </div>
+      </header>
+
+      <section id="error-banner" class="banner" role="alert" hidden></section>
+
+      <section class="toolbar" aria-label="结果筛选">
+        <label>Model<select id="model-filter" aria-label="选择模型"><option>Loading…</option></select></label>
+        <label id="campaign-filter-label" hidden>Campaign<select id="campaign-filter" aria-label="选择 Campaign"></select></label>
+        <label>Batch<select id="batch-filter"><option value="all">All batches · 累计</option></select></label>
+        <label>Task<select id="task-filter"><option value="all">All tasks</option></select></label>
+        <label class="search-label">Condition<input id="condition-filter" type="search" placeholder="F1, T3, clean…"></label>
+        <button id="refresh-button" type="button">立即刷新</button>
+        <a id="noise-preview-link" class="noise-preview-link" href="#fault-panel">查看 noise 实际样例 ↓</a>
+        <a class="noise-preview-link" href="#rollout-panel">实时闭环数量 ↓</a>
+        <a class="noise-preview-link" href="#runtime-panel">GPU 实时状态 ↓</a>
+      </section>
+
+      <section class="summary-grid" aria-label="实验总览">
+        <article class="summary-card">
+          <span id="groups-label">Accepted seed groups</span>
+          <strong id="groups-value">—</strong>
+          <small id="groups-detail">等待模型状态</small>
+          <div class="meter" aria-hidden="true"><i id="groups-meter"></i></div>
+        </article>
+        <article class="summary-card">
+          <span id="live-label">Formal live rollouts</span>
+          <strong id="live-value">—</strong>
+          <small id="live-detail">等待模型状态</small>
+          <div class="meter" aria-hidden="true"><i id="live-meter"></i></div>
+        </article>
+        <article class="summary-card">
+          <span id="unsupported-label">Typed unsupported</span>
+          <strong id="unsupported-value">—</strong>
+          <small id="unsupported-detail">等待模型状态</small>
+          <div class="meter" aria-hidden="true"><i id="unsupported-meter"></i></div>
+        </article>
+        <article class="summary-card quality-card">
+          <span id="quality-label">Data quality</span>
+          <strong id="quality-value">—</strong>
+          <small id="quality-detail">等待工件</small>
+        </article>
+        <article class="summary-card eta-card">
+          <span id="eta-label">预计完成时间</span>
+          <strong id="eta-value">—</strong>
+          <small id="eta-detail">等待足够的 accepted 工件</small>
+        </article>
+      </section>
+
+      <section id="rollout-panel" class="panel rollout-panel" aria-labelledby="rollout-title" hidden>
+        <div class="rollout-main">
+          <div><p class="eyebrow">LIVE CLOSED-LOOP SIMULATIONS</p><h2 id="rollout-title">正在跑的闭环仿真</h2></div>
+          <strong id="rollout-count" aria-live="polite">未知</strong>
+        </div>
+        <p id="rollout-nodes">等待节点动作进度</p>
+        <p id="rollout-stages"></p>
+        <small id="rollout-freshness"></small>
+      </section>
+
+      <section id="workspace-panel" class="panel workspace-panel" aria-labelledby="workspace-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SELECTED MODEL · TASK PROGRESS</p>
+            <h2 id="workspace-title">正在读取模型状态</h2>
+          </div>
+          <p id="workspace-sync-status">等待模型 workspace…</p>
+        </div>
+        <p id="workspace-boundary" class="workspace-boundary">当前模型的证据边界将在这里显示。</p>
+        <div id="task-progress" class="task-progress"></div>
+        <p id="task-progress-empty" class="empty">当前模型尚无逐任务状态。</p>
+        <div id="inflight-progress" class="inflight-progress" hidden>
+          <h3 id="inflight-progress-title">进行中组内条件（未验收）</h3>
+          <p id="execution-progress-summary" class="workspace-boundary" hidden></p>
+          <p id="inflight-progress-boundary" class="workspace-boundary"></p>
+          <div id="inflight-progress-grid" class="inflight-progress-grid"></div>
+        </div>
+      </section>
+
+      <section id="fault-panel" class="panel fault-panel" aria-labelledby="fault-samples-title">
+        <div class="section-heading fault-heading">
+          <div>
+            <p class="eyebrow">FAULT DELIVERY INSPECTOR</p>
+            <h2 id="fault-samples-title">噪声与模型输入</h2>
+          </div>
+          <p id="fault-boundary" class="evidence-boundary">正在读取离线回放目录…</p>
+        </div>
+        <p id="noise-evidence-boundary" class="workspace-boundary">正在读取当前模型的正式注入校验证据…</p>
+        <div id="noise-evidence-grid" class="noise-evidence-grid" aria-live="polite"></div>
+        <p id="noise-evidence-detail" class="noise-evidence-detail"></p>
+        <div id="input-preview" hidden>
+          <p id="input-preview-status" class="workspace-boundary" role="status"></p>
+          <div class="fault-toolbar">
+            <label>Task / seed<select id="input-preview-task"></select></label>
+            <label>Condition<select id="input-preview-condition"></select></label>
+            <label>Sensor<select id="input-preview-sensor"><option value="left">Left tactile</option><option value="right">Right tactile</option></select></label>
+            <button id="input-preview-play" type="button">播放离散样本</button>
+          </div>
+          <div id="input-preview-content" hidden>
+            <section id="input-preview-guide" class="fault-guide" aria-labelledby="input-preview-guide-title" hidden>
+              <div class="fault-guide-heading"><h3 id="input-preview-guide-title"></h3><span id="input-preview-guide-family"></span></div>
+              <div class="fault-guide-columns">
+                <div><h4>故障原理</h4><p id="input-preview-guide-principle"></p></div>
+                <div><h4>输入如何变化</h4><p id="input-preview-guide-input"></p></div>
+                <div><h4>看图与序列时关注什么</h4><p id="input-preview-guide-watch"></p></div>
+              </div>
+            </section>
+            <label class="preview-timeline">Observation <span id="input-preview-index"></span><input id="input-preview-frame" type="range" min="0" max="0" value="0" aria-label="抽样 observation index"></label>
+            <p id="input-preview-phase" class="noise-evidence-detail"></p>
+            <p id="input-preview-timing" class="noise-evidence-detail"></p>
+            <p id="input-preview-effect" class="noise-evidence-detail"></p>
+            <p id="input-preview-usage" class="noise-evidence-detail"></p>
+            <div class="input-preview-images">
+              <figure><figcaption>注入前 · 当前 rollout</figcaption><img id="input-preview-clean" alt="本次 rollout 同一时刻的注入前触觉"><p id="input-preview-clean-note"></p></figure>
+              <figure><figcaption>注入后 · 实际 delivery</figcaption><img id="input-preview-delivered" alt="真实留存的 noise 后触觉"><p id="input-preview-delivered-note"></p></figure>
+              <figure><figcaption>Encoder 输入 · 本批未采集</figcaption><img id="input-preview-model" alt="服务端 encoder 输入未采集"><p id="input-preview-model-note"></p></figure>
+              <figure><figcaption>像素差值 ×4</figcaption><img id="input-preview-difference" alt="注入前后像素绝对差值，四倍放大"><p id="input-preview-difference-note"></p></figure>
+            </div>
+            <p class="workspace-boundary">展示当前 rollout 实际留存的 clean / delivered observation；infer 收据可绑定 policy 边界输入。本批未采集服务端 encoder tensor，未生成替代重建图。时间故障请结合 source / delivery 信息和离散序列观察。</p>
+            <dl id="input-preview-metadata" class="metadata-grid"></dl>
+          </div>
+        </div>
+        <div id="fault-toolbar" class="fault-toolbar" aria-label="故障样例筛选">
+          <label>Task<select id="sample-task" disabled><option>Loading…</option></select></label>
+          <label>Fault<select id="sample-fault" disabled><option>Loading…</option></select></label>
+          <div class="sensor-switch" role="group" aria-label="触觉传感器">
+            <span>Sensor</span>
+            <button class="active" type="button" data-sensor="left" aria-pressed="true">Left tactile</button>
+            <button type="button" data-sensor="right" aria-pressed="false">Right tactile</button>
+          </div>
+        </div>
+        <div id="fault-error" class="fault-error" role="status" hidden></div>
+        <div id="fault-loading" class="fault-loading" role="status" hidden>正在加载当前故障样例…</div>
+        <div id="fault-content" hidden>
+          <div class="sample-title-row">
+            <div>
+              <strong id="sample-title">—</strong>
+              <span id="sample-operator">—</span>
+            </div>
+            <span id="sample-status" class="status-chip">—</span>
+          </div>
+          <div id="supported-sample">
+            <div class="sample-visuals">
+              <figure class="scene-figure">
+                <figcaption>Scene context</figcaption>
+                <img id="scene-image" alt="任务场景上下文">
+              </figure>
+              <div class="tactile-triptych">
+                <figure><figcaption>Clean</figcaption><img id="clean-image" alt="Clean tactile observation"></figure>
+                <figure><figcaption>Delivered S5</figcaption><img id="delivered-image" alt="Delivered S5 tactile observation"></figure>
+                <figure><figcaption>Difference ×4</figcaption><img id="difference-image" alt="Four-times amplified pixel difference"></figure>
+              </div>
+            </div>
+          </div>
+          <div id="unsupported-sample" class="unsupported-contract" hidden>
+            <strong>unsupported_contract</strong>
+            <p id="unsupported-reason"></p>
+            <p>没有生成替代黑图；此条件不被伪装为视觉故障样例。</p>
+          </div>
+          <dl id="sample-metadata" class="metadata-grid"></dl>
+        </div>
+      </section>
+
+      <section id="metrics-panel" class="panel">
+        <div class="section-heading">
+          <div><p id="metrics-eyebrow" class="eyebrow">PRIMARY EVIDENCE</p><h2 id="metrics-title">SR 与相对 Clean 下降</h2></div>
+          <p id="metrics-scope">累计全部兼容批次；仅统计完整且 accepted 的 paired group。</p>
+        </div>
+        <div id="matrix" class="matrix" aria-live="polite"></div>
+        <div id="metrics-table-wrap" class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th><th>Task</th><th>Condition</th>
+                <th class="number">Completed</th><th class="number">Success</th>
+                <th class="number">SR</th><th class="number">Wilson 95%</th>
+                <th class="number">Δ Clean</th><th class="number">Mean obs.</th>
+              </tr>
+            </thead>
+            <tbody id="metrics-body"></tbody>
+          </table>
+        </div>
+        <p id="metrics-empty" class="empty" hidden>尚无 accepted 结果。</p>
+      </section>
+
+      <section id="runtime-panel" class="split-grid">
+        <article id="failure-diagnostics-panel" class="panel" hidden>
+          <div class="section-heading compact">
+            <div><p class="eyebrow">RECOVERY EVIDENCE</p><h2>失败分类与条件证据</h2></div>
+            <p id="failure-diagnostics-summary"></p>
+          </div>
+          <p>只读诊断；保留原始 failure code，不改变 accepted 或 recovery 决策。执行完整或 published 不代表 noise 验收通过；缺少光学变化不能证明未接触、帧 stale 或算子实现错误。输入证据仅适用于注明的条件。重试需授权。</p>
+          <div class="table-scroll">
+            <table><thead><tr><th>Task / seed / attempt</th><th>原始失败</th><th>执行完整性</th><th>Sensor 输入证据</th><th>Noise 诊断类别</th><th>条件证据</th><th>恢复状态</th></tr></thead>
+              <tbody id="failure-diagnostics-body"></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="section-heading compact">
+            <div><p class="eyebrow">RUNTIME</p><h2>Host / GPU</h2></div>
+            <p id="gpu-sync-status">等待实时 GPU 遥测…</p>
+          </div>
+          <p id="parallel-evaluation-status" class="host-rollout" aria-live="polite" hidden></p>
+          <div id="hosts" class="host-list"></div>
+          <p id="hosts-empty" class="empty">尚无 host 快照。GPU 状态仅用于调度，不代表 rollout 完成。</p>
+        </article>
+        <article class="panel">
+          <div class="section-heading compact"><div><p class="eyebrow">EVIDENCE LOG</p><h2>最新工件事件</h2></div></div>
+          <ol id="events" class="event-list"></ol>
+          <p id="events-empty" class="empty">尚无终态工件事件。</p>
+        </article>
+      </section>
+    </main>
+    <script src="input-preview.js?v=index1-delivery-v1" defer></script>
+    <script src="app.js?v=parallel-evaluation-20261112" defer></script>
+  </body>
+</html>
