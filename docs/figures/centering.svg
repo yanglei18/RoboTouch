@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="270" viewBox="0 0 880 270"
+     role="img" aria-labelledby="title description">
+  <title id="title">Swapping the two tactile images reverses the gripper's next move</title>
+  <desc id="description">First joint position in the synthetic centering example. Both runs begin at 0.375 and move to 0.250. With clean images the next positions are 0.125 and 0.000. After the swap they are 0.375 and 0.500.</desc>
+  <rect width="880" height="270" rx="14" fill="#f6f8fa"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle">
+    <g fill="#415368" font-weight="bold">
+      <text x="76" y="31">Start</text>
+      <text x="270" y="31">Action 1</text>
+      <text x="464" y="31">Action 2</text>
+      <text x="658" y="31">Action 3</text>
+    </g>
+    <path d="M76 47V236 M464 47V236 M658 47V236" stroke="#dbe2e9" stroke-width="1.5"/>
+    <path d="M76 110 L270 151" fill="none" stroke="#3c4f64" stroke-width="4.5"/>
+    <path d="M270 151 L464 192 L658 233" fill="none" stroke="#007566" stroke-width="4.5"/>
+    <path d="M270 151 L464 110 L658 69" fill="none" stroke="#b84616" stroke-width="4.5" stroke-dasharray="10 6"/>
+    <g fill="#293d52">
+      <circle cx="76" cy="110" r="6.5"/>
+      <circle cx="270" cy="151" r="6.5"/>
+      <text x="76" y="91">0.375</text>
+      <text x="270" y="182">0.250</text>
+    </g>
+    <g fill="#a53d11">
+      <text x="270" y="79" font-weight="bold">C1 swaps the images</text>
+      <text x="270" y="100">after the first action</text>
+      <path d="M270 110v19" stroke="#a53d11" stroke-width="1.8"/>
+      <path d="M265 127l5 9 5-9Z"/>
+      <path d="M464 101l9 9-9 9-9-9Z M658 60l9 9-9 9-9-9Z"/>
+      <text x="464" y="91">0.375</text>
+      <text x="682" y="68" text-anchor="start" font-weight="bold">C1 · 0.500</text>
+      <text x="682" y="91" text-anchor="start">Joint limit reached</text>
+    </g>
+    <g fill="#00675a">
+      <circle cx="464" cy="192" r="7"/>
+      <circle cx="658" cy="233" r="7"/>
+      <text x="464" y="224">0.125</text>
+      <text x="682" y="226" text-anchor="start" font-weight="bold">Clean · 0.000</text>
+      <text x="682" y="249" text-anchor="start">Gripper centered</text>
+    </g>
+  </g>
+</svg>
