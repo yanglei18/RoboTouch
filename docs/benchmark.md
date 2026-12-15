@@ -4,24 +4,81 @@
 
 **RoboTouch: Benchmarking the Robustness of Visuo-Tactile Manipulation under Tactile Observation Failures**
 
-[Authors and affiliations](../README.md) · [BibTeX](../README.md#citation) · December 2026 technical report
+[Authors and affiliations](../README.md) · [Fault atlas](fault-atlas.md) · [Code map](#from-the-report-to-the-code) · [BibTeX](../README.md#citation) · December 2026 technical report
 
-A camera can show that a gripper is still holding an object while a fingertip
-sensor is replaying an earlier contact. Would a policy notice the delay?
-RoboTouch studies how failures like this change the robot's next action
-and, in turn, the contacts it makes later in the episode.
+A robot grasps a bottle. Its left fingertip reports contact now, while the
+right fingertip shows a contact from [1.8 seconds ago](fault-atlas.md#temporal-integrity).
+Both images look plausible. Will the policy adjust its grip in time?
 
-The benchmark pairs a clean episode with 14 fault conditions for the same
-task and initial seed. Each fault modifies the tactile stream before policy
-preprocessing. It can change whether an image arrives, what it shows,
-when it arrives or which finger it describes. The physical task stays fixed.
-The policy acts on the delivered observations, so trajectories can diverge.
+RoboTouch studies this question with **14 tactile observation faults**.
+They affect whether a sample arrives, what it shows, when it arrives and
+which sensor or location it represents. The benchmark intervenes just
+before the policy processes touch. Each action changes the next contact,
+so a misleading observation can alter the rest of the episode.
 
-The report studies ACT, FTP-1, N0-TWAM and N0-VTLA across eight manipulation
-tasks, with [task coverage varying by policy](#policy-interfaces-in-the-report).
-It asks when unreliable touch loses its advantage over vision alone, which
-faults hurt each policy most and where average performance hides a large
-drop on an individual task.
+The report compares ACT, FTP-1, N0-TWAM and N0-VTLA in UniVTAC simulation.
+For each task, all supported policies start from the same 100 initial states
+under Clean and each fault. Three findings guide how to read the scores.
+
+- **When does touch help?** ACT and FTP-1 both outperform their respective
+  no-touch baselines under Clean. Averaged over the faults, both fall below
+  those baselines. Withholding touch at inference (A1) asks a different
+  question from training a policy without touch.
+- **Which failure matters most?** ACT and N0-TWAM lose the most success when
+  the stream disappears (A1). High-load saturation (F7) hurts FTP-1 most.
+  Repeated frames (T2) hurt N0-VTLA most.
+- **Where does the loss occur?** A small mean drop can hide a task on which
+  the policy fails consistently. Compare individual tasks before using an
+  average to choose a sensor or policy.
+
+## One fault, two outcomes
+
+The robot inserts a test tube in both tasks. In **Insert Hole** it has to
+infer the orientation of an inclined hole through contact. In **Insert Tube**
+it starts near the center of an opening just 0.5 mm wider than the tube.
+
+| FTP-1 success rate ↑ | Clean | F7 · High-load saturation | Loss in percentage points ↓ |
+| --- | ---: | ---: | ---: |
+| Insert Hole | 64% | 0% | 64 |
+| Insert Tube | 79% | 78% | 1 |
+
+Each rate covers 100 closed-loop episodes in **Table S4** of the December
+2026 report. The first loss is 64 percentage points, or 100% of the clean
+success rate. The second is one point, about 1.3% relative to Clean.
+
+The difference shows why the benchmark breaks down scores by task.
+Several things change between tasks, including the geometry and the
+[available cameras](#policy-interfaces-in-the-report). FTP-1 uses a wrist
+view for Insert Tube only in this comparison. The two rows alone cannot
+tell us how much each factor contributed.
+
+The [overview figure](../README.md) uses clean task images to orient the
+reader. Its [F7 fingertip pair](fault-atlas.md#signal-fidelity) comes from a
+separate offline replay at frame 75 of *Put Bottle in Shelf*. The success
+rates come from the report. The [historical counts](#report-and-archive)
+cover a different set of runs.
+
+## Task coverage
+
+The report includes **29 policy–task pairs**. Each contributes one Clean
+baseline and 14 fault conditions, giving 29 baselines and 406 fault
+conditions. A dash marks a task outside a policy's reported coverage.
+
+| UniVTAC task | What the robot must do | ACT | FTP-1 | N0-TWAM | N0-VTLA |
+| --- | --- | :---: | :---: | :---: | :---: |
+| Insert HDMI | Correct a rotated plug and insert it into a port. | ✓ | — | ✓ | ✓ |
+| Insert Hole | Find the inclination of a hole by touch and insert a tube. | ✓ | ✓ | ✓ | ✓ |
+| Insert Tube | Guide a tube through a narrow opening. | ✓ | ✓ | ✓ | ✓ |
+| Grasp Classify | Sort two similar-looking objects by surface texture. | ✓ | — | ✓ | ✓ |
+| Lift Can | Lift a horizontal can without letting it slip. | ✓ | ✓ | ✓ | ✓ |
+| Lift Bottle | Raise a bottle while keeping its base near the wall. | ✓ | ✓ | ✓ | — |
+| Pull Out Key | Rotate a key to resistance and extract it along the slot. | ✓ | ✓ | ✓ | ✓ |
+| Put Bottle in Shelf | Place an upright bottle inside a shelf. | ✓ | ✓ | ✓ | ✓ |
+| **Tasks** | | **8** | **6** | **8** | **7** |
+
+For a comparison on identical tasks, use **Insert Hole, Insert Tube, Lift
+Can, Pull Out Key and Put Bottle in Shelf**. Averages over all supported
+tasks reflect different task mixes.
 
 ## From the report to the code
 
@@ -70,7 +127,8 @@ mechanism reliably.
 
 ## Fault definitions
 
-The table uses the report's names and the kernel's stable identifiers.
+Use the [visual atlas](fault-atlas.md) to compare each fault with Clean.
+The table maps the report names to the kernel's stable identifiers.
 Archived condition labels append `-s5`, as in `F6-s5`. The descriptions
 summarize the mechanism. The [frozen manifests](../examples/reproduction/frozen/)
 supply exact task parameters for the archived runs.
