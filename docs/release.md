@@ -1,11 +1,39 @@
-# Preparing a RoboTouch source release
+# RoboTouch releases
 
 RoboTouch uses the separate [yanglei18/RoboTouch](https://github.com/yanglei18/RoboTouch)
-repository. The initial snapshot is a private development preview. Its historical
+repository. The initial snapshot was a private development preview. Its historical
 source baseline is `017689559f0335bc6210d06079c939d573913c83`, tagged locally as
 `cvpr-20261115` in the original repository. The standalone snapshot excludes the
-original commit history and local tags. Before public release, confirm the
-[main table sources and weight identities](snapshot-metrics.md).
+original commit history and local tags.
+
+## v0.1.0a4 · Local evaluation preview
+
+Start with [the CPU example](../README.md#quick-start) or
+[run ACT](../examples/real_task/README.md#check-one-seed-with-the-released-act-model)
+on an existing UniVTAC installation. The checkout includes a portable
+120 Hz task bundle for eight tasks. The installer recognizes matching
+original task files as well. Downloaded ACT weights and machine-specific
+manifests stay outside Git. Each invocation of `scripts/run_act.py`
+selects one task and defaults to one seed. Use `--full` for 100 seeds.
+
+This software preview does not establish reproduction of the technical
+report's main table. See [snapshot metrics](snapshot-metrics.md) for the
+remaining source and model identity questions.
+
+### What was checked for this preview
+
+On an A800 host with the simulator stack installed, a fresh Kit Python
+environment installed RoboTouch from local wheels. The task installer
+loaded all eight protocols and matching tactile references. ACT preparation
+completed for Insert Hole using existing weights. This check stopped before
+simulator launch. The online installer, automatic weight downloads and full
+eight-task evaluation have not been exercised end to end for this release.
+
+The [portable ZIP](../resources/RoboTouch-120Hz-tasks.zip) has SHA-256
+`b2313d5c0defa70b09ae8a370733d3867c8dcc0f4e12edc46ff12b9a3693efe4`.
+It accompanies the Git checkout. A source export without this ZIP retrieves
+it from the version tag at first use. For offline use, provide a local copy
+with `python scripts/prepare_assets.py --all --source /path/to/RoboTouch-120Hz-tasks.zip`.
 
 ## November 2026 candidate
 
@@ -35,9 +63,9 @@ is local and unavailable for download. Track source, external weights, runtime
 archives and result artifacts separately. Source preparation leaves remote
 workers, ledgers and runtime settings intact.
 
-## Open release requirements
+## Historical candidate and formal release requirements
 
-The candidate has no recorded test, build or CI pass here. Record CPU, Torch,
+The November candidate has no recorded test, build or CI pass here. Record CPU, Torch,
 distribution, native model, Isaac, encoder capture, closed-loop and formal
 cohort checks separately. Known limitations include historical depth display
 buffer aliasing. Complete reproduction also needs environment versions, weights,

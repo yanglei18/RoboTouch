@@ -13,5 +13,6 @@
 *.jpg -text
 *.gif -text
 *.woff2 -text
+*.zip -text
 # Preserve recorded CSV bytes and their provenance SHA256 across platforms.
 examples/reproduction/results/*.csv -text

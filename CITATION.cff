@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use RoboTouch in your research, please cite the technical report."
 type: software
+version: "0.1.0a4"
 title: RoboTouch
 authors:
   - name: RoboTouch contributors

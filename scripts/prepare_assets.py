@@ -1,4 +1,4 @@
-"""Install the original 120 Hz task inputs from an authorized folder or ZIP."""
+"""Install one or all eight 120 Hz task bundles from the checkout or a supplied source."""
 
 import argparse
 import hashlib
@@ -12,7 +12,11 @@ from _downloads import download
 
 from robotouch import inspect_assets
 
-LINEAGE = Path(__file__).resolve().parents[1] / "examples/reproduction/model-lineage.json"
+ROOT = Path(__file__).resolve().parents[1]
+LINEAGE = ROOT / "examples/reproduction/model-lineage.json"
+PORTABLE = json.loads((ROOT / "examples/real_task/task-inputs.json").read_text(encoding="utf-8"))
+BUNDLE = ROOT / "resources/RoboTouch-120Hz-tasks.zip"
+MIRROR = "https://raw.githubusercontent.com/yanglei18/RoboTouch/v0.1.0a4/resources/" + BUNDLE.name
 FILES = ("protocol.json", "rest-reference.json")
 MAX_JSON = 4 * 1024**2
 MAX_ZIP = 32 * 1024**2
@@ -38,18 +42,25 @@ def read_input(source: Path | ZipFile, task: str, name: str) -> bytes:
 
 def check_task(task: str, folder: Path, pin: dict) -> None:
     digest = hashlib.sha256((folder / "protocol.json").read_bytes()).hexdigest()
-    if digest != pin["file_sha256"]:
-        raise ValueError(f"{task}: expected the original protocol.json, including its formatting")
+    if digest not in (pin["file_sha256"], PORTABLE["protocols"][task]):
+        raise ValueError(f"{task}: unrecognized protocol.json. Use an unmodified task bundle.")
     info = inspect_assets(task, folder)
     if info["rest_sha256"] != pin["rest_reference_sha256"] or info["profile"] != "120hz":
         raise ValueError(f"{task}: expected the matching 120 Hz rest reference")
 
 
-def install(location: str, output: Path, tasks: dict) -> None:
+def install(location: str | None, output: Path, tasks: dict) -> None:
     output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output) as tmp, ExitStack() as stack:
         stage = Path(tmp)
-        if "://" in location:
+        if location is None:
+            path = BUNDLE
+            if not path.exists():
+                path = stage / BUNDLE.name
+                download(MIRROR, path, limit=MAX_ZIP, sha256=PORTABLE["archive_sha256"])
+            elif hashlib.sha256(path.read_bytes()).hexdigest() != PORTABLE["archive_sha256"]:
+                raise ValueError(f"Unexpected task archive digest. Restore {BUNDLE.name} from Git.")
+        elif "://" in location:
             path = stage / "tasks.zip"
             download(location, path, limit=MAX_ZIP)
         else:
@@ -75,18 +86,22 @@ def install(location: str, output: Path, tasks: dict) -> None:
             print(f"Ready: {output / task} (100 seeds, 15 conditions)")
 
 
-def main() -> None:
+def prepare(task: str | None, *, location: str | None = None, output: Path = Path("assets")) -> None:
     tasks = json.loads(LINEAGE.read_text(encoding="utf-8"))["models"]["act"]["tasks"]
+    selected = tasks if task is None else {task: tasks[task]}
+    install(location, output.expanduser(), selected)
+
+
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", required=True, help="Parent of task folders, local ZIP or HTTPS ZIP URL")
+    parser.add_argument("--source", help="Optional parent of task folders, local ZIP or HTTPS ZIP URL")
     selection = parser.add_mutually_exclusive_group(required=True)
-    selection.add_argument("--task", choices=sorted(tasks))
+    selection.add_argument("--task", choices=sorted(PORTABLE["protocols"]))
     selection.add_argument("--all", action="store_true", help="Prepare all eight tasks")
     parser.add_argument("--output", type=Path, default=Path("assets"), help="Parent folder (default: assets)")
     args = parser.parse_args()
-    selected = tasks if args.all else {args.task: tasks[args.task]}
     try:
-        install(args.source, args.output.expanduser(), selected)
+        prepare(args.task, location=args.source, output=args.output)
     except (BadZipFile, OSError, ValueError, KeyError, RuntimeError) as error:
         parser.error(str(error))
 

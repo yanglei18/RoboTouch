@@ -51,6 +51,33 @@ export CUDA_VISIBLE_DEVICES=GPU-REPLACE-WITH-YOUR-FULL-UUID
 ```
 
 <details>
+<summary>Resume an interrupted setup or install from local wheels</summary>
+
+If a package download times out, rerun the setup command in the same
+checkout. It resumes only its own unfinished environment with the same Kit
+Python path. It leaves completed environments alone.
+
+For offline installation, collect the wheels on a connected Linux machine
+with the same architecture and Python 3.10. Copy the folder to the GPU
+machine. This assumes the external simulator stack is already installed.
+
+```bash
+# Connected machine
+python3.10 -m pip download --only-binary=:all: --dest robotouch-wheels \
+  pip==25.3 hatchling==1.27.0 editables==0.6 tomli==2.5.0 \
+  numpy==1.26.0 typing-extensions==4.16.0
+
+# GPU machine, after exporting the four roots
+bash scripts/setup_isaac.sh --wheelhouse /path/to/robotouch-wheels
+source scripts/activate_isaac.sh
+```
+
+Use `--weights /path/to/ACT` with `scripts/run_act.py` to keep inference
+assets local too.
+
+</details>
+
+<details>
 <summary>Simulator versions and the UniVTAC source required by ACT</summary>
 
 The reference run used standalone Isaac Sim 4.5.0, Kit Python 3.10.15,
@@ -77,47 +104,55 @@ alone leaves the simulator installation and scene assets to prepare.
 
 ### 2. Install the task inputs
 
-Set `BUNDLE` to the [authorized ZIP or task directory](../../docs/external-assets.md#task-files-for-local-evaluation)
-you received. The same command accepts an HTTPS link to the ZIP.
+**Using ACT?** Skip to the [one-command example](#check-one-seed-with-the-released-act-model).
+It handles this step for you. For your own policy, prepare all eight
+tasks once from the [included bundle](../../resources/RoboTouch-120Hz-tasks.zip).
 
 ```bash
-BUNDLE=/path/to/RoboTouch-120Hz-tasks.zip
-python scripts/prepare_assets.py --source "$BUNDLE" --task insert_hole
+python scripts/prepare_assets.py --all
 ```
 
-This prepares `assets/insert_hole/protocol.json` and
-`assets/insert_hole/rest-reference.json`. The protocol sets the starting
-states, condition order and fault parameters. The rest reference is the
-matching no-contact tactile signal. Keep the two files together.
-
-Already have both files in that folder? Run
-`robotouch check-assets --task insert_hole`. For a folder elsewhere,
-pass `--assets /path/to/insert_hole` when evaluating.
+For one task, replace `--all` with `--task insert_hole`. Each
+`assets/<task>/` folder contains two files. The protocol sets the starting
+states, condition order and fault parameters. The rest reference contains
+the matching no-contact tactile images. For other locations and original
+archives, see the [asset guide](../../docs/external-assets.md).
 
 ### Check one seed with the released ACT model
 
-Once the simulator and task files are ready, run the following from
-the same shell. The first command retrieves the three
-[public weight files](https://huggingface.co/datasets/byml/UniVTAC/tree/e1aee7b0c95543b535e0146b2de3ee1bc6ddaabd/checkpoints)
-(about 548 MB), verifies their SHA-256 hashes and generates the local ACT
-configuration. Only the last command starts a simulation.
+With the simulator environment active, run this command from the checkout.
 
 ```bash
-python scripts/prepare_act.py --download
-export ROBOTOUCH_ACT_CONFIG="$PWD/.robotouch/act/insert_hole/integration_config.json"
-robotouch evaluate --model examples/real_task/act_insert_hole.py --first-group
+python scripts/run_act.py --task insert_hole
 ```
 
-The [single-file adapter](act_insert_hole.py) uses the UniVTAC ACT loader
-and fills missing fingertip images with zeros at native resolution.
+RoboTouch prepares the task, fetches the [matching ACT files](https://huggingface.co/datasets/byml/UniVTAC/tree/e1aee7b0c95543b535e0146b2de3ee1bc6ddaabd/checkpoints)
+(about 548 MB on the first run), checks their SHA-256 hashes and calls the
+same `robotouch evaluate` command as a custom policy. The
+[ACT adapter](act_univtac.py) uses the selected checkpoint's task and fills
+missing fingertip images with zeros at native resolution.
+
 Expect **one starting state, Clean and 14 faults**. Open the printed
-`report.html` link. A matched count of `1/1` means all 15 outcomes can
-be compared. Each condition has its own task success value.
+`report.html` link. A matched count of `1/1` means the 15 outcomes can be
+compared. Check each condition's success value separately.
+
+| To do this | Use this command |
+|---|---|
+| Prepare without starting Isaac Sim | `python scripts/run_act.py --task insert_hole --prepare-only` |
+| Use local weights on a headless machine | `python scripts/run_act.py --task insert_hole --weights /path/to/ACT --no-open` |
+| Try a different task | `python scripts/run_act.py --task lift_can` |
+| Run all **1,500 episodes** of one task | `python scripts/run_act.py --task lift_can --full` |
+
+Use one of `grasp_classify`, `insert_HDMI`, `insert_hole`, `insert_tube`,
+`lift_bottle`, `lift_can`, `pull_out_key` or `put_bottle_in_shelf`.
+Each task has its own weights and statistics. All eight share one encoder.
+For FTP-1 and N0-TWAM, use the [server adapter guide](other_models.md).
 
 <details>
-<summary>Use local ACT weights or an existing configuration</summary>
+<summary>Use the SDK directly with local weights or an existing configuration</summary>
 
-For offline preparation, use the directory containing `encoder.pth`.
+Place a trusted copy of the weights in the layout below. Use
+`--download` instead of `--weights /path/to/ACT` to fetch the public files.
 
 ```text
 ACT/
@@ -128,16 +163,18 @@ ACT/
 ```
 
 ```bash
-python scripts/prepare_act.py --weights /path/to/ACT
+python scripts/prepare_assets.py --task insert_hole
+python scripts/prepare_act.py --task insert_hole --weights /path/to/ACT
+export ROBOTOUCH_ACT_CONFIG="$PWD/.robotouch/act/insert_hole/integration_config.json"
+robotouch evaluate --model examples/real_task/act_univtac.py --first-group
 ```
 
-Copy the printed exports. The script writes `artifact_manifest.json` and
-`integration_config.json` under `.robotouch/act/insert_hole/` by default.
-They contain absolute paths. If you move the weights or the checkout, use
-`--output` with a new folder and use the new exports. Existing files with
-different contents are preserved. If you already have a matching
-integration config, set `ROBOTOUCH_ACT_CONFIG` to its absolute path and
-skip preparation.
+If you have a matching config, point `ROBOTOUCH_ACT_CONFIG` to its
+absolute path and skip `prepare_act.py`. The generated config and manifest
+store absolute paths under `.robotouch/act/<task>/`. If the checkout or
+weights move, pass a fresh `--output` folder to `prepare_act.py` and copy
+the printed exports. The installer preserves conflicting files.
+The older `act_insert_hole.py` entry point still requires Insert Hole.
 
 </details>
 

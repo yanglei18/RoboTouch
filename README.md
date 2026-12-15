@@ -22,6 +22,7 @@
   <a href="docs/benchmark.md#paper-summary">Report summary</a> &nbsp;·&nbsp;
   <a href="docs/fault-atlas.md">Fault atlas</a> &nbsp;·&nbsp;
   <a href="#evaluate-your-model">Evaluate your model</a> &nbsp;·&nbsp;
+  <a href="#try-a-trained-policy">Run ACT</a> &nbsp;·&nbsp;
   <a href="#quick-start">CPU quick start</a> &nbsp;·&nbsp;
   <a href="#citation">Citation</a>
 </p>
@@ -69,7 +70,8 @@ It compares 406 fault conditions with 29 clean baselines.
 1. **Write one file.** In `my_policy.py`, set `TASK = "insert_hole"` and
    define `MyPolicy.predict(self, obs)`. Read the cameras, fingertip images
    and joint positions. Return the next action or a sequence of actions.
-2. **Run one command** after [setting up the simulator and task files](examples/real_task/README.md#prepare-the-inputs).
+2. **Run one command** after [setting up the simulator](examples/real_task/README.md#prepare-the-inputs)
+   and preparing the included inputs once with `python scripts/prepare_assets.py --all`.
 
    ```sh
    robotouch evaluate --model my_policy.py
@@ -83,11 +85,21 @@ The command runs one task from **100 starting states × 15 conditions**.
 The [UniVTAC guide](examples/real_task/README.md) covers all eight task
 names, 120 Hz joint targets and [PyTorch weights](examples/real_task/README.md#connect-a-pytorch-checkpoint).
 
-**Want to try a trained policy first?** Follow the
-[ACT on Insert Hole walkthrough](examples/real_task/README.md#prepare-the-inputs).
-With the simulator and [task files](docs/external-assets.md#task-files-for-local-evaluation)
-in place, download the matching ACT weights and run one starting state
-across all 15 conditions before committing to a full evaluation.
+### Try a trained policy
+
+With [UniVTAC and Isaac Sim set up](examples/real_task/README.md#prepare-the-inputs),
+try **ACT on Insert Hole** before writing your own policy.
+
+```bash
+python scripts/run_act.py --task insert_hole
+```
+
+This uses the [included task bundle](docs/external-assets.md#task-files-for-local-evaluation),
+downloads the matching weights and evaluates **one starting state under all
+15 conditions**. Add `--prepare-only` to stop before simulation or `--full`
+to run all 100 starting states.
+
+[Eight ACT tasks and offline setup](examples/real_task/README.md#check-one-seed-with-the-released-act-model) · [FTP-1 and N0-TWAM adapters](examples/real_task/other_models.md)
 
 ## Quick start
 

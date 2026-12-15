@@ -21,7 +21,7 @@ if TYPE_CHECKING:
     from .sdk.suite import evaluate_all as evaluate_all
     from .sdk.torch_policy import TorchPolicy as TorchPolicy
 
-__version__ = "0.1.0a3"
+__version__ = "0.1.0a4"
 
 # Keep CLI tools and workers light. The SDK and engine share the same types.
 _EXPORTS = {

@@ -27,6 +27,10 @@ _robotouch_activate_isaac() {
     [[ $mode == --check-roots ]] && return 0
 
     venv="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)/.venv-isaac"
+    if [[ $mode != --install && -f $venv/.robotouch-installing ]]; then
+        echo 'Installation is incomplete. Rerun bash scripts/setup_isaac.sh to resume.' >&2
+        return 1
+    fi
     if [[ ! -r $venv/bin/activate || ! -x $venv/bin/python ]]; then
         echo 'Run bash scripts/setup_isaac.sh first.' >&2
         return 1

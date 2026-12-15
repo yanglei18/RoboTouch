@@ -2,7 +2,9 @@
 
 RoboTouch retains the RoboTactile attribution in [NOTICE](NOTICE) and the
 existing [LICENSE](LICENSE). The source release includes adapters and model
-identifiers. Obtain the external software, simulation assets and checkpoints
+identifiers. The [task bundle](docs/external-assets.md#what-the-task-files-contain)
+includes local protocol copies and simulated no-contact tactile references.
+Obtain the external software, scene assets and checkpoints
 separately. See [External assets](docs/external-assets.md) for the archived
 variants and the [missing materials](examples/reproduction/missing-materials.json)
 for outstanding access and redistribution questions.

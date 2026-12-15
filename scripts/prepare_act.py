@@ -1,4 +1,4 @@
-"""Prepare local inputs for the 120 Hz UniVTAC ACT Insert Hole example."""
+"""Prepare one released 120 Hz UniVTAC ACT task for local evaluation."""
 
 import argparse
 import json
@@ -15,19 +15,24 @@ from robotouch.model_support.assets.act import (
     act_artifact_manifest_to_dict,
 )
 from robotouch.model_support.assets.io import canonical_json_bytes, verify_source
-from robotouch.model_support.policies.univtac_official_act import OfficialACTProfile
+from robotouch.model_support.policies.univtac_official_act import OfficialACTProfile, _TASK_IDS
 
 LINEAGE = Path(__file__).resolve().parents[1] / "examples/reproduction/model-lineage.json"
-TASK = "insert_hole"
+DEFAULT_TASK = "insert_hole"
 DATA_REVISION = "e1aee7b0c95543b535e0146b2de3ee1bc6ddaabd"
 CHECKPOINTS = f"https://huggingface.co/datasets/byml/UniVTAC/resolve/{DATA_REVISION}/checkpoints"
 
 
-def prepare(weights: Path, upstream: Path, output: Path, *, fetch: bool) -> Path:
+def prepare(
+    weights: Path, upstream: Path, output: Path, *, fetch: bool, task: str = DEFAULT_TASK
+) -> Path:
     models = json.loads(LINEAGE.read_text(encoding="utf-8"))["models"]
-    pins = models["act"]["tasks"][TASK]["checkpoint"]
+    tasks = models["act"]["tasks"]
+    if task not in _TASK_IDS or task not in tasks:
+        raise ValueError(f"No released UniVTAC ACT checkpoint for {task!r}")
+    pins = tasks[task]["checkpoint"]
     manifest = OfficialUniVTACACTArtifactManifest.for_shared_root(
-        task_id=TASK,
+        task_id=task,
         profile=OfficialACTProfile.UNIVTAC,
         artifact_root=weights.expanduser().absolute(),
         upstream_root=upstream,
@@ -82,19 +87,22 @@ def prepare(weights: Path, upstream: Path, output: Path, *, fetch: bool) -> Path
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--task", choices=sorted(_TASK_IDS), default=DEFAULT_TASK,
+                        help="UniVTAC task ID (default: %(default)s)")
     parser.add_argument("--weights", type=Path, default=Path(".robotouch/weights/act"),
                         help="ACT root containing encoder.pth (default: .robotouch/weights/act)")
     parser.add_argument("--download", action="store_true",
-                        help="Fetch missing Insert Hole weights from byml/UniVTAC (548 MB total)")
+                        help="Fetch missing task weights, statistics and shared encoder from byml/UniVTAC")
     parser.add_argument("--upstream", type=Path, default=os.environ.get("UNIVTAC_ROOT") or None,
                         help="UniVTAC checkout (default: $UNIVTAC_ROOT)")
-    parser.add_argument("--output", type=Path, default=Path(".robotouch/act/insert_hole"))
+    parser.add_argument("--output", type=Path, help="Config directory (default: .robotouch/act/<task>)")
     args = parser.parse_args()
     if args.upstream is None:
         parser.error("Set UNIVTAC_ROOT or pass --upstream.")
     upstream = args.upstream.expanduser().absolute()
     try:
-        config = prepare(args.weights, upstream, args.output, fetch=args.download)
+        output = args.output or Path(".robotouch/act") / args.task
+        config = prepare(args.weights, upstream, output, fetch=args.download, task=args.task)
     except subprocess.SubprocessError:
         parser.error("Cannot read the UniVTAC Git checkout. Check UNIVTAC_ROOT and its origin.")
     except (OSError, ValueError, RuntimeError) as error:

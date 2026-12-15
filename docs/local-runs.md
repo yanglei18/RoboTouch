@@ -78,7 +78,8 @@ before policy preprocessing. Keep the same action convention on both sides.
 
 Each task needs `protocol.json` and `rest-reference.json` in the same directory.
 Omit `assets` to use `assets/<task>` from the current working directory.
-Use your approved files from the [asset guide](external-assets.md). Checking
+For the [included 120 Hz tasks](external-assets.md), prepare the files once
+with `python scripts/prepare_assets.py --all` from the checkout. Checking
 these files verifies the protocol, task and rest binding. It does not load
 weights or check simulator availability.
 
