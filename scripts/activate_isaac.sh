@@ -45,6 +45,16 @@ _robotouch_activate_isaac() {
         if [[ -d $pkg ]]; then export PYTHONPATH="$PYTHONPATH:$pkg"; fi
     done
     if [[ $mode != --install ]]; then
+        # Some Kit Python wheels ship pyuipc and its URDF dependencies
+        # outside the loader's search path. Keep existing libraries first.
+        local kit_packages="$ISAAC_PATH/kit/python/lib/python3.10/site-packages" lib
+        if [[ -f $kit_packages/uipc/modules/Release/bin/libuipc_constitution.so ]]; then
+            for lib in "$kit_packages/uipc/modules/Release/bin" "$kit_packages/cmeel.prefix/lib"; do
+                if [[ -d $lib && :${LD_LIBRARY_PATH-}: != *":$lib:"* ]]; then
+                    export LD_LIBRARY_PATH="${LD_LIBRARY_PATH:+$LD_LIBRARY_PATH:}$lib"
+                fi
+            done
+        fi
         export RESOURCE_NAME=IsaacSim LD_PRELOAD="$ISAAC_PATH/kit/libcarb.so"
     fi
 }

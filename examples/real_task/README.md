@@ -18,37 +18,82 @@ ACT entirely when evaluating your policy.
 
 ### 1. Set up the simulator environment
 
-Use the commands below from the **RoboTouch repository root**. Keep
-UniVTAC, its scene and robot assets, and the model weights separate from
-the RoboTouch checkout.
+Start in a Linux Bash shell at the **RoboTouch repository root**. You need
+an NVIDIA GPU, Git and a separate UniVTAC checkout. If you already have a
+working UniVTAC environment, use **A**. If you have a standalone Isaac Sim
+4.5 installation with Kit Python, use **B**. Starting from scratch? Get
+the source below, then follow **A**.
 
-**Already running UniVTAC?** In that environment, install RoboTouch with pip.
+**Get the UniVTAC source.** Set `UNIVTAC_ROOT` to the absolute, physical
+path of your checkout. For a new checkout, choose an unused path outside
+RoboTouch and run all four commands. For an existing checkout, run only
+the export with your own path.
 
 ```bash
-export UNIVTAC_ROOT=/absolute/path/to/UniVTAC
+export UNIVTAC_ROOT="$HOME/UniVTAC"
+git clone --no-checkout https://github.com/univtac/UniVTAC.git "$UNIVTAC_ROOT"
+git -C "$UNIVTAC_ROOT" checkout --detach 05bcd3edb92237107efa40105292a24f1a9fd761
+git -C "$UNIVTAC_ROOT" submodule update --init --recursive
+```
+
+ACT checks the Git origin, revision and clean working tree, including
+untracked files. If your checkout differs, use a fresh copy at the pinned
+revision. Keep weights, build outputs and results outside the checkout.
+Both routes require UniVTAC's robot and scene assets. RoboTouch's
+installation commands do not fetch them or install the simulator stack.
+
+**A. Use a UniVTAC Python environment.** If you need to create one, follow
+the pinned [requirements](https://github.com/univtac/UniVTAC/blob/05bcd3edb92237107efa40105292a24f1a9fd761/docs/Installation.md#requirements)
+and [installation guide](https://github.com/univtac/UniVTAC/blob/05bcd3edb92237107efa40105292a24f1a9fd761/docs/Installation.md)
+from `$UNIVTAC_ROOT`, skipping the clone step. Use UniVTAC's modified
+`third_party/TacEx`. Activate the environment (`conda activate UniVTAC`
+for the upstream default). Back at the RoboTouch root, install the package.
+
+```bash
 python -m pip install -e .
 ```
 
-**Using standalone Isaac Sim 4.5?** Start a fresh Bash shell. The scripts
-reuse your installed simulator and create a separate RoboTouch environment.
+Continue at **Select a GPU**.
+
+**B. Use standalone Isaac Sim 4.5.** Start with a fresh Bash shell and
+the `UNIVTAC_ROOT` export above. RoboTouch creates `.venv-isaac` using
+Kit Python 3.10. Supply Isaac Sim, Isaac Lab, cuRobo and the modified
+TacEx with their dependencies first.
 
 ```bash
 export ISAAC_PATH=/absolute/path/to/isaac-sim-4.5.0
 export ISAACLAB_ROOT=/absolute/path/to/IsaacLab
 export CUROBO_ROOT=/absolute/path/to/curobo
-export UNIVTAC_ROOT=/absolute/path/to/UniVTAC
-
 bash scripts/setup_isaac.sh
 source scripts/activate_isaac.sh
 ```
 
-Run setup once. In later shells, export the four paths and source
-`scripts/activate_isaac.sh` again. On a shared machine, select the GPU
-assigned to you by its full UUID from `nvidia-smi -L`.
+Setup ends with a reminder to source the activation script. In later
+shells, export all four paths and run only the `source` command. If the
+path check fails, point `ISAAC_PATH` at the directory containing
+`kit/python/bin/python3`, `kit/libcarb.so` and `setup_python_env.sh`.
+The other roots must contain `source/` (Isaac Lab), `src/` (cuRobo)
+and `third_party/TacEx/source/` (UniVTAC), respectively.
+
+**Select a GPU (both routes).** If your environment already provides one
+full GPU UUID, keep it. Otherwise run `nvidia-smi -L` and copy the full
+`GPU-…` value of your assigned device. When set, `CUDA_VISIBLE_DEVICES`
+must contain a single UUID. A numeric index or a list will fail the check.
 
 ```bash
-export CUDA_VISIBLE_DEVICES=GPU-REPLACE-WITH-YOUR-FULL-UUID
+export CUDA_VISIBLE_DEVICES=GPU-REPLACE-WITH-YOUR-ASSIGNED-UUID
+python -m robotouch.cli --help
 ```
+
+Look for `evaluate` in the help output. This checks the CLI installation.
+The [one-seed example](#check-one-seed-with-the-released-act-model) starts
+the simulator and exercises the scene.
+
+On a minimal Linux server, an import error naming `libSM.so.6` or
+`libXt.so.6` means the simulator needs native X11 libraries even in
+headless mode. Use a simulator image with those libraries or ask your
+administrator to provide them. On Ubuntu the packages are `libsm6` and
+`libxt6`.
 
 <details>
 <summary>Resume an interrupted setup or install from local wheels</summary>
@@ -78,27 +123,12 @@ assets local too.
 </details>
 
 <details>
-<summary>Simulator versions and the UniVTAC source required by ACT</summary>
+<summary>Standalone reference versions</summary>
 
 The reference run used standalone Isaac Sim 4.5.0, Kit Python 3.10.15,
 Isaac Lab 0.41.3, cuRobo 0.7.7, TacEx 0.1.0 and PyTorch 2.7.0+cu128.
-Install these external components and [UniVTAC](https://github.com/univtac/UniVTAC/tree/05bcd3edb92237107efa40105292a24f1a9fd761)
-with its scene and robot assets first. The setup script uses Kit Python 3.10
-and pins pip 25.3, NumPy 1.26.0 and typing-extensions 4.16.0 in
-`.venv-isaac`. It leaves existing environments alone.
-
-ACT checks the UniVTAC Git origin, commit and working tree. For a fresh
-checkout, use a new path outside RoboTouch.
-
-```bash
-git clone --no-checkout https://github.com/univtac/UniVTAC.git "$UNIVTAC_ROOT"
-git -C "$UNIVTAC_ROOT" checkout --detach 05bcd3edb92237107efa40105292a24f1a9fd761
-git -C "$UNIVTAC_ROOT" submodule update --init --recursive
-```
-
-Use the physical checkout path and keep it clean, including untracked
-files. Keep ACT weights and generated files outside it. Cloning the source
-alone leaves the simulator installation and scene assets to prepare.
+The setup script pins pip 25.3, NumPy 1.26.0 and typing-extensions 4.16.0
+in `.venv-isaac`.
 
 </details>
 
@@ -148,6 +178,41 @@ Use one of `grasp_classify`, `insert_HDMI`, `insert_hole`, `insert_tube`,
 Each task has its own weights and statistics. All eight share one encoder.
 For FTP-1 and N0-TWAM, use the [server adapter guide](other_models.md).
 
+### Offline ACT
+
+If the GPU machine cannot reach Hugging Face, download the three Insert
+Hole files on a connected machine. Run this from the RoboTouch checkout.
+It creates a new `ACT` directory next to the checkout. An existing
+directory is left untouched.
+
+```bash
+(
+  set -e
+  base=https://huggingface.co/datasets/byml/UniVTAC/resolve/e1aee7b0c95543b535e0146b2de3ee1bc6ddaabd/checkpoints
+  mkdir ../ACT
+  mkdir -p ../ACT/insert_hole/univtac
+  for file in encoder.pth insert_hole/univtac/policy_last.ckpt insert_hole/univtac/dataset_stats.pkl
+  do
+    curl -fL --retry 2 --proto '=https' --proto-redir '=https' -o "../ACT/$file" "$base/$file"
+  done
+)
+```
+
+Copy the entire `ACT` directory next to the RoboTouch checkout on the GPU
+machine. Preserve the subdirectories. In the simulator shell, run the
+first command to check the files against the [pinned hashes](../reproduction/model-lineage.json).
+After `ACT ready`, the second command runs one group without downloading weights.
+
+```bash
+python scripts/run_act.py --task insert_hole --weights ../ACT --prepare-only
+python scripts/run_act.py --task insert_hole --weights ../ACT --no-open --output robotouch-output/act-first
+```
+
+If a hash differs, replace the affected file with the pinned copy.
+If you already prepared a different weight location in this checkout,
+use the original location or use a fresh checkout. The generated
+configuration records absolute paths.
+
 <details>
 <summary>Use the SDK directly with local weights or an existing configuration</summary>
 
@@ -177,6 +242,20 @@ the printed exports. The installer preserves conflicting files.
 The older `act_insert_hole.py` entry point still requires Insert Hole.
 
 </details>
+
+### Troubleshooting
+
+If the simulator stops early, look for the first Python exception above
+`Partial report` and the failed row in `per_seed.csv`. Kit can return a
+zero exit code during shutdown even after an import failure. For a single
+complete group, expect `[15/15]` followed by `matched groups 1/1`.
+
+| Symptom | What to do |
+|---|---|
+| `ACT ready` with no episode progress | Check whether you used `--prepare-only`. On a first simulation launch, Isaac Sim may spend several minutes building its caches before Clean finishes. |
+| `libuipc_constitution.so` or `liburdfdom_*.so` is missing | For standalone Kit Python, source `scripts/activate_isaac.sh` in the evaluation shell. It adds the installed UIPC and cmeel library directories. If the files are absent, complete the UniVTAC dependency installation first. |
+| `Output already exists` | Use a new output directory or omit `--output`. Existing reports are preserved. |
+| `[15/15]` with `matched groups 0/1` | Check `exclusions` in `summary.json` and the [episode statuses](../../docs/result-export.md) before comparing scores. |
 
 ## Connect an existing predictor
 

@@ -25,9 +25,11 @@
 </p>
 
 <p align="center">
-  <a href="#evaluate-your-model">Evaluate your model</a> &nbsp;·&nbsp;
-  <a href="#try-a-trained-policy">Run ACT</a> &nbsp;·&nbsp;
   <a href="#quick-start">CPU quick start</a> &nbsp;·&nbsp;
+  <a href="#gpu-setup">GPU setup</a> &nbsp;·&nbsp;
+  <a href="#try-a-trained-policy">Run ACT</a> &nbsp;·&nbsp;
+  <a href="#evaluate-your-model">Your model</a> &nbsp;·&nbsp;
+  <a href="#read-results">Results</a> &nbsp;·&nbsp;
   <a href="#citation">Citation</a>
 </p>
 
@@ -67,97 +69,200 @@ and **four policies** across [29 supported policy–task pairs](docs/benchmark.m
 It compares 406 fault conditions with 29 clean baselines.
 [See how the same fault affected two insertion tasks](docs/benchmark.md#one-fault-two-outcomes).
 
-## Evaluate your model
+<a id="quick-start"></a>
 
-**Can your robot still insert a part when a fingertip image freezes?**
+## 1. Install RoboTouch
 
-1. **Write one file.** In `my_policy.py`, set `TASK = "insert_hole"` and
-   define `MyPolicy.predict(self, obs)`. Read the cameras, fingertip images
-   and joint positions. Return the next action or a sequence of actions.
-2. **Run one command** after [setting up the simulator](examples/real_task/README.md#prepare-the-inputs)
-   and preparing the included inputs once with `python scripts/prepare_assets.py --all`.
-
-   ```sh
-   robotouch evaluate --model my_policy.py
-   ```
-
-3. **Read the report.** On a desktop, `report.html` opens automatically.
-   The command also prints a link. Compare Clean
-   success with each fault and see which one costs your model the most.
-
-The command runs one task from **100 starting states × 15 conditions**.
-The [UniVTAC guide](examples/real_task/README.md) covers all eight task
-names, 120 Hz joint targets and [PyTorch weights](examples/real_task/README.md#connect-a-pytorch-checkpoint).
-
-### Try a trained policy
-
-With [UniVTAC and Isaac Sim set up](examples/real_task/README.md#prepare-the-inputs),
-try **ACT on Insert Hole** before writing your own policy.
+**For a first look**, follow steps 1–2 on a laptop, then [read the report](#read-results).
+**For a trained policy**, clone the repository on your Linux GPU machine
+and go straight to [step 3](#gpu-setup). Run commands from the repository root.
 
 ```bash
-python scripts/run_act.py --task insert_hole
+git clone --depth 1 https://github.com/yanglei18/RoboTouch.git
+cd RoboTouch
 ```
 
-This uses the [included task bundle](docs/external-assets.md#task-files-for-local-evaluation),
-downloads the matching weights and evaluates **one starting state under all
-15 conditions**. Add `--prepare-only` to stop before simulation or `--full`
-to run all 100 starting states.
+For the CPU example, use Python 3.10 or later on Linux or macOS.
+These commands use Python 3.12. If your interpreter has a different name,
+replace `python3.12` in the first line.
 
-[Eight ACT tasks and offline setup](examples/real_task/README.md#check-one-seed-with-the-released-act-model) · [FTP-1 and N0-TWAM adapters](examples/real_task/other_models.md)
-
-## Quick start
-
-Run a small closed-loop evaluation on **CPU** with Python 3.10+ on Linux
-or macOS. The example includes a synthetic contact task and a controller.
-You can run it without downloading weights or installing Isaac Sim.
-
-```sh
-git clone https://github.com/yanglei18/RoboTouch.git
-cd RoboTouch
-python3 -m venv .venv
+```bash
+python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
-robotouch evaluate --model examples/my_policy.py
 ```
 
-The **`report.html`** page opens automatically on a desktop.
-Use `--no-open` to save it without opening a browser. Look for
-**Matched** first. A count of `1/1` means the starting state has a valid
-outcome for Clean and every fault. For `0/1`, check `exclusions` in
-`summary.json`. With one seed, each condition has just one outcome.
-Change `predict` in [the example](examples/my_policy.py) to try your own rule.
-Each run writes a fresh folder under `robotouch-output/`.
+Already using uv? You can create the same CPU environment with the locked
+dependencies using `uv sync --frozen --no-dev --python 3.12`, then run
+`source .venv/bin/activate`. If your shell cannot find `robotouch` later,
+activate the environment again from the repository root.
 
-If you use uv, `uv sync --frozen --no-dev --python 3.10` installs the locked
-CPU dependencies in `.venv` instead of the pip steps above. Keep the
-[Isaac Sim environment](examples/real_task/README.md#1-set-up-the-simulator-environment) separate.
+## 2. Run your first evaluation on CPU
 
-### See what the policy receives
+The [example policy](examples/my_policy.py) tries to balance two fingertip
+readings in a synthetic contact task. It needs no simulator or weights.
 
-```sh
+```bash
+robotouch evaluate --model examples/my_policy.py --output robotouch-output/first-run
+```
+
+Look for **`synthetic`** and **`matched groups 1/1`**. On a desktop, RoboTouch
+opens `robotouch-output/first-run/report.html`. On a server, add `--no-open`
+and open the saved file locally. For the next run, choose a new output
+folder or omit `--output` to get a fresh one automatically.
+
+<details>
+<summary>See a tactile fault change the robot's next move</summary>
+
+```bash
 robotouch visualize --fault F7 --output previews/f7.html
 ```
 
-Open **`previews/f7.html`** and choose **Next difference**. Compare the
-clean and delivered images during contact. This [interactive preview](docs/visualize.md)
-uses synthetic images. The [fault atlas](docs/fault-atlas.md) shows the same
-mechanisms on a recorded simulation.
+Open `previews/f7.html` and choose **Next difference** to compare the
+clean and delivered images. This [interactive preview](docs/visualize.md)
+uses synthetic images. The [fault atlas](docs/fault-atlas.md) shows a
+recorded simulation.
 
-### Follow one decision
-
-```sh
+```bash
 python examples/04_evaluate_policy.py
 ```
 
-In [this example](examples/04_evaluate_policy.py), a gripper steers toward the
-dimmer fingertip to center its first joint. Compare the two `Executed q[0]`
-lines. Both runs start with the same move. Then **C1** swaps the two
-fingertip images and the gripper reverses direction.
+In [this example](examples/04_evaluate_policy.py), the gripper steers toward
+the dimmer fingertip. Compare the two `Executed q[0]` lines. Both runs
+start with the same move. Then **C1** swaps the two fingertip images and
+the gripper reverses direction.
 
-![The first joint moves from 0.375 to 0.250 in both runs. Clean continues to 0.125 and 0.000. After the swap it returns to 0.375 and reaches 0.500.](docs/figures/centering.svg)
+![Clean continues toward zero. After the swap, the first joint reverses direction and reaches 0.500.](docs/figures/centering.svg)
 
 The second run reports both `delivery_valid=True` and `task_failure`.
-The swap worked as intended. The gripper missed its goal.
+The sensor swap worked as intended. The gripper missed its goal.
+
+</details>
+
+<a id="gpu-setup"></a>
+
+## 3. Set up a GPU for simulation
+
+Start in a **new Bash shell on Linux** with an assigned NVIDIA GPU.
+The simulator uses a separate Python environment. You need the UniVTAC
+source, its scene assets and a compatible Isaac Sim installation.
+
+| What you have | How to proceed |
+|---|---|
+| A working UniVTAC environment | Activate it, set `UNIVTAC_ROOT` and install RoboTouch with `python -m pip install -e .`. |
+| Standalone Isaac Sim 4.5 with Isaac Lab, cuRobo and TacEx | Set the four paths in [route B](examples/real_task/README.md#1-set-up-the-simulator-environment), run `bash scripts/setup_isaac.sh`, then `source scripts/activate_isaac.sh`. |
+| Neither environment | Follow [the installation guide](examples/real_task/README.md#1-set-up-the-simulator-environment) from the pinned UniVTAC checkout through GPU selection. |
+
+If your scheduler already supplies one full GPU UUID, keep it. Otherwise,
+find your assigned card with `nvidia-smi -L` and paste its full `GPU-…` value
+at the prompt. Use the same shell for the remaining steps.
+
+```bash
+if [[ ! ${CUDA_VISIBLE_DEVICES-} =~ ^GPU-[[:xdigit:]-]{36}$ ]]; then
+  nvidia-smi -L
+  read -r -p "Assigned GPU UUID: " CUDA_VISIBLE_DEVICES
+  export CUDA_VISIBLE_DEVICES
+fi
+python -m robotouch.cli --help
+```
+
+Look for `evaluate` in the command list. Step 4 runs the simulator.
+
+<a id="try-a-trained-policy"></a>
+
+## 4. Run ACT on Insert Hole
+
+Try a trained policy before connecting your own. This command prepares the
+included task files, downloads and verifies the official ACT weights
+(about 548 MB), and runs **one starting state × 15 conditions**.
+
+```bash
+python scripts/run_act.py --task insert_hole --no-open --output robotouch-output/act-first
+```
+
+`ACT ready` means the inputs passed validation. The simulator then reports
+each completed condition from `[1/15]` to `[15/15]`. The first time estimate
+includes simulator startup and can be high. Look for
+`frozen_local` and `matched groups 1/1` in the final summary. Open
+`robotouch-output/act-first/report.html` to see which insertions succeeded.
+If you see `Partial report`, [check the first error](examples/real_task/README.md#troubleshooting)
+even if the shell returned zero.
+
+- **Prepare only** with `python scripts/run_act.py --task insert_hole --prepare-only`.
+- **No Hugging Face access on the GPU host?** [Copy three verified files](examples/real_task/README.md#offline-act)
+  and add `--weights ../ACT` to the command above.
+- **Run the full task** by adding `--full` and choosing a new output folder
+  for 100 starting states (1,500 episodes).
+
+[Other ACT tasks](examples/real_task/README.md#check-one-seed-with-the-released-act-model) · [FTP-1 and N0-TWAM](examples/real_task/other_models.md)
+
+<a id="evaluate-your-model"></a>
+
+## 5. Connect your own policy in one file
+
+You can skip ACT. In the GPU environment, prepare the task once if you
+have not already done so.
+
+```bash
+python scripts/prepare_assets.py --task insert_hole
+```
+
+Create **`my_policy.py`** in the repository root. Start with the
+[existing predictor example](examples/real_task/README.md#write-your-entry-point)
+or [PyTorch checkpoint template](examples/real_task/README.md#connect-a-pytorch-checkpoint).
+Replace the model import and weights with yours.
+
+| In your file | What RoboTouch expects |
+|---|---|
+| `TASK = "insert_hole"` | A task your model supports. |
+| `MyPolicy.predict(self, obs)` | Read head and wrist images, left and right touch, and joint positions. Handle missing touch as your policy does at inference time. |
+| Return value | A floating-point NumPy array of absolute joint targets at 120 Hz, shaped `[8]` for one action or `[H, 8]` for a sequence. |
+
+Run one starting state first. The terminal should show your model and
+`insert_hole`, then 15 planned episodes.
+
+```bash
+robotouch evaluate --model my_policy.py --first-group
+```
+
+When you are ready for all **100 starting states**, run
+`robotouch evaluate --model my_policy.py`. Both commands include Clean and
+all 14 faults. RoboTouch selects the seeds and fault settings automatically.
+
+<a id="read-results"></a>
+
+## 6. Read and share the report
+
+Use the folder printed by your run. The commands below use the CPU example.
+For ACT, replace `robotouch-output/first-run` with `robotouch-output/act-first`
+in both commands. Reading and exporting results starts no new episodes.
+
+```bash
+robotouch report --input robotouch-output/first-run
+```
+
+1. **Matched** tells you how many starting states have valid outcomes for
+   all 15 conditions. A failed grasp can still count. For `0/1`, check
+   **Episode diagnostics** and `exclusions` in `summary.json`.
+2. Compare **Clean success** with **Faulty success**, then find the
+   **Worst fault**. One starting state gives just one outcome per condition.
+3. Open `per_seed.csv` to trace an outcome to its starting state and fault.
+
+To make a shareable copy, choose a new destination and run this in the
+environment where you installed RoboTouch.
+
+```bash
+python - <<'PY'
+from robotouch import Results
+
+run = Results.load("robotouch-output/first-run")
+run.export("robotouch-output/shared-report")
+PY
+```
+
+The new folder contains `report.html`, `summary.json`, `config.json` and
+three CSV tables by task, fault and seed. Share the folder together so the
+links in the report work offline. [How to read each field](docs/result-export.md)
 
 ## Repository guide
 
