@@ -4,7 +4,7 @@
 
 December 2026 technical report · Developer preview
 
-[Quick start](#quick-start) · [Visualize all 14 faults](#visualize-all-14-faults) · [Connect a policy](#connect-a-policy) · [Method guide](docs/benchmark.md)
+[Quick start](#quick-start) · [Array API](docs/data-format.md) · [Gallery](#visualize-all-14-faults) · [Connect a policy](#connect-a-policy) · [Method guide](docs/benchmark.md)
 
 A robot grasps a bottle. Both fingertip images look plausible, but the left
 image comes from the right finger. Would the policy still hold the bottle?
@@ -36,8 +36,8 @@ a sequence, or study how a policy responds in closed-loop simulation.
 
 ## Quick start
 
-Use Python 3.10+ on Linux or macOS. The package retains its original
-`robotactile` import path. This example needs only the base installation.
+Use Python 3.10+ on Linux or macOS. The first three examples use the CPU
+and the base installation. They need no simulator, model weights or FFmpeg.
 
 ```sh
 git clone https://github.com/yanglei18/RobTouch.git
@@ -47,34 +47,34 @@ source .venv/bin/activate
 python -m pip install -e .
 ```
 
-**Swap the two fingertips for one frame.** Paste this into Python in the
-activated environment. The example uses a bundled synthetic episode and
-the C1 operator. The window `[4, 5)` affects only frame 4.
+**Swap two fingertips.** Feed the operator one RGB pair at each tactile
+tick. The first pair establishes the clean reference. C1 swaps the
+destinations from the next frame onward.
 
 ```python
-from robotactile.api import FaultManifest, Observability, apply_fault
-from robotactile.kernel.fixtures import make_synthetic_episode
+import numpy as np
+from robtouch import TactileFault
 
-swap = FaultManifest(
-    operator_id="C1_sensor_identity_misrouting",
-    severity_level=5,
-    operator_seed=17,
-    start_index=4,
-    stop_index=5,
-    sensor_slots=("left", "right"),
-    observability=Observability.BLIND,
-    parameters={},
-)
+pair = np.zeros((2, 32, 32, 3), dtype=np.uint8)
+pair[0, :, :, 0] = 255  # Red left fingertip
+pair[1, :, :, 2] = 255  # Blue right fingertip
 
-trace = apply_fault(make_synthetic_episode(), swap)
-for i in (3, 4, 5):
-    frame = trace.delivered_records[i]
-    print(i, frame.provenance_for("left").physical_source_id)
+swap = TactileFault("C1", fps=60)
+print(swap(pair).left[0, 0])  # Frame 0, red
+print(swap(pair).left[0, 0])  # Frame 1, blue
+swap.reset()                  # Start a new episode
 ```
 
-The expected sources for the **left** slot are `3 left`, `4 right`, `5 left`.
-The evaluator can trace each sample to its source. The policy sees the image
-in the usual left slot and receives no fault label.
+Use `.rgb` for the delivered pair and `.source_indices` to inspect timing.
+Missing samples stay explicit. The [array guide](docs/data-format.md)
+lists the operators that need contact phases, rest images or calibration.
+
+| Try it | What you learn |
+| --- | --- |
+| `python examples/01_apply_fault.py` | Follow both images through a sensor swap. |
+| `python examples/02_dynamic_sequence.py` | Track an imprint after contact ends at 120 Hz. |
+| `python examples/03_closed_loop.py` | Watch actions change the next robot state in a toy loop. |
+| [Adapt a policy](examples/04_evaluate_policy.py) | Connect your own model and simulator with the [adapter guide](docs/policy-adapter.md). |
 
 ## Visualize all 14 faults
 
@@ -89,9 +89,10 @@ Open **`../robtouch-gallery/index.html`**. Watch F6 after the object loses
 contact, then compare the two fingers under T3. The [gallery guide](examples/preview/README.md)
 shows how to supply your own RGB sequence.
 
-The gallery uses the `v5-response-v2` template at 60 Hz, S5, with onset at
-index 1. The one-frame example above uses a shorter teaching window. Both
-examples run offline without model weights, Isaac Sim or a GPU.
+The gallery and array API use the `v5-response-v2` template at S5, with onset
+at index 1. The gallery uses a 60 Hz synthetic source. The toy control loop
+has its own short teaching window. Use the task's frozen configuration
+for formal evaluations.
 
 ## Connect a policy
 
@@ -104,21 +105,16 @@ flowchart LR
     M -->|Actions change the next contact| S
 ```
 
-1. **Choose an adapter.** Inspect the configuration for an existing policy
-   or [implement your own](docs/development.md#add-a-policy-in-your-own-python-process).
-
-   ```python
-   from robotactile.api import native_config_schema
-
-   print(native_config_schema("act"))
-   ```
-
+1. **Choose an adapter.** Use `from robtouch import api` and
+   `api.native_config_schema("act")` to inspect an existing interface,
+   or [implement your own](docs/policy-adapter.md).
 2. **Connect the simulator.** Return clean observations from the backend.
    The [episode engine](docs/development.md#run-one-closed-loop-episode)
    applies the selected fault before inference. Keep the tactile clock
    independent of how often the policy predicts actions.
-3. **Evaluate matched episodes.** Pair Clean with one episode for each
-   of the 14 faults at the same initial seed. Use the
+3. **Evaluate matched episodes.** Use `robtouch.evaluate_pair` for a
+   local comparison of Clean and one fault. For a benchmark group,
+   match one Clean episode with all 14 faults at the same seed. Use the
    [frozen protocol](docs/noise-baseline.md) for task-specific timing and
    calibration, then [score your own counts](docs/snapshot-metrics.md#use-the-python-api-with-your-own-counts).
 
@@ -126,4 +122,8 @@ A full simulation requires [external assets and runtimes](docs/external-assets.m
 See [deployment](docs/reproducible-deployment.md) and [monitoring](docs/monitoring.md)
 for batch evaluation.
 
-[Code map](docs/code-map.md) · [Historical data and reproduction limits](docs/benchmark.md#report-and-archive) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [License](LICENSE) · [Notices](THIRD_PARTY_NOTICES.md)
+Existing integrations can keep using `robotactile` and `robotactile-next`.
+The `robtouch` command calls the same CLI. The [code map](docs/code-map.md)
+separates the array, policy and batch interfaces.
+
+[Historical data and reproduction limits](docs/benchmark.md#report-and-archive) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [License](LICENSE) · [Notices](THIRD_PARTY_NOTICES.md)

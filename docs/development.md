@@ -12,9 +12,10 @@ the input twice.
 
 ## Apply a fault to an observation stream
 
-The [one-frame example](../README.md#quick-start) uses `apply_fault` on
-an entire sequence. Use `open_fault` when a new sample arrives at each
-tactile tick. Both functions maintain a separate fault history per session.
+For raw RGB pairs start with [`TactileFault`](data-format.md). For
+evaluator records use `apply_fault` on an entire sequence or `open_fault`
+when a new sample arrives at each tactile tick. Both functions maintain a
+separate fault history per session.
 
 ```python
 from robotactile.api import open_fault
@@ -77,6 +78,10 @@ process needs its own deployed adapter and factory bindings. See the
 [deployment guide](reproducible-deployment.md) before preparing a batch.
 
 ## Run one closed-loop episode
+
+The [CPU example](../examples/03_closed_loop.py) runs a matched pair.
+For a native model, [adapt the policy callbacks](policy-adapter.md).
+Use the lower-level function below for explicit control over one episode.
 
 The following function is an integration example. Supply factories for
 your own [`SimulationBackend` and `ClosedLoopPolicy`](../src/robotactile/model_support/closed_loop/interfaces.py).

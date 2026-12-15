@@ -1,6 +1,19 @@
 # Code map
 
-Start with [the RoboTouch method guide](benchmark.md). Follow one tactile
+Start with [the RoboTouch method guide](benchmark.md). Pick the smallest
+interface that fits your inputs.
+
+| Your starting point | Entry point | What you supply |
+| --- | --- | --- |
+| RGB arrays | [`robtouch.TactileFault`](data-format.md) | Synchronous finger pairs and any required calibration |
+| Policy and simulator | [`robtouch.evaluate_pair`](policy-adapter.md) | Two adapter factories and an episode specification |
+| Existing deployment | [`robotactile-next`](reproducible-deployment.md) or `robtouch` | A complete execution bundle |
+
+The [`robtouch` package](../src/robtouch/) delegates to the original
+kernel and engine. The array preview and local episode helper do not
+invoke the batch scheduler, publish outcomes or update a ledger.
+
+Follow one tactile
 sample from `optical_record` through `open_fault` to `policy.infer` in the
 [episode engine](../src/robotactile/engine.py). The RobTouch CLI is
 `robotactile-next` (`robotactile.cli:main`). The experimental Python API lives

@@ -3,6 +3,8 @@
 Use the gallery to see how a fault changes **the same fingertip sequence**
 over time. The default sequence includes contact, motion and release.
 You can generate it without a checkpoint, simulator or GPU.
+For individual arrays or a sequence without video encoding, start with
+[the array interface](../../docs/data-format.md).
 
 ## Render the gallery
 

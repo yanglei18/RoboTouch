@@ -24,6 +24,7 @@ preview = ["ijson>=3.3,<4", "Pillow>=10,<13", "opencv-python-headless>=4.10,<5"]
 
 [project.scripts]
 robotactile-next = "robotactile.cli:main"
+robtouch = "robotactile.cli:main"
 
 [tool.hatch.build]
 # Never distribute machine-local secrets, weights, runtime state or experiment data.
@@ -40,7 +41,10 @@ exclude = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/robotactile"]
+packages = ["src/robotactile", "src/robtouch"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"examples/protocols/mechanism_driven_v5_response_v2.json" = "robtouch/mechanism_driven_v5_response_v2.json"
 
 [tool.hatch.build.targets.sdist]
 include = ["src", "tests", "docs", "examples", "scripts", ".github", ".gitignore", ".editorconfig", ".gitattributes", "pyproject.toml", "uv.lock", "README.md", "CONTRIBUTING.md", "SECURITY.md", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
