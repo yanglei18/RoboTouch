@@ -13,15 +13,60 @@ seed and no cameras. It demonstrates the interface only.
 
 ## Prepare the inputs
 
-Use the Python environment where your policy and simulator already work.
 You need a Linux GPU machine with Isaac Sim, Isaac Lab, cuRobo and the
 [pinned UniVTAC checkout](https://github.com/destinyls/UniVTAC/tree/05bcd3edb92237107efa40105292a24f1a9fd761)
-with its robot and scene assets. Run these commands from the RoboTouch repository root.
+with its robot and scene assets. From the RoboTouch repository root, use
+the Python environment where your policy and simulator already work.
+If you have a standalone Isaac Sim installation, the alternative below
+keeps RoboTouch in a separate virtual environment.
 
 ```sh
 python -m pip install -e .
 export UNIVTAC_ROOT=/path/to/UniVTAC
 ```
+
+<details>
+<summary>Standalone Isaac Sim 4.5 on Linux · install RoboTouch in a fresh venv</summary>
+
+Start in a fresh Bash shell at the root of a new clone. This example uses
+Isaac Sim's Python 3.10 and its bundled NumPy and PyTorch. It assumes
+Isaac Lab, cuRobo, UniVTAC and TacEx are already set up on the machine.
+
+```bash
+export ISAAC_PATH=/path/to/isaac-sim-4.5.0
+export ISAACLAB_ROOT=/path/to/IsaacLab
+export CUROBO_ROOT=/path/to/curobo
+export UNIVTAC_ROOT=/path/to/UniVTAC
+
+unset PYTHONPATH PYTHONHOME PYTHONEXE
+export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+"$ISAAC_PATH/kit/python/bin/python3" -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip==25.3
+
+export ISAACSIM_PATH="$ISAAC_PATH"
+export CARB_APP_PATH="$ISAAC_PATH/kit" EXP_PATH="$ISAAC_PATH/apps"
+source "$ISAAC_PATH/setup_python_env.sh"
+export PYTHONPATH="$VIRTUAL_ENV/lib/python3.10/site-packages:$CUROBO_ROOT/src:${PYTHONPATH#:}"
+for pkg in "$ISAACLAB_ROOT"/source/isaaclab* "$UNIVTAC_ROOT"/third_party/TacEx/source/tacex*; do
+    if [[ -d "$pkg" ]]; then export PYTHONPATH="$PYTHONPATH:$pkg"; fi
+done
+python -m pip install -e .
+```
+
+Use the same shell to run [the ACT example](#check-one-seed-with-the-released-act-model).
+On a shared server, use the UUID of your assigned GPU from `nvidia-smi -L`.
+
+```bash
+export CUDA_VISIBLE_DEVICES=GPU-REPLACE-WITH-YOUR-FULL-UUID
+export ROBOTOUCH_ASSETS=/path/to/assets/insert_hole
+export RESOURCE_NAME=IsaacSim LD_PRELOAD="$ISAAC_PATH/kit/libcarb.so"
+```
+
+The task directory must contain both files listed below. You can keep
+it and the ACT weights outside the checkout.
+
+</details>
 
 Place the **two matching 120 Hz task files** under `assets/<task>/`.
 These [external assets](../../docs/external-assets.md) and your weights
@@ -153,6 +198,13 @@ folder to your computer and open `report.html` there.
 3. For incomplete groups, look at **Episode diagnostics** and the
    exclusions in `summary.json`. Compare models on the same matched
    seeds. See [how the scores are computed](../../docs/result-export.md).
+
+For a native paired run, check `per_seed.csv`. Within each seed, Clean
+records one `canonical_reset` and the 14 faults use `snapshot_replay`.
+Look for `reset_exact=True` and a shared `snapshot_sha256` across all 15
+rows. Separate simulator launches can produce different starting states
+even with the same seed. Compare `reset_sha256` and `snapshot_sha256`
+before comparing individual trajectories across runs.
 
 This is a local report (`frozen_local`). Formal campaign acceptance is separate.
 
