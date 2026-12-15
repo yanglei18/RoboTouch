@@ -1,103 +1,129 @@
 # RobTouch
 
-**RoboTouch: Benchmarking the Robustness of Visuo-Tactile Manipulation under Tactile Observation Failures**  
-Code and archived simulation results for the December 2026 technical report · Developer preview
+**RoboTouch: Benchmarking the Robustness of Visuo-Tactile Manipulation under Tactile Observation Failures**
 
-[Method](docs/benchmark.md) · [Reconstruct results](docs/snapshot-metrics.md) · [Visualize faults](examples/preview/README.md) · [Add a policy](docs/development.md) · [Code map](docs/code-map.md)
+December 2026 technical report · Developer preview
 
-How much does a manipulation policy rely on timely, reliable touch? RoboTouch
-changes what the policy observes at the fingertips while keeping the task,
-simulator and policy fixed. Actions feed back into the scene, so a fault can
-change the next contact and all subsequent observations.
+[Quick start](#quick-start) · [Visualize all 14 faults](#visualize-all-14-faults) · [Connect a policy](#connect-a-policy) · [Method guide](docs/benchmark.md)
+
+A robot grasps a bottle. Both fingertip images look plausible, but the left
+image comes from the right finger. Would the policy still hold the bottle?
+
+RobTouch lets you introduce failures like this into the tactile stream of a
+manipulation policy. You can inspect a single observation on a CPU, replay
+a sequence, or study how a policy responds in closed-loop simulation.
+
+## What the paper contributes
+
+1. **A taxonomy of tactile failures.** Drawing on documented failures of
+   vision-based tactile sensors, RoboTouch defines 14 faults across four
+   properties of a tactile observation.
+2. **A closed-loop benchmark.** Each fault acts on raw fingertip images
+   before policy preprocessing, using only current and past samples.
+   Clean and faulty episodes start from the same task and seed. The benchmark
+   measures both average degradation and the worst drop across faults and tasks.
+3. **A study across four policies.** The report examines ACT, FTP-1, N0-TWAM
+   and N0-VTLA. It finds that unreliable touch can lose its benefit,
+   different faults matter most for different policies, and degradation
+   can concentrate in a few tasks.
+
+| Dimension | Question | Faults |
+| --- | --- | --- |
+| Observation Availability | Did the sample arrive? | A1 Stream Absence · A2 Frame Erasure |
+| Signal Fidelity | Does it represent the contact? | F1 Global Response Drift · F2 Spatial Sensitivity Attenuation · F3 Persistent Surface Artifact · F4 Local Nonresponsive Patch · F5 Contact Shape Distortion · F6 Residual Imprint · F7 High-Load Saturation |
+| Temporal Integrity | Is it timely? | T1 Fixed Latency · T2 Sample and Hold · T3 Cross-Sensor Skew |
+| Contextual Consistency | Does it belong here? | C1 Sensor Identity Swap · C2 Frame Misregistration |
+
+## Quick start
+
+Use Python 3.10+ on Linux or macOS. The package retains its original
+`robotactile` import path. This example needs only the base installation.
+
+```sh
+git clone https://github.com/yanglei18/RobTouch.git
+cd RobTouch
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+```
+
+**Swap the two fingertips for one frame.** Paste this into Python in the
+activated environment. The example uses a bundled synthetic episode and
+the C1 operator. The window `[4, 5)` affects only frame 4.
+
+```python
+from robotactile.api import FaultManifest, Observability, apply_fault
+from robotactile.kernel.fixtures import make_synthetic_episode
+
+swap = FaultManifest(
+    operator_id="C1_sensor_identity_misrouting",
+    severity_level=5,
+    operator_seed=17,
+    start_index=4,
+    stop_index=5,
+    sensor_slots=("left", "right"),
+    observability=Observability.BLIND,
+    parameters={},
+)
+
+trace = apply_fault(make_synthetic_episode(), swap)
+for i in (3, 4, 5):
+    frame = trace.delivered_records[i]
+    print(i, frame.provenance_for("left").physical_source_id)
+```
+
+The expected sources for the **left** slot are `3 left`, `4 right`, `5 left`.
+The evaluator can trace each sample to its source. The policy sees the image
+in the usual left slot and receives no fault label.
+
+## Visualize all 14 faults
+
+Install FFmpeg on your system, then run these commands in the same environment.
+
+```sh
+python -m pip install -e '.[preview]'
+python examples/preview/render_dynamic_noise.py --output ../robtouch-gallery
+```
+
+Open **`../robtouch-gallery/index.html`**. Watch F6 after the object loses
+contact, then compare the two fingers under T3. The [gallery guide](examples/preview/README.md)
+shows how to supply your own RGB sequence.
+
+The gallery uses the `v5-response-v2` template at 60 Hz, S5, with onset at
+index 1. The one-frame example above uses a shorter teaching window. Both
+examples run offline without model weights, Isaac Sim or a GPU.
+
+## Connect a policy
 
 ```mermaid
 flowchart LR
-    S[Simulator] -->|Fingertip RGB| F[Clean or one causal fault]
+    S[Simulator] -->|Fingertip RGB| F[Clean or one fault]
     F --> P[Policy preprocessing]
-    S -->|Camera RGB and robot state| P
-    P --> M[Visuo-tactile policy]
-    M -->|Actions| S
-    S -->|Task outcome| R[Success rates and relative drops]
+    S -->|Cameras and robot state| P
+    P --> M[Policy]
+    M -->|Actions change the next contact| S
 ```
 
-| What can fail? | Dimension | Interventions |
-| --- | --- | --- |
-| Is a sample available? | Observation Availability | A1 stream absence, A2 frame erasure |
-| Does the signal represent the contact? | Signal Fidelity | F1 response drift, F2 sensitivity loss, F3 persistent artifact, F4 dead patch, F5 shape distortion, F6 residual imprint, F7 saturation |
-| Is the signal timely? | Temporal Integrity | T1 latency, T2 sample and hold, T3 sensor skew |
-| Is it assigned to the right place? | Contextual Consistency | C1 sensor swap, C2 frame misregistration |
+1. **Choose an adapter.** Inspect the configuration for an existing policy
+   or [implement your own](docs/development.md#add-a-policy-in-your-own-python-process).
 
-The [method guide](docs/benchmark.md) maps each intervention to its operator,
-the four policy interfaces and the metrics. A group pairs **one task and one
-seed** across Clean and all 14 faults. The frozen protocol is
-[`v5-response-v2`](docs/noise-baseline.md), severity S5, `start_index=1`.
+   ```python
+   from robotactile.api import native_config_schema
 
-> **Reproduction status.** The release reconstructs historical accepted counts.
-> The report covers 29 model–task pairs, the archive covers 30, and the VTLA
-> checkpoint and F6 recovery constants need reconciliation. The report's
-> numerical tables remain unverified. See [known differences](docs/benchmark.md#report-and-archive).
+   print(native_config_schema("act"))
+   ```
 
-## 1. Rebuild the observed results
+2. **Connect the simulator.** Return clean observations from the backend.
+   The [episode engine](docs/development.md#run-one-closed-loop-episode)
+   applies the selected fault before inference. Keep the tactile clock
+   independent of how often the policy predicts actions.
+3. **Evaluate matched episodes.** Pair Clean with one episode for each
+   of the 14 faults at the same initial seed. Use the
+   [frozen protocol](docs/noise-baseline.md) for task-specific timing and
+   calibration, then [score your own counts](docs/snapshot-metrics.md#use-the-python-api-with-your-own-counts).
 
-From a source checkout with Python 3.10+ and the standard library, run
+A full simulation requires [external assets and runtimes](docs/external-assets.md).
+See [deployment](docs/reproducible-deployment.md) and [monitoring](docs/monitoring.md)
+for batch evaluation.
 
-```sh
-git clone git@github.com:yanglei18/RobTouch.git
-cd RobTouch
-python3 -B scripts/paper_reproduce.py tables --model all --output ../robtouch-results
-```
-
-Use a new output directory. Open `RESULTS.md` for task-level rates,
-`snapshot-by-axis.csv` for each fault, dimension and task, and
-`snapshot-task-scopes.csv` to compare task coverage. The command reads
-[450 archived count rows](examples/reproduction/results/measured-task-condition.csv)
-without loading a policy or starting a simulator.
-
-| Historical simulation snapshot | Tasks | Accepted / planned groups | Clean | Mean over 14 faults | mRD |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| N0-TWAM | 8 | 790 / 800 | 70.03% | 64.79% | 7.47% |
-| ACT · UniVTAC | 8 | 793 / 800 | 35.54% | 21.71% | 38.92% |
-| FTP-1 | 6 | 527 / 600 | 59.05% | 45.94% | 22.20% |
-| N0-VTLA · locally trained mixed8 | 8 | 135 / 160 | 52.14% | 51.10% | 1.99% |
-
-Each task has equal weight. Only accepted groups enter its denominator.
-The model snapshots differ in task coverage, checkpoints and seed coverage.
-Use [the metric definitions and Python example](docs/snapshot-metrics.md)
-to analyze a cohort or restrict the comparison to shared tasks.
-The available counts cannot support paired tests across models.
-
-## 2. See how a fault evolves
-
-Install FFmpeg separately. The offline gallery renders synthetic tactile RGB
-at 60 Hz using the reference template. It illustrates the operators without
-running a policy.
-
-```sh
-python3 -m venv ../robtouch-env
-../robtouch-env/bin/python -m pip install -e '.[preview]'
-../robtouch-env/bin/python examples/preview/render_dynamic_noise.py --output ../robtouch-gallery
-```
-
-Open `../robtouch-gallery/index.html`. For recorded inputs, follow the
-[preview guide](examples/preview/README.md). Claims about a model's actual
-input require evidence at its policy boundary.
-
-## 3. Extend the benchmark
-
-| Goal | Entry point |
-| --- | --- |
-| Score your own counts | [`robotactile.benchmark.summarize`](src/robotactile/benchmark.py) |
-| Add a policy or simulator | [Developer guide](docs/development.md) · [Python interfaces](src/robotactile/api.py) |
-| Understand the frozen timing and dose | [Reference protocol](docs/noise-baseline.md) · [Optical response](docs/optical-response-v2.md) |
-| Trace model weights and missing assets | [Model pins](docs/paper-model-versions.md) · [Reproduction guide](docs/paper-reproduction.md) |
-| Prepare a new simulation | [External assets](docs/external-assets.md) · [Deployment](docs/reproducible-deployment.md) |
-| Follow a running batch | [Read-only monitoring](docs/monitoring.md) · [Controller lifecycle](docs/control-lifecycle.md) |
-
-RobTouch retains the `robotactile` import path and `robotactile-next` CLI
-for compatibility with frozen model configurations. The optional extras
-are `preview`, `gpu` (NVML), `zmq` (model transport) and `dev`. Closed-loop
-evaluation needs a Linux runtime, simulator, model environments, weights
-and task assets supplied separately. The included protocol excerpts do
-not constitute a complete execution bundle.
-
-[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Provenance](docs/provenance.md) · [Apache 2.0](LICENSE) · [Notice](NOTICE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+[Code map](docs/code-map.md) · [Historical data and reproduction limits](docs/benchmark.md#report-and-archive) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [License](LICENSE) · [Notices](THIRD_PARTY_NOTICES.md)

@@ -4,10 +4,41 @@ Use the [public Python API](../src/robotactile/api.py) from a pinned checkout.
 The examples below use the existing `robotactile` namespace. The API is
 experimental and can change between 0.x releases.
 
-For analysis without a simulator, import `robotactile.benchmark` directly.
-The [counts example](snapshot-metrics.md#use-the-python-api-with-your-own-counts)
-demonstrates an individual task–fault comparison and an aggregate worst fault.
-The [method guide](benchmark.md) connects those metrics to the intervention.
+If you already have a stream of tactile observations, begin with
+[fault delivery](#apply-a-fault-to-an-observation-stream). If you are
+connecting a policy and simulator, use the [episode engine](#run-one-closed-loop-episode)
+to handle delivery for you. Applying a fault in both places would corrupt
+the input twice.
+
+## Apply a fault to an observation stream
+
+The [one-frame example](../README.md#quick-start) uses `apply_fault` on
+an entire sequence. Use `open_fault` when a new sample arrives at each
+tactile tick. Both functions maintain a separate fault history per session.
+
+```python
+from robotactile.api import open_fault
+
+def deliver_episode(clean_records, consume, *, manifest=None, rest=None):
+    session = open_fault(manifest, rest_references=rest)
+    for record in clean_records:
+        delivered = session.deliver(record)
+        consume(delivered.observation)
+    return session.finalize()
+```
+
+- Supply consecutive clean `EvaluationRecord` objects from one episode,
+  starting at index zero. Use [`optical_record`](../src/robotactile/observations.py)
+  to pack each pair of fingertip images with its timestamp, sensor identities,
+  contact phases, vision and proprioception.
+- Leave `manifest` unset for Clean. For a fault, supply a `FaultManifest`
+  and the matching rest bundle when the operator requires one.
+- `consume` receives the policy-visible observation. It can buffer inputs
+  between policy queries. Deliver every source sample even if the policy
+  acts at a lower rate. Keep provenance in the evaluator.
+- Finalize once at the end of the episode. The returned delivery record
+  describes the stream. A task outcome also requires a simulator and a
+  success check.
 
 ## Add a policy in your own Python process
 
@@ -44,7 +75,43 @@ An explicit catalog replaces the built-in catalog for that registry instance.
 Registrations are local to the Python process. A separate batch-service CLI
 process needs its own deployed adapter and factory bindings. See the
 [deployment guide](reproducible-deployment.md) before preparing a batch.
-Neither the snippet nor the offline preview starts a closed-loop evaluation.
+
+## Run one closed-loop episode
+
+The following function is an integration example. Supply factories for
+your own [`SimulationBackend` and `ClosedLoopPolicy`](../src/robotactile/model_support/closed_loop/interfaces.py).
+Each factory receives a `ResourceScope` and returns its adapter. The
+[episode engine](../src/robotactile/engine.py) manages their lifetimes.
+
+```python
+from robotactile.api import run_episode
+
+def evaluate(context, limits, make_backend, make_policy, *, fault=None, rest=None):
+    result = run_episode(
+        context=context,
+        limits=limits,
+        backend_factory=make_backend,
+        policy_factory=make_policy,
+        fault=fault,
+        rest_references=rest,
+    )
+    print(result.outcome, result.query_count, result.action_count)
+    return result
+```
+
+1. Build a `PolicyEpisodeContext` with an opaque episode ID, task,
+   initial seed, exogenous seed, instruction and action specification.
+   Use the task's `EpisodeLimits`. The backend must return a matching
+   reset receipt including its native step ID.
+2. Run Clean with the default `fault=None`. For each fault, create a fresh
+   episode with its own ID. Preserve the task, both seeds, instruction,
+   action specification and limits. Pass the selected manifest and any
+   required rest bundle. The backend continues to emit clean observations.
+3. Inspect `result.failure` and `result.cleanup_errors` alongside
+   `result.outcome`. Distinguish policy queries from executed actions when
+   a single prediction contains an action chunk. For batch evaluation use
+   the [deployment workflow](reproducible-deployment.md) and its acceptance
+   rules before [aggregating counts](snapshot-metrics.md#use-the-python-api-with-your-own-counts).
 
 ## Extension points
 
@@ -125,8 +192,7 @@ changes require a distinct execution lineage with the scientific settings intact
 
 Report synthetic CPU checks, native dependency checks, encoder captures,
 closed-loop runs and formal cohorts separately. See the contributing guide for
-commands. Bind each result to its actual SHA and environment. This documentation
-pass added no tests and ran no tests, builds, audits, deployments or services.
+commands. Bind each result to its actual SHA and environment.
 
 ### Tactile sampling and buffer ownership
 

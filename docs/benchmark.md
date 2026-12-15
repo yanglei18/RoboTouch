@@ -4,6 +4,11 @@ The December 2026 technical report asks how a policy changes its behavior when
 touch becomes unreliable. RobTouch is the repository for the benchmark.
 The historical Python package name remains `robotactile`.
 
+Try the [CPU example](../README.md#quick-start) to follow a single swap,
+then [visualize all 14 faults](../examples/preview/README.md). When you
+have a simulator, [connect a policy](development.md#run-one-closed-loop-episode)
+to see how its actions change subsequent contacts.
+
 | Report topic | Implementation | What to inspect |
 | --- | --- | --- |
 | Observation failures | [Operator IDs](../src/robotactile/kernel/constants.py) and [streaming session](../src/robotactile/kernel/streaming/session.py) | Which past or current sample reaches each finger |

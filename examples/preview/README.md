@@ -1,40 +1,81 @@
-# Offline tactile noise preview
+# Visualize tactile faults on a CPU
 
-From the repository root, with the package, NumPy, Pillow and FFmpeg
-(or `imageio-ffmpeg`) available, choose a new or empty output directory.
+Use the gallery to see how a fault changes **the same fingertip sequence**
+over time. The default sequence includes contact, motion and release.
+You can generate it without a checkpoint, simulator or GPU.
 
-```bash
-python examples/preview/render_dynamic_noise.py --output /tmp/robtouch-preview
+## Render the gallery
+
+From the repository root, install the preview dependencies in a Python 3.10+
+environment. Make FFmpeg available on your PATH, pass `--ffmpeg /path/to/ffmpeg`
+or install `imageio-ffmpeg` in the same environment.
+
+```sh
+python -m pip install -e '.[preview]'
+python examples/preview/render_dynamic_noise.py --output ../robtouch-gallery
 ```
 
-The default loads [v5-response-v2](../protocols/mechanism_driven_v5_response_v2.json)
-and checks its contents against the packaged baseline. It renders Clean and
-14 S5 faults at 60 Hz. Frame 0 precedes onset at `start_index=1`. The default
-processes 601 frames and displays every third frame at 20 fps. Display stride
-does not change the kernel clock.
+Choose a new or empty directory. Open **`../robtouch-gallery/index.html`**
+in a browser. For a single video, open `all14-overview.mp4`. The gallery
+also writes individual videos and a `provenance.json` record of the source,
+template, clock and seed.
 
-Open `index.html` for the gallery and `provenance.json` for the source,
-template, comparison versions and seed. The default uses synthetic RGB,
-preview rest and spatial calibration, and a single operator seed of 17.
-Only the template is frozen here. The gallery provides no policy-input witness,
-closed-loop rollout, real-robot measurement or success rate.
+## What to look for
 
-## Historical comparisons
+Use Clean as a reference. Start with one finger and follow it through contact
+and release. Then compare the two fingers at the same delivery time.
 
-Use `--contract examples/protocols/mechanism_driven_v4.json` to replay the
-historical v4 preview. Use `--comparison-contract examples/protocols/mechanism_driven_v4.json`
-to compare v4 with the default. Without a comparison file, the script constructs
+| Compare | Look for | What it illustrates |
+| --- | --- | --- |
+| A1 vs A2 | Continuous absence vs bursts of missing frames | A black preview panel denotes a missing payload. |
+| F3 vs F6 | A mark tied to the surface vs a trace that follows earlier contact | Watch the interval immediately after release. |
+| T2 vs T3 | A repeated source frame vs different source times on the two fingers | A plausible image can be stale. |
+| Clean vs C1 | Left and right contact patterns exchange destinations | Sensor identity can change while the pixels remain intact. |
+
+The default uses the [v5-response-v2 template](../protocols/mechanism_driven_v5_response_v2.json),
+S5 and operator seed 17. The kernel processes 601 consecutive frames at 60 Hz.
+Frame zero stays clean and the active window starts at index one.
+The gallery displays every third frame at 20 fps. Changing `--display-stride`
+affects visualization only. Preview rest images and spatial calibration are
+synthetic. Read [the method guide](../../docs/benchmark.md) for the formal
+task settings and [the baseline guide](../../docs/noise-baseline.md) for 120 Hz.
+
+## Supply your own RGB sequence
+
+For a quick visual comparison, pass a NumPy archive with these four arrays.
+For the default window, use `N = 601`.
+
+| Key | Shape | Meaning |
+| --- | --- | --- |
+| `tactile_rgb` | `[N, 2, H, W, 3]` | RGB frames in left, right order. Use uint8 for the preview. |
+| `rest_rgb` | `[H, W, 3]` | A single no-contact reference shared by both preview slots |
+| `source_time_s` | `[N]` | Source timestamps in seconds, spaced at 1/60 s |
+| `contact_active` | `[N]` | Boolean contact flag shared by both slots at each sample |
+
+The synthetic gallery writes a compatible example at
+`../robtouch-gallery/source.npz`. Replace the input path below with your
+own archive when ready.
+
+```sh
+python examples/preview/render_dynamic_noise.py \
+  --source-npz ../robtouch-gallery/source.npz \
+  --output ../robtouch-replay
+```
+
+This path uses synthetic calibration. For a native UniVTAC/Taxim recording,
+use `--recorded-source` with matching `--source-receipt` and
+`--calibration-evidence` instead. That path replays a recorded prefix with a
+counterfactual rest reference. The [loader](render_dynamic_noise.py) defines
+the required fields. Changing `--source-hz` alone cannot convert a protocol.
+
+## Compare profiles
+
+Pass `--comparison-contract examples/protocols/mechanism_driven_v4.json`
+to compare v4 with the default, or `--contract examples/protocols/mechanism_driven_v4.json`
+to render v4 directly. Without a comparison file, the script constructs
 historical v3 comparisons for F3, T1 and T3 only. The F3 mask video uses a
-separate synthetic motion fixture unless recorded replay is selected.
+separate synthetic motion example unless recorded replay is selected.
 
-## Optional sources
-
-- `--source-npz` supplies arrays with the shapes documented in the script.
-  The preview still uses synthetic calibration.
-- `--recorded-source` requires a matching `--source-receipt` and
-  `--calibration-evidence`. This replays a prefix of recorded simulator RGB
-  with a counterfactual rest reference. Diagnostic masks do not establish
-  model exposure. A black panel represents an absent payload.
-
-The source cadence must match the selected contract. Changing `--source-hz`
-alone cannot produce a 120 Hz baseline.
+In offline replay, actions cannot change the next observation. To study
+that feedback, [connect a policy and simulator](../../docs/development.md#run-one-closed-loop-episode)
+and record which inputs the policy actually consumed.

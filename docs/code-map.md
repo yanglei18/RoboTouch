@@ -1,7 +1,8 @@
 # Code map
 
-Start with [the RoboTouch technical report guide](benchmark.md) and
-`robotactile.benchmark` for the benchmark. The RobTouch CLI is
+Start with [the RoboTouch method guide](benchmark.md). Follow one tactile
+sample from `optical_record` through `open_fault` to `policy.infer` in the
+[episode engine](../src/robotactile/engine.py). The RobTouch CLI is
 `robotactile-next` (`robotactile.cli:main`). The experimental Python API lives
 in `robotactile.api`. Pin the source commit and actual archive hash separately.
 
@@ -17,6 +18,7 @@ in `robotactile.api`. Pin the source commit and actual archive hash separately.
 | `deployment.py`, `fleet.py`, `batch_service.py` | Declared file transfers, fleet management and the single batch service |
 | `controller.py`, `coordinator.py`, `supervisor.py`, `worker.py` | Scheduling, RPC, worker lifecycle and resource isolation |
 | `ledger.py`, `publisher.py`, `batch_records.py` | Execution ledger, publication and accepted record readers |
+| `benchmark.py` | Fault names, task sets and relative drops from accepted counts |
 | `noise_validation.py`, `input_validation.py`, `scoring.py` | Input and delivery evidence validation, offline scoring |
 | `dashboard/`, `operations/` | Read-only displays, GPU telemetry and operational interfaces |
 
@@ -30,7 +32,7 @@ Follow the call graph in `controller.py` for active control flow. Some
 and [lifecycle and isolation rules](control-lifecycle.md). Keep displays and
 routine polling free of recovery and retry side effects.
 
-See the [README](../README.md) for the four model identities and mixed8.
+See [model versions](paper-model-versions.md) for the four model identities and mixed8.
 Preserve compatibility namespaces and legacy factory paths referenced by
 frozen configurations, archives or external callers. Obtain native source,
 weights, Isaac environments and task-specific evidence as [external assets](external-assets.md).
