@@ -1,17 +1,37 @@
-# RoboTouch
+<h1 align="center">RoboTouch</h1>
 
-**RoboTouch: Benchmarking the Robustness of Visuo-Tactile Manipulation under Tactile Observation Failures**
+<p align="center">
+  <strong>Benchmarking the Robustness of Visuo-Tactile Manipulation<br>
+  under Tactile Observation Failures</strong><br>
+  Technical report · December 2026
+</p>
 
-December 2026 technical report · Developer preview
+<p align="center">
+  Lei&nbsp;Yang<sup>1</sup>, Ziyang&nbsp;Liu<sup>2</sup>, Ziying&nbsp;Song<sup>1</sup>, Lei&nbsp;Ye<sup>1</sup>, Jiangtao&nbsp;Su<sup>1</sup>, Zhuoran&nbsp;Xu<sup>3</sup>,<br>
+  Jian&nbsp;Jin<sup>4</sup>, Zhengxian&nbsp;Chen<sup>2</sup>, Shaoqing&nbsp;Xu<sup>5</sup>, Yulu&nbsp;Gao<sup>6</sup>, Haibao&nbsp;Yu<sup>7</sup>, Yuanpei&nbsp;Chen<sup>3</sup>
+</p>
 
-[Quick start](#quick-start) · [CLI and Python](docs/local-runs.md) · [Custom task](docs/custom-task.md) · [PyTorch](docs/pytorch.md) · [UniVTAC example](examples/real_task/README.md) · [Method](docs/benchmark.md)
+<p align="center">
+  <sup>1</sup>Nanyang Technological University &nbsp;·&nbsp; <sup>2</sup>Tsinghua University &nbsp;·&nbsp; <sup>3</sup>PsiBot<br>
+  <sup>4</sup>China Academy of Information and Communications Technology &nbsp;·&nbsp; <sup>5</sup>University of Macau<br>
+  <sup>6</sup>Beihang University &nbsp;·&nbsp; <sup>7</sup>University of Hong Kong
+</p>
+
+<p align="center">
+  <a href="https://github.com/yanglei18/RoboTouch">Project home</a> ·
+  <a href="docs/benchmark.md#paper-summary">Paper summary</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#repository-guide">Repository guide</a> ·
+  <a href="#citation">Citation</a>
+</p>
 
 A robot grasps a bottle. Both fingertip images look plausible, but the left
 image comes from the right finger. Would the policy still hold the bottle?
 
-RoboTouch lets you introduce failures like this into the tactile stream of a
-manipulation policy. You can inspect a single observation on a CPU, replay
-a sequence, or study how a policy responds in closed-loop simulation.
+RoboTouch lets you change what a policy feels while keeping the physical task
+fixed. In this developer preview, you can [inspect a fault on a CPU](docs/visualize.md),
+[replay a sequence](examples/preview/README.md) or
+[evaluate a policy in closed loop](#connect-a-policy).
 
 ## What the paper contributes
 
@@ -186,4 +206,33 @@ for batch evaluation.
 Use `robotouch` for Python imports and run `robotouch --help` for CLI commands.
 The [code map](docs/code-map.md) covers migration from older imports and commands.
 
-[Historical data and reproduction limits](docs/benchmark.md#report-and-archive) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [License](LICENSE) · [Notices](THIRD_PARTY_NOTICES.md)
+## Repository guide
+
+| I want to… | Start here |
+| --- | --- |
+| Run a local evaluation and read the output | [CLI and Python](docs/local-runs.md) · [Example jobs](examples/jobs/) · [Reports](docs/result-export.md) |
+| Use my own model or simulator | [NumPy and custom tasks](docs/custom-task.md) · [PyTorch](docs/pytorch.md) · [UniVTAC task](examples/real_task/README.md) |
+| Inspect a fault or replay my own tactile images | [Array API](docs/data-format.md) · [Gallery and replay](examples/preview/README.md) |
+| Trace the paper's method in the code | [Method guide](docs/benchmark.md) · [Fault operators](src/robotouch/kernel/) · [Episode engine](src/robotouch/engine.py) |
+| Run a batch on my own infrastructure | [Deployment example](examples/deployment/README.md) · [Monitoring](docs/monitoring.md) |
+| Recompute metrics from archived counts | [Snapshot example](examples/reproduction/README.md) · [Coverage and limitations](docs/benchmark.md#report-and-archive) |
+
+## Citation
+
+If you use RoboTouch in your research, please cite the December 2026 technical report.
+
+```bibtex
+@misc{yang2026robotouch,
+  title        = {{RoboTouch}: Benchmarking the Robustness of Visuo-Tactile Manipulation under Tactile Observation Failures},
+  author       = {Yang, Lei and Liu, Ziyang and Song, Ziying and
+                 Ye, Lei and Su, Jiangtao and Xu, Zhuoran and
+                 Jin, Jian and Chen, Zhengxian and Xu, Shaoqing and
+                 Gao, Yulu and Yu, Haibao and Chen, Yuanpei},
+  howpublished = {Technical report},
+  month        = dec,
+  year         = {2026},
+  url          = {https://github.com/yanglei18/RoboTouch}
+}
+```
+
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [License](LICENSE) · [Notices](THIRD_PARTY_NOTICES.md)

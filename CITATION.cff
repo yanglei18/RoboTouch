@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use RoboTouch in your research, please cite the technical report."
+type: software
+title: RoboTouch
+authors:
+  - name: RoboTouch contributors
+repository-code: "https://github.com/yanglei18/RoboTouch"
+license: Apache-2.0
+preferred-citation:
+  type: report
+  title: "RoboTouch: Benchmarking the Robustness of Visuo-Tactile Manipulation under Tactile Observation Failures"
+  year: 2026
+  month: 12
+  authors:
+    - given-names: Lei
+      family-names: Yang
+      affiliation: Nanyang Technological University
+    - given-names: Ziyang
+      family-names: Liu
+      affiliation: Tsinghua University
+    - given-names: Ziying
+      family-names: Song
+      affiliation: Nanyang Technological University
+    - given-names: Lei
+      family-names: Ye
+      affiliation: Nanyang Technological University
+    - given-names: Jiangtao
+      family-names: Su
+      affiliation: Nanyang Technological University
+    - given-names: Zhuoran
+      family-names: Xu
+      affiliation: PsiBot
+    - given-names: Jian
+      family-names: Jin
+      affiliation: China Academy of Information and Communications Technology
+    - given-names: Zhengxian
+      family-names: Chen
+      affiliation: Tsinghua University
+    - given-names: Shaoqing
+      family-names: Xu
+      affiliation: University of Macau
+    - given-names: Yulu
+      family-names: Gao
+      affiliation: Beihang University
+    - given-names: Haibao
+      family-names: Yu
+      affiliation: University of Hong Kong
+    - given-names: Yuanpei
+      family-names: Chen
+      affiliation: PsiBot

@@ -1,8 +1,29 @@
-# RoboTouch · from the report to the code
+# RoboTouch benchmark
 
-The December 2026 technical report asks how a policy changes its behavior when
-touch becomes unreliable. RoboTouch is the repository for the benchmark.
-The Python package and CLI are both named `robotouch`.
+## Paper summary
+
+**RoboTouch: Benchmarking the Robustness of Visuo-Tactile Manipulation under Tactile Observation Failures**
+
+[Authors and affiliations](../README.md) · [BibTeX](../README.md#citation) · December 2026 technical report
+
+A camera can show that a gripper is still holding an object while a fingertip
+sensor is replaying an earlier contact. Would a policy notice the delay?
+RoboTouch studies how failures like this change the robot's next action
+and, in turn, the contacts it makes later in the episode.
+
+The benchmark pairs a clean episode with 14 fault conditions for the same
+task and initial seed. Each fault modifies the tactile stream before policy
+preprocessing. It can change whether an image arrives, what it shows,
+when it arrives or which finger it describes. The physical task stays fixed.
+The policy acts on the delivered observations, so trajectories can diverge.
+
+The report studies ACT, FTP-1, N0-TWAM and N0-VTLA across eight manipulation
+tasks, with [task coverage varying by policy](#policy-interfaces-in-the-report).
+It asks when unreliable touch loses its advantage over vision alone, which
+faults hurt each policy most and where average performance hides a large
+drop on an individual task.
+
+## From the report to the code
 
 Try the [array API](data-format.md) to follow a single swap,
 then [visualize all 14 faults](../examples/preview/README.md). When you
