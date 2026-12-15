@@ -1,13 +1,12 @@
-# Raw RGB optical response v2
+# Raw RGB response in the default protocol
 
-Local engineering surrogate, not calibrated sensor physics or a deployed experiment.
-Explicit entry: `examples/protocols/mechanism_driven_v5_response_v2.json`.
-Only F3 and F6 select the new S5-only `optical_raw_response_v2` registry.
-The v1 contract and historical registries retain their original semantics and hashes.
+The [default protocol](noise-baseline.md) uses these S5 raw RGB equations
+for F3 and F6. They model the sensor response with engineering approximations.
+Historical contracts and registries retain their original semantics and hashes.
 F2 `dead_core_raw_rest_v1`, F7 `baseline_fixed_plateau_v1`, F4 50–90%,
 A2 85%, and the other conditions are unchanged.
 
-## F3: scar_raw_rgb_v2
+## F3 · Persistent surface artifact
 
 For normalized raw RGB X, unchanged spatial scar M and unchanged RGB delta d,
 Y = quantize(clip(X + M d, 0, 1)). Every channel within the scar, including
@@ -18,7 +17,7 @@ shading remains a proxy for mask dynamics only. There is no final current-marker
 restoration. This additive chromatic scar is a bounded engineering surrogate for
 surface contamination or damage, not a claim of measured optical scattering.
 
-## F6: memory_raw_rest_residual_v2
+## F6 · Residual imprint
 
 Let B be the immutable raw rest image for the same sensor side, and R_t=X_t-B.
 For each existing fast/slow branch j, select the original loading or recovery

@@ -3,7 +3,7 @@
 The [RoboTouch guide](benchmark.md) defines the fault names. The dashboard
 can also display historical profiles. Interpret timing and dose using
 the selected group's manifest. For example, the 85% erasure target for
-A2 applies to the planned v5-response-v2 window. A short episode or a
+A2 applies to the full window in the default protocol. A short episode or a
 subsampled preview may show a different fraction.
 
 The read-only dashboard runs from this package. It reads coordinator status and

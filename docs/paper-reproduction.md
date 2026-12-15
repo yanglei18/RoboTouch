@@ -1,4 +1,4 @@
-# Historical v5-response-v2 evaluation materials
+# Historical RobTouch evaluation materials
 
 RobTouch can recompute four historical snapshots from accepted condition counts. **The report’s main table requires a separate source matrix whose lineage remains unresolved.** See the [benchmark](benchmark.md) and [snapshot metrics](snapshot-metrics.md) for the definitions and evidence limits.
 
@@ -33,7 +33,7 @@ The `frozen/*.json` excerpts preserve scientific values and original protocol fi
 
 ## Faults and sampling
 
-The shared `v5-response-v2 / S5 / start_index=1` contract has SHA256 `e2b0346fff4a8f1b5b49d164438ed18e9e3308df39356ed209dac0d57a11ec2c`.
+The [default protocol](noise-baseline.md) uses severity S5 and begins the fault window at frame 1. Its contract file has SHA256 `e2b0346fff4a8f1b5b49d164438ed18e9e3308df39356ed209dac0d57a11ec2c`.
 
 - N0-TWAM uses the frozen N0 60 Hz fault manifests.
 - ACT uses the approved `physical_60_to_120hz_v1` derivation.

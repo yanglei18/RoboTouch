@@ -6,7 +6,7 @@ Framework archive SHA256 hashes, Git commits, model code revisions and weight re
 
 ## N0-TWAM
 
-**Campaign** `n0-twam-v5-response-v2-index1-all8-test100-20261013-v1`
+[Archived campaign ID](../examples/reproduction/model-lineage.json#L15)
 
 **Sampling record** `"60hz_frozen_parent"`
 
@@ -43,7 +43,7 @@ The eight tasks share weights. Normalizers, prompts and serving bundles may diff
 
 ## ACT
 
-**Campaign** `act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2`
+[Archived campaign ID](../examples/reproduction/model-lineage.json#L468)
 
 **Sampling record** `"physical_60_to_120hz_v1"`
 
@@ -78,7 +78,7 @@ All task protocols retain their original `evidence_tier=engineering` classificat
 
 ## FTP-1
 
-**Campaign** `ftp1-univtac-v5-response-v2-120hz-index1-six-test100-20261027-v1`
+[Archived campaign ID](../examples/reproduction/model-lineage.json#L916)
 
 **Sampling record** `"native_120hz_act_manifests_copied_without_retiming"`
 
@@ -114,7 +114,7 @@ These are the official six-task checkpoints at step 19999. The earlier locally t
 
 ## N0-VTLA mixed8
 
-**Campaign** `n0-vtla-mixed8-v5-response-v2-index1-all8-test20-20261112-v1`
+[Archived campaign ID](../examples/reproduction/model-lineage.json#L1493)
 
 **Sampling record** `"independent_tactile_60hz_action10hz_v1"`
 

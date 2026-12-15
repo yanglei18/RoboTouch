@@ -37,7 +37,7 @@ class DeliveredFrame:
 
 
 class TactileFault:
-    """Stream paired uint8 RGB through one v5-response-v2 preview condition.
+    """Stream paired uint8 RGB through a fault in the default RobTouch protocol.
 
     Supply samples at every tactile tick, starting with the clean frame at
     index zero. The default window spans ten seconds after this frame.
@@ -57,7 +57,7 @@ class TactileFault:
         spatial_calibration: Mapping[str, Any] | None = None,
     ) -> None:
         if type(severity) is not int or severity != 5:
-            raise ValueError("v5-response-v2 requires severity=5")
+            raise ValueError("The default RobTouch protocol requires severity=5")
         if type(fps) is not int or fps not in (60, 120):
             raise ValueError("fps must be the tactile frequency, 60 or 120")
         if type(seed) is not int or seed < 0:

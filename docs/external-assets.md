@@ -87,14 +87,13 @@ Follow each other model's own schema. Inspect parameters with
 
 ## Batch paths and missing inputs
 
-Supply `--contract`, `--remote-outputs`, `--remote-source-root` and
-`--remote-state-root` explicitly. Use canonical absolute POSIX paths for the
-three remote roots. The [preparation command](../examples/deployment/README.md#portable-batch-preparation)
-also specifies the template, input evidence, model identities and normalization
-pin. N0 response-v2 requires `--normalization-revision uint8_fixed_255_v1` and a
-matching `--normalization-source`. See [normalization](n0-input-normalization.md).
+Supply `--remote-outputs`, `--remote-source-root` and `--remote-state-root` as
+canonical absolute POSIX paths. The [N0 preparation command](../examples/deployment/README.md#portable-batch-preparation)
+loads the default fault definitions automatically. Specify the template,
+input evidence, model identities, `--normalization-revision uint8_fixed_255_v1`
+and a matching `--normalization-source`. See [normalization](n0-input-normalization.md).
 
-New formal runs use the [v5-response-v2 / S5 / index-1 baseline](noise-baseline.md).
+New formal runs use the [default RobTouch protocol](noise-baseline.md).
 Record gaps in model support, task-specific references, approved sampling
 conversions and original settings. Preserve tasks, dose, seeds and evidence
 requirements. Historical workers and results retain their frozen identities.

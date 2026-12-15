@@ -328,7 +328,7 @@ def test_historical_runs_symlink_output_is_rejected_without_writes(
 @pytest.mark.parametrize("revision", [None, "legacy_chunk_max_v0"])
 def test_response_v2_requires_explicit_fixed_revision(preparation, revision):
     contract = {"live_conditions": [{"registry": "optical_raw_response_v2"}]}
-    with pytest.raises(ValueError, match="response-v2 requires explicit"):
+    with pytest.raises(ValueError, match="requires explicit --normalization-revision uint8_fixed_255_v1"):
         preparation.batch_normalization_options(
             Namespace(normalization_revision=revision), contract
         )

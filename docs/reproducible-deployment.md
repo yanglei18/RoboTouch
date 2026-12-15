@@ -89,7 +89,8 @@ other required template fields and semantics.
 Set all variables and run the [preparation command](../examples/deployment/README.md#portable-batch-preparation).
 The parent directory of `NEW_BATCH` must exist and `NEW_BATCH` must be new.
 Use absolute POSIX paths for all three remote roots. Derive `SEED_START`,
-`TEST_ROLLOUTS`, contract and normalization from the selected protocol.
+`TEST_ROLLOUTS` and normalization from the task protocol. The N0 preparer
+selects the default fault definitions automatically.
 Report unsupported configurations without changing onset, dose, template,
 condition or cohort.
 
@@ -113,10 +114,10 @@ consumes a prefix of the noise plan. Do not extend the action budget to cover
 the entire window. Corrections after manifest or queue freeze require an
 authorized separate lineage with original artifacts retained.
 
-For fixed255, pass `--normalization-source` pointing to a JSON pin with
-`path`, `sha256` and `base_sha256`. For response-v2 (`optical_raw_response_v2`),
-also pass `--normalization-revision uint8_fixed_255_v1`. Other contracts retain
-their frozen revision. Prepare the native file separately. The preparer records
+For N0, pass `--normalization-revision uint8_fixed_255_v1` and
+`--normalization-source` pointing to a JSON pin with `path`, `sha256` and
+`base_sha256`. Historical runs retain their frozen revision. Prepare the native
+file separately. The preparer records
 its identity without installing or modifying it.
 
 Use `--template-fleet` for the matching fleet, `--proxy-jump` for routing and

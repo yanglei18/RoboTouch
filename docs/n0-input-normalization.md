@@ -89,8 +89,7 @@ Create a local JSON pin selecting the explicitly prepared file on each target:
 
 The existing `prepare_noise_batch.py` accepts
 `--normalization-revision uint8_fixed_255_v1 --normalization-source /local/pin.json`.
-Contracts containing the `optical_raw_response_v2` registry fail preparation if
-fixed255 is not explicitly selected. The fixed revision also requires a complete
+The default protocol requires explicit fixed255 selection and a complete
 pin. The descriptor is frozen in each component's existing options and the new
 batch manifest; the bridge records it with the revision in `identity.json` and
 forwards it through `server_command`. Older contracts without these options

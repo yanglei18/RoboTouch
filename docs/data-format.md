@@ -1,8 +1,8 @@
 # Working with fingertip RGB
 
 Use `robtouch.TactileFault` for offline inspection of a synchronous pair of
-vision-based tactile sensors. It selects one operator from the packaged
-[v5-response-v2 reference](../examples/protocols/mechanism_driven_v5_response_v2.json).
+vision-based tactile sensors. Choose a fault by name. RobTouch loads the
+[default protocol](noise-baseline.md) automatically.
 The same streaming kernel drives both the preview and the evaluation engine.
 The preview has no policy, task or publication step.
 

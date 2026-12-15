@@ -617,7 +617,7 @@ def render_f3_fixture(
                 )
             ]
             for label, mask, diag in zip(
-                (f"OLD {versions[0]}", f"NEW {versions[1]}"),
+                ("Comparison mask", "Selected mask"),
                 masks,
                 diagnostics,
                 strict=True,
@@ -688,12 +688,12 @@ def main():
         "--contract",
         type=Path,
         default=DEFAULT_CONTRACT,
-        help="Offline template (default: v5-response-v2, S5, start_index=1, 60 Hz). "
-             "Pass a historical JSON file explicitly for replay.",
+        help="Use the default RobTouch protocol unless a historical JSON file "
+             "is supplied for offline replay.",
     )
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--comparison-contract", type=Path,
-                        help="Explicit old contract; otherwise preserve the historical v3 comparison")
+                        help="Optional offline comparison in place of the built-in reference")
     source_group = parser.add_mutually_exclusive_group()
     source_group.add_argument("--source-npz", type=Path)
     source_group.add_argument("--recorded-source", type=Path)
@@ -709,9 +709,14 @@ def main():
     uses_default = args.contract.resolve() == DEFAULT_CONTRACT.resolve()
     if uses_default:
         require_baseline_contract(contract)
-    profile = "v5-response-v2" if uses_default else args.contract.stem
     onset = contract["fault_timing"]["start_index"]
-    template_label = f"{profile} / S{contract['severity_level']} / start_index={onset}"
+    display_name = "RobTouch default" if uses_default else "Selected protocol"
+    template_label = f"{display_name} / S{contract['severity_level']} / onset {onset}"
+    # Keep the archive identifier in provenance, separate from gallery captions.
+    profile = (
+        DEFAULT_CONTRACT.stem.removeprefix("mechanism_driven_").replace("_", "-")
+        if uses_default else args.contract.stem
+    )
     if args.recorded_source and not (args.source_receipt and args.calibration_evidence):
         parser.error(
             "--recorded-source requires --source-receipt and --calibration-evidence"
@@ -890,10 +895,10 @@ def main():
             if video is not None and i % args.display_stride == 0:
                 video.append(
                     canvas(
-                        f"{code}: {version_names[0]} vs {version_names[1]}",
+                        f"{code}: comparison vs {display_name}",
                         i,
                         args.source_hz,
-                        record_panels(zip(("OLD", "NEW"), pair, strict=True)),
+                        record_panels(zip(("Comparison", "Selected"), pair, strict=True)),
                         f"Same dense source, active window={args.active_frames}; actual delivered source indices shown",
                         source_metadata,
                         provided=args.source_npz is not None,
@@ -1034,7 +1039,7 @@ def main():
             if args.source_npz
             else "<h1>Offline synthetic kernel preview: Clean + all 14 noises</h1>"
         )
-        + f"<p>Template: {escape(template_label)}. Comparison against {escape(version_names[0])}.</p>"
+        + f"<p>{escape(template_label)}. See provenance.json for protocol identities and hashes.</p>"
         + ("<p>The F3 mask comparison uses a separate synthetic motion fixture.</p>"
            if not args.recorded_source else "")
         + "<p>No model inference, actual encoder capture, robot, rollout, or formal SR evidence. "
@@ -1056,7 +1061,7 @@ def main():
             source_frames=n,
             active_frames=args.active_frames,
             onset=onset,
-            template=template_label,
+            template=f"{profile} / S{contract['severity_level']} / start_index={onset}",
             source_canonical_id=contract.get("source_canonical_id"),
             operator_seed=args.seed,
             display_stride=args.display_stride,

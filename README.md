@@ -89,10 +89,10 @@ Open **`../robtouch-gallery/index.html`**. Watch F6 after the object loses
 contact, then compare the two fingers under T3. The [gallery guide](examples/preview/README.md)
 shows how to supply your own RGB sequence.
 
-The gallery and array API use the `v5-response-v2` template at S5, with onset
-at index 1. The gallery uses a 60 Hz synthetic source. Examples 03 and 04
-use short teaching windows. Use the task's frozen configuration for formal
-evaluations.
+The gallery and Python API use the [default RobTouch protocol](docs/noise-baseline.md)
+automatically. Frame zero stays clean and the fault window opens at frame one.
+The gallery uses a 60 Hz synthetic source. Examples 03 and 04 use short
+teaching windows. Use the task's frozen configuration for formal evaluations.
 
 ## Connect a policy
 

@@ -12,7 +12,7 @@ to see how its actions change subsequent contacts.
 | Report topic | Implementation | What to inspect |
 | --- | --- | --- |
 | Observation failures | [Operator IDs](../src/robotactile/kernel/constants.py) and [streaming session](../src/robotactile/kernel/streaming/session.py) | Which past or current sample reaches each finger |
-| Fault definitions | [Reference template](../examples/protocols/mechanism_driven_v5_response_v2.json) and [sampling](../src/robotactile/kernel/sampling.py) | Dose, event timing, rest image and calibration |
+| Fault definitions | [Default protocol](noise-baseline.md) and [sampling](../src/robotactile/kernel/sampling.py) | Dose, event timing, rest image and calibration |
 | Closed-loop evaluation | [Episode engine](../src/robotactile/engine.py) and [UniVTAC backend](../src/robotactile/integrations/univtac_backend/) | Reset, policy calls, executed actions and terminal signals |
 | Vision-tactile models | [Registry](../src/robotactile/models.py) and [policy adapters](../src/robotactile/model_support/policies/) | Camera views, normalization, checkpoint and action semantics |
 | Input evidence | [Input validation](../src/robotactile/input_validation.py) and [noise validation](../src/robotactile/noise_validation.py) | What was delivered and which effects were observable |

@@ -1,4 +1,4 @@
-"""Compile a single preview condition with the shared v5-response-v2 compiler."""
+"""Compile a single preview condition with the default RobTouch protocol."""
 
 from __future__ import annotations
 
@@ -20,7 +20,8 @@ from robotactile.noise_contract import materialize_noise_contract
 _TEMPLATE = "mechanism_driven_v5_response_v2.json"
 
 
-def _template() -> dict[str, Any]:
+def load_default_contract() -> dict[str, Any]:
+    """Read and validate a fresh copy of the default RobTouch fault definitions."""
     # Wheels include the original file. Editable installs use the checkout.
     resource = files("robtouch").joinpath(_TEMPLATE)
     if not resource.is_file():
@@ -39,7 +40,7 @@ def preview_manifest(
     spatial_calibration: Mapping[str, Any] | None,
 ) -> FaultManifest | None:
     """Keep reference timing and select just one operator for offline use."""
-    contract = _template()
+    contract = load_default_contract()
     label = "Clean" if code == "Clean" else f"{code}-s5"
     entries = {item["label"]: item for item in contract["live_conditions"]}
     if label not in entries:

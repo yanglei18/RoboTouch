@@ -15,7 +15,7 @@ Each accepted group contains Clean and all 14 faults for one task and seed. All 
 | FTP-1 | 2026-11-12 cumulative | 6 | 527 / 600 | 73 | 59.0474 | 45.9371 |
 | N0-VTLA mixed8 | 2026-11-15 10:23:09 | 8 | 135 / 160 | 25 | 52.1354 | 51.0975 |
 
-The first three models come from `reports/robustness-v5-response-v2-20261112`. Its directory date differs from the individual capture times. The report combines 175 historical FTP-1 groups and 352 from the later source ledger. The ledger was not recounted. N0-VTLA uses locally trained mixed8 weights. Their identity relative to the manuscript’s Published clean weights is unconfirmed. Its historical status was 135 accepted, 10 blocked, 6 finalizing, 3 retryable and 6 running. These counts describe only the snapshot.
+The first three models come from the [12 November 2026 archive](../examples/reproduction/results/provenance.json#L9). Its directory date differs from the individual capture times. The report combines 175 historical FTP-1 groups and 352 from the later source ledger. The ledger was not recounted. N0-VTLA uses locally trained mixed8 weights. Their identity relative to the manuscript’s Published clean weights is unconfirmed. Its historical status was 135 accepted, 10 blocked, 6 finalizing, 3 retryable and 6 running. These counts describe only the snapshot.
 
 Macro averages weight supported tasks equally. The fault macro first averages the 14 conditions within each task. The CSV also gives micro averages weighted by accepted condition counts. FTP-1 excludes `grasp_classify` and `insert_HDMI` from its frozen six-task set. The table cannot rank the four models on matched tasks and seeds. No common-seed comparison or significance test was computed.
 
@@ -30,7 +30,7 @@ The long table uses `model,task,condition,n,successes,sr_pct,planned_groups,snap
 
 The frozen protocols retain `evidence_tier=engineering`. Acceptance refers to historical scheduling and aggregation status. It does not establish independent live-rollout qualification or complete retention of raw evidence. `measured_accepted_snapshot` identifies measured summaries without manuscript Clean projections.
 
-The shared contract `examples/protocols/mechanism_driven_v5_response_v2.json` has SHA256 `e2b0346fff4a8f1b5b49d164438ed18e9e3308df39356ed209dac0d57a11ec2c`. Task protocol hashes identify derived configurations separately. Execution requires full frozen manifests, model weights and configuration. See the [fault baseline](noise-baseline.md).
+The [default contract](noise-baseline.md#reference-sources) has SHA256 `e2b0346fff4a8f1b5b49d164438ed18e9e3308df39356ed209dac0d57a11ec2c`. Task protocol hashes identify derived configurations separately. Execution requires full frozen manifests, model weights and configuration.
 
 ## Clean-normalized projections
 

@@ -34,8 +34,8 @@ and release. Then compare the two fingers at the same delivery time.
 | T2 vs T3 | A repeated source frame vs different source times on the two fingers | A plausible image can be stale. |
 | Clean vs C1 | Left and right contact patterns exchange destinations | Sensor identity can change while the pixels remain intact. |
 
-The default uses the [v5-response-v2 template](../protocols/mechanism_driven_v5_response_v2.json),
-S5 and operator seed 17. The kernel processes 601 consecutive frames at 60 Hz.
+The gallery uses the [default RobTouch protocol](../../docs/noise-baseline.md)
+and operator seed 17. The kernel processes 601 consecutive frames at 60 Hz.
 Frame zero stays clean and the active window starts at index one.
 The gallery displays every third frame at 20 fps. Changing `--display-stride`
 affects visualization only. Preview rest images and spatial calibration are
@@ -70,13 +70,16 @@ use `--recorded-source` with matching `--source-receipt` and
 counterfactual rest reference. The [loader](render_dynamic_noise.py) defines
 the required fields. Changing `--source-hz` alone cannot convert a protocol.
 
-## Compare profiles
+## Compare offline recordings
 
-Pass `--comparison-contract examples/protocols/mechanism_driven_v4.json`
-to compare v4 with the default, or `--contract examples/protocols/mechanism_driven_v4.json`
-to render v4 directly. Without a comparison file, the script constructs
-historical v3 comparisons for F3, T1 and T3 only. The F3 mask video uses a
-separate synthetic motion example unless recorded replay is selected.
+For the default gallery, omit both protocol flags. The built-in reference
+covers F3, T1 and T3. The F3 mask video uses a separate synthetic motion
+example unless recorded replay is selected.
+
+For historical playback, pass a [template](../protocols/README.md#historical-templates)
+to `--comparison-contract` to compare it against the default, or to `--contract`
+to replay it directly. The gallery records the exact protocol identities and
+hashes in `provenance.json`.
 
 In offline replay, actions cannot change the next observation. To study
 that feedback, [connect a policy and simulator](../../docs/development.md#run-one-closed-loop-episode)

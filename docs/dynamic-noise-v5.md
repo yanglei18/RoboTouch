@@ -1,8 +1,8 @@
 # Challenge dynamics v5
 
-[Base v5](../examples/protocols/mechanism_driven_v5.json) uses schema v7, `mechanism_driven_v5`, `materialize_noise_contract()` and the existing delivery and validation paths. Earlier manifests retain their own profiles. The table describes the local N0 variant at 60 Hz, with clean frame 0 and onset at index 1. These are engineering assumptions. See [response-v1](optical-response-v1.md), [response-v2](optical-response-v2.md) and the [formal baseline](noise-baseline.md) for later revisions.
+[Base v5](../examples/protocols/mechanism_driven_v5.json) uses schema v7, `mechanism_driven_v5`, `materialize_noise_contract()` and the existing delivery and validation paths. Earlier manifests retain their own profiles. The table describes the local N0 variant at 60 Hz, with clean frame 0 and onset at index 1. These are engineering assumptions. See the [earlier optical response](optical-response-v1.md), [raw RGB equations](optical-response-v2.md) and [default protocol](noise-baseline.md) for later revisions.
 
-**F6 discrepancy.** The report appendix lists 1.2 and 2.4 s. All four frozen v5-response-v2 records use 10 and 20 s. Use the frozen values for those runs. The difference remains unresolved.
+**F6 discrepancy.** The report appendix lists 1.2 and 2.4 s. All four frozen records for the default protocol use 10 and 20 s. Use the frozen values for those runs. The difference remains unresolved.
 
 | Code | Base v5 behavior |
 |---|---|

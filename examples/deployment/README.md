@@ -13,7 +13,7 @@ output directory for each new operation and leave existing batches in place.
 
 | File | Purpose |
 |---|---|
-| `prepare_noise_batch.py` | Freeze a separate batch with an explicit contract, input evidence and model identities. |
+| `prepare_noise_batch.py` | Freeze a separate batch with the default protocol, input evidence and model identities. |
 | `n0_input_server.py`, `validate_n0_inputs.py` | Serve N0 inputs and validate evidence at the input boundary. |
 | `export_input_previews.py`, `univtac_task_capture.py` | Export or capture inputs. Previews alone cannot verify encoder inputs or task success rates. |
 | `legacy_n0.py`, `legacy_models.py`, `legacy_retrained.py`, `legacy_univtac.py` | Adapt external runtimes. Keep these names because frozen factory paths may reference them. |
@@ -25,22 +25,22 @@ your own SSH credentials, server addresses, checkpoints and queue/fleet configur
 
 ## Portable batch preparation
 
-Follow the [noise baseline](../../docs/noise-baseline.md). This N0 60 Hz entry point
-requires the approved response-v2 contract and frozen task templates. It rejects
-changes to the cohort or noise parameters. Other model preparers must call
+The N0 60 Hz preparer loads the [default RobTouch protocol](../../docs/noise-baseline.md)
+automatically. Supply the frozen task templates. If you pass `--contract`
+explicitly, its content must match the default. The preparer rejects changes
+to the cohort or noise parameters. Other model preparers must call
 `require_baseline_protocol()` before writing queues or deploying. Use the approved
 ACT derivation for 120 Hz to preserve physical timing.
 
-Review the contract and [normalization versions](../../docs/n0-input-normalization.md).
-Set each variable to an authorized input before running the template.
+Set the remaining variables to the inputs for your batch. Keep the
+[N0 normalization](../../docs/n0-input-normalization.md) source pinned separately.
 
 ```sh
 python examples/deployment/prepare_noise_batch.py \
   --template "${TEMPLATE_BATCH:?set the template batch directory}" \
   --inputs "${INPUT_EVIDENCE:?set the recorded input evidence directory}" \
-  --contract "${NOISE_CONTRACT:?set the explicit versioned contract file}" \
   --model-identities "${MODEL_IDENTITIES:?set the model identity file}" \
-  --normalization-revision "${NORMALIZATION_REVISION:?set the approved normalization revision}" \
+  --normalization-revision uint8_fixed_255_v1 \
   --normalization-source "${NORMALIZATION_SOURCE:?set the approved native-source JSON pin}" \
   --output "${NEW_BATCH:?set a new external output directory}" \
   --seed-start "${SEED_START:?set the approved seed start}" \
@@ -55,10 +55,9 @@ Supply a matching template queue and fleet, task-specific tactile references and
 calibration, model and checkpoint identities, and the corresponding native runtime.
 Check inherited settings against the target environment. Keep frozen templates intact.
 
-For response-v2 (`optical_raw_response_v2`), set `NORMALIZATION_REVISION=uint8_fixed_255_v1`
-and point `NORMALIZATION_SOURCE` to a JSON file containing `path`, `sha256` and
+Point `NORMALIZATION_SOURCE` to a JSON file containing `path`, `sha256` and
 `base_sha256`. Preparation records the pin without installing or rewriting the
-native file. For other contracts use their frozen revision. Specify routing with
+native file. Specify routing with
 `--template-fleet`, `--proxy-jump` and repeatable `--proxy-jump-exclude-node`.
 
 Keep batch directories, host details, tokens, identities and receipts outside the

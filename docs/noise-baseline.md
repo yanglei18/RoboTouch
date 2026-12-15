@@ -1,20 +1,19 @@
-# Shared perturbation baseline
+# Default RobTouch perturbation protocol
 
-On 2026-11-06, the project adopted the frozen N0-TWAM and ACT perturbations
-for all subsequent formal robustness evaluations. The baseline identifier is
-`univtac-v5-response-v2-s5-index1`. It uses
-`mechanism_driven_s5_index1_v5_raw_response_v2` at S5.
-See the [RoboTouch technical report guide](benchmark.md) for benchmark context.
+RobTouch pairs Clean with 14 faults at severity S5. Frame zero stays clean.
+Each fault window opens at frame one. The SDK, gallery and N0 batch preparer
+select these definitions automatically. The [technical report guide](benchmark.md)
+explains how the benchmark compares policies.
 
 ## Reference sources
 
-- [Contract](../examples/protocols/mechanism_driven_v5_response_v2.json)
+- [Default contract](../examples/protocols/mechanism_driven_v5_response_v2.json)
   SHA256 `e2b0346fff4a8f1b5b49d164438ed18e9e3308df39356ed209dac0d57a11ec2c`.
-- **60 Hz** task protocols from `n0-twam-v5-response-v2-index1-all8-test100-20261013-v1`.
-- **120 Hz** task protocols from `act-univtac-v5-response-v2-120hz-index1-all8-test100-20261019-v2`.
+- **60 Hz** task protocols from the [N0-TWAM campaign](paper-model-versions.md#n0-twam).
+- **120 Hz** task protocols from the [ACT campaign](paper-model-versions.md#act).
   FTP-1 inherits this approved derivation directly. Do not convert it twice.
-- **Reference video** at the external artifact path
-  `response-v2-all14-recorded-20261012-v1/all14-overview.mp4`. The supplied
+- **Reference video** listed under `video_reference.artifact` in the
+  [baseline record](../src/robotactile/noise_baseline.json). The supplied
   copy matched all 281 decoded frames despite different MP4 container bytes.
   It shows an offline replay of a 60 Hz `lift_bottle` simulation with operator
   seed 17. It contains neither model encoder captures nor physical sensor footage.
@@ -29,7 +28,7 @@ acceptance results. Never regenerate hashes to admit a deviation.
 ## Rules for all models
 
 1. Use 15 conditions comprising Clean, F1–F7, T1–T3, C1–C2 and A1–A2.
-   All 14 faults use S5 and index-1.
+   All 14 faults use S5 and start their windows at observation 1.
 2. Pair seeds `2026101021..2026101120` within each task for 100 test rollouts
    per condition. Inherit operator seeds, condition order, both slot definitions,
    task-specific calibration and rest references, and the full planned window
@@ -50,8 +49,8 @@ acceptance results. Never regenerate hashes to admit a deviation.
 
 ## Sampling at 60 Hz and 120 Hz
 
-Use only the approved `physical_60_to_120hz_v1` derivation in
-`kernel/sampling.py`. Preserve physical durations across grids.
+Use only the [approved 60 Hz to 120 Hz conversion](../src/robotactile/kernel/sampling.py).
+Preserve physical durations across grids.
 
 | Parameter | 60 Hz frames | 120 Hz frames | Duration |
 |---|---:|---:|---:|
@@ -64,7 +63,7 @@ coefficient accordingly. Generate events with the original seed and 60 Hz
 timing before mapping them to 120 Hz. Resampling or changing only
 `sample_period_s` breaks the contract.
 
-Under index-1, observation 0 receives no perturbation. If the first frame is
+Observation 0 receives no perturbation. If the first frame is
 at time zero, injection starts at 16.67 ms at 60 Hz and 8.33 ms at 120 Hz.
 The frozen batches differ by one 120 Hz tick. The video covers about 4.67 s.
 Use each task's frozen window, such as 8.33 s for `lift_bottle`.
@@ -74,6 +73,10 @@ the missing profile and obtain specific authorization. Preserve prior N0, ACT
 and FTP-1 runs even when their frames differ from the video.
 
 ## Preparing new batches
+
+The N0 batch preparer uses the packaged default when you omit `--contract`.
+An explicit JSON file must contain the same definitions. To inspect a fresh
+copy in Python, use `robtouch.load_default_contract()`.
 
 `prepare_noise_batch.py` checks the canonical contract, template noise and
 cohort before creating the output directory. After materialization it checks

@@ -214,7 +214,10 @@ def batch_normalization_options(args: argparse.Namespace, contract: dict) -> dic
         for condition in contract["live_conditions"]
     )
     if response_v2 and revision != UINT8_NORMALIZATION:
-        raise ValueError("response-v2 requires explicit --normalization-revision uint8_fixed_255_v1")
+        raise ValueError(
+            "The default RobTouch protocol requires explicit "
+            "--normalization-revision uint8_fixed_255_v1"
+        )
     validate_normalization_selection(revision, source, require_source=True)
     return {"normalization_revision": revision, "normalization_source": source}
 
@@ -250,8 +253,13 @@ def prepare(args: argparse.Namespace) -> dict:
     old_fleet = load_template_fleet(
         args.template, original, getattr(args, "template_fleet", None)
     )
-    contract = read_json(args.contract)
-    require_baseline_contract(contract)
+    if args.contract is None:
+        from robtouch import load_default_contract
+
+        contract = load_default_contract()
+    else:
+        contract = read_json(args.contract)
+        require_baseline_contract(contract)
     normalization = batch_normalization_options(args, contract)
     random_onset = isinstance(contract["fault_timing"]["start_index"], (list, tuple))
     model_identities = read_json(args.model_identities)
@@ -638,7 +646,10 @@ def build_parser() -> argparse.ArgumentParser:
         help="Explicit historical fleet file; must match the template queue",
     )
     parser.add_argument("--inputs", type=Path, required=True)
-    parser.add_argument("--contract", type=Path, required=True)
+    parser.add_argument(
+        "--contract", type=Path,
+        help="Optional JSON copy of the default RobTouch protocol. Its content must match.",
+    )
     parser.add_argument("--model-identities", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--seed-start", type=int, required=True)

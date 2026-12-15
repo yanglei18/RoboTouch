@@ -24,7 +24,7 @@ publication. See Git for subsequent revision history. The package metadata
 - The shared kernel, protocols, adapters, control, monitoring and result readers
   cover N0-TWAM, ACT, FTP-1 and N0-VTLA. The N0-VTLA mixed8 weights were trained
   locally. The optional Dream-Tac adapter falls outside this formal evaluation.
-- Use [v5-response-v2 / S5 / index-1](noise-baseline.md) for formal runs.
+- Use the [default RobTouch protocol](noise-baseline.md) for formal runs.
   Preserve historical templates, namespaces, factory paths and frozen identities.
 - See [deployment](reproducible-deployment.md), [development](development.md),
   [control baseline](control-baseline-63f.md) and [provenance](provenance.md).

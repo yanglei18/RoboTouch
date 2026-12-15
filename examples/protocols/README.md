@@ -1,25 +1,30 @@
-# RobTouch fault contracts
+# RobTouch fault protocols
 
-The [formal baseline](../../docs/noise-baseline.md) selected on 2026-11-06 is **v5-response-v2 / S5 / index-1**, aligned with frozen N0 (60 Hz) and ACT (120 Hz) inputs. Bind the task, cohort and references explicitly. Pass `--contract` to preparation tools and compile with `materialize_noise_contract()`. New model preparers must call `require_baseline_protocol()` before queue creation or deployment, as in `prepare_noise_batch.py`. No mutable `current.json` alias or automatic manifest migration is supported.
+Use the [default RobTouch contract](mechanism_driven_v5_response_v2.json) for formal evaluations. Pair Clean and all 14 faults at severity S5 using the [shared evaluation rules](../../docs/noise-baseline.md). Each task uses the same 100 test seeds (`2026101021` through `2026101120`) across conditions.
 
-The report appendix lists F6 recovery times of 1.2 and 2.4 s. All four frozen v5-response-v2 records specify 10 and 20 s. Preserve the frozen values when interpreting those runs.
+Frame 0 is clean. All fault windows open at frame 1, subject to contact gates. F1 ramps over six frames at 60 Hz or twelve at 120 Hz. Clean remains unchanged throughout. Changing onset affects exposure, schedules and hashes.
+
+F3 applies a raw RGB scar. F6 uses the full raw residual from rest. Neither restores current markers. All four frozen records use F6 recovery times of **10 and 20 s**. Preserve these values when interpreting the runs, even though the report appendix lists 1.2 and 2.4 s.
+
+Bind the task, cohort and references explicitly. Use `materialize_noise_contract()` to compile the contract. New model preparers must call `require_baseline_protocol()` before queue creation or deployment, as in the [N0 batch preparer](../deployment/prepare_noise_batch.py). Keep input and execution records separate.
+
+See the [repository guide](../../README.md), [fault schedules](../../docs/dynamic-noise-v5.md) and [optical response](../../docs/optical-response-v2.md). [N0 uint8/255 normalization](../../docs/n0-input-normalization.md) is tracked separately and leaves historical batches unchanged.
+
+## Historical templates
+
+These files document earlier runs and compatibility. They do not authorize new runs or establish reproduction. For background, see the [earlier variants](../../docs/dynamic-noise-v3.md), [source clock](../../docs/dynamic-noise-v4.md) and [earlier optical response](../../docs/optical-response-v1.md).
 
 | Template | Scope |
 |---|---|
-| [mechanism_driven_v5_response_v2.json](mechanism_driven_v5_response_v2.json) | Formal baseline. F3 uses a raw RGB scar and F6 uses the full raw residual from rest. Neither restores current markers. |
-| [mechanism_driven_v5_response_v1.json](mechanism_driven_v5_response_v1.json) | Local F2 raw-rest core and F7 fixed plateau. The other twelve conditions match v5. |
-| [mechanism_driven_v5.json](mechanism_driven_v5.json) | Schema v7. Wider F3 lobe and F5 taper, stronger C2 slip, variable T1/T3 cycles. F4 spans 50–90% and A2 drops 85%. |
-| [mechanism_driven_v4.json](mechanism_driven_v4.json) | Schema v6. N0 at 60 Hz, attached F3 boundary, 50–90% F4, 85% A2 and T1/T3 delays of 96–168 frames. |
-| [mechanism_driven_v3_f3_pronounced_f4_dynamic50_80_a2_60_index1.json](mechanism_driven_v3_f3_pronounced_f4_dynamic50_80_a2_60_index1.json) | Historical index-1 batch source. Pronounced F3, dynamic F4 at 50–80%, A2 at 60%. |
-| [mechanism_driven_v3_f3_pronounced_f4_dynamic50_80_a2_60.json](mechanism_driven_v3_f3_pronounced_f4_dynamic50_80_a2_60.json) | Index-5 source for earlier dynamic F4 videos and offline evidence. |
-| [mechanism_driven_v3_f3_pronounced_f4_70_a2_60.json](mechanism_driven_v3_f3_pronounced_f4_70_a2_60.json) | Intermediate variant with fixed 70% F4 and 60% A2. |
-| [mechanism_driven_v3_f3_pronounced.json](mechanism_driven_v3_f3_pronounced.json) | Pronounced F3 only, without dynamic F4. |
-| [mechanism_driven_v3.json](mechanism_driven_v3.json) | Base v3 with a 7.5% F3 envelope and static F4. |
-| [mechanism_driven_v2.json](mechanism_driven_v2.json) | Historical v2 compatibility. |
-| [mechanism_driven_v1.json](mechanism_driven_v1.json) | Historical v1 compatibility. |
-| [s5_index5_availability_v1.json](s5_index5_availability_v1.json) | Historical availability profile starting at index 5. |
-| [s5_index0_availability_v1.json](s5_index0_availability_v1.json) | Legacy availability profile starting at index 0. |
-
-Historical templates document compatibility. Their presence neither authorizes runs nor establishes reproduction. In index-1 profiles frame 0 is clean. All 14 windows open at index 1, with contact gates and a six-frame F1 ramp in the historical 60 Hz setup. Clean stays unchanged. Changing onset alters exposure, schedules and hashes. Keep separate input and execution lineages.
-
-See the [repository guide](../../README.md), [v3 variants](../../docs/dynamic-noise-v3.md), [v4 source clock](../../docs/dynamic-noise-v4.md), [v5 schedules](../../docs/dynamic-noise-v5.md), [response-v1](../../docs/optical-response-v1.md) and [response-v2](../../docs/optical-response-v2.md). The optical registry revisions retain schema v7. [N0 uint8/255 normalization](../../docs/n0-input-normalization.md) has its own revision and does not change historical batches.
+| [Raw-rest core and fixed plateau](mechanism_driven_v5_response_v1.json) | Local F2 raw-rest core and F7 fixed plateau. The other twelve conditions match the variable-cycle template. |
+| [Variable cycles](mechanism_driven_v5.json) | Wider F3 lobe and F5 taper, stronger C2 slip, variable T1/T3 cycles. F4 spans 50–90% and A2 drops 85%. |
+| [Attached F3 boundary](mechanism_driven_v4.json) | N0 at 60 Hz, attached F3 boundary, 50–90% F4, 85% A2 and T1/T3 delays of 96–168 frames. |
+| [Dynamic F4 from frame 1](mechanism_driven_v3_f3_pronounced_f4_dynamic50_80_a2_60_index1.json) | Historical index-1 batch source. Pronounced F3, dynamic F4 at 50–80%, A2 at 60%. |
+| [Dynamic F4 from frame 5](mechanism_driven_v3_f3_pronounced_f4_dynamic50_80_a2_60.json) | Index-5 source for earlier dynamic F4 videos and offline evidence. |
+| [Fixed F4](mechanism_driven_v3_f3_pronounced_f4_70_a2_60.json) | Intermediate variant with fixed 70% F4 and 60% A2. |
+| [Pronounced F3](mechanism_driven_v3_f3_pronounced.json) | Pronounced F3 only, without dynamic F4. |
+| [Static F4](mechanism_driven_v3.json) | 7.5% F3 envelope and static F4. |
+| [Second compatibility template](mechanism_driven_v2.json) | Historical compatibility. |
+| [First compatibility template](mechanism_driven_v1.json) | Historical compatibility. |
+| [Availability from frame 5](s5_index5_availability_v1.json) | Historical availability profile starting at index 5. |
+| [Availability from frame 0](s5_index0_availability_v1.json) | Legacy availability profile starting at index 0. |
