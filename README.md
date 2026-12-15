@@ -18,9 +18,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/yanglei18/RoboTouch">Project home</a> &nbsp;·&nbsp;
-  <a href="docs/benchmark.md#paper-summary">Report summary</a> &nbsp;·&nbsp;
-  <a href="docs/fault-atlas.md">Fault atlas</a> &nbsp;·&nbsp;
+  <a href="https://yanglei18.github.io/RoboTouch-Project/"><strong>Project Page</strong></a> &nbsp;·&nbsp;
+  <a href="https://yanglei18.github.io/RoboTouch-Project/assets/RoboTouch.pdf"><strong>Paper (PDF)</strong></a> &nbsp;·&nbsp;
+  <a href="docs/benchmark.md#paper-summary">Paper Summary</a> &nbsp;·&nbsp;
+  <a href="docs/fault-atlas.md">Fault Atlas</a>
+</p>
+
+<p align="center">
   <a href="#evaluate-your-model">Evaluate your model</a> &nbsp;·&nbsp;
   <a href="#try-a-trained-policy">Run ACT</a> &nbsp;·&nbsp;
   <a href="#quick-start">CPU quick start</a> &nbsp;·&nbsp;
@@ -58,7 +62,7 @@ simulation time.*
    starting state. Read the average loss alongside the worst fault and
    worst task. You can trace each score back to individual episodes.
 
-The [technical report](docs/benchmark.md#paper-summary) covers **eight tasks**
+The [technical report](https://yanglei18.github.io/RoboTouch-Project/assets/RoboTouch.pdf) covers **eight tasks**
 and **four policies** across [29 supported policy–task pairs](docs/benchmark.md#task-coverage).
 It compares 406 fault conditions with 29 clean baselines.
 [See how the same fault affected two insertion tasks](docs/benchmark.md#one-fault-two-outcomes).
@@ -166,7 +170,7 @@ The swap worked as intended. The gripper missed its goal.
 
 ## Citation
 
-If you use RoboTouch in your research, please cite the December 2026 technical report.
+If you use RoboTouch in your research, please cite the [December 2026 technical report](https://yanglei18.github.io/RoboTouch-Project/assets/RoboTouch.pdf).
 
 ```bibtex
 @misc{yang2026robotouch,
@@ -178,7 +182,7 @@ If you use RoboTouch in your research, please cite the December 2026 technical r
   howpublished = {Technical report},
   month        = dec,
   year         = {2026},
-  url          = {https://github.com/yanglei18/RoboTouch}
+  url          = {https://yanglei18.github.io/RoboTouch-Project/assets/RoboTouch.pdf}
 }
 ```
 

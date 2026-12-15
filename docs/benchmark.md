@@ -4,7 +4,7 @@
 
 **RoboTouch: Benchmarking the Robustness of Visuo-Tactile Manipulation under Tactile Observation Failures**
 
-[Authors and affiliations](../README.md) · [Fault atlas](fault-atlas.md) · [Code map](#from-the-report-to-the-code) · [BibTeX](../README.md#citation) · December 2026 technical report
+[Project Page](https://yanglei18.github.io/RoboTouch-Project/) · [Paper (PDF)](https://yanglei18.github.io/RoboTouch-Project/assets/RoboTouch.pdf) · [Authors and affiliations](../README.md) · [Fault atlas](fault-atlas.md) · [Code map](#from-the-report-to-the-code) · [BibTeX](../README.md#citation)
 
 A robot grasps a bottle. Its left fingertip reports contact now, while the
 right fingertip shows a contact from [1.8 seconds ago](fault-atlas.md#temporal-integrity).
