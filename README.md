@@ -83,6 +83,12 @@ The command runs one task from **100 starting states × 15 conditions**.
 The [UniVTAC guide](examples/real_task/README.md) covers all eight task
 names, 120 Hz joint targets and [PyTorch weights](examples/real_task/README.md#connect-a-pytorch-checkpoint).
 
+**Want to try a trained policy first?** Follow the
+[ACT on Insert Hole walkthrough](examples/real_task/README.md#prepare-the-inputs).
+With the simulator and [task files](docs/external-assets.md#task-files-for-local-evaluation)
+in place, download the matching ACT weights and run one starting state
+across all 15 conditions before committing to a full evaluation.
+
 ## Quick start
 
 Run a small closed-loop evaluation on **CPU** with Python 3.10+ on Linux
@@ -105,6 +111,10 @@ outcome for Clean and every fault. For `0/1`, check `exclusions` in
 `summary.json`. With one seed, each condition has just one outcome.
 Change `predict` in [the example](examples/my_policy.py) to try your own rule.
 Each run writes a fresh folder under `robotouch-output/`.
+
+If you use uv, `uv sync --frozen --no-dev --python 3.10` installs the locked
+CPU dependencies in `.venv` instead of the pip steps above. Keep the
+[Isaac Sim environment](examples/real_task/README.md#1-set-up-the-simulator-environment) separate.
 
 ### See what the policy receives
 

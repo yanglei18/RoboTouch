@@ -4,87 +4,142 @@
 action. RoboTouch runs the simulator, applies each tactile fault and
 records whether the robot succeeds.
 
-[Set up](#prepare-the-inputs) · [Add a model](#write-your-entry-point) · [Run](#evaluate) · [Read the report](#read-your-results)
+[Set up](#prepare-the-inputs) · [Run the ACT example](#check-one-seed-with-the-released-act-model) · [Add your model](#write-your-entry-point) · [Read the report](#read-your-results)
 
-**No simulator yet?** After [installation](../../README.md#quick-start),
-run `robotouch evaluate --model examples/my_policy.py`. The
-[CPU example](../my_policy.py) uses a synthetic contact task with one
-seed and no cameras. It demonstrates the interface only.
+**No simulator yet?** Try the [CPU quick start](../../README.md#quick-start).
+It uses a synthetic contact task with one seed and no cameras.
 
 ## Prepare the inputs
 
-You need a Linux GPU machine with Isaac Sim, Isaac Lab, cuRobo and the
-[pinned UniVTAC checkout](https://github.com/destinyls/UniVTAC/tree/05bcd3edb92237107efa40105292a24f1a9fd761)
-with its robot and scene assets. From the RoboTouch repository root, use
-the Python environment where your policy and simulator already work.
-If you have a standalone Isaac Sim installation, the alternative below
-keeps RoboTouch in a separate virtual environment.
+For **Insert Hole**, you need a Linux GPU machine, the UniVTAC simulator
+stack and the [task bundle](../../docs/external-assets.md#task-files-for-local-evaluation).
+The ACT example downloads its own model weights on request. You can skip
+ACT entirely when evaluating your policy.
 
-```sh
-python -m pip install -e .
-export UNIVTAC_ROOT=/path/to/UniVTAC
-```
+### 1. Set up the simulator environment
 
-<details>
-<summary>Standalone Isaac Sim 4.5 on Linux · install RoboTouch in a fresh venv</summary>
+Use the commands below from the **RoboTouch repository root**. Keep
+UniVTAC, its scene and robot assets, and the model weights separate from
+the RoboTouch checkout.
 
-Start in a fresh Bash shell at the root of a new clone. This example uses
-Isaac Sim's Python 3.10 and its bundled NumPy and PyTorch. It assumes
-Isaac Lab, cuRobo, UniVTAC and TacEx are already set up on the machine.
+**Already running UniVTAC?** In that environment, install RoboTouch with pip.
 
 ```bash
-export ISAAC_PATH=/path/to/isaac-sim-4.5.0
-export ISAACLAB_ROOT=/path/to/IsaacLab
-export CUROBO_ROOT=/path/to/curobo
-export UNIVTAC_ROOT=/path/to/UniVTAC
-
-unset PYTHONPATH PYTHONHOME PYTHONEXE
-export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
-"$ISAAC_PATH/kit/python/bin/python3" -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip==25.3
-
-export ISAACSIM_PATH="$ISAAC_PATH"
-export CARB_APP_PATH="$ISAAC_PATH/kit" EXP_PATH="$ISAAC_PATH/apps"
-source "$ISAAC_PATH/setup_python_env.sh"
-export PYTHONPATH="$VIRTUAL_ENV/lib/python3.10/site-packages:$CUROBO_ROOT/src:${PYTHONPATH#:}"
-for pkg in "$ISAACLAB_ROOT"/source/isaaclab* "$UNIVTAC_ROOT"/third_party/TacEx/source/tacex*; do
-    if [[ -d "$pkg" ]]; then export PYTHONPATH="$PYTHONPATH:$pkg"; fi
-done
+export UNIVTAC_ROOT=/absolute/path/to/UniVTAC
 python -m pip install -e .
 ```
 
-Use the same shell to run [the ACT example](#check-one-seed-with-the-released-act-model).
-On a shared server, use the UUID of your assigned GPU from `nvidia-smi -L`.
+**Using standalone Isaac Sim 4.5?** Start a fresh Bash shell. The scripts
+reuse your installed simulator and create a separate RoboTouch environment.
+
+```bash
+export ISAAC_PATH=/absolute/path/to/isaac-sim-4.5.0
+export ISAACLAB_ROOT=/absolute/path/to/IsaacLab
+export CUROBO_ROOT=/absolute/path/to/curobo
+export UNIVTAC_ROOT=/absolute/path/to/UniVTAC
+
+bash scripts/setup_isaac.sh
+source scripts/activate_isaac.sh
+```
+
+Run setup once. In later shells, export the four paths and source
+`scripts/activate_isaac.sh` again. On a shared machine, select the GPU
+assigned to you by its full UUID from `nvidia-smi -L`.
 
 ```bash
 export CUDA_VISIBLE_DEVICES=GPU-REPLACE-WITH-YOUR-FULL-UUID
-export ROBOTOUCH_ASSETS=/path/to/assets/insert_hole
-export RESOURCE_NAME=IsaacSim LD_PRELOAD="$ISAAC_PATH/kit/libcarb.so"
 ```
 
-The task directory must contain both files listed below. You can keep
-it and the ACT weights outside the checkout.
+<details>
+<summary>Simulator versions and the UniVTAC source required by ACT</summary>
+
+The reference run used standalone Isaac Sim 4.5.0, Kit Python 3.10.15,
+Isaac Lab 0.41.3, cuRobo 0.7.7, TacEx 0.1.0 and PyTorch 2.7.0+cu128.
+Install these external components and [UniVTAC](https://github.com/univtac/UniVTAC/tree/05bcd3edb92237107efa40105292a24f1a9fd761)
+with its scene and robot assets first. The setup script uses Kit Python 3.10
+and pins pip 25.3, NumPy 1.26.0 and typing-extensions 4.16.0 in
+`.venv-isaac`. It leaves existing environments alone.
+
+ACT checks the UniVTAC Git origin, commit and working tree. For a fresh
+checkout, use a new path outside RoboTouch.
+
+```bash
+git clone --no-checkout https://github.com/univtac/UniVTAC.git "$UNIVTAC_ROOT"
+git -C "$UNIVTAC_ROOT" checkout --detach 05bcd3edb92237107efa40105292a24f1a9fd761
+git -C "$UNIVTAC_ROOT" submodule update --init --recursive
+```
+
+Use the physical checkout path and keep it clean, including untracked
+files. Keep ACT weights and generated files outside it. Cloning the source
+alone leaves the simulator installation and scene assets to prepare.
 
 </details>
 
-Place the **two matching 120 Hz task files** under `assets/<task>/`.
-These [external assets](../../docs/external-assets.md) and your weights
-are separate from the repository. For example, a working directory for
-Insert Hole looks like this.
+### 2. Install the task inputs
 
-```text
-my_policy.py                 ← the file you write
-policy.pt                    ← your weights
-assets/insert_hole/
-    protocol.json
-    rest-reference.json
+Set `BUNDLE` to the [authorized ZIP or task directory](../../docs/external-assets.md#task-files-for-local-evaluation)
+you received. The same command accepts an HTTPS link to the ZIP.
+
+```bash
+BUNDLE=/path/to/RoboTouch-120Hz-tasks.zip
+python scripts/prepare_assets.py --source "$BUNDLE" --task insert_hole
 ```
 
-If your bundle lives elsewhere, supply `--assets /path/to/insert_hole`.
-Use a policy trained to output **absolute joint targets** at 120 Hz.
-For other rates or end-effector actions, use a
-[compatible task binding](../../docs/local-runs.md#use-your-own-model).
+This prepares `assets/insert_hole/protocol.json` and
+`assets/insert_hole/rest-reference.json`. The protocol sets the starting
+states, condition order and fault parameters. The rest reference is the
+matching no-contact tactile signal. Keep the two files together.
+
+Already have both files in that folder? Run
+`robotouch check-assets --task insert_hole`. For a folder elsewhere,
+pass `--assets /path/to/insert_hole` when evaluating.
+
+### Check one seed with the released ACT model
+
+Once the simulator and task files are ready, run the following from
+the same shell. The first command retrieves the three
+[public weight files](https://huggingface.co/datasets/byml/UniVTAC/tree/e1aee7b0c95543b535e0146b2de3ee1bc6ddaabd/checkpoints)
+(about 548 MB), verifies their SHA-256 hashes and generates the local ACT
+configuration. Only the last command starts a simulation.
+
+```bash
+python scripts/prepare_act.py --download
+export ROBOTOUCH_ACT_CONFIG="$PWD/.robotouch/act/insert_hole/integration_config.json"
+robotouch evaluate --model examples/real_task/act_insert_hole.py --first-group
+```
+
+The [single-file adapter](act_insert_hole.py) uses the UniVTAC ACT loader
+and fills missing fingertip images with zeros at native resolution.
+Expect **one starting state, Clean and 14 faults**. Open the printed
+`report.html` link. A matched count of `1/1` means all 15 outcomes can
+be compared. Each condition has its own task success value.
+
+<details>
+<summary>Use local ACT weights or an existing configuration</summary>
+
+For offline preparation, use the directory containing `encoder.pth`.
+
+```text
+ACT/
+  encoder.pth
+  insert_hole/univtac/
+    policy_last.ckpt
+    dataset_stats.pkl
+```
+
+```bash
+python scripts/prepare_act.py --weights /path/to/ACT
+```
+
+Copy the printed exports. The script writes `artifact_manifest.json` and
+`integration_config.json` under `.robotouch/act/insert_hole/` by default.
+They contain absolute paths. If you move the weights or the checkout, use
+`--output` with a new folder and use the new exports. Existing files with
+different contents are preserved. If you already have a matching
+integration config, set `ROBOTOUCH_ACT_CONFIG` to its absolute path and
+skip preparation.
+
+</details>
 
 ## Connect an existing predictor
 
@@ -138,23 +193,9 @@ RoboTouch reads the order and seeds from the frozen protocol. Each group
 starts with Clean, followed by the 14 faults. You do not need to select a
 protocol version.
 
-### Check one seed with the released ACT model
-
-If you already have UniVTAC ACT installed, point `ROBOTOUCH_ACT_CONFIG` at
-its Insert Hole integration file. Its manifest must reference the matching
-`policy_last.ckpt`, dataset statistics, encoder and UniVTAC checkout.
-
-```sh
-export ROBOTOUCH_ACT_CONFIG=/path/to/act/configs/insert_hole/univtac/integration_config.json
-robotouch evaluate --model examples/real_task/act_insert_hole.py --first-group
-```
-
-The [single-file adapter](act_insert_hole.py) uses the released ACT loader
-and fills missing fingertip images with zeros at the native resolution.
-`--first-group` runs Clean and all 14 faults for the first seed in the
-validated task file. It works with your own real-task model file too.
-Open the printed `report.html` link to inspect this one starting state.
-Omit the flag for the full task.
+To start with just the first seed, add `--first-group`. A custom 120 Hz
+policy should return absolute joint targets. For other rates or
+end-effector actions, use a [compatible task binding](../../docs/local-runs.md#use-your-own-model).
 
 <details>
 <summary>Choose another task or a different folder</summary>

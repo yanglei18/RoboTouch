@@ -1,10 +1,55 @@
 # RoboTouch external assets
 
-The source package includes model adapters and reference metadata. For a GPU
-rerun, bring your own software and assets from authorized sources. Download
-availability and redistribution rights remain unverified. See the
-[upstream revisions and notices](../THIRD_PARTY_NOTICES.md) and
-[missing materials](../examples/reproduction/missing-materials.json).
+For a first GPU run, follow the [Insert Hole walkthrough](../examples/real_task/README.md#prepare-the-inputs).
+The [CPU example](../README.md#quick-start) needs no external files.
+
+## Task files for local evaluation
+
+| What you need | How to get it |
+|---|---|
+| Simulator and scene | Prepare [UniVTAC at the pinned revision](https://github.com/univtac/UniVTAC/tree/05bcd3edb92237107efa40105292a24f1a9fd761), Isaac Sim, Isaac Lab, cuRobo and TacEx. See [standalone setup](../examples/real_task/README.md#1-set-up-the-simulator-environment). |
+| Task protocol and tactile reference | Request `RoboTouch-120Hz-tasks.zip` from the [RoboTouch maintainers](https://github.com/yanglei18/RoboTouch/issues) or use an authorized local copy. The two task files are distributed separately. |
+| ACT weights for Insert Hole | Run `python scripts/prepare_act.py --download` after simulator setup. For another policy, use [your own model file](../examples/real_task/README.md#write-your-entry-point). |
+
+Run the [task installer](../scripts/prepare_assets.py) in the RoboTouch
+checkout. Set `BUNDLE` to a local ZIP, an HTTPS URL for that ZIP or the
+parent directory of the task folders. Choose one task or use `--all`.
+
+```bash
+BUNDLE=/path/to/RoboTouch-120Hz-tasks.zip
+python scripts/prepare_assets.py --source "$BUNDLE" --task insert_hole
+```
+
+For all eight tasks, replace `--task insert_hole` with `--all`.
+
+Each task folder sits at the ZIP root and contains `protocol.json` and
+`rest-reference.json`. When importing from a local directory, the installer
+also recognizes `<task>/control/rest-reference.json`. It reads only those
+two inputs per task. No weights, rollout logs or result files are required.
+
+The installer checks the original protocol bytes against
+[the recorded SHA-256](../examples/reproduction/model-lineage.json), applies
+the SDK's frozen protocol checks and matches the reference to the task.
+It leaves matching folders in place and stops on conflicting files. Use
+`--output /path/to/assets` for a separate copy, then pass
+`--assets /path/to/assets/insert_hole` to `robotouch evaluate`.
+The summaries under `examples/reproduction/frozen/` omit fields required
+for execution. Keep the original protocol and reference together.
+
+## ACT downloads
+
+The [ACT helper](../scripts/prepare_act.py) fetches only
+`insert_hole/univtac/policy_last.ckpt`, `insert_hole/univtac/dataset_stats.pkl`
+and `encoder.pth` from [byml/UniVTAC at a fixed revision](https://huggingface.co/datasets/byml/UniVTAC/tree/e1aee7b0c95543b535e0146b2de3ee1bc6ddaabd/checkpoints).
+Their published SHA-256 values match the Insert Hole records. The original
+experiment did not record its download location. The helper checks file
+contents before writing a manifest and never replaces existing weights.
+For a machine without internet access, [prepare ACT from local files](../examples/real_task/README.md#check-one-seed-with-the-released-act-model).
+
+Use trusted model files. Inference loads serialized weights and statistics.
+Check the [upstream terms](../THIRD_PARTY_NOTICES.md) before redistributing
+any assets. The [historical inventory](../examples/reproduction/missing-materials.json)
+describes what was available when the reference data was assembled.
 
 ## Match the archived experiment variant
 
@@ -19,7 +64,7 @@ that task unreproduced. Keep alternative checkpoints in a separate run.
 | Model key and source commit | Required assets | Weight source recorded for the snapshot |
 |---|---|---|
 | N0-TWAM · `n0_twam` · `c43a2160` | Shared eight-task checkpoint, serving bundle, config, normalizer and prompt manifest | SHA-256 recorded. Filename, public repository and revision unknown. |
-| UniVTAC ACT · `act` · `05bcd3ed` | Eight task-specific `policy_last.ckpt` files, configs, stats and shared encoder. Keep StrictACT `policy_best` separate. | Public repository and revision unknown. |
+| UniVTAC ACT · `act` · `05bcd3ed` | Eight task-specific `policy_last.ckpt` files, configs, stats and shared encoder. Keep StrictACT `policy_best` separate. | Original source unrecorded. [Matching public files for Insert Hole](#act-downloads). |
 | FTP-1 · `ftp1` · `89fa681d` | Six task-specific step 19999 checkpoints, HPT assets, configs and normalization files. Use runtime ID `ftp1_policy`. Excludes `grasp_classify` and `insert_HDMI`. | `MJJJJ1064/ftp1_univtac_finetune` at `620ac69b4fffd2341300cfef1b1d224d56710ed3`. Weight terms unspecified in the record. |
 | N0-VTLA mixed8 · `n0_vtla` · `03a0ce4d` | Locally trained `train759` step 160000 `model.safetensors`, normalizer, training config and serving bundle | Public training location and weight revision unknown. Official and initialization weights are different models. |
 

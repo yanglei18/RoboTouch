@@ -1,5 +1,8 @@
 # Local interpreters and tool caches; never part of source or release artifacts.
 /.venv/
+/.venv-isaac/
+/.robotouch/
+/assets/
 /.uv-cache/
 __pycache__/
 *.py[cod]
