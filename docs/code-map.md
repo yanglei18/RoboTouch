@@ -7,6 +7,9 @@ interface that fits your inputs.
 | --- | --- | --- |
 | RGB arrays | [`robtouch.TactileFault`](data-format.md) | Synchronous finger pairs and any required calibration |
 | Policy and simulator | [`robtouch.evaluate_pair`](policy-adapter.md) | Two adapter factories and an episode specification |
+| PyTorch checkpoint | [`robtouch.TorchPolicy`](pytorch.md) | A module, input transform, action decoder and identity |
+| Clean and all 14 faults | [`robtouch.evaluate_all`](evaluate-all.md) | One `BenchmarkTask` per task and a new output directory |
+| Local results | [Export guide](result-export.md) | Read the generated HTML, JSON or CSV files offline |
 | Existing deployment | [`robotactile-next`](reproducible-deployment.md) or `robtouch` | A complete execution bundle |
 
 The [`robtouch` package](../src/robtouch/) delegates to the original

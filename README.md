@@ -4,7 +4,7 @@
 
 December 2026 technical report · Developer preview
 
-[Quick start](#quick-start) · [Array API](docs/data-format.md) · [Gallery](#visualize-all-14-faults) · [Connect a policy](#connect-a-policy) · [Method guide](docs/benchmark.md)
+[Quick start](#quick-start) · [Array API](docs/data-format.md) · [PyTorch](docs/pytorch.md) · [All 15 conditions](#evaluate-all-15-conditions) · [Gallery](#visualize-all-14-faults) · [Method guide](docs/benchmark.md)
 
 A robot grasps a bottle. Both fingertip images look plausible, but the left
 image comes from the right finger. Would the policy still hold the bottle?
@@ -36,8 +36,8 @@ a sequence, or study how a policy responds in closed-loop simulation.
 
 ## Quick start
 
-Use Python 3.10+ on Linux or macOS. All four examples run on the CPU with
-the base installation. They need no external simulator, model weights or FFmpeg.
+Use Python 3.10+ on Linux or macOS. The CPU demos need no simulator download,
+weights or FFmpeg. Only example 05 requires PyTorch.
 
 ```sh
 git clone https://github.com/yanglei18/RobTouch.git
@@ -75,6 +75,33 @@ lists the operators that need contact phases, rest images or calibration.
 | `python examples/02_dynamic_sequence.py` | Track an imprint after contact ends at 120 Hz. |
 | `python examples/03_closed_loop.py` | Watch actions change the next robot state in a toy loop. |
 | `python examples/04_evaluate_policy.py` | See a fingertip swap reverse a decision, then [plug in your own policy](docs/policy-adapter.md). |
+| `python examples/05_pytorch_policy.py` | [Wrap a PyTorch module](docs/pytorch.md) and decode an action or action chunk. |
+| `python examples/06_evaluate_all.py --output ../contact-demo` | Run Clean and all 14 faults on a synthetic contact and [read the report](docs/result-export.md). |
+
+## Evaluate all 15 conditions
+
+Run the PyTorch demo on CPU with the packaged fault definitions.
+
+```sh
+python -m pip install torch
+python examples/05_pytorch_policy.py --all-conditions ../torch-demo
+```
+
+Open `../torch-demo/report.html` for a task-by-fault heatmap and episode
+diagnostics. The same directory contains the run settings, per-seed rows
+and [CSV and JSON summaries](docs/result-export.md). Use a new directory
+for each run. Both demos use synthetic observations and one seed.
+
+For your own simulator, [bind your task and policy](docs/evaluate-all.md)
+in a Python module, then run the full frozen cohort in one command.
+
+```sh
+python examples/06_evaluate_all.py --tasks my_project.robtouch_job --output ../my-run
+```
+
+RobTouch reads each task's approved timing, seeds and condition order.
+Only complete matched groups contribute to local scores. The local runner
+never submits jobs or changes the experiment ledger.
 
 ## Visualize all 14 faults
 
@@ -119,10 +146,10 @@ flowchart LR
    applies the selected fault before inference. Keep the tactile clock
    independent of how often the policy predicts actions.
 3. **Evaluate matched episodes.** Use `robtouch.evaluate_pair` for a
-   local comparison of Clean and one fault. For a benchmark group,
-   match one Clean episode with all 14 faults at the same seed. Use the
-   [frozen protocol](docs/noise-baseline.md) for task-specific timing and
-   calibration, then [score your own counts](docs/snapshot-metrics.md#use-the-python-api-with-your-own-counts).
+   local comparison of Clean and one fault. Use
+   [`robtouch.evaluate_all`](docs/evaluate-all.md) for one Clean episode
+   and all 14 faults at each seed under the [frozen protocol](docs/noise-baseline.md).
+   If you already have paired counts, [score them directly](docs/snapshot-metrics.md#use-the-python-api-with-your-own-counts).
 
 A full simulation requires [external assets and runtimes](docs/external-assets.md).
 See [deployment](docs/reproducible-deployment.md) and [monitoring](docs/monitoring.md)

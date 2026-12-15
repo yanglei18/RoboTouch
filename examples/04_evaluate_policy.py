@@ -11,6 +11,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from robtouch import TactileFault, api, evaluate_pair
+from robtouch.demo import CenteringBackend
 
 ACTION_SPEC = "qpos8_next_step"
 FPS = 60
@@ -119,64 +120,6 @@ def compare(
             positions = [q[0] for step in result.commits for q in step.executed_actions]
             print("  Executed q[0]: " + " -> ".join(f"{x:.3f}" for x in positions))
     return clean, perturbed
-
-
-class CenteringBackend:
-    """Toy task. Each executed position determines the next two clean images."""
-
-    backend_id = "demo-centering-v1"
-    action_spec = ACTION_SPEC
-    success_predicate_id = "demo-center-within-1-over-64"
-
-    def reset(self, context: api.PolicyEpisodeContext) -> api.ResetReceipt:
-        self.context = context
-        self.index = 0
-        self.q = np.zeros(8, dtype=np.float32)
-        self.q[0] = 0.375
-        self.sensors = {
-            slot: api.OpticalSensor(slot, f"{slot}_rgb", "demo", api.canonical_hash(slot))
-            for slot in ("left", "right")
-        }
-        return api.ResetReceipt(
-            context.episode_id, context.initial_seed, context.exogenous_seed,
-            api.canonical_hash(self.q), "demo-reset", {"native_step_id": self.index},
-        )
-
-    def observe(self) -> api.EvaluationRecord:
-        delta = round(96 * float(np.clip(self.q[0], -1, 1)))
-        return api.optical_record(
-            episode_id=self.context.episode_id,
-            task=self.context.task,
-            seed=self.context.initial_seed,
-            index=self.index,
-            time_s=self.index / FPS,
-            tactile={
-                "left": np.full((32, 32, 3), 128 + delta, dtype=np.uint8),
-                "right": np.full((32, 32, 3), 128 - delta, dtype=np.uint8),
-            },
-            sensors=self.sensors,
-            phases={slot: api.ContactPhase.SUSTAINED for slot in self.sensors},
-            vision={},
-            proprio=self.q,
-        )
-
-    def execute(self, actions: np.ndarray) -> api.ExecutionBatch:
-        transitions = []
-        for target in actions:
-            self.q = target.copy()
-            self.index += 1
-            signal = api.BackendSignal.RUNNING
-            if abs(self.q[0]) <= 1 / 64:
-                signal = api.BackendSignal.SUCCESS
-            elif abs(self.q[0]) >= 0.5:
-                signal = api.BackendSignal.TASK_FAILURE
-            transitions.append(api.BackendTransition(self.observe(), signal, self.index, {}))
-            if signal is not api.BackendSignal.RUNNING:
-                break  # No extra actions or observations after a terminal state.
-        return api.ExecutionBatch(tuple(transitions), len(transitions))
-
-    def close(self) -> None:
-        pass  # This NumPy backend owns no external handles.
 
 
 if __name__ == "__main__":

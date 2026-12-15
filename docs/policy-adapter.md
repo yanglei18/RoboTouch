@@ -44,7 +44,9 @@ delivery check can pass even when the controller misses the goal.
 ## Connect a model
 
 Copy the file into your own project. The installed package provides the
-engine. The copy contains all the example-specific code.
+engine and the [toy backend](../src/robtouch/demo.py). For a PyTorch
+checkpoint, start with [example 05](pytorch.md). Once the policy and
+backend agree on inputs and actions, [evaluate all 15 conditions](evaluate-all.md).
 
 ```sh
 cp examples/04_evaluate_policy.py my_eval.py
