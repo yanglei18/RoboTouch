@@ -64,36 +64,22 @@ It compares 406 fault conditions with 29 clean baselines.
 
 ## Evaluate your model
 
-For **UniVTAC Insert Hole**, you supply a policy and its weights. RoboTouch
-runs the simulator, applies the faults and scores each episode. Your model
-can stay in its own Python package.
+**Can your robot still insert a part when a fingertip image freezes?**
+Use the [Insert Hole walkthrough](examples/real_task/README.md) to find out.
 
-1. **Check the interface.** The supplied task runs at **120 Hz** and takes
-   absolute targets for seven arm joints and one gripper. The
-   [setup guide](examples/real_task/README.md#prepare-the-inputs) lists the
-   simulator dependencies, external task files and environment variables.
-2. **Connect your model.** Export `make_policy(scope)` from a Python module.
-   Start with the [PyTorch adapter](examples/real_task/rgb_policy.py) or
-   [wrap a Python predictor](examples/real_task/README.md#connect-an-existing-predictor).
-   Match the camera and tactile inputs, missing-sensor behavior and action
-   decoding to your training pipeline.
-3. **Run the suite.** After setup, select your model with `ROBOTOUCH_POLICY`
-   and the task with `--factory`.
+1. **Connect your model.** Create [`my_policy.py`](examples/real_task/README.md#write-your-entry-point)
+   beside your weights. Your model reads the cameras, fingertip images
+   and joint positions, then returns the next robot action.
+2. **Run [one command](examples/real_task/README.md#evaluate).** RoboTouch
+   repeats the task from 100 starting positions, first with normal touch
+   (Clean) and then with each of the 14 faults.
+3. **Open `report.html`.** Compare each fault's success rate with Clean
+   to see which faults hurt your model most.
 
-```sh
-export ROBOTOUCH_POLICY=my_policy:make_policy
-robotouch evaluate --factory insert_hole:build_benchmark --output robotouch-output/my-insert-hole
-```
+This example needs Isaac Sim, UniVTAC, the [task files](examples/real_task/README.md#prepare-the-inputs)
+and a model that outputs absolute joint targets at 120 Hz.
 
-The suite schedules **100 starting states × 15 conditions**. Open
-`robotouch-output/my-insert-hole/report.html` and check **Matched** first.
-A seed counts when Clean and every fault have valid outcomes. A failed
-grasp can count. A missing rollout cannot.
-
-**[Walk through the full example →](examples/real_task/README.md)** · [Read the metrics](docs/result-export.md)
-
-For a different action space, control rate or simulator, [bind your own task](docs/local-runs.md#use-your-own-model).
-For a first look without Isaac Sim, try the CPU example below.
+**Just want to try RoboTouch?** The CPU demo below includes a model and a task.
 
 ## Quick start
 

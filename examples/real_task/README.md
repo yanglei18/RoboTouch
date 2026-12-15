@@ -1,90 +1,63 @@
-# Evaluate a new policy on Insert Hole
+# Evaluate your model on Insert Hole
 
-This example runs your policy in **UniVTAC** with the frozen **120 Hz**
-Insert Hole task. For each of 100 starting states, RoboTouch runs Clean
-and all 14 tactile faults. That is **1,500 planned episodes** for one policy.
-The output is a local evaluation with mode `frozen_local`.
+Your model decides **how to move**. RoboTouch runs the robot in simulation,
+changes what the fingertips feel and reports how often the robot succeeds.
 
-You supply **one importable policy factory**. The [task binding](insert_hole.py)
-owns Isaac Sim, reset, fault delivery, action execution and scoring. Your
-model can live in its own repository. No change to the RoboTouch model
-registry is required.
-
-[Inputs](#prepare-the-inputs) · [PyTorch](#connect-a-pytorch-checkpoint) · [Other policies](#connect-an-existing-predictor) · [Run](#evaluate) · [Results](#read-your-results)
+**[1. Set up](#prepare-the-inputs) → [2. Add your model](#connect-a-pytorch-checkpoint) → [3. Run](#evaluate) → [4. Read the report](#read-your-results)**
 
 ## Prepare the inputs
 
-Use this binding if your policy commands **absolute joint targets** at
-120 Hz. Each target contains seven arm joints and one gripper position.
-A policy that runs at 60 Hz or commands end-effector poses needs a
-[compatible task binding](../../docs/local-runs.md#use-your-own-model).
-Two eight-element vectors can describe different actions.
+This example runs at **120 Hz**. Each action sets the positions of seven arm
+joints and one gripper. If your model commands an end-effector pose or uses
+another control rate, follow the [custom task guide](../../docs/local-runs.md#use-your-own-model).
 
-Use the task's own instruction, success predicate and `rgb_marker`
-tactile stream. The binding reads them from the [task registry](../../src/robotouch/integrations/univtac_backend/tasks_v1.json).
+You need three things before you start.
 
-| You need | Where it comes from |
-| --- | --- |
-| Linux GPU environment | Your Isaac Sim, Isaac Lab and cuRobo installation, with the [pinned UniVTAC checkout](https://github.com/destinyls/UniVTAC/tree/05bcd3edb92237107efa40105292a24f1a9fd761), robot and scene assets. |
-| Task files | The complete `protocol.json` and matching `rest-reference.json` from the same frozen Insert Hole task bundle. |
-| Policy | Your inference code, trained weights, preprocessing and action decoder. |
+- **A working simulator.** Use Linux with a GPU, Isaac Sim, Isaac Lab,
+  cuRobo and [UniVTAC](https://github.com/destinyls/UniVTAC/tree/05bcd3edb92237107efa40105292a24f1a9fd761)
+  with its robot and scene assets.
+- **Two task files.** Put `protocol.json` and `rest-reference.json` from the
+  same 120 Hz Insert Hole bundle in one folder. These
+  [external files](../../docs/external-assets.md) are not in the repository.
+- **Your trained model.** The example below uses PyTorch 2.x (2.6 or later) and a
+  `state_dict` saved as `policy.pt`. Already have a `predict(obs)` function?
+  Use [this shorter option](#connect-an-existing-predictor) in step 2.
 
-The repository includes the binding and fault operators. You need to obtain
-the [external assets](../../docs/external-assets.md) separately. The fault
-templates and archived scores cannot replace the two task files. Without
-those files, you can still [learn the interface on CPU](../../docs/pytorch.md)
-or [evaluate a custom task](../../docs/custom-task.md).
+If you just want to see a report, try the [CPU demo](../../README.md#quick-start).
+It includes a small task and a controller.
 
-Use the Python environment that already runs your simulator and model.
-The PyTorch adapter requires PyTorch 2.6 or later in the 2.x series. Keep
-an existing compatible GPU build. From the repository root, install
-RoboTouch and expose the example directory. Replace the paths below.
-`POLICY_DIR` will contain your `my_policy.py` and checkpoint. Choose a
-fresh writable runtime path separate from the assets and report directory.
+From the RoboTouch repository root, use the environment that runs your
+simulator and model. Replace the four paths below. Pick a new runtime folder
+for the simulator to write to.
 
 ```sh
 python -m pip install -e .
-export POLICY_DIR=/absolute/path/to/my_policy_directory
-export ROBOTOUCH_ASSETS=/absolute/path/to/insert_hole
-export UNIVTAC_ROOT=/absolute/path/to/UniVTAC
-export ROBOTOUCH_RUNTIME=/absolute/path/to/new-runtime-directory
-export PYTHONPATH="$POLICY_DIR:$PWD/examples/real_task${PYTHONPATH:+:$PYTHONPATH}"
-export ROBOTOUCH_POLICY=my_policy:make_policy
+export POLICY_DIR=/path/to/your/model
+export ROBOTOUCH_ASSETS=/path/to/insert_hole
+export UNIVTAC_ROOT=/path/to/UniVTAC
+export ROBOTOUCH_RUNTIME=/path/to/new-runtime-folder
 
 robotouch check-assets --task insert_hole --assets "$ROBOTOUCH_ASSETS"
 ```
 
-Look for `profile=120hz`, 100 seeds and 15 conditions in the JSON output.
-This command checks the task protocol and rest reference only. It does
-not load the checkpoint, launch Isaac or check GPU availability. If you
-set `CUDA_VISIBLE_DEVICES`, the native launcher expects the full UUID of
-the single GPU assigned to this process.
+Look for **120hz, 100 seeds and 15 conditions**. This checks the two task
+files only. If you set `CUDA_VISIBLE_DEVICES`, use one GPU's full UUID.
 
 ## Connect a PyTorch checkpoint
 
-The [RGB policy adapter](rgb_policy.py) works with a stateless PyTorch model
-whose `forward(batch)` accepts **one dictionary**. Match these inputs to
-your training pipeline before you launch.
-
-| Delivered observation | Model input | Shape and meaning |
-| --- | --- | --- |
-| `obs.vision["top"]` | `batch["head"]` | `[1, 3, 270, 480]` head RGB |
-| `obs.vision["wrist_l"]` | `batch["wrist"]` | `[1, 3, 270, 480]` wrist RGB |
-| `obs.sensor("left").payload` and `obs.sensor("right").payload` | `batch["touch"]` | `[1, 2, 3, 240, 320]` tactile RGB, left then right |
-| `obs.proprio` | `batch["qpos"]` | `[1, 8]` measured positions in simulator units |
-
-The adapter converts RGB to float32 in [0, 1]. It expects a floating tensor
-or a dictionary with an `actions` tensor. Use `[1, 8]` for one absolute
-target or `[1, H, 8]` for a sequence of H targets. RoboTouch executes that
-sequence in order until the task ends or a limit is reached. Return only
-the part your policy intends to execute before the next observation query.
-
 ### Write your entry point
 
-In `$POLICY_DIR/my_policy.py`, import your architecture and bind its weights.
-Here `InsertionNet` stands for the class in your installed training package.
-Replace the import, constructor settings, revision and filename with yours.
-The example uses a trusted raw PyTorch `state_dict` saved as `policy.pt`.
+Create **one file**, `my_policy.py`, next to your weights.
+
+```text
+your/model/
+├── my_policy.py    ← create this
+└── policy.pt       ← your trained weights
+```
+
+Paste the following into `my_policy.py`. Replace the example import and
+`InsertionNet` with your own model class. Fill in your training settings,
+weights filename, model ID and code revision. Keep the name `make_policy`.
 
 ```python
 from pathlib import Path
@@ -103,17 +76,40 @@ make_policy = bind_checkpoint(
 )
 ```
 
-`make_policy` is already a callable. The runner calls it with a resource
-scope for each episode. [TorchPolicy](../../docs/pytorch.md) reads the weights
-once, hashes the bytes, then strictly loads an independent model for each
-episode. Include your model revision and the digests of any external
-normalization files in `model_config`. The adapter also records its own
-source digest in the configuration hash.
+### Check what goes in and out
+
+The [example adapter](rgb_policy.py) calls `model(batch)`. Check these two conventions.
+
+- **Input** is a dictionary with `head`, `wrist`, `touch` and `qpos`.
+  Images use RGB values from 0 to 1. The adapter fills missing fingertip
+  images with black. Keep this only if it matches your training setup.
+- **Output** is one set of eight absolute joint targets, or a sequence
+  of targets. Return a tensor or a dictionary with an `actions` tensor.
+
+If your model expects something different, copy `rgb_policy.py` next to
+`my_policy.py` and adjust `preprocess` for inputs and `decode` for outputs.
+RoboTouch already applies each fault once. Feed the model the images it
+receives, even when they are distorted or missing.
+
+<details>
+<summary>Tensor shapes, missing touch and models with memory</summary>
+
+| Delivered observation | Model input | Shape and meaning |
+| --- | --- | --- |
+| `obs.vision["top"]` | `batch["head"]` | `[1, 3, 270, 480]` head RGB |
+| `obs.vision["wrist_l"]` | `batch["wrist"]` | `[1, 3, 270, 480]` wrist RGB |
+| `obs.sensor("left").payload` and `obs.sensor("right").payload` | `batch["touch"]` | `[1, 2, 3, 240, 320]` tactile RGB, left then right |
+| `obs.proprio` | `batch["qpos"]` | `[1, 8]` measured positions in simulator units |
+
+The adapter converts RGB to float32 in [0, 1]. It expects a floating tensor
+or a dictionary with an `actions` tensor. Use `[1, 8]` for one absolute
+target or `[1, H, 8]` for a sequence of H targets. RoboTouch executes that
+sequence in order until the task ends or a limit is reached. Return only
+the part your policy intends to execute before the next observation query.
 
 ### Match your training interface
 
-If your model differs, copy [rgb_policy.py](rgb_policy.py) into `$POLICY_DIR`
-and edit that copy. The search path above puts it first.
+The run command loads your local copy of `rgb_policy.py` first.
 
 - **Inputs.** Edit `preprocess` to match your camera selection, resolution,
   channel order and normalization. Use only the delivered observations.
@@ -133,11 +129,66 @@ and edit that copy. The search path above puts it first.
   Read `context.instruction` on reset and update history from the actions
   actually executed. The checkpoint helper shares its stateless transforms.
 
+The adapter reads a trusted checkpoint once and loads a fresh model for
+each episode. The run records a hash of the weights and the adapter.
+Include the digests of any external normalization files in `model_config`.
+
+</details>
+
+## Evaluate
+
+Run this in the same shell. `my_policy:make_policy` means “use `make_policy`
+from `my_policy.py`”. Keep `insert_hole:build_benchmark` unchanged.
+
+```sh
+export PYTHONPATH="$POLICY_DIR:$PWD/examples/real_task${PYTHONPATH:+:$PYTHONPATH}"
+export ROBOTOUCH_POLICY=my_policy:make_policy
+
+robotouch evaluate --factory insert_hole:build_benchmark \
+  --output robotouch-output/my-insert-hole
+```
+
+This schedules **1,500 episodes**. Each of 100 starting states gets one
+Clean run and 14 runs with faulty touch. Use a fresh output directory.
+If you need to pause and resume, [set a run ID](../../docs/resume.md)
+before you start.
+
+## Read your results
+
+Open **`robotouch-output/my-insert-hole/report.html`**.
+
+1. **How many starting states have complete results?** Look at **Matched**.
+   A value of
+   `100/100` means every starting state has all 15 valid outcomes. A failed
+   insertion counts as an outcome. A missing run leaves a gap.
+2. **Which fault hurts most?** Compare each fault's success rate with
+   Clean. For example, a fall from 80% to 60% is a drop of 20 percentage
+   points. Use the same starting states when comparing two models.
+
+<details>
+<summary>Missing runs, CSV files and reading a saved report</summary>
+
+- `summary.json` lists excluded starting states under `exclusions`.
+- `per_seed.csv` shows individual runs. A `not_triggered` row lacks evidence
+  that the fault took effect. For `execution_error`, check the exception.
+- `per_task.csv` contains success rates by condition. See the
+  [metric definitions](../../docs/result-export.md) for details.
+
+This report is a local comparison (`frozen_local`). Formal campaign
+acceptance is separate. Use this command to read the saved summary.
+
+```sh
+robotouch report --input robotouch-output/my-insert-hole
+```
+
+</details>
+
 ## Connect an existing predictor
 
-If your project already has a stateless `predict(obs)` function, export a
-[Policy](../../docs/policy-adapter.md#inputs-and-actions) from the same
-`my_policy.py` instead. It must return a finite NumPy array of absolute
+If you already have a stateless `predict(obs)` function, put the code below
+in `my_policy.py` in place of the PyTorch example. Import your own
+[predictor](../../docs/policy-adapter.md#inputs-and-actions) and its identity.
+The predictor must return a finite NumPy array of absolute
 targets with shape `[8]` or `[H, 8]`.
 
 ```python
@@ -154,18 +205,9 @@ set `ROBOTOUCH_POLICY=your_package.module:make_policy` directly. This function
 must accept one `api.ResourceScope` and return a fresh `api.ClosedLoopPolicy`.
 Use trusted modules that can be imported before Isaac starts.
 
-## Evaluate
+[Continue to the evaluation command →](#evaluate)
 
-The two factory names serve different purposes. `ROBOTOUCH_POLICY` selects
-**your model**. The CLI's `--factory` selects **the task and suite**. Run
-this command once in the same shell, with a new output directory.
-
-```sh
-robotouch evaluate --factory insert_hole:build_benchmark --output robotouch-output/my-insert-hole
-```
-
-For a resumable run, read the [resume guide](../../docs/resume.md) before
-the first launch. It requires a stable run ID from the start.
+## More options
 
 <details>
 <summary>Alternative launch methods for the same suite</summary>
@@ -191,30 +233,11 @@ print(results.report_path)
 
 </details>
 
-## Read your results
+<details>
+<summary>How the simulator starts and resets between episodes</summary>
 
-Open `robotouch-output/my-insert-hole/report.html` or read the saved
-summary without rerunning any episode.
-
-```sh
-robotouch report --input robotouch-output/my-insert-hole
-```
-
-1. Check `frozen_local`, your model ID and **matched groups**. Full coverage
-   is `100/100`. A group needs valid outcomes for all 15 conditions. A
-   policy can fail the manipulation and still provide a valid outcome.
-2. For missing groups, inspect `summary.json` → `exclusions`. Look up the
-   corresponding rows, if present, in `per_seed.csv`. A `not_triggered`
-   row means the required activation evidence was absent. An
-   `execution_error` calls for inspecting the exception. Both exclude the
-   group from the comparison.
-3. Compare Clean and fault success rates in `per_task.csv`. Report the
-   matched denominator alongside the [metrics](../../docs/result-export.md).
-   When comparing models, use the same task and matched seed identities.
-   Two reports can each cover 99 seeds and still omit different seeds.
-   A local report does not grant formal campaign acceptance.
-
-## What the binding owns
+The [task binding](insert_hole.py) uses the instruction, success predicate
+and `rgb_marker` tactile input from the [task registry](../../src/robotouch/integrations/univtac_backend/tasks_v1.json).
 
 The first reset launches one headless application with the packaged launcher
 settings. Each reset creates a fresh task lease with the episode's actual
@@ -226,3 +249,5 @@ The engine closes each backend and releases its task lease before the next
 episode. The host reconstructs the stage between leases. This requires a
 runtime that supports repeated stage reconstruction. The example does not
 restart Isaac after a launch failure or recover a crashed or hung process.
+
+</details>
