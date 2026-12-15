@@ -1,6 +1,12 @@
 # Plug in a PyTorch policy
 
-After installing RoboTouch, run the [CPU example](../examples/05_pytorch_policy.py)
+**Have a trained checkpoint?** Follow the [Insert Hole walkthrough](../examples/real_task/README.md#connect-a-pytorch-checkpoint)
+to connect your own model to UniVTAC. The CPU demo below uses a fixed
+controller. Its `--checkpoint` flag accepts only that controller's weights.
+
+## Try the interface on CPU
+
+Run the [CPU example](../examples/05_pytorch_policy.py)
 from the repository root. Only PyTorch users need the extra dependency.
 
 ```sh
@@ -24,74 +30,31 @@ python examples/05_pytorch_policy.py --all-conditions ../torch-demo
 ```
 
 Open `../torch-demo/report.html` and check [coverage and diagnostics](result-export.md).
-For real tasks, pass the factory to [`BenchmarkTask`](evaluate-all.md) with
-your simulator, protocol and rest reference.
 
 ## Replace the controller
 
-Replace `CenteringModel`, `preprocess` and `make_identity` with your
-own implementations. Use a backend matching
-your observation and action spaces. See the [backend guide](policy-adapter.md).
+For **UniVTAC Insert Hole**, start with [rgb_policy.py](../examples/real_task/rgb_policy.py).
+Its `bind_checkpoint` helper turns a network constructor and a raw
+`state_dict` into the `make_policy(scope)` factory that the
+[task binding](../examples/real_task/insert_hole.py) calls for each episode.
 
-For example, a model trained on fingertips in left/right order with RGB in
-[0, 1], raw joint positions and absolute action outputs could use the following
-adapter. This version requires both sensors.
+| What to match to your checkpoint | Where to adapt it |
+| --- | --- |
+| Architecture, trained weights, inference settings and device | [Your model entry point](../examples/real_task/README.md#write-your-entry-point) |
+| Camera views, tactile channel order, missing frames and normalization | `preprocess(obs, device)` |
+| Output key, inverse normalization and action horizon | `decode(output)` |
+| Language prompt or history across decisions | [Episode hooks](#weights-and-episode-state) on a fresh `TorchPolicy` |
 
-```python
-from pathlib import Path
+The RGB example represents a missing fingertip with a black image. The
+CPU example uses a presence mask. Choose the behavior your policy supports.
+Both examples preserve the missing sample in the benchmark record.
 
-import torch
+For a [different task](local-runs.md#use-your-own-model), pass your policy
+factory as `model` and the corresponding simulator factory as `env` to
+`Benchmark`. See the [policy interface](policy-adapter.md) for observation
+fields, reset and executed-action feedback.
 
-from robotouch import Benchmark, TorchPolicy, api
-from my_project import MyModel, make_backend  # Your architecture and backend factory.
-
-
-def preprocess(obs, device):
-    images = []
-    for name in ("left", "right"):
-        image = obs.sensor(name).payload
-        if image is None:
-            raise ValueError(f"Missing required sensor {name}")
-        images.append(torch.tensor(image, device=device).permute(2, 0, 1))
-    return {
-        "rgb": torch.stack(images)[None].float() / 255,  # [1, 2, 3, H, W]
-        "state": torch.tensor(obs.proprio, device=device, dtype=torch.float32)[None],
-    }
-
-
-def make_identity(digest):
-    return api.PolicyIdentity(
-        system_id="my-model-v1",
-        checkpoint_sha256=digest,
-        config_sha256=api.canonical_hash({
-            "architecture": "MyModel-v1", "slots": ["left", "right"],
-            "rgb_scale": 255, "state": "raw", "output": "qpos8_next_step",
-            "device": "cpu", "output_key": "actions",
-        }),
-        action_spec="qpos8_next_step",
-        consumes_tactile=True,
-        supports_structural_absence=False,
-    )
-
-
-factory = TorchPolicy.from_checkpoint(
-    Path("weights.pt"), model_factory=MyModel, identity=make_identity,
-    preprocess=preprocess, postprocess=lambda output: output["actions"],
-)
-benchmark = Benchmark(
-    model=factory, env=make_backend, task="insert_hole",
-    assets=Path("assets/insert_hole"),
-    instruction="Insert the peg into the hole.",
-    action_spec="qpos8_next_step",
-)
-results = benchmark.evaluate(output_dir=Path("../insert-hole-run"))
-```
-
-Supply the exact instruction used by your task, its `protocol.json` and
-`rest-reference.json` in the assets directory, and a `make_backend(scope)`
-that returns a fresh simulator adapter. If your model supports missing
-fingertips, implement its trained missing-input handling and declare that
-capability in the identity.
+### Tensor conventions
 
 The adapter moves the module to `device`, calls `eval()`, and runs
 `preprocess(obs, device)`, `model(inputs)` and optional `postprocess(output)`
@@ -116,7 +79,7 @@ The episode context, backend and policy must agree on the action specification.
 
 Use a trusted raw `torch.save(model.state_dict(), path)` checkpoint.
 `TorchPolicy.from_checkpoint` reads, hashes and decodes it once per factory,
-even for 1,500 episodes. The example's `--checkpoint` option uses this path.
+even for 1,500 episodes. The CPU demo's `--checkpoint` option uses this path.
 The factory keeps CPU weights alive until you release all references to it,
 including the benchmark. Recreate it to pick up a different file. Each call
 constructs a new model and strictly loads a private copy, so budget CPU

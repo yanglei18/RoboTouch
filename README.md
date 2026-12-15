@@ -21,8 +21,8 @@
   <a href="https://github.com/yanglei18/RoboTouch">Project home</a> &nbsp;·&nbsp;
   <a href="docs/benchmark.md#paper-summary">Report summary</a> &nbsp;·&nbsp;
   <a href="docs/fault-atlas.md">Fault atlas</a> &nbsp;·&nbsp;
-  <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
-  <a href="#connect-a-policy">Your policy</a> &nbsp;·&nbsp;
+  <a href="#evaluate-your-model">Evaluate your model</a> &nbsp;·&nbsp;
+  <a href="#quick-start">CPU quick start</a> &nbsp;·&nbsp;
   <a href="#citation">Citation</a>
 </p>
 
@@ -61,6 +61,39 @@ The [technical report](docs/benchmark.md#paper-summary) covers **eight tasks**
 and **four policies** across [29 supported policy–task pairs](docs/benchmark.md#task-coverage).
 It compares 406 fault conditions with 29 clean baselines.
 [See how the same fault affected two insertion tasks](docs/benchmark.md#one-fault-two-outcomes).
+
+## Evaluate your model
+
+For **UniVTAC Insert Hole**, you supply a policy and its weights. RoboTouch
+runs the simulator, applies the faults and scores each episode. Your model
+can stay in its own Python package.
+
+1. **Check the interface.** The supplied task runs at **120 Hz** and takes
+   absolute targets for seven arm joints and one gripper. The
+   [setup guide](examples/real_task/README.md#prepare-the-inputs) lists the
+   simulator dependencies, external task files and environment variables.
+2. **Connect your model.** Export `make_policy(scope)` from a Python module.
+   Start with the [PyTorch adapter](examples/real_task/rgb_policy.py) or
+   [wrap a Python predictor](examples/real_task/README.md#connect-an-existing-predictor).
+   Match the camera and tactile inputs, missing-sensor behavior and action
+   decoding to your training pipeline.
+3. **Run the suite.** After setup, select your model with `ROBOTOUCH_POLICY`
+   and the task with `--factory`.
+
+```sh
+export ROBOTOUCH_POLICY=my_policy:make_policy
+robotouch evaluate --factory insert_hole:build_benchmark --output robotouch-output/my-insert-hole
+```
+
+The suite schedules **100 starting states × 15 conditions**. Open
+`robotouch-output/my-insert-hole/report.html` and check **Matched** first.
+A seed counts when Clean and every fault have valid outcomes. A failed
+grasp can count. A missing rollout cannot.
+
+**[Walk through the full example →](examples/real_task/README.md)** · [Read the metrics](docs/result-export.md)
+
+For a different action space, control rate or simulator, [bind your own task](docs/local-runs.md#use-your-own-model).
+For a first look without Isaac Sim, try the CPU example below.
 
 ## Quick start
 
@@ -110,23 +143,12 @@ fingertip images and the gripper reverses direction.
 The second run reports both `delivery_valid=True` and `task_failure`.
 The swap worked as intended. The gripper missed its goal.
 
-## Connect a policy
-
-| What you have | Where to start |
-| --- | --- |
-| A Python policy | Replace `predict()` in [the gripper example](examples/04_evaluate_policy.py). The [adapter guide](docs/policy-adapter.md) explains input and action shapes. |
-| A PyTorch checkpoint | [Load your weights](docs/pytorch.md), transform the observations and decode the actions. |
-| Your own simulator | [Wrap a task](docs/custom-task.md) and supply clean observations. RoboTouch applies the fault once. |
-| A UniVTAC setup | [Run Insert Hole](examples/real_task/README.md) with Isaac Sim, the task assets, sensor references and your policy. |
-
-Once your policy completes a clean episode, [run all 15 conditions](docs/evaluate-all.md)
-on the same seeds. [Export the results](docs/result-export.md) as HTML, CSV and JSON.
-
 ## Repository guide
 
 - **Understand the method** · [Fault definitions](docs/benchmark.md#fault-definitions) · [Sensor timing](docs/noise-baseline.md) · [Model interfaces](docs/benchmark.md#policy-interfaces-in-the-report)
 - **Work with images** · [Use your own RGB arrays](docs/data-format.md) · [Render a video gallery](examples/preview/README.md)
 - **Run experiments** · [CLI and Python](docs/local-runs.md) · [Resume a run](docs/resume.md) · [Batch deployment](examples/deployment/README.md)
+- **Adapt a policy** · [Python interface](docs/policy-adapter.md) · [PyTorch weights and state](docs/pytorch.md) · [Custom environments](docs/custom-task.md) · [All 15 conditions](docs/evaluate-all.md)
 - **Extend RoboTouch** · [Code map](docs/code-map.md) · [Fault operators](src/robotouch/kernel/) · [Episode loop](src/robotouch/engine.py) · [SDK](src/robotouch/sdk/)
 - **Read previous results** · [Recompute archived metrics](examples/reproduction/README.md) · [How the archive differs from the report](docs/benchmark.md#report-and-archive)
 

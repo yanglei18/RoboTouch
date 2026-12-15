@@ -30,10 +30,16 @@ so the first few estimates can change considerably.
 
 ## Use your own model
 
-In an importable module such as `my_project/job.py`, define a zero-argument
-factory. The example below assumes that your project already provides two
-episode factories and its training instruction. Replace those imports with
-your own. For a concrete implementation, see the
+**Using the supplied 120 Hz Insert Hole task?** Follow the
+[model integration guide](../examples/real_task/README.md). Point
+`ROBOTOUCH_POLICY` at your model factory, for example `my_policy:make_policy`.
+Keep `--factory insert_hole:build_benchmark` to reuse the simulator and suite.
+
+**Bringing your own task binding?** The CLI needs a factory that builds
+the complete benchmark. In an importable module such as `my_project/job.py`,
+define a zero-argument function. Substitute your policy factory, simulator
+factory and task instruction for the imports below. For a working pattern,
+see the
 [complete simulator binding](../examples/real_task/insert_hole.py).
 
 ```python
