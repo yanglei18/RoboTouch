@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -166,6 +167,14 @@ class Benchmark:
     @property
     def episodes(self) -> int:
         return sum(len(order) for plan in self._plans for order in plan.orders.values())
+
+    def first_group(self) -> Benchmark:
+        """Select the first complete seed after validating the full task protocol."""
+        if self.mode != "frozen_local" or len(self._plans) != 1:
+            raise ValueError("A first-group check needs a single frozen task")
+        plan, = self._plans
+        seed = next(iter(plan.orders))
+        return self._build([replace(plan, orders={seed: plan.orders[seed]})], self.mode)
 
     def evaluate(
         self, *, output_dir: str | Path | None = None, progress: Progress | None = None,

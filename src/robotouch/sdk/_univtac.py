@@ -7,9 +7,10 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from robotouch import Benchmark, api
-from robotouch.integrations.univtac import launch_univtac_app_host
+from robotouch.integrations.univtac import ObservedBackend, launch_univtac_app_host
 from robotouch.integrations.univtac_backend import UniVTACIsaacBackend
 from robotouch.integrations.univtac_backend.contracts import UniVTACBackendConfig
+from robotouch.integrations.univtac_backend.pairing import UniVTACPairedResetCoordinator
 from robotouch.integrations.univtac_backend.preflight import check_native_dependencies
 from robotouch.integrations.univtac_requests.contracts import production_univtac_launcher_args
 
@@ -21,9 +22,11 @@ def local_univtac(
     config: UniVTACBackendConfig, make_policy: PolicyFactory, *,
     assets: Path, upstream: Path, work: Path,
 ) -> Iterator[Benchmark]:
-    """Share one host while giving every episode a fresh model and task lease."""
+    """Share one app per task and one native snapshot per seed."""
     app = api.ResourceScope()
     host = None
+    runtime = None
+    coordinator = None
     launch_attempted = False
 
     class Episode:
@@ -33,11 +36,11 @@ def local_univtac(
 
         def __init__(self, scope: api.ResourceScope):
             self.scope = scope
-            self.runtime = None
+            self.backend = None
 
         def reset(self, context: api.PolicyEpisodeContext) -> api.ResetReceipt:
-            nonlocal host, launch_attempted
-            if self.runtime is not None:
+            nonlocal host, launch_attempted, runtime, coordinator
+            if self.backend is not None:
                 raise RuntimeError("Use a fresh task lease for every episode")
             if host is None:
                 if launch_attempted:
@@ -49,13 +52,23 @@ def local_univtac(
                     initial_seed=context.initial_seed,
                     launcher_args=production_univtac_launcher_args(),
                 )
-            self.runtime = host.create_runtime(
-                runtime_dir=work / context.episode_id,
-                initial_seed=context.initial_seed,
-            )
-            # The episode owns the lease even if handshake validation raises.
-            self.backend = self.scope.own(
-                UniVTACIsaacBackend(config, self.runtime, owns_runtime=False)
+            # Rebuilding the scene per condition changes the initial rendered frame.
+            # The native coordinator verifies physical state before replaying Clean.
+            if runtime is None or runtime.construction_seed != context.initial_seed:
+                if runtime is not None:
+                    runtime.close_runtime()
+                    coordinator = None
+                    runtime = None
+                runtime = host.create_runtime(
+                    runtime_dir=work / context.episode_id,
+                    initial_seed=context.initial_seed,
+                )
+                coordinator = UniVTACPairedResetCoordinator(config, runtime)
+            self.backend = ObservedBackend(
+                UniVTACIsaacBackend(
+                    config, runtime, owns_runtime=False, reset_coordinator=coordinator
+                ),
+                self.scope, capture_task_checks=False, reset_coordinator=coordinator,
             )
             return self.backend.reset(context)
 
@@ -66,8 +79,8 @@ def local_univtac(
             return self.backend.execute(actions)
 
         def close(self):
-            if self.runtime is not None:
-                self.runtime.close_runtime()
+            if self.backend is not None:
+                self.backend.close()
 
     try:
         suite = Benchmark(

@@ -33,6 +33,8 @@ def add_arguments(commands):
     source.add_argument("--factory", help="Trusted installed module:factory returning a Benchmark")
     source.add_argument("--config", type=Path, help="Trusted local JSON or YAML job file")
     evaluate.add_argument("--task", help="Override TASK in --model FILE, e.g. lift_can")
+    evaluate.add_argument("--first-group", action="store_true",
+                          help="Check one real task with --model using its first seed and all 15 conditions")
     evaluate.add_argument("--assets", type=Path, help="Task folder for --model (default: ROBOTOUCH_ASSETS or assets/TASK)")
     evaluate.add_argument("--output", type=Path, help="Fresh directory (automatic for --model), or the original for --resume")
     evaluate.add_argument("--run-id", help="Stable digest of your external inputs for checkpointing")
@@ -121,6 +123,8 @@ def _evaluate(args):
 
     if args.model is None and (args.task is not None or args.assets is not None):
         raise ValueError("--task and --assets require --model FILE")
+    if args.first_group and args.model is None:
+        raise ValueError("--first-group requires --model FILE")
     job = _config(args.config) if args.config else {}
     output = args.output or job.get("output")
     run_id = args.run_id or job.get("run_id")
@@ -145,6 +149,8 @@ def _evaluate(args):
     with scope as suite:
         if not isinstance(suite, Benchmark):
             raise TypeError("The factory must return or yield a Benchmark")
+        if args.first_group:
+            suite = suite.first_group()
         expected = {"benchmark": "frozen_local", "custom": "custom", "demo": "synthetic"}
         if job and suite.mode != expected[job["mode"]]:
             raise ValueError("Factory mode differs from the requested evaluation mode")
@@ -153,13 +159,15 @@ def _evaluate(args):
                 print(f"{args.model} · {next(iter(suite.task_profiles))}", file=sys.stderr)
             print(f"{suite.mode} · {suite.episodes} planned episodes · {output}", file=sys.stderr)
         try:
-            return suite.evaluate(output_dir=output, progress=None if args.quiet else _progress(),
-                                  run_id=run_id, resume=args.resume)
-        except RuntimeError:
+            results = suite.evaluate(output_dir=output, progress=None if args.quiet else _progress(),
+                                     run_id=run_id, resume=args.resume)
+        except RuntimeError as error:
             report = output / "report.html"
             if args.model is not None and report.is_file():
-                print(f"Partial report · {report.resolve().as_uri()}", file=sys.stderr)
+                print(f"{error}\nPartial report · {report.resolve().as_uri()}", file=sys.stderr, flush=True)
             raise
+        # Isaac Kit can exit the interpreter during native application teardown.
+        return _show_results(args, results)
 
 
 def _open_report(uri: str) -> None:
@@ -204,9 +212,11 @@ def run(args):
     if args.command == "report":
         from .report import Results
 
-        results = Results.load(args.input)
-    else:
-        results = _evaluate(args)
+        return _show_results(args, Results.load(args.input))
+    return _evaluate(args)
+
+
+def _show_results(args, results):
     summary = results.summary()
     coverage = summary["coverage"]
     print(f"{summary['mode']} · {summary['model']} · matched groups "

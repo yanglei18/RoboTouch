@@ -93,6 +93,24 @@ RoboTouch reads the order and seeds from the frozen protocol. Each group
 starts with Clean, followed by the 14 faults. You do not need to select a
 protocol version.
 
+### Check one seed with the released ACT model
+
+If you already have UniVTAC ACT installed, point `ROBOTOUCH_ACT_CONFIG` at
+its Insert Hole integration file. Its manifest must reference the matching
+`policy_last.ckpt`, dataset statistics, encoder and UniVTAC checkout.
+
+```sh
+export ROBOTOUCH_ACT_CONFIG=/path/to/act/configs/insert_hole/univtac/integration_config.json
+robotouch evaluate --model examples/real_task/act_insert_hole.py --first-group
+```
+
+The [single-file adapter](act_insert_hole.py) uses the released ACT loader
+and fills missing fingertip images with zeros at the native resolution.
+`--first-group` runs Clean and all 14 faults for the first seed in the
+validated task file. It works with your own real-task model file too.
+Open the printed `report.html` link to inspect this one starting state.
+Omit the flag for the full task.
+
 <details>
 <summary>Choose another task or a different folder</summary>
 

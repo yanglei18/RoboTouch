@@ -220,6 +220,12 @@ def _episode(
             for item in result.inputs
         ),
     )
+    if result.reset is not None:
+        pairing = result.reset.diagnostics.get("paired_reset")
+        if pairing and pairing.get("witnesses"):
+            witness = pairing["witnesses"][-1]
+            row.update(reset_mode=witness["reset_mode"], reset_exact=witness["exact_match"],
+                       snapshot_sha256=witness["snapshot_state_sha256"])
     # Keep exception text with the caller. Export only structured error codes.
     detail = result.failure.message if result.failure else ""
     return row, detail

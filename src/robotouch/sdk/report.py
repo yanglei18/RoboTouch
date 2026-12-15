@@ -200,6 +200,8 @@ def _html(summary: dict, rows: list[dict]) -> str:
     overall = summary["overall"]
     omitted = ", ".join(coverage["omitted_tasks"]) or "none"
     mode = {"synthetic": "Synthetic demo", "frozen_local": "Frozen local", "custom": "Custom"}
+    if summary["mode"] == "frozen_local" and coverage["groups"] == 1 and rows:
+        mode["frozen_local"] = f"Single-seed check · seed {escape(str(rows[0]['seed']))}"
     worst_faults = ", ".join(f"{f} · {FAULTS[f]}" for f in overall["worst_faults"])
     if not coverage["included_groups"]:
         finding = "No matched task–seed groups. Success rates and relative drops are undefined."
