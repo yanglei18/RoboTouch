@@ -1,4 +1,4 @@
-# Reconstructing RobTouch results
+# RoboTouch metrics from archived counts
 
 ## What the numbers describe
 
@@ -10,8 +10,9 @@ Each group contributed one Clean outcome and 14 fault outcomes. A failed
 task on an accepted rollout contributes zero successes and one observation.
 An unaccepted group contributes neither.
 
-The snapshots cover 30 model–task pairs and 450 condition rows. The manuscript
-describes 29 pairs. Its immediate source is a separate, author-corrected
+The snapshots cover 30 model–task pairs and 450 condition rows. The
+[technical report](benchmark.md#report-and-archive) describes 29 pairs.
+The earlier manuscript table uses a separate, author-corrected
 integer percentage matrix dated 16 November 2026. This checkout does not
 include that matrix. Its upstream run IDs, exact checkpoints, denominators
 and outcome records are unresolved. The VTLA weight descriptions conflict
@@ -52,11 +53,34 @@ It does not read the archived summary or matrix to compute the outputs.
 | `measured-task-matrix-percent.csv` | Reconstructed percentages with coverage status and blank unsupported tasks |
 | `measured-model-summary.csv` | Task-equal and sample-weighted percentages and group counts |
 | `snapshot-relative-drops.csv` | Mean and worst relative drops, ties and undefined tasks |
+| `snapshot-by-axis.csv` | Task-equal comparison for each dimension, individual fault and task |
+| `snapshot-task-fault.csv` | Within-task comparison for each fault, including both success counts and the common denominator |
+| `snapshot-task-scopes.csv` | Model metrics and coverage for three explicit task sets |
 | `task-lineage.csv` | Model and task, campaign, snapshot, source ID, checkpoint and protocol hashes, planned seeds |
 | `source-provenance.json` | Historical records and digests of the original inputs |
 | `export.json` | Selected scope, status of the manuscript match, and hashes of inputs, generator and outputs |
 
-### Calculation
+The exporter renders the FTP-1 snapshot label in English. Original metadata
+in `source-provenance.json` retains the archived labels and paths. Its hashes
+identify source files. Use `export.json` for the derived files.
+
+## Which tasks enter the comparison?
+
+| Scope | Included tasks | How to interpret it |
+| --- | --- | --- |
+| `archived` | All tasks in each snapshot, 30 model–task pairs | Reconstruct each model's recorded coverage. |
+| `report_task_subset` | The 29 pairs named in the report | Excludes `lift_bottle` for mixed8. The local checkpoint and accepted denominators stay in place. |
+| `shared_five` | `insert_hole`, `insert_tube`, `lift_can`, `pull_out_key`, `put_bottle_in_shelf` | Compare the same task names across all four models. Seeds and exposure can still differ. |
+
+All three scopes use the same archive. A scope selects rows for analysis.
+It cannot recover a missing outcome or identify a different checkpoint.
+
+For example, N0-TWAM has a mean relative drop of **7.47%** across its
+eight archived tasks and **3.36%** across the five shared tasks. Its
+worst fault changes from A1 to F3. That difference comes solely from
+selecting tasks. Always give the task scope alongside a robustness score.
+
+## Calculation
 
 For each task and condition, compute the success rate from integer counts as
 `100 × successes / n`. Off-policy estimates, missing groups and external Clean
@@ -69,6 +93,11 @@ the task means and relative drops until display.
   fault cells, counting 14 observations per accepted group.
 - **mRD** is `100 × (Macro Clean − Macro Faults) / Macro Clean`. Equivalently,
   average the 14 relative drops computed with the same Macro Clean denominator.
+- **Dimension drop** averages the individual fault drops in the dimension.
+  Averaging the four dimension scores equally would underweight the seven
+  Signal Fidelity faults in mRD.
+- **Task–fault drop** uses the Clean rate of that task alone. This answers
+  questions such as how T3 affects Insert Tube for a particular policy.
 - **Worst fault** maximizes the relative drop of the task-equal rate for each
   fault. **Worst task** maximizes the relative drop of each task's 14-fault mean
   relative to its own Clean rate. Ties are retained. Negative drops are preserved.
@@ -79,7 +108,66 @@ rate stays in the macro average. The worst-task drop over all eight tasks is
 undefined and the corresponding CSV field stays empty. The model-wide mean
 drop is still defined because Macro Clean is positive.
 
-## What remains to connect the manuscript
+## Reading the fault breakdown
+
+These values are relative drops (%) from the archived task sets, rounded
+to two decimal places. Rebuild them by selecting `axis=dimension` from
+`snapshot-by-axis.csv`. The headers show how many faults enter each mean.
+
+| Archived model | Availability (2) | Fidelity (7) | Temporal (3) | Context (2) |
+| --- | ---: | ---: | ---: | ---: |
+| N0-TWAM | 24.14 | 8.40 | −1.94 | 1.70 |
+| ACT | 86.63 | 44.67 | 14.26 | 8.06 |
+| FTP-1 | 17.92 | 19.76 | 29.92 | 23.47 |
+| N0-VTLA mixed8 | −0.15 | 0.83 | 5.19 | 3.40 |
+
+One cell illustrates why it helps to inspect several levels. In
+`snapshot-task-fault.csv`, ACT succeeds on **66/100** Clean Insert Tube
+episodes and **69/100** under T3. The relative drop is
+`100 × (66 − 69) / 66 = −4.55%`. The temporal dimension across all
+eight ACT tasks still shows a **14.26%** drop. The cell describes the
+observed counts only. Assessing uncertainty in the paired change requires
+episode-level outcomes.
+
+## Use the Python API with your own counts
+
+Install the package or set `PYTHONPATH=src` in a source checkout.
+Pass one model and one cohort per call. Each task needs `Clean` and every
+key in `FAULTS`, each mapped to an integer pair `(successes, n)`. The
+example reads only the ACT rows from the bundled archive.
+
+```python
+import csv
+from pathlib import Path
+
+from robotactile.benchmark import summarize, worst
+
+path = Path("examples/reproduction/results/measured-task-condition.csv")
+counts = {}
+with path.open(encoding="utf-8-sig", newline="") as source:
+    for row in csv.DictReader(source):
+        if row["model"] != "ACT":
+            continue
+        task = counts.setdefault(row["task"], {})
+        condition = row["condition"]
+        if condition in task:
+            raise ValueError("duplicate task and condition")
+        task[condition] = (int(row["successes"]), int(row["n"]))
+
+scores = summarize(counts)
+print("Mean relative drop (%)", scores.overall.drop)
+print("Worst fault (%) and IDs", worst(scores.faults))
+print("Temporal integrity", scores.dimensions["Temporal Integrity"])
+print("Insert Tube under sensor skew", scores.cell("insert_tube", "T3-s5"))
+```
+
+Rates and drops use exact `Fraction` values in percent. For an undefined
+drop the API returns `None`. The maximum over a set containing an undefined
+drop is also undefined. Ensure that all 15 conditions use the same accepted
+episodes before aggregating your records. The API can enforce matching
+counts but cannot reconstruct the seed identities from those counts.
+
+## What remains to connect the report
 
 The [weight and protocol pins](../examples/reproduction/model-lineage.json)
 identify the archived tasks. They cannot establish that the manuscript used

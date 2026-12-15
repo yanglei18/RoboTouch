@@ -10,18 +10,18 @@ def render_preview(document: Mapping[str, Any]) -> str:
     # task/condition name comes from an untrusted artifact.
     payload = json.dumps(document, ensure_ascii=True).replace("<", "\\u003c")
     return (
-        r"""<!doctype html><html lang="zh"><meta charset="utf-8">
+        r"""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Noise 输入回放</title><style>
+<title>Tactile input replay</title><style>
 body{font:15px system-ui;margin:24px;background:#101923;color:#e4edf5}
 section{display:flex;flex-wrap:wrap;gap:16px}figure{margin:12px 0;width:240px}
 img{width:230px;image-rendering:pixelated;background:#243445}pre{white-space:pre-wrap;
 overflow-wrap:anywhere;background:#192735;padding:16px;border-radius:8px}
 input{width:min(800px,85vw)}small{color:#afc1d3}button{margin-right:8px}
-</style><h1>Noise 输入证据回放</h1>
-<p id="title"></p><p><small>固定索引采样，非完整视频；delivery、离线输入重建、
-模型实测 tensor 是不同证据层级。此页不推断 task success 或物理真实性。</small></p>
-<button id="previous">上一帧</button><button id="next">下一帧</button>
+</style><h1>Tactile input evidence replay</h1>
+<p id="title"></p><p><small>Frames are sampled at fixed indices. Delivery records, offline reconstructions, and measured model tensors
+provide distinct evidence. These samples cannot establish task success or physical realism and do not form a complete video.</small></p>
+<button id="previous">Previous frame</button><button id="next">Next frame</button>
 <input id="frame" type="range" min="0" value="0"><h2 id="label"></h2>
 <section id="images"></section><pre id="state"></pre>
 <script id="evidence" type="application/json">"""
@@ -32,7 +32,7 @@ input{width:min(800px,85vw)}small{color:#afc1d3}button{margin-right:8px}
 const data=JSON.parse(document.getElementById('evidence').textContent);
 const slider=document.getElementById('frame'),frames=data.frames;
 slider.max=String(Math.max(0,frames.length-1));
-document.getElementById('title').textContent=String(data.condition||'未命名 condition');
+document.getElementById('title').textContent=String(data.condition||'Unnamed condition');
 function draw(){
  const f=frames[Number(slider.value)]; if(!f)return;
  document.getElementById('label').textContent='delivery index '+f.index+' · '+f.usage;
@@ -46,7 +46,7 @@ function draw(){
    figure.append(caption);
    if(s.image && /^images\/[0-9]+-(clean|delivered|difference|model_input)-(left|right)\.png$/.test(s.image)){
     const img=document.createElement('img');img.src=s.image;img.alt=side+' '+slot;figure.append(img);
-   } else {const p=document.createElement('p');p.textContent='无 payload / 无图像证据';figure.append(p);}
+   } else {const p=document.createElement('p');p.textContent='No payload or image evidence';figure.append(p);}
    panel.append(figure);
   }
  }

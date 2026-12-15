@@ -217,9 +217,9 @@ def read_recorded_metrics(
                 protocol_metrics=metrics,
                 metrics=_aggregate_cohort_metrics(metrics),
                 aggregation_scope="frozen_campaign_task_condition",
-                scope_label=("仅当前冻结 cohort 的 task/condition 描述性汇总；"
-                             "以已完成且合格的 Clean/condition 配对为分母；"
-                             "包含不同 seed protocol，随机 onset 未归一化，不表示 protocol 相同。"),
+                scope_label=("Descriptive task/condition summary for the current frozen cohort only. "
+                             "The denominator counts completed, eligible Clean/condition pairs. "
+                             "Seed protocols vary and random onset times are unnormalized. The summary does not imply a shared protocol."),
             )
         return projection
     except (OSError, sqlite3.Error, ValueError, TypeError, KeyError) as error:

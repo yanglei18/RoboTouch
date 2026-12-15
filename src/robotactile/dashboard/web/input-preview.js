@@ -8,7 +8,7 @@ window.InputPreview = (() => {
   let indexBase = null, version = null;
   let guide = null, guideRead = null;
   let anchorPending = location.hash === "#fault-panel";
-  const text = (value) => value == null ? "未知" : String(value);
+  const text = (value) => value == null ? "Unknown" : String(value);
 
   function activeFaults(frame) {
     return [...new Set(Object.values(frame.delivered?.sensors || {})
@@ -23,7 +23,7 @@ window.InputPreview = (() => {
 
   function stop() {
     clearInterval(timer); timer = null;
-    el("play").textContent = "播放离散样本";
+    el("play").textContent = "Play samples";
   }
 
   function clearImages() {
@@ -37,17 +37,17 @@ window.InputPreview = (() => {
 
   // Confine every fetch/image to this campaign, including nested sample paths.
   function asset(path, base) {
-    if (typeof path !== "string" || !path || path.includes("\\")) throw Error("无效预览路径");
+    if (typeof path !== "string" || !path || path.includes("\\")) throw Error("Invalid preview path");
     const url = new URL(path, base);
     if (url.origin !== location.origin || !url.pathname.startsWith(indexBase.pathname)) {
-      throw Error("预览不能引用其他 campaign 或远程资源");
+      throw Error("Previews cannot reference other campaigns or remote resources");
     }
     return url;
   }
 
   async function read(url) {
     const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(20000) });
-    if (!response.ok) throw Error(response.status === 404 ? "当前批次预览尚未导出" : `预览读取失败 HTTP ${response.status}`);
+    if (!response.ok) throw Error(response.status === 404 ? "No preview exported for this batch yet" : `Failed to load preview (HTTP ${response.status})`);
     return response.json();
   }
 
@@ -89,7 +89,7 @@ window.InputPreview = (() => {
   }
 
   function summaryStatus() {
-    el("status").textContent = `${catalog.samples.length} / ${catalog.expected_samples ?? "?"} 条条件样例 · 本任务 seed ${selected.seed} · 索引更新 ${catalog.generated_at}。固定离散抽样，非完整视频、非实时流；不代表所有 seeds 已检查。${catalog.errors?.length ? ` ${catalog.errors.length} 条导出错误，未成功项不展示。` : ""}`;
+    el("status").textContent = `${catalog.samples.length} / ${catalog.expected_samples ?? "?"} condition samples · Task seed ${selected.seed} · Index updated ${catalog.generated_at}. Fixed samples only. No full video or live stream. Coverage of all seeds is unverified.${catalog.errors?.length ? ` ${catalog.errors.length} export errors. Failed items are hidden.` : ""}`;
   }
 
   async function loadSample() {
@@ -97,19 +97,19 @@ window.InputPreview = (() => {
     const row = catalog?.samples.find((item) => item.task === el("task").value && item.condition === el("condition").value);
     selected = row;
     if (!row) return;
-    el("status").textContent = `正在读取 ${row.task} / ${row.condition} / seed ${row.seed}…`;
+    el("status").textContent = `Loading ${row.task} / ${row.condition} / seed ${row.seed}…`;
     try {
       const url = asset(row.sample_path, indexBase);
       const data = await read(url);
       if (mine !== generation) return;
       if (data.schema !== "robotactile.observation-preview.v1" || !data.frames?.length
           || data.binding_sha256 !== row.binding_sha256 || data.condition !== row.condition) {
-        throw Error("预览工件与当前 attempt / condition 不匹配");
+        throw Error("Preview artifact does not match the current attempt or condition");
       }
       const expectedManifest = row.fault_timing?.manifest_sha256;
       const observedManifest = data.source?.binding?.["episode.manifest_sha256"];
       if (expectedManifest && observedManifest && expectedManifest !== observedManifest) {
-        throw Error("预览与冻结 manifest 不匹配");
+        throw Error("Preview does not match the frozen manifest");
       }
       sample = data; sampleBase = new URL(".", url);
       renderGuide(row.condition);
@@ -123,7 +123,7 @@ window.InputPreview = (() => {
         anchorPending = false;
       }
     } catch (error) {
-      if (mine === generation) { clearImages(); el("status").textContent = `${error.message}；不会沿用旧图片。`; }
+      if (mine === generation) { clearImages(); el("status").textContent = `${error.message}. Previous images cleared.`; }
     }
   }
 
@@ -134,7 +134,7 @@ window.InputPreview = (() => {
     if (sensor?.image) {
       const url = asset(sensor.image, sampleBase);
       img.onload = () => { if (img.src === url.href) img.hidden = false; };
-      img.onerror = () => { if (img.src === url.href) { img.hidden = true; el(`${key}-note`).textContent = "图像工件不可读取，状态未知"; } };
+      img.onerror = () => { if (img.src === url.href) { img.hidden = true; el(`${key}-note`).textContent = "Cannot read image artifact. Status unknown."; } };
       img.src = url;
     }
   }
@@ -145,40 +145,40 @@ window.InputPreview = (() => {
     el("index").textContent = text(frame.index);
     const faults = activeFaults(frame);
     el("phase").textContent = faults.length
-      ? `本帧激活记录：${faults.join(", ")}。默认定位首个有激活记录的 infer 样本；无则首个激活样本，不按视觉强度筛选。`
-      : "本帧没有 fault 激活记录（例如注入前或 Clean）；可拖动时间轴查看其他样本。";
+      ? `Faults recorded as active in this frame — ${faults.join(", ")}. The preview starts at the first inference sample with a recorded activation, or the first active sample if none qualify. Visual intensity does not affect selection.`
+      : "No fault activation recorded for this frame, as in Clean or before injection. Drag the timeline to inspect other samples.";
     el("usage").textContent = frame.usage === "infer"
-      ? `已记录 policy.infer 调用 · query ${text(frame.query_indices?.join(", "))}；不等于服务端 tensor 捕获。`
-      : "delivery 记录；本帧无直接 infer 收据，不能据此推断是否参与后续 commit / 历史窗口。";
+      ? `Recorded policy.infer call · Query ${text(frame.query_indices?.join(", "))}. This record does not establish server-side tensor capture.`
+      : "Delivery recorded without a direct inference receipt for this frame. Its use in a later commit or history window is unknown.";
     const clean = frame.clean?.sensors?.[side], delivered = frame.delivered?.sensors?.[side];
     const timing = selected.fault_timing;
-    let timingText = "冻结 manifest 时序未导出：onset / ramp 未知，不从名称推断。";
+    let timingText = "Timing was omitted from the frozen manifest export. Onset and ramp remain unknown and cannot be inferred from the name.";
     if (timing) {
-      if (!timing.operator_id) timingText = "Clean：无故障注入。";
+      if (!timing.operator_id) timingText = "Clean · No fault injection.";
       else {
         const enabled = frame.index >= timing.start_index && frame.index < timing.stop_index;
-        timingText = `冻结 manifest：onset index ${timing.start_index} · 窗口 [${timing.start_index}, ${timing.stop_index}) · 本帧${enabled ? "处于启用窗口" : "不在启用窗口"}。`;
+        timingText = `Frozen manifest · Onset index ${timing.start_index} · Window [${timing.start_index}, ${timing.stop_index}) · This frame is ${enabled ? "inside" : "outside"} the enabled window.`;
         if (timing.rise_duration_frames != null) timingText += timing.rise_duration_frames === 1
-          ? " F1 首帧即目标强度，无渐变。" : ` F1 ${timing.rise_duration_frames} 帧 ramp。`;
-        if (timing.hold_duration_frames != null) timingText += ` T2 冻结 ${timing.hold_duration_frames} 帧，之后恢复当前帧。`;
-        if (timing.startup_policy === "hold_first") timingText += " 缺历史时使用首帧 hold_first，不生成负索引或虚构历史。";
-        if (timing.contact_gated) timingText += " 仍保留接触门控；启用不等于非接触帧必然改变。";
+          ? " F1 reaches target intensity on the first frame without a ramp." : ` F1 ramps up over ${timing.rise_duration_frames} frames.`;
+        if (timing.hold_duration_frames != null) timingText += ` T2 holds one frame for ${timing.hold_duration_frames} frames, then resumes the current feed.`;
+        if (timing.startup_policy === "hold_first") timingText += " With insufficient history, hold_first repeats the first frame without negative indices or fabricated history.";
+        if (timing.contact_gated) timingText += " Contact gating still applies. Frames without contact may remain unchanged in the enabled window.";
       }
     }
     el("timing").textContent = timingText;
-    let effect = "像素效果未知：缺少可比较的 payload hash。";
-    if (clean?.present === true && delivered?.present === false) effect = "实际输入变化：payload 已移除，非黑图。";
+    let effect = "Pixel effect unknown. Comparable payload hashes are missing.";
+    if (clean?.present === true && delivered?.present === false) effect = "Input changed. The payload was removed without substituting a black image.";
     else if (clean?.sha256 && delivered?.sha256) effect = clean.sha256 === delivered.sha256
-      ? "实际像素未变化；启用记录不保证每帧像素不同（例如 temporal 首帧、接触门控）。"
-      : "实际像素已变化：raw 与 delivered payload hash 不同。";
+      ? "Pixels unchanged. Activation can leave pixels unchanged on the first frame of a temporal fault or when contact gating applies."
+      : "Pixels changed. Raw and delivered payload hashes differ.";
     el("effect").textContent = effect;
     const reconstructed = frame.model_input?.status === "deterministic_reconstruction";
-    image("clean", clean, "原始帧未留存");
-    image("delivered", delivered, delivered?.present === false ? "真实 delivery：payload 缺失（不是黑图）" : "delivery 图片未留存");
-    image("model", reconstructed ? frame.model_input?.sensors?.[side] : null, "本批次未采集 encoder tensor；不以重建图替代");
+    image("clean", clean, "Raw frame was not retained");
+    image("delivered", delivered, delivered?.present === false ? "Recorded delivery has no payload. No black image was substituted." : "Delivered image was not retained");
+    image("model", reconstructed ? frame.model_input?.sensors?.[side] : null, "No encoder tensor was captured for this batch. Reconstructions are excluded.");
     const diff = frame.difference?.sensors?.[side];
-    image("difference", diff, "缺失帧或无兼容像素差值；不将缺失视作黑图");
-    if (diff?.image) el("difference-note").textContent = `MAE ${Number(diff.mae).toFixed(3)} / 255 · 差值显示 ×4`;
+    image("difference", diff, "Frame missing or pixel difference unavailable. Missing frames are excluded from comparison.");
+    if (diff?.image) el("difference-note").textContent = `MAE ${Number(diff.mae).toFixed(3)} / 255 · Difference shown at ×4`;
     const metadata = {
       Campaign: campaign, Attempt: selected.attempt_id, Task: selected.task, Seed: selected.seed,
       Condition: selected.condition, "Observation index": frame.index, "Binding SHA256": selected.binding_sha256,
@@ -191,8 +191,8 @@ window.InputPreview = (() => {
       "Active fault IDs": delivered?.source_metadata?.active_fault_ids?.join(", "),
       "Frozen manifest SHA256": timing?.manifest_sha256,
       "Delivered pixel SHA256": delivered?.sha256,
-      "Model input evidence": reconstructed ? "deterministic_reconstruction / 非服务端捕获" : "unavailable",
-      "Server conditioning tensor": "未采集，未知",
+      "Model input evidence": reconstructed ? "deterministic_reconstruction / no server-side capture" : "unavailable",
+      "Server conditioning tensor": "Unknown (not captured)",
     };
     el("metadata").replaceChildren(...Object.entries(metadata).flatMap(([key, value]) => {
       const dt = document.createElement("dt"), dd = document.createElement("dd");
@@ -209,7 +209,7 @@ window.InputPreview = (() => {
       guide = descriptions;
       if (campaign !== current) return;
       if (data.schema !== "robotactile.input-preview-index.v1" || data.campaign_id !== campaign
-          || data.workspace_id !== model || !Array.isArray(data.samples)) throw Error("预览目录 campaign / model 不匹配");
+          || data.workspace_id !== model || !Array.isArray(data.samples)) throw Error("Preview catalog does not match the campaign or model");
       const nextVersion = JSON.stringify(data.samples);
       catalog = data;
       if (nextVersion !== version) {
@@ -217,10 +217,10 @@ window.InputPreview = (() => {
         const tasks = [...new Set(data.samples.map((row) => row.task))];
         options(el("task"), tasks, (task) => `${task} · seed ${data.samples.find((r) => r.task === task).seed}`, el("task").value);
         conditionOptions();
-        if (!tasks.length) el("status").textContent = "当前批次尚无已导出的真实 observation 样例。";
+        if (!tasks.length) el("status").textContent = "No recorded observations have been exported for this batch yet.";
       } else if (sample && selected) summaryStatus();
     } catch (error) {
-      if (campaign === current) el("status").textContent = `${error.message}${sample ? "；保留上次已验证工件，不表示实时更新。" : "；无可展示的当前批次证据。"}`;
+      if (campaign === current) el("status").textContent = `${error.message}${sample ? ". Showing the last verified artifact without live updates." : ". No evidence available for this batch."}`;
     } finally { pending = false; }
   }
 
@@ -231,7 +231,7 @@ window.InputPreview = (() => {
       ++generation; stop(); clearImages(); catalog = sample = selected = version = null;
       campaign = next; model = workspace?.id; lastRead = 0;
       el("task").replaceChildren(); el("condition").replaceChildren();
-      el("status").textContent = "正在读取当前 campaign 的真实输入预览…";
+      el("status").textContent = "Loading recorded input previews for the current campaign…";
       indexBase = new URL(`/input-previews/${encodeURIComponent(next)}/`, location.origin);
     }
     refresh();
@@ -244,7 +244,7 @@ window.InputPreview = (() => {
   el("play").addEventListener("click", () => {
     if (timer) return stop();
     if (!sample) return;
-    el("play").textContent = "暂停";
+    el("play").textContent = "Pause";
     timer = setInterval(() => {
       el("frame").value = (Number(el("frame").value) + 1) % sample.frames.length; renderFrame();
     }, 1000);

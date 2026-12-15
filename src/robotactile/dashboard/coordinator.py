@@ -157,7 +157,7 @@ class CoordinatorSnapshotStore:
             snapshot = node.get("snapshot") or {}
             if node.get("availability") != "current":
                 nodes_current = False
-                issues.append(f"{name} worker 状态过期或不可用；不推断当前运行卡数。")
+                issues.append(f"{name} worker status is stale or unavailable. The current number of active GPUs is unknown.")
             for attempt in snapshot.get("attempts", []):
                 key = (attempt.get("protocol_sha256"), attempt["model"], attempt["task"], attempt["seed"])
                 if current_attempt_ids is not None and (
@@ -471,8 +471,8 @@ class CoordinatorSnapshotStore:
                 "attempt_id": row.get("attempt_id"), "state": row.get("execution_state"),
                 "failure_code": failure.get("code"), "failure_message": failure.get("message"),
                 "category": diagnosis.get("category", "unknown"),
-                "label": diagnosis.get("label", "诊断未知"),
-                "reason": diagnosis.get("reason", "尚无与当前 attempt 绑定的分类证据"),
+                "label": diagnosis.get("label", "Unknown diagnosis"),
+                "reason": diagnosis.get("reason", "No classification evidence is linked to the current attempt yet."),
                 "conditions": diagnosis.get("conditions", []),
                 "evidence": diagnosis.get("evidence", {}),
                 "execution_evidence": diagnosis.get("execution_evidence", {}),
@@ -496,9 +496,9 @@ def merge_coordinator_workspaces(
         history = list(prior.get("campaigns") or [dict(prior, id=prior["campaign_id"])]) if prior else []
         history = [row for row in history if row.get("id") != store.campaign_id]
         if store.current:
-            history = [dict(row, label="历史 · " + (row.get("label") or row["id"]).replace("当前", "原"))
+            history = [dict(row, label="Historical · " + (row.get("label") or row["id"]).replace("\u5f53\u524d", "Former").replace("Current", "Former"))
                        for row in history]
-        campaign = dict(incoming, id=store.campaign_id, label="工程批次 · 当前续跑" if store.current else "工程批次 · 历史")
+        campaign = dict(incoming, id=store.campaign_id, label="Engineering batch · Current continuation" if store.current else "Engineering batch · Historical")
         if prior and not store.current:
             prior["campaigns"] = [*history, campaign]
             continue

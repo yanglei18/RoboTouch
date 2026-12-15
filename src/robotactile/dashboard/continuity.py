@@ -31,7 +31,7 @@ def _merge_metrics(current: dict, histories: list[dict], groups: list[dict]) -> 
     sources.append((current, _accepted(current, current_only=True)))
     try:
         if current.get("dashboard_metrics_scope") != "current_queue_only":
-            raise ValueError("续跑指标尚未限定为 current_queue_only")
+            raise ValueError("Continuation metrics must be scoped to current_queue_only")
         seen = set()
         projections = []
         for snapshot, accepted in sources:
@@ -39,13 +39,13 @@ def _merge_metrics(current: dict, histories: list[dict], groups: list[dict]) -> 
             if (projection.get("state") != "current"
                     or projection.get("accepted_groups") != len(accepted)
                     or not isinstance(projection.get("protocol_metrics"), list)):
-                raise ValueError("来源指标不可用或 accepted 集合与指标计数不一致")
+                raise ValueError("Source metrics are unavailable or their counts disagree with the accepted set")
             if seen.intersection(accepted):
-                raise ValueError("来源 accepted 集合重叠，聚合指标无法逐组去重")
+                raise ValueError("Source accepted sets overlap. Aggregate metrics cannot be deduplicated by group")
             seen.update(accepted)
             projections.append(projection)
         if seen != {_key(group) for group in groups if group["state"] == "accepted"}:
-            raise ValueError("来源指标未覆盖合并后的 accepted 集合")
+            raise ValueError("Source metrics do not cover the merged accepted set")
 
         cohorts = {}
         for group in groups:
@@ -57,7 +57,7 @@ def _merge_metrics(current: dict, histories: list[dict], groups: list[dict]) -> 
             for row in projection["protocol_metrics"]:
                 identity = (row["protocol_sha256"], row["task"], row["condition"])
                 if identity in local_keys or identity[:2] not in cohorts:
-                    raise ValueError("指标包含重复或非 cohort 的 protocol/task/condition")
+                    raise ValueError("Metrics include a duplicate or out-of-cohort protocol/task/condition combination")
                 local_keys.add(identity)
                 if identity not in rows:
                     rows[identity] = {
@@ -69,7 +69,7 @@ def _merge_metrics(current: dict, histories: list[dict], groups: list[dict]) -> 
                 for field in ("completed", "eligible", "success", "clean_success"):
                     count = row[field]
                     if type(count) is not int or count < 0:
-                        raise ValueError("指标计数缺失或无效")
+                        raise ValueError("Missing or invalid metric counts")
                     merged[field] += count
                 merged["outcomes"].update(row["outcomes"])
                 if row["completed"]:
@@ -99,7 +99,7 @@ def _merge_metrics(current: dict, histories: list[dict], groups: list[dict]) -> 
             "observed_at_unix": current.get("observed_at_unix"),
             "protocol_metrics": metrics, "metrics": _aggregate_cohort_metrics(metrics),
             "aggregation_scope": "frozen_campaign_task_condition",
-            "scope_label": "同一冻结 cohort 的历史与续跑已记录结果；按 group 去重确认后合并，分母为合格 Clean/condition 配对。历史结果不代表当前运行。",
+            "scope_label": "Recorded historical and continuation results for the same frozen cohort, merged after checking for duplicate groups. The denominator counts eligible Clean/condition pairs. Historical results do not indicate current activity.",
             "continuity_complete": True,
         }
     except (KeyError, ValueError, TypeError) as error:
@@ -113,7 +113,7 @@ def _merge_metrics(current: dict, histories: list[dict], groups: list[dict]) -> 
         recorded.update(
             continuity_complete=False,
             aggregation_scope="historical_recorded_only",
-            scope_label="仅历史已记录结果，未包含续跑新结果；不能视为合并后全部 accepted 的指标。",
+            scope_label="Historical results only. These metrics exclude new continuation results and do not cover all accepted groups in the merged set.",
             continuity_errors=[str(error)],
         )
         return recorded
@@ -204,7 +204,7 @@ def merge_continuation_snapshot(current: dict, histories: list[dict]) -> dict:
             for snapshot in [*histories, current]
             if snapshot.get("lineage") or (snapshot.get("dashboard_projection") or {}).get("source_lineage")
         )),
-        "scope_label": "同一冻结批次：历史 accepted 与 pending-only 续跑按 group 合并；运行状态仅来自当前续跑，历史未决不计为 live。",
+        "scope_label": "Historical accepted groups and the pending-only continuation of the same frozen batch are merged by group. Live status covers only the current continuation and excludes unresolved historical groups.",
         "display_only": True,
     }
     return result

@@ -90,9 +90,9 @@ function durationLabel(seconds) {
   const days = Math.floor(minutes / 1440);
   const hours = Math.floor((minutes % 1440) / 60);
   const rest = minutes % 60;
-  if (days) return `${days}天${hours ? `${hours}小时` : ""}`;
-  if (hours) return `${hours}小时${rest ? `${rest}分钟` : ""}`;
-  return `${rest}分钟`;
+  if (days) return `${days}d${hours ? ` ${hours}h` : ""}`;
+  if (hours) return `${hours}h${rest ? ` ${rest}min` : ""}`;
+  return `${rest}min`;
 }
 
 function renderEta(snapshot) {
@@ -101,25 +101,25 @@ function renderEta(snapshot) {
   const detail = $("eta-detail");
   value.className = "";
   if (eta.status === "complete") {
-    value.textContent = "已完成";
+    value.textContent = "Complete";
     value.classList.add("good");
-    detail.textContent = "全部 expected accepted groups 已生成";
+    detail.textContent = "All expected groups have been accepted";
   } else if (eta.status === "available") {
     value.textContent = new Intl.DateTimeFormat([], {
       month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit",
     }).format(new Date(eta.completionMs));
-    detail.textContent = `剩余约 ${durationLabel(eta.remainingSeconds)} · ${eta.groupsPerHour.toFixed(1)} groups/h · ${eta.confidence} confidence（最近 ${eta.sampleGroups} 个 accepted）`;
+    detail.textContent = `Time left ≈ ${durationLabel(eta.remainingSeconds)} · ${eta.groupsPerHour.toFixed(1)} groups/h · ${eta.confidence} confidence (last ${eta.sampleGroups} accepted groups)`;
   } else if (eta.status === "stalled") {
-    value.textContent = "暂缓估算";
+    value.textContent = "Estimate paused";
     value.classList.add("warn");
-    detail.textContent = `最近没有新 accepted 工件 · 尚余 ${eta.remainingGroups} groups`;
+    detail.textContent = `No recent accepted artifacts · remaining: ${eta.remainingGroups} groups`;
   } else if (eta.status === "unavailable") {
-    value.textContent = "快照异常";
+    value.textContent = "Snapshot error";
     value.classList.add("bad");
-    detail.textContent = "连接恢复后自动重新估算";
+    detail.textContent = "Estimates resume on reconnect";
   } else {
-    value.textContent = "样本不足";
-    detail.textContent = `已有 ${eta.sampleGroups || 0} 个 accepted 时间点，至少需要 4 个`;
+    value.textContent = "Too few samples";
+    detail.textContent = `Acceptance timestamps available: ${eta.sampleGroups || 0} (minimum 4)`;
   }
 }
 
@@ -355,28 +355,28 @@ function renderNoiseEvidence(workspace) {
   const detail = $("noise-evidence-detail");
   grid.replaceChildren();
   if (isEngineeringWorkspace(workspace)) {
-    boundary.textContent = "当前批次真实记录：按固定 observation index 抽样，不重放 noise、不借用历史图片。";
-    detail.textContent = "展示本批次真实 delivery 和 policy.infer 调用凭据；未采集服务端 encoder tensor，不做适配重建。抽样图不等于全条件注入验收或任务成功。";
+    boundary.textContent = "Current batch, sampled at fixed observation indices. No noise replay or historical images.";
+    detail.textContent = "Delivery records and policy.infer receipts come from this batch. Server-side encoder tensors were neither captured nor reconstructed. Sampled images cannot establish injection acceptance across conditions or task success.";
     return;
   }
   if (workspace?.historical_campaign) {
-    boundary.textContent = "历史 campaign 的结果独立保留；上方 Accepted seed groups 是该批次进度，不是当前正式批次的在线注入校验数。";
-    detail.textContent = "本区的逐条件在线 delivery validator 只覆盖当前正式 scheduler；历史批次没有对应的在线证据索引，因此不显示 0/160，也不推断旧结果的注入成功或失败。";
+    boundary.textContent = "Historical results remain separate. Accepted seed groups above track that batch only. They do not count online checks for the current formal batch.";
+    detail.textContent = "The online delivery validator covers only the current formal scheduler. Historical batches lack a matching evidence index, so injection status stays unknown and no 0/160 count appears.";
     return;
   }
   const experiments = workspace?.scheduler?.experiments || [];
   const formal = experiments.filter((item) => item.phase === "formal_s5" && item.noise_evidence);
   if (!formal.length) {
-    boundary.textContent = `${workspace?.model || "当前模型"} 尚无可核查的正式在线注入证据；空白不等于注入成功或失败。`;
-    detail.textContent = "本区只使用当前冻结 formal scheduler 的 accepted group，不混用历史 campaign。";
+    boundary.textContent = `${workspace?.model || "This model"} has no verifiable online injection records for formal runs yet. Blank entries indicate unknown status.`;
+    detail.textContent = "Only accepted groups from the current frozen formal scheduler appear here. Historical campaigns are excluded.";
     return;
   }
   const evidence = formal[0].noise_evidence;
   const counts = new Map(evidence.conditions.map((item) => [item.condition, item]));
   const expected = evidence.expected_groups;
   boundary.textContent = workspace.stale
-    ? "调度快照已过期；以下是上次确认的正式结果，不能视为实时进展。"
-    : "真实正式运行：仅 accepted group 的在线 delivery validator 通过才显示已验证；校验包含注入窗口内实际改变记录及 operator 语义。";
+    ? "Scheduler snapshot expired. These are the last confirmed formal results. Live progress is unknown."
+    : "A formal run shows as verified only when an accepted group passes online delivery validation, including recorded changes within the injection window and checks of operator semantics.";
   for (const condition of ["clean", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "T1", "T2", "T3", "C1", "C2", "A1", "A2"]) {
     const unsupported = condition === "A1" || condition === "A2";
     const item = counts.get(condition);
@@ -385,16 +385,16 @@ function renderNoiseEvidence(workspace) {
     cell.className = "noise-evidence-cell";
     cell.dataset.state = unsupported ? "unsupported" : count ? "verified" : "pending";
     const label = document.createElement("strong");
-    label.textContent = condition === "clean" ? "Clean 基线" : condition;
+    label.textContent = condition === "clean" ? "Clean baseline" : condition;
     const value = document.createElement("span");
     value.textContent = `${count} / ${expected} group`;
     const note = document.createElement("small");
-    note.textContent = unsupported ? "typed unsupported" : condition === "clean" ? "无噪声基线" : count ? "在线注入已验证" : "尚无 accepted 证据";
-    if (item?.example?.result_sha256) cell.title = `结果 SHA256: ${item.example.result_sha256}\n示例: ${item.example.task_seed}`;
+    note.textContent = unsupported ? "typed unsupported" : condition === "clean" ? "No noise" : count ? "Verified online" : "No accepted evidence yet";
+    if (item?.example?.result_sha256) cell.title = `Result SHA256: ${item.example.result_sha256}\nExample: ${item.example.task_seed}`;
     cell.append(label, value, note);
     grid.append(cell);
   }
-  detail.textContent = `证据源：${evidence.source} · 冻结 noise ${String(evidence.noise_contract_sha256 || "未知").slice(0, 12)} · ${evidence.capture_profile}。正式 rollout 未保存触觉帧，下面图片仅为 N0-TWAM 历史 recorded RGB 的离线效果示意，不能证明当前模型该次运行的逐像素画面。`;
+  detail.textContent = `Source: ${evidence.source} · frozen noise contract ${String(evidence.noise_contract_sha256 || "Unknown").slice(0, 12)} · ${evidence.capture_profile}. Formal rollouts saved no tactile frames. The offline examples below use historical N0-TWAM RGB recordings and cannot establish the exact pixels seen by this model.`;
 }
 
 function showFaultNotice(message, boundary) {
@@ -420,30 +420,30 @@ function renderFaultWorkspace(workspace) {
   renderNoiseEvidence(workspace);
   window.InputPreview?.setWorkspace(isEngineeringWorkspace(workspace) ? workspace : null);
   if (isEngineeringWorkspace(workspace)) {
-    showFaultNotice("", "实际 rollout 工件的只读预览；非实时摄像流。每幅图绑定明确的 attempt、condition 和 observation index。");
+    showFaultNotice("", "Read-only preview of saved rollout artifacts. Each image identifies an attempt, condition and observation index. No live feed.");
     $("fault-error").hidden = true;
     return;
   }
   if (!workspace) {
-    showFaultNotice("尚未选择模型。", "故障样例必须绑定到明确的模型 workspace。");
+    showFaultNotice("No model selected.", "Select a model workspace to view fault samples.");
     return;
   }
   if (workspace.capabilities.fault_samples === false && !sharedReferenceAvailable(workspace)) {
     showFaultNotice(
-      `${workspace.model} 当前阶段尚无模型专属正式故障样例。`,
-      "不会展示其他模型的离线回放；正式样例生成后将在同一面板自动出现。",
+      `${workspace.model} has no formal fault samples at this stage.`,
+      "Samples for this model will appear here automatically. Replays from other models are excluded.",
     );
     return;
   }
   if (!state.faultCatalog) {
-    showFaultNotice(state.faultCatalogError || "正在读取当前模型的故障样例目录…",
-      state.faultCatalogError ? "故障样例不可用；主看板状态不受影响。" : "目录加载完成前不会沿用其他模型样例。");
+    showFaultNotice(state.faultCatalogError || "Loading fault catalog for this model…",
+      state.faultCatalogError ? "Fault samples unavailable. The main dashboard remains available." : "Samples from other models remain hidden while loading.");
     return;
   }
   if (!faultCatalogMatchesWorkspace(workspace) && !sharedReferenceAvailable(workspace)) {
     showFaultNotice(
-      `现有样例属于 ${state.faultCatalog.model || "另一模型"}，不适用于 ${workspace.model}。`,
-      "模型与样例目录不匹配，已 fail closed。",
+      `These samples belong to ${state.faultCatalog.model || "another model"} and do not apply to ${workspace.model}.`,
+      "Samples hidden because the catalog does not match the model.",
     );
     return;
   }
@@ -453,9 +453,9 @@ function renderFaultWorkspace(workspace) {
   faultError.classList.remove("notice");
   $("fault-boundary").textContent = sharedReferenceAvailable(workspace)
     ? workspace.historical_campaign
-      ? "历史 N0-TWAM manifests × 已记录 UniVTAC RGB 的离线效果示意；不是历史正式 rollout 保存帧，也不能代替该批次的在线注入校验证据。"
-      : "跨模型共享的效果示意：旧 N0-TWAM manifests × 已记录 UniVTAC RGB；不是当前模型正式 rollout 的画面或注入成功证据。上方绿色格才是当前模型正式运行的在线校验结果。"
-    : "精确离线回放：当前冻结 formal manifests × 已记录 UniVTAC RGB。不是 formal scored rollout 保存帧，也不是真实机器人证据。";
+      ? "Offline illustration using historical N0-TWAM manifests and recorded UniVTAC RGB. These images cannot replace saved formal rollout frames or online injection checks for that batch."
+      : "Shared offline illustration using historical N0-TWAM manifests and recorded UniVTAC RGB. These images show neither this model’s formal rollout nor proof of injection. Green cells above show its online checks."
+    : "Exact offline replay using frozen formal manifests and recorded UniVTAC RGB. These images provide neither saved frames from scored rollouts nor real-robot evidence.";
   if (state.task !== "all" && state.faultCatalog.tasks.some((task) => task.id === state.task)) {
     state.sampleTask = state.task;
   }
@@ -469,14 +469,14 @@ function assetUrl(path) {
 function preloadImage(url, timeoutMs = 15000) {
   return new Promise((resolve, reject) => {
     const image = new Image();
-    const timer = window.setTimeout(() => reject(new Error(`图片加载超时：${url}`)), timeoutMs);
+    const timer = window.setTimeout(() => reject(new Error(`Image load timed out: ${url}`)), timeoutMs);
     image.addEventListener("load", () => {
       window.clearTimeout(timer);
       resolve(url);
     }, { once: true });
     image.addEventListener("error", () => {
       window.clearTimeout(timer);
-      reject(new Error(`图片加载失败：${url}`));
+      reject(new Error(`Image load failed: ${url}`));
     }, { once: true });
     image.src = url;
   });
@@ -485,7 +485,7 @@ function preloadImage(url, timeoutMs = 15000) {
 async function loadFaultImages(task, fault, generation) {
   const images = fault.images?.[state.sensor];
   if (!images?.clean || !images?.delivered || !images?.difference_x4 || !task.scene_image) {
-    throw new Error(`${task.id}/${fault.short}/${state.sensor} 缺少图片索引`);
+    throw new Error(`${task.id}/${fault.short}/${state.sensor} has no image index`);
   }
   const urls = {
     scene: assetUrl(task.scene_image),
@@ -551,10 +551,10 @@ function renderFaultSample() {
       $("fault-loading").hidden = true;
       const faultError = $("fault-error");
       faultError.hidden = false;
-      faultError.textContent = `${error.message}。切换 Task/Fault/Sensor 或点击“立即刷新”可重试。`;
+      faultError.textContent = `${error.message}. Change the task, fault or sensor, or click Refresh now to retry.`;
     });
   } else {
-    $("unsupported-reason").textContent = fault.reason || "当前模型输入 contract 不支持此条件。";
+    $("unsupported-reason").textContent = fault.reason || "The model input contract does not support this condition.";
   }
 
   const slot = fault.slot_metrics?.[state.sensor];
@@ -605,16 +605,16 @@ async function loadFaultCatalog() {
     const response = await fetch("fault-samples/index.json", { cache: "no-store", signal: controller.signal });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const catalog = await response.json();
-    if (!Array.isArray(catalog.tasks) || !catalog.tasks.length) throw new Error("目录不含任务");
+    if (!Array.isArray(catalog.tasks) || !catalog.tasks.length) throw new Error("Catalog contains no tasks");
     state.faultCatalog = catalog;
     renderFaultWorkspace(activeWorkspace());
   } catch (error) {
     const faultError = $("fault-error");
     faultError.hidden = false;
     faultError.classList.remove("notice");
-    state.faultCatalogError = `故障样例目录读取失败：${error.message}。主实验看板仍可独立使用。`;
+    state.faultCatalogError = `Failed to load fault catalog: ${error.message}. The main dashboard remains available.`;
     faultError.textContent = state.faultCatalogError;
-    $("fault-boundary").textContent = "故障样例不可用；主看板状态不受影响。";
+    $("fault-boundary").textContent = "Fault samples unavailable. The main dashboard remains available.";
   } finally {
     window.clearTimeout(timeout);
     faultCatalogPending = false;
@@ -653,15 +653,15 @@ function isPrerequisiteWorkspace(workspace) {
 function runtimeHealth(workspace) {
   const runtime = workspace.runtime_sync;
   if (!runtime) return null;
-  const labels = { fresh: "已同步", partial: "部分未知", unknown: "未知", stale: "过期", not_required: "无待核验任务" };
-  const label = state.connectionError ? "未更新" : labels[runtime.state] || "未知";
+  const labels = { fresh: "Synced", partial: "Partially known", unknown: "Unknown", stale: "Stale", not_required: "No pending checks" };
+  const label = state.connectionError ? "No update" : labels[runtime.state] || "Unknown";
   const verified = runtime.verified_active_workers ?? workspace.progress?.verified_active_workers;
   const unknown = runtime.unknown_workers ?? workspace.progress?.runtime_unknown_workers;
-  const count = (value) => value == null ? "未知" : String(value);
-  const counts = `${state.connectionError || runtime.state === "stale" ? "上次验证" : "已验证"} ${count(verified)} · 未知 ${count(unknown)}`;
+  const count = (value) => value == null ? "Unknown" : String(value);
+  const counts = `${state.connectionError || runtime.state === "stale" ? "Last verified" : "Verified"} ${count(verified)} · unknown ${count(unknown)}`;
   const hosts = asArray(runtime.hosts)
     .filter((host) => host.error || host.stale || host.unknown_workers > 0)
-    .map((host) => `${host.name || host.host || "主机"}：${host.error || (host.stale ? "遥测过期" : `${host.unknown_workers} workers 未核验`)}`);
+    .map((host) => `${host.name || host.host || "Host"}: ${host.error || (host.stale ? "Stale telemetry" : `${host.unknown_workers} unverified workers`)}`);
   // Per-host diagnostics already carry the aggregate runtime error's context.
   const errors = uniqueMessages(hosts.length ? hosts : [runtime.error]);
   return { label, counts, warning: !["fresh", "not_required"].includes(runtime.state), errors };
@@ -685,14 +685,14 @@ function parallelEvaluationView(workspace) {
     && Number.isInteger(count) && count >= 0 && slots.length === count;
   const nodes = new Map();
   if (available) slots.forEach((slot) => {
-    const node = String(slot.node ?? "未知节点");
+    const node = String(slot.node ?? "Unknown node");
     nodes.set(node, (nodes.get(node) || 0) + 1);
   });
   const breakdown = [...nodes].map(([node, total]) => {
     const host = asArray(workspace.hosts).find((item) => String(item.host) === node);
     const names = asArray(host?.gpus).map((gpu) => gpu.name || "").join(" ");
     const label = names.match(/\b(?:A800|H800)\b/)?.[0] || node;
-    return `${label} ${total} 组`;
+    return `${label} ${total} groups`;
   }).join(" · ");
   return { applicable, available, count, breakdown };
 }
@@ -704,70 +704,70 @@ function renderSummary(workspace) {
   const eta = $("eta-value");
   eta.className = "";
   if (isEngineeringWorkspace(workspace)) {
-    setProgressCard("groups", p.scope === "full_cohort" ? "Cohort accepted groups" : "Engineering accepted groups", p.accepted_groups, p.expected_groups, p.scope === "full_cohort" ? "冻结完整 cohort 的历史与当前唯一验收记录；不是 task success" : "当前 execution lineage 的组验收；accepted 不等于 task success");
+    setProgressCard("groups", p.scope === "full_cohort" ? "Cohort accepted groups" : "Engineering accepted groups", p.accepted_groups, p.expected_groups, p.scope === "full_cohort" ? "Unique historical and current acceptances in the frozen cohort. Task success is separate." : "Groups accepted in this execution lineage. Task success is separate.");
     if (workspace.continuation) {
       const joined = workspace.continuation;
-      setProgressCard("groups", "累计验收 · 完整批次", p.accepted_groups, p.expected_groups,
-        `历史 ${joined.historical_accepted} 组 + 本次续跑 ${joined.current_queue_accepted} 组，按任务与 seed 去重；accepted 不等于任务成功`);
+      setProgressCard("groups", "Accepted across full batch", p.accepted_groups, p.expected_groups,
+        `Historical: ${joined.historical_accepted} groups + resumed: ${joined.current_queue_accepted} groups, deduplicated by task and seed. Task success is separate.`);
     }
     if (workspace.execution_progress) {
       const execution = workspace.execution_progress;
       const freshness = execution.state === "current" && !workspace.stale && !workspace.error && !state.connectionError
-        ? "当前检查点快照" : execution.state === "unavailable" ? "检查点不可用" : "过期记录，非实时";
+        ? "Current checkpoint snapshot" : execution.state === "unavailable" ? "Checkpoint unavailable" : "Stale record, no live data";
       setProgressCard("live", "Condition checkpoints", execution.completed_conditions, execution.expected_conditions,
-        `${freshness}；检查点不是 accepted/task success；accepted 条件工件 ${p.accepted_condition_artifacts ?? "未知"}/${p.expected_condition_artifacts ?? "未知"}`);
+        `${freshness}. Checkpoints imply neither acceptance nor task success. Accepted condition artifacts: ${p.accepted_condition_artifacts ?? "Unknown"}/${p.expected_condition_artifacts ?? "Unknown"}`);
     } else {
-      setProgressCard("live", "Condition artifacts", p.accepted_condition_artifacts, p.expected_condition_artifacts, "当前批次条件工件（含 typed unsupported），不是正式 live rollouts；未知不补零");
+      setProgressCard("live", "Condition artifacts", p.accepted_condition_artifacts, p.expected_condition_artifacts, "Batch artifacts include typed unsupported conditions. Formal live rollouts are counted separately. Unknown counts stay unknown.");
     }
     const recorded = workspace.recorded_metrics;
     if (recorded?.state === "current") {
       setProgressCard("unsupported", "Recorded task success", recorded.successes, recorded.eligible_conditions,
         recorded.continuity_complete === false ? recorded.scope_label :
-        `已 accepted 组的逐条件任务记录；并非正式评分；历史排除 ${p.historical_excluded ?? "未知"} 组`);
+        `Condition records for accepted groups, outside formal scoring. Historical exclusions: ${p.historical_excluded ?? "Unknown"} groups`);
     } else {
-      setProgressCard("unsupported", "Historical excluded", p.historical_excluded, null, "独立排除的历史组数，不加入当前批次分子或分母");
-      $("unsupported-value").textContent = p.historical_excluded == null ? "未知" : String(p.historical_excluded);
+      setProgressCard("unsupported", "Historical excluded", p.historical_excluded, null, "Historical groups excluded from both numerator and denominator for this batch");
+      $("unsupported-value").textContent = p.historical_excluded == null ? "Unknown" : String(p.historical_excluded);
     }
     const rollout = rolloutView(workspace);
-    $("quality-label").textContent = "实时闭环仿真";
+    $("quality-label").textContent = "Live closed-loop simulations";
     quality.textContent = rollout.countLabel;
     quality.classList.add(rollout.available && !rollout.partial ? "good" : "warn");
     $("quality-detail").textContent = rollout.available
-      ? `按当前 worker 的新鲜动作进度统计；另有 ${rollout.data.unknown_count ?? 0} 路待确认。每卡可含多个独立 slot。`
-      : "等待有效动作进度；调度 running 和 GPU 显存占用不代替闭环计数。";
+      ? `Based on recent worker action updates. Another ${rollout.data.unknown_count ?? 0} pending confirmation. Each GPU can host multiple independent slots.`
+      : "Waiting for action updates. Scheduler status and GPU memory use cannot confirm active rollouts.";
     const parallel = parallelEvaluationView(workspace);
     if (parallel.applicable) {
-      $("quality-label").textContent = "活跃评测组";
-      quality.textContent = parallel.available ? `${parallel.count} 组` : "未知";
+      $("quality-label").textContent = "Active evaluation groups";
+      quality.textContent = parallel.available ? `${parallel.count} groups` : "Unknown";
       quality.className = parallel.available ? "good" : "warn";
       $("quality-detail").textContent = parallel.available
-        ? parallel.breakdown || "当前节点无活跃评测组"
-        : "等待节点的活跃评测记录";
+        ? parallel.breakdown || "No active evaluation groups on this node"
+        : "Waiting for node activity";
     }
     $("eta-label").textContent = "Blocked units";
-    eta.textContent = p.blocked_units == null ? "未知" : String(p.blocked_units);
+    eta.textContent = p.blocked_units == null ? "Unknown" : String(p.blocked_units);
     eta.classList.add(p.blocked_units > 0 ? "warn" : "good");
-    $("eta-detail").textContent = `Queue ${p.queue_accepted_groups ?? p.accepted_groups ?? "未知"}/${p.queue_planned_groups ?? p.expected_groups ?? "未知"} · ${p.queue_complete ? "队列完成" : "队列未完成"}；${p.scope === "full_cohort" ? `cohort ${p.cohort_complete ? "完成" : "仍有缺口"} · 历史未解决 owner ${p.historical_unresolved ?? "未知"}（不代表 live） · ${Object.entries(p.recovery_blockers || {}).map(([key, count]) => `${key} ${count}`).join(" / ")}；` : ""}formal_results_added=${p.formal_results_added ?? "未知"}，不推断 task success。`;
+    $("eta-detail").textContent = `Queue ${p.queue_accepted_groups ?? p.accepted_groups ?? "Unknown"}/${p.queue_planned_groups ?? p.expected_groups ?? "Unknown"} · ${p.queue_complete ? "Queue complete" : "Queue incomplete"} · ${p.scope === "full_cohort" ? `cohort ${p.cohort_complete ? "complete" : "incomplete"} · unresolved historical owners: ${p.historical_unresolved ?? "Unknown"} (excluded from live counts) · ${Object.entries(p.recovery_blockers || {}).map(([key, count]) => `${key} ${count}`).join(" / ")} · ` : ""}formal_results_added=${p.formal_results_added ?? "Unknown"}. Task success is separate.`;
     if (workspace.continuation) {
-      $("eta-detail").textContent = `本次续跑队列 ${p.queue_accepted_groups}/${p.queue_planned_groups}，当前阻塞 ${p.queue_blocked_units ?? "未知"} 组；历史未完成 ${p.historical_unresolved ?? 0} 组，历史阻塞 ${p.historical_blocked_units ?? "未知"} 组，未纳入续跑 ${p.recovery_blockers?.not_in_continuation ?? 0} 组；历史状态不计为正在运行。`;
+      $("eta-detail").textContent = `Resumed queue ${p.queue_accepted_groups}/${p.queue_planned_groups}, currently blocked: ${p.queue_blocked_units ?? "Unknown"} groups. Historical counts: incomplete ${p.historical_unresolved ?? 0} groups, blocked ${p.historical_blocked_units ?? "Unknown"} groups, excluded from resumed queue ${p.recovery_blockers?.not_in_continuation ?? 0} groups. Historical records do not count as live.`;
     }
     return;
   }
   if (p.unit_kind === "reset_prerequisite") {
     const target = p.expected_clean_seeds;
-    setProgressCard("groups", "Reset accepted", p.accepted_reset, target, "调度器已验收的完整 reset reference + trajectory；非 Clean success 数");
-    setProgressCard("live", "Blocked units", p.blocked_units, target, "调度器已登记的阻塞；下方另列未入账的 worker 失败");
-    setProgressCard("unsupported", "Pending units", p.pending_units, target, "最后调度记录中待运行的唯一 task/seed");
+    setProgressCard("groups", "Reset accepted", p.accepted_reset, target, "Complete reset references and trajectories accepted by the scheduler. Clean successes are separate.");
+    setProgressCard("live", "Blocked units", p.blocked_units, target, "Scheduler-recorded blocks. Unreconciled worker failures appear below.");
+    setProgressCard("unsupported", "Pending units", p.pending_units, target, "Unique pending task/seed pairs in the last scheduler record");
     $("quality-label").textContent = "Verified active workers";
     const runtime = runtimeHealth(workspace);
-    quality.textContent = runtime ? runtime.counts : workspace.error || p.active_lanes == null ? "未知" : String(p.active_lanes);
+    quality.textContent = runtime ? runtime.counts : workspace.error || p.active_lanes == null ? "Unknown" : String(p.active_lanes);
     quality.classList.add(state.connectionError ? "bad" : runtime?.warning || p.active_lanes == null ? "warn" : p.active_lanes > 0 ? "good" : "warn");
-    const count = (value) => value == null ? "未知" : value;
-    $("quality-detail").textContent = `${runtime ? `Workers 遥测${runtime.label}；未知不代表 GPU 空闲。` : ""}实时 PID + execution ID 核验；${count(p.failed_unreconciled)} 失败 / ${count(p.completed_unreconciled)} 完成待验收 / ${count(p.lost_unreconciled)} 进程消失 / ${count(p.launching_unverified)} 启动待 PID。调度分配记录 ${count(p.scheduled_running)} 不作活跃依据。`;
+    const count = (value) => value == null ? "Unknown" : value;
+    $("quality-detail").textContent = `${runtime ? `Worker telemetry: ${runtime.label}. Unknown GPU status does not imply availability. ` : ""}Live PID and execution ID checks: ${count(p.failed_unreconciled)} failed / ${count(p.completed_unreconciled)} complete pending acceptance / ${count(p.lost_unreconciled)} missing processes / ${count(p.launching_unverified)} launching pending PID. Scheduler assignments (${count(p.scheduled_running)}) do not establish activity.`;
     $("eta-label").textContent = "Formal S5 live";
     eta.textContent = ratio(p.accepted_live, p.expected_live);
     eta.classList.add("warn");
-    $("eta-detail").textContent = "当前为 reset prerequisite；前置结果与进程数不计入正式 S5";
+    $("eta-detail").textContent = "Reset prerequisite results and process counts are excluded from formal S5";
     return;
   }
   if (isPrerequisiteWorkspace(workspace)) {
@@ -783,25 +783,25 @@ function renderSummary(workspace) {
       "expected_formal_live",
       progressValue(workspace, "expected_live"),
     ));
-    setProgressCard("groups", "Clean terminal", completed, expectedClean, "已生成终态 Clean prerequisite");
-    setProgressCard("live", "Clean eligible", eligible, expectedClean, "validation_passed 且 score_eligible");
-    setProgressCard("unsupported", "Clean success", success, expectedClean, "仅表示 Clean prerequisite 成功");
+    setProgressCard("groups", "Clean terminal", completed, expectedClean, "Terminal Clean prerequisite results");
+    setProgressCard("live", "Clean eligible", eligible, expectedClean, "validation_passed and score_eligible");
+    setProgressCard("unsupported", "Clean success", success, expectedClean, "Clean prerequisite successes only");
     $("quality-label").textContent = "Active lanes";
-    quality.textContent = runtime ? runtime.counts : activeLanes == null ? "未知" : String(activeLanes);
+    quality.textContent = runtime ? runtime.counts : activeLanes == null ? "Unknown" : String(activeLanes);
     quality.classList.add(state.connectionError ? "bad" : runtime?.warning || activeLanes == null ? "warn" : activeLanes > 0 ? "good" : "warn");
     $("quality-detail").textContent = workspace.error
-      ? "进度源不可用；错误详情见上方提示。"
-      : `${completed}/${expectedClean} terminal · ${workspace.phase || "prerequisite"}${runtime ? ` · Workers 遥测${runtime.label}；未知不代表 GPU 空闲` : ""}`;
+      ? "Progress source unavailable. See error above."
+      : `${completed}/${expectedClean} terminal · ${workspace.phase || "prerequisite"}${runtime ? ` · Worker telemetry: ${runtime.label}. Unknown GPU status does not imply availability.` : ""}`;
     $("eta-label").textContent = "Formal S5 live";
-    eta.textContent = expectedFormalLive ? ratio(formalLive, expectedFormalLive) : "未开始";
+    eta.textContent = expectedFormalLive ? ratio(formalLive, expectedFormalLive) : "Not started";
     eta.classList.add(formalLive > 0 ? "good" : "warn");
-    $("eta-detail").textContent = "Clean/reset 前置结果不计入正式 13 条件 S5 指标";
+    $("eta-detail").textContent = "Clean/reset prerequisites are excluded from formal 13-condition S5 metrics";
     return;
   }
 
-  setProgressCard("groups", "Accepted seed groups", p.accepted_groups, p.expected_groups, "唯一完整且协议合格的 paired groups");
-  setProgressCard("live", "Formal live rollouts", p.accepted_live, p.expected_live, "正式 live cells，不含进程或预热");
-  setProgressCard("unsupported", "Typed unsupported", p.accepted_unsupported, p.expected_unsupported, "A1/A2 contract 边界");
+  setProgressCard("groups", "Accepted seed groups", p.accepted_groups, p.expected_groups, "Unique, complete paired groups meeting protocol requirements");
+  setProgressCard("live", "Formal live rollouts", p.accepted_live, p.expected_live, "Formal live cells excluding processes and warmup");
+  setProgressCard("unsupported", "Typed unsupported", p.accepted_unsupported, p.expected_unsupported, "A1/A2 contract limits");
   $("quality-label").textContent = "Data quality";
   if (workspace.error || workspace.stale || workspace.status === "stale") {
     quality.textContent = "STALE";
@@ -814,7 +814,7 @@ function renderSummary(workspace) {
     quality.classList.add("good");
   }
   $("quality-detail").textContent = `${p.failed_attempts || 0} failed attempts · ${p.retrying_units || 0} retrying · ${p.active_partial_terminal_conditions || 0} partial conditions (not accepted) · ${p.rejected_groups || 0} rejected · ${workspace.issues.length} issues`;
-  $("eta-label").textContent = "预计完成时间";
+  $("eta-label").textContent = "Estimated completion";
   renderEta(workspace);
 }
 
@@ -886,23 +886,23 @@ function deriveTaskProgress(workspace) {
 }
 
 function renderWorkspaceProgress(workspace) {
-  $("workspace-title").textContent = `${workspace.model}${workspace.campaign_label ? ` · ${workspace.campaign_label}` : ""} · ${isEngineeringWorkspace(workspace) ? "工程批次" : workspace.phase === "clean_reset_prerequisite" ? "Clean / reset 前置" : workspace.phase || "实验状态"}`;
+  $("workspace-title").textContent = `${workspace.model}${workspace.campaign_label ? ` · ${workspace.campaign_label}` : ""} · ${isEngineeringWorkspace(workspace) ? "Engineering batch" : workspace.phase === "clean_reset_prerequisite" ? "Clean/reset prerequisites" : workspace.phase || "Experiment status"}`;
   const sampledAt = workspace.generated_at || workspace.sampled_at;
   const sampled = sampledAt
     ? new Date(sampledAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })
-    : "等待首个快照";
+    : "Waiting for first snapshot";
   const runtime = runtimeHealth(workspace);
-  const progressState = workspace.lifecycle?.terminal_verified ? "已验证终态（保留记录）" : state.connectionError ? "保留上次记录" : workspace.error || workspace.stale || workspace.status === "stale" ? "过期或不可用" : "已同步";
-  $("workspace-sync-status").textContent = `进度${progressState} · ${workspace.source || "workspace snapshot"} · ${sampled}${workspace.lifecycle?.terminal_verified ? ` · 终态 ${workspace.lifecycle.outcome} @ ${new Date(workspace.lifecycle.stopped_at_unix * 1000).toLocaleString()} · GPU 新鲜度以实时遥测区为准` : runtime ? ` · Workers 遥测${runtime.label}` : ""}`;
+  const progressState = workspace.lifecycle?.terminal_verified ? "Verified final record (retained)" : state.connectionError ? "Last record retained" : workspace.error || workspace.stale || workspace.status === "stale" ? "Stale or unavailable" : "Synced";
+  $("workspace-sync-status").textContent = `Progress: ${progressState} · ${workspace.source || "workspace snapshot"} · ${sampled}${workspace.lifecycle?.terminal_verified ? ` · final outcome ${workspace.lifecycle.outcome} @ ${new Date(workspace.lifecycle.stopped_at_unix * 1000).toLocaleString()} · See live telemetry for GPU freshness` : runtime ? ` · Worker telemetry: ${runtime.label}` : ""}`;
   $("workspace-boundary").textContent = isEngineeringWorkspace(workspace)
-    ? `${workspace.campaign_id || workspace.model} · delivery_and_recorded_task_facts：accepted 不等于 task success；${workspace.progress?.scope === "full_cohort" ? "完整 cohort 只读去重展示；immutable queue 不扩大；历史 running 不视作 live" : "历史独立排除，不混算"}；不新增正式结果。源快照 availability：${workspace.source_snapshot?.availability ?? "未知"}。${(workspace.source_snapshot?.historical_sources || []).map(source => `历史 ${source.plan || source.ledger || "source"} @ ${source.captured_at_unix == null ? "未知" : new Date(source.captured_at_unix * 1000).toISOString()} · age ${source.age_s == null ? "未知" : Math.round(source.age_s) + "s"}`).join("；")}`
+    ? `${workspace.campaign_id || workspace.model} · delivery_and_recorded_task_facts · Acceptance does not establish task success. ${workspace.progress?.scope === "full_cohort" ? "Read-only, deduplicated cohort. The immutable queue stays fixed and historical runs do not count as live" : "Historical records are excluded"}. No formal results added. Source snapshot availability: ${workspace.source_snapshot?.availability ?? "Unknown"}. ${(workspace.source_snapshot?.historical_sources || []).map(source => `Historical: ${source.plan || source.ledger || "source"} @ ${source.captured_at_unix == null ? "Unknown" : new Date(source.captured_at_unix * 1000).toISOString()} · age ${source.age_s == null ? "Unknown" : Math.round(source.age_s) + "s"}`).join(" · ")}`
     : isPrerequisiteWorkspace(workspace)
-    ? `${workspace.campaign_id || workspace.model} · 当前仅展示 Clean/reset prerequisite；正式 13 条件 S5 尚未开始。`
+    ? `${workspace.campaign_id || workspace.model} · Clean/reset prerequisites only. Formal 13-condition S5 has yet to start.`
     : `${workspace.campaign_id || workspace.model} · ${workspace.historical_campaign
-      ? "历史 campaign 的独立快照，不计入新正式 campaign。"
+      ? "Historical snapshot excluded from the new formal campaign."
       : workspace.selected_campaign
-        ? "仅展示当前 campaign 唯一完整、协议合格的正式结果。"
-        : "仅展示该模型唯一完整、协议合格的正式结果。"}`;
+        ? "Only unique, complete formal results meeting this campaign’s protocol appear here."
+        : "Only unique, complete formal results meeting the protocol for this model appear here."}`;
   const rows = deriveTaskProgress(workspace)
     .filter((task) => state.task === "all" || task.task === state.task);
   const root = $("task-progress");
@@ -926,8 +926,8 @@ function renderWorkspaceProgress(workspace) {
     const taskOutcome = clean.length === 1
       ? clean[0].eligible > 0
         ? `Clean recorded success ${clean[0].success}/${clean[0].eligible}`
-        : "Clean 尚无合格结果 · SR —"
-      : "task success 未知";
+        : "No eligible Clean results yet · SR —"
+      : "Task success unknown";
     lanes.textContent = isEngineeringWorkspace(workspace)
       ? `${task.details ? `${task.details} · ` : ""}${taskOutcome}`
       : task.details || `${task.success} success`;
@@ -940,23 +940,23 @@ function renderWorkspaceProgress(workspace) {
   const progressRows = asArray(execution ? execution.groups : workspace.active_condition_progress)
     .filter((row) => row && (state.task === "all" || row.task === state.task));
   inflight.hidden = !execution && progressRows.length === 0;
-  $("inflight-progress-title").textContent = execution ? "条件检查点与收尾（未验收）" : "进行中组内条件（未验收）";
+  $("inflight-progress-title").textContent = execution ? "Condition checkpoints and finalization (pending acceptance)" : "Conditions in active groups (pending acceptance)";
   const executionSummary = $("execution-progress-summary");
   executionSummary.hidden = !execution;
   const checkpointState = execution && (state.connectionError || workspace.stale || workspace.error) && execution.state === "current"
     ? "stale" : execution?.state;
-  const countLabel = (value) => Number.isInteger(value) && value >= 0 ? String(value) : "未知";
+  const countLabel = (value) => Number.isInteger(value) && value >= 0 ? String(value) : "Unknown";
   const observationLabel = (value) => typeof value === "number" && Number.isFinite(value) && value > 0
-    ? new Date(value * 1000).toLocaleString() : "未知";
+    ? new Date(value * 1000).toLocaleString() : "Unknown";
   if (execution) {
     const sampled = observationLabel(execution.observed_at_unix);
-    const availability = checkpointState === "current" ? "当前检查点快照"
-      : checkpointState === "stale" ? "过期检查点记录（非实时）" : "检查点不可用（未知不补零）";
+    const availability = checkpointState === "current" ? "Current checkpoint snapshot"
+      : checkpointState === "stale" ? "Stale checkpoint (no live data)" : "Checkpoint unavailable (counts unknown)";
     const age = typeof execution.age_s === "number" && Number.isFinite(execution.age_s)
-      ? `${Math.round(execution.age_s)}s` : "未知";
+      ? `${Math.round(execution.age_s)}s` : "Unknown";
     const groups = workspace.progress?.queue_planned_groups;
     const finalizing = workspace.progress?.group_states ? workspace.progress.group_states.finalizing ?? 0 : null;
-    executionSummary.textContent = `${availability} · 条件检查点 ${countLabel(execution.completed_conditions)}/${countLabel(execution.expected_conditions)} · 完整条件组 ${countLabel(execution.groups_condition_complete)}/${countLabel(groups)} · 收尾中组（Ledger 记录）${countLabel(finalizing)} · 采样 ${sampled} · age ${age}；检查点和完整条件组不等于 accepted 或 task success。${asArray(execution.errors).length ? ` 问题：${execution.errors.join("；")}` : ""}`;
+    executionSummary.textContent = `${availability} · condition checkpoints ${countLabel(execution.completed_conditions)}/${countLabel(execution.expected_conditions)} · groups with all conditions complete ${countLabel(execution.groups_condition_complete)}/${countLabel(groups)} · groups finalizing in ledger: ${countLabel(finalizing)} · sampled ${sampled} · age ${age}. Checkpoints and complete condition sets establish neither acceptance nor task success.${asArray(execution.errors).length ? ` Issues: ${execution.errors.join(" · ")}` : ""}`;
   } else {
     executionSummary.textContent = "";
   }
@@ -964,31 +964,31 @@ function renderWorkspaceProgress(workspace) {
   grid.replaceChildren();
   if (progressRows.length) {
     const completed = isEngineeringWorkspace(workspace) && progressRows.some((row) => row.terminal_conditions == null)
-      ? "未知" : progressRows.reduce((sum, row) => sum + Number(row.terminal_conditions || 0), 0);
+      ? "Unknown" : progressRows.reduce((sum, row) => sum + Number(row.terminal_conditions || 0), 0);
     const expected = isEngineeringWorkspace(workspace) && progressRows.some((row) => row.expected_conditions == null)
-      ? "未知" : progressRows.reduce((sum, row) => sum + Number(row.expected_conditions ?? (isEngineeringWorkspace(workspace) ? 0 : 13)), 0);
+      ? "Unknown" : progressRows.reduce((sum, row) => sum + Number(row.expected_conditions ?? (isEngineeringWorkspace(workspace) ? 0 : 13)), 0);
     $("inflight-progress-boundary").textContent = execution
-      ? `${progressRows.length} 组检查点记录（当前 task 筛选）；条件终态不是组验收，finalizing 表示 publication/验证/登记仍在收尾。${checkpointState !== "current" ? " 当前检查点不是实时进度。" : ""}`
-      : `${progressRows.length} 个 active execution 已写 ${completed}/${expected} 条条件终态；仅表示同一 execution 的组内工件，不计入 accepted 或正式 SR。${workspace.stale ? "当前投影已过期。" : ""}`;
+      ? `${progressRows.length} group checkpoint records for the selected tasks. Terminal conditions alone do not establish group acceptance. Finalizing groups await publication, validation or registration.${checkpointState !== "current" ? " Checkpoints are currently offline." : ""}`
+      : `${progressRows.length} active executions recorded ${completed}/${expected} terminal conditions. These are artifacts within each execution, excluded from acceptance counts and formal SR. ${workspace.stale ? "This view is stale." : ""}`;
     progressRows.forEach((row) => {
       const item = document.createElement("article");
       const label = document.createElement("strong");
       label.textContent = `${row.task || row.unit_id || "unknown"}${row.seed == null ? "" : ` · seed ${row.seed}`}`;
       const value = document.createElement("span");
-      value.textContent = `${row.terminal_conditions ?? (isEngineeringWorkspace(workspace) ? "未知" : 0)}/${row.expected_conditions ?? (isEngineeringWorkspace(workspace) ? "未知" : 13)} 条条件终态`;
+      value.textContent = `${row.terminal_conditions ?? (isEngineeringWorkspace(workspace) ? "Unknown" : 0)}/${row.expected_conditions ?? (isEngineeringWorkspace(workspace) ? "Unknown" : 13)} terminal conditions`;
       const detail = document.createElement("small");
       const latest = Number(row.latest_terminal_mtime_unix);
       detail.textContent = execution
-        ? `${row.current_condition ? `当前条件 ${row.current_condition} · ` : ""}stage ${row.stage || "未知"} · 采样 ${observationLabel(row.observed_at_unix)}${checkpointState !== "current" ? " · 非实时记录" : ""}`
+        ? `${row.current_condition ? `Current condition ${row.current_condition} · ` : ""}stage ${row.stage || "Unknown"} · sampled ${observationLabel(row.observed_at_unix)}${checkpointState !== "current" ? " · historical record" : ""}`
         : Number.isFinite(latest) && latest > 0
-        ? `最近工件 ${new Date(latest * 1000).toLocaleString()}`
-        : "尚无条件终态";
+        ? `Latest artifact ${new Date(latest * 1000).toLocaleString()}`
+        : "No terminal conditions yet";
       item.title = row.attempt_id || row.execution_id || "";
       item.append(label, value, detail);
       grid.append(item);
     });
   } else if (execution) {
-    $("inflight-progress-boundary").textContent = "尚无逐组检查点记录；不推断条件数、accepted 或 GPU 状态。";
+    $("inflight-progress-boundary").textContent = "No group checkpoints yet. Condition counts, acceptance and GPU status remain unknown.";
   }
 }
 
@@ -996,11 +996,11 @@ function renderMetricsWorkspace(workspace) {
   if (isEngineeringWorkspace(workspace)) {
     const recorded = workspace.recorded_metrics;
     const available = recorded?.state === "current";
-    $("metrics-title").textContent = `${workspace.model} · ${available ? "已记录任务指标" : "工程证据边界"}`;
+    $("metrics-title").textContent = `${workspace.model} · ${available ? "Recorded task metrics" : "Engineering evidence scope"}`;
     $("metrics-eyebrow").textContent = "ENGINEERING BATCH · RECORDED FACTS";
     $("metrics-scope").textContent = available
-      ? `仅当前批次 ${recorded.accepted_groups} 个 accepted 完整组，${recorded.recorded_conditions} 条条件记录。${recorded.scope_label || ""}SR 和 Δ Clean 来自同 seed 配对的已记录 outcome；未完成和 unsupported 不进分母，不是独立科学评分。${workspace.lifecycle?.terminal_verified ? " 已验证终态的保留指标，不因结果时间停止更新而失效。" : ""}${workspace.stale || state.connectionError ? " 同步暂不可用，保留历史记录。" : ""}终态分布：${Object.entries(recorded.outcomes || {}).map(([name, count]) => `${name} ${count}`).join(" · ")}。`
-      : `任务指标${recorded ? "暂不可读取" : "尚未接入"}；不从 accepted 数推断 task success。${asArray(recorded?.errors).join("；")}`;
+      ? `Current batch only: ${recorded.accepted_groups} complete accepted groups, ${recorded.recorded_conditions} condition records. ${recorded.scope_label || ""} SR and Δ Clean use recorded outcomes paired by seed. Denominators exclude incomplete and unsupported entries. These metrics have no independent scientific scoring.${workspace.lifecycle?.terminal_verified ? " Verified final metrics remain valid after updates stop." : ""}${workspace.stale || state.connectionError ? " Sync unavailable. Retaining previous records." : ""} Terminal outcomes: ${Object.entries(recorded.outcomes || {}).map(([name, count]) => `${name} ${count}`).join(" · ")}.`
+      : `Task metrics ${recorded ? "temporarily unavailable" : "not connected yet"}. Acceptance counts cannot establish task success. ${asArray(recorded?.errors).join(" · ")}`;
     $("matrix").replaceChildren();
     $("metrics-body").replaceChildren();
     $("metrics-table-wrap").hidden = !available;
@@ -1010,37 +1010,37 @@ function renderMetricsWorkspace(workspace) {
       renderMatrix(rows);
       renderMetrics(rows);
     }
-    $("metrics-empty").textContent = available ? "当前筛选尚无已记录指标。" : "Task success 未知；历史结果独立保留，不混入当前工程批次。";
+    $("metrics-empty").textContent = available ? "No recorded metrics match these filters." : "Task success unknown. Historical results remain separate from this engineering batch.";
     return;
   }
   const canShowMetrics = workspace.capabilities.metrics !== false;
-  $("metrics-title").textContent = `${workspace.model} · SR 与相对 Clean 下降`;
+  $("metrics-title").textContent = `${workspace.model} · SR and drop from Clean`;
   $("metrics-eyebrow").textContent = "SELECTED MODEL · PRIMARY EVIDENCE";
   if (!canShowMetrics) {
     const unavailable = workspace.evidence_kind === "unavailable";
     $("metrics-scope").textContent = unavailable
-      ? "该模型数据源不可用；结果未知，不代表零结果，不会沿用其他模型的数据。"
-      : "当前阶段没有正式故障指标；不会沿用其他模型的数据。";
+      ? "Model data unavailable. Results remain unknown. Other models’ data are excluded."
+      : "No formal fault metrics at this stage. Other models’ data are excluded.";
     $("matrix").replaceChildren();
     $("metrics-body").replaceChildren();
     $("metrics-table-wrap").hidden = true;
     $("metrics-empty").hidden = false;
     $("metrics-empty").textContent = unavailable
-      ? `${workspace.model} 正式 S5 结果未知，等待数据源恢复。`
-      : `${workspace.model} 正式 S5 尚未开始。`;
+      ? `${workspace.model} formal S5 results unknown until the data source recovers.`
+      : `${workspace.model} formal S5 has yet to start.`;
     return;
   }
   $("metrics-table-wrap").hidden = false;
   const batches = workspace.batches;
   $("metrics-scope").textContent = state.batch === "all"
     ? workspace.selected_campaign
-      ? `${workspace.campaign_label ? `${workspace.campaign_label} · ` : ""}仅累计当前 campaign 内 ${batches.length || 1} 个兼容批次；相同 seed 按 batch 独立计数。`
-      : `累计当前模型全部 ${batches.length || 1} 个兼容批次；相同 seed 按 batch 独立计数。`
-    : `当前仅查看批次：${batches.find((batch) => (batch.id || batch.batch_id || batch.campaign_id) === state.batch)?.label || state.batch}。`;
+      ? `${workspace.campaign_label ? `${workspace.campaign_label} · ` : ""}Current campaign only: ${batches.length || 1} compatible batches. Repeated seeds count separately per batch.`
+      : `This model: ${batches.length || 1} compatible batches. Repeated seeds count separately per batch.`
+    : `Selected batch: ${batches.find((batch) => (batch.id || batch.batch_id || batch.campaign_id) === state.batch)?.label || state.batch}.`;
   const rows = filteredMetrics(workspace);
   renderMatrix(rows);
   renderMetrics(rows);
-  $("metrics-empty").textContent = "当前模型尚无 accepted 正式结果。";
+  $("metrics-empty").textContent = "No accepted formal results for this model yet.";
 }
 
 function renderHosts(hosts, gpuSync = {}, workspace = activeWorkspace()) {
@@ -1051,8 +1051,8 @@ function renderHosts(hosts, gpuSync = {}, workspace = activeWorkspace()) {
   if (parallelStatus) {
     parallelStatus.hidden = !parallel.applicable;
     const status = parallel.available
-      ? [`当前活跃评测组 ${parallel.count} 组`, parallel.breakdown].filter(Boolean).join(" · ")
-      : "当前活跃评测组：未知";
+      ? [`Active evaluation groups: ${parallel.count} groups`, parallel.breakdown].filter(Boolean).join(" · ")
+      : "Active evaluation groups: unknown";
     if (parallelStatus.textContent !== status) parallelStatus.textContent = status;
   }
   const sync = $("gpu-sync-status");
@@ -1073,15 +1073,15 @@ function renderHosts(hosts, gpuSync = {}, workspace = activeWorkspace()) {
   const rollout = rolloutView(workspace);
   const processMeasured = allGpus.filter(({ host, gpu }) => !freshness.get(host).stale && Number.isInteger(gpu.compute_process_count));
   const compute = processMeasured.filter(({ gpu }) => gpu.compute_process_count > 0).length;
-  const processSummary = processMeasured.length ? ` · 计算进程占卡 ${compute}/${processMeasured.length}（不代表任务完成）` : "";
+  const processSummary = processMeasured.length ? ` · GPUs with compute processes ${compute}/${processMeasured.length} (task completion unverified)` : "";
   const scope = workspace?.capabilities?.model_scoped_runtime
-    ? `${workspace.model} lane 遥测`
-    : "共享集群遥测 · 不宣称模型进程归属";
-  const interval = Number(gpuSync.refresh_seconds) > 0 ? ` · 每节点目标间隔 ${gpuSync.refresh_seconds}s（失败独立退避）` : "";
+    ? `${workspace.model} lane telemetry`
+    : "Shared cluster telemetry · process ownership unknown";
+  const interval = Number(gpuSync.refresh_seconds) > 0 ? ` · target interval per node ${gpuSync.refresh_seconds}s (independent backoff on failure)` : "";
   sync.textContent = hosts.length
-    ? `${scope} · ${parallel.applicable ? "近期闭环动作" : "实时闭环"} ${rollout.countLabel} · 当前有效 GPU 实测 ${measured}/${allGpus.length}${processSummary}${interval}${hosts.some((host) => freshness.get(host).stale) ? " · 过期/不可用数据不计入当前统计" : ""}${failedHosts.length ? ` · 探测失败：${failedHosts.map((host) => host.id || host.host).join("、")}` : ""}${otherErrors.length ? ` · 其他异常：${otherErrors.map(([host]) => host).join("、")}` : ""}`
-    : errors.length ? `GPU 探测失败：${errors.map(([host]) => host).join("、")}`
-      : gpuSync.refreshing ? "正在获取实时 GPU 遥测…" : "尚无实时 GPU 遥测";
+    ? `${scope} · ${parallel.applicable ? "Recent closed-loop actions" : "Live rollouts"} ${rollout.countLabel} · GPUs with current readings ${measured}/${allGpus.length}${processSummary}${interval}${hosts.some((host) => freshness.get(host).stale) ? " · stale or missing readings excluded" : ""}${failedHosts.length ? ` · failed probes: ${failedHosts.map((host) => host.id || host.host).join(", ")}` : ""}${otherErrors.length ? ` · other errors: ${otherErrors.map(([host]) => host).join(", ")}` : ""}`
+    : errors.length ? `GPU probes failed: ${errors.map(([host]) => host).join(", ")}`
+      : gpuSync.refreshing ? "Fetching live GPU telemetry…" : "No live GPU telemetry yet";
   hosts.forEach((host) => {
     const { age, stale } = freshness.get(host);
     const article = document.createElement("article");
@@ -1091,20 +1091,20 @@ function renderHosts(hosts, gpuSync = {}, workspace = activeWorkspace()) {
     name.textContent = host.host || host.source || "unknown host";
     const sampled = document.createElement("span");
     sampled.textContent = host.sampled_at
-      ? `${stale ? "上次有效采样（已过期）" : "采样"} ${host.sampled_at} · ${age === null || age < 0 ? "时间未知" : `${Math.floor(age)}s 前`}`
-      : "采样时间未知";
+      ? `${stale ? "Last valid sample (stale)" : "Sampled"} ${host.sampled_at} · ${age === null || age < 0 ? "Age unknown" : `${Math.floor(age)}s ago`}`
+      : "Sample time unknown";
     header.append(name, sampled);
     if (stale) {
       const warning = document.createElement("p");
       warning.className = "host-warning";
-      warning.textContent = "当前 GPU 状态未知；下方保留值仅代表上次有效采样，无值显示为占位，不能据此判断当前 GPU 空闲或占用。";
-      if (host.error) warning.textContent += ` 最近错误：${host.error}`;
+      warning.textContent = "Current GPU status unknown. Values below show the last valid sample. Placeholders indicate missing readings. Neither establishes current GPU usage.";
+      if (host.error) warning.textContent += ` Latest error: ${host.error}`;
       if (host.error && host.next_attempt_at) {
         const retryAt = Date.parse(host.next_attempt_at);
         if (Number.isFinite(retryAt)) {
           warning.textContent += retryAt > Date.now()
-            ? `；下次独立重试：${new Date(retryAt).toLocaleTimeString()}`
-            : "；正在等待本节点下一次采集结果";
+            ? ` · next retry for this node: ${new Date(retryAt).toLocaleTimeString()}`
+            : " · awaiting next sample from this node";
         }
       }
       warning.title = String(host.error || "GPU sample exceeds freshness window or has unknown timestamp");
@@ -1119,10 +1119,10 @@ function renderHosts(hosts, gpuSync = {}, workspace = activeWorkspace()) {
       const activity = document.createElement("p");
       activity.className = "host-rollout";
       activity.textContent = nodeActivity.map((node) =>
-        `${node.node} · 闭环 ${rollout.available && node.active_count != null ? node.active_count : "未知"} 路`
-        + ` · 初始化 ${node.initializing_count ?? "未知"} · reset ${node.resetting_count ?? "未知"}`
-        + ` · 收尾 ${node.finalizing_count ?? "未知"} · 待确认 ${node.unknown_count ?? "未知"}`
-      ).join("；");
+        `${node.node} · active rollouts ${rollout.available && node.active_count != null ? node.active_count : "Unknown"}`
+        + ` · initializing ${node.initializing_count ?? "Unknown"} · reset ${node.resetting_count ?? "Unknown"}`
+        + ` · finalizing ${node.finalizing_count ?? "Unknown"} · pending confirmation ${node.unknown_count ?? "Unknown"}`
+      ).join(" · ");
       article.append(activity);
     }
     const gpuGrid = document.createElement("div");
@@ -1137,7 +1137,7 @@ function renderHosts(hosts, gpuSync = {}, workspace = activeWorkspace()) {
       const memoryTotal = Number(gpu.memory_total_mib || 0);
       item.dataset.state = !hasMeasurement || stale ? "unknown" : utilization > 0 || memoryUsed >= 1000 ? "active" : "idle";
       const title = document.createElement("strong");
-      title.textContent = `GPU ${gpu.index}${hasMeasurement && stale ? " · 历史值（stale）" : ""}`;
+      title.textContent = `GPU ${gpu.index}${hasMeasurement && stale ? " · stale reading" : ""}`;
       const util = document.createElement("span");
       util.textContent = hasMeasurement ? `${gpu.utilization_percent}% util` : "— util";
       const memory = document.createElement("span");
@@ -1153,22 +1153,22 @@ function renderHosts(hosts, gpuSync = {}, workspace = activeWorkspace()) {
       item.append(title, util, memory, meter);
       if (hasMeasurement && Number.isInteger(gpu.compute_process_count)) {
         const processes = document.createElement("small");
-        processes.textContent = `${stale ? "上次采样：" : ""}计算进程 ${gpu.compute_process_count} · 图形进程 ${gpu.graphics_process_count ?? "未知"}`;
-        processes.title = gpu.uuid || "GPU UUID 未记录";
+        processes.textContent = `${stale ? "Last sample: " : ""}Compute processes ${gpu.compute_process_count} · graphics processes ${gpu.graphics_process_count ?? "Unknown"}`;
+        processes.title = gpu.uuid || "GPU UUID unavailable";
         item.append(processes);
       }
       if (gpu.assignment_state) {
         const assignment = document.createElement("small");
         const reasons = {
-          reserved_for_other_user: "其他用户保留",
-          telemetry_unavailable: "遥测不可用",
-          occupied_by_existing_process: "已有计算进程",
-          runnable_work_waiting: "有可运行任务，等待补位",
-          completed: "已完成",
-          no_compatible_ready_work: "暂无就绪任务，检查模型阻塞项",
+          reserved_for_other_user: "Reserved for another user",
+          telemetry_unavailable: "Telemetry unavailable",
+          occupied_by_existing_process: "Compute process present",
+          runnable_work_waiting: "Runnable work waiting for a slot",
+          completed: "Complete",
+          no_compatible_ready_work: "No ready work. Check model blockers.",
         };
         assignment.textContent = stale && !gpu.lease
-          ? "当前占用未知"
+          ? "Current usage unknown"
           : gpu.lease
           ? `${gpu.lease.model} · ${gpu.lease.task} · seed ${gpu.lease.seed}`
           : reasons[gpu.assignment_state] || gpu.assignment_state;
@@ -1185,20 +1185,20 @@ function renderHosts(hosts, gpuSync = {}, workspace = activeWorkspace()) {
         const liveCount = document.createElement("strong");
         liveCount.className = "gpu-rollout-count";
         const nodeKnown = nodeActivity.some((node) => ["current", "partial"].includes(node.state));
-        liveCount.textContent = `闭环 ${!rollout.available || !nodeKnown ? "未知" : `${unknownLoops ? "已确认 " : ""}${closedLoops}`} 路`;
+        liveCount.textContent = `Active rollouts: ${!rollout.available || !nodeKnown ? "Unknown" : `${unknownLoops ? "confirmed " : ""}${closedLoops}`}`;
         item.append(liveCount);
       }
       slots.forEach((slot) => {
         const detail = document.createElement("small");
         const unavailable = stale || slot.stale || workspace?.stale || workspace?.historical_campaign;
         const activity = !rollout.available || slot.rollout_active == null
-          ? ["assigned", "launching"].includes(slot.execution_state) ? "已领取，待运行确认" : "闭环状态待确认"
+          ? ["assigned", "launching"].includes(slot.execution_state) ? "Assigned, awaiting execution" : "Rollout pending confirmation"
           : rolloutStatusLabel(slot.rollout_status);
         const finalizing = slot.execution_state === "finalizing" && slot.active === false && !unavailable;
         const progressAge = Number.isFinite(slot.rollout_progress_age_s)
-          ? ` · 动作进度 ${Math.floor(slot.rollout_progress_age_s)}s 前` : "";
-        detail.textContent = `${finalizing ? "工件收尾 · 原 " : ""}slot ${slot.slot ?? "未知"} · ${slot.task || "未知任务"} · seed ${slot.seed ?? "未知"} · ${slot.rollout_condition || slot.last_stage || "未知阶段"} · ${activity}${progressAge}`;
-        detail.title = `${slot.attempt_id || "未知 attempt"} · ${slot.lane_key || "未知 lane"} · sequence ${slot.rollout_sequence ?? "未知"}；闭环按当前 worker 的新鲜动作进度计数，任务领取和显存占用不计入。`;
+          ? ` · action update ${Math.floor(slot.rollout_progress_age_s)}s ago` : "";
+        detail.textContent = `${finalizing ? "Finalizing artifacts · previous " : ""}slot ${slot.slot ?? "Unknown"} · ${slot.task || "Unknown task"} · seed ${slot.seed ?? "Unknown"} · ${slot.rollout_condition || slot.last_stage || "Unknown stage"} · ${activity}${progressAge}`;
+        detail.title = `${slot.attempt_id || "Unknown attempt"} · ${slot.lane_key || "Unknown lane"} · sequence ${slot.rollout_sequence ?? "Unknown"}. Only recent worker action updates count toward live rollouts. Assignments and GPU memory usage are excluded.`;
         item.append(detail);
       });
       gpuGrid.append(item);
@@ -1211,11 +1211,11 @@ function renderHosts(hosts, gpuSync = {}, workspace = activeWorkspace()) {
 
 function rolloutStatusLabel(status) {
   return {
-    active: "闭环运行中", rollout: "闭环运行中",
-    initializing: "初始化中", resetting: "reset 中",
-    finalizing: "工件收尾", inactive: "已停止", stopped: "已停止",
-    unknown: "待确认", stale: "进度过期",
-  }[status] || status || "待确认";
+    active: "Rollout active", rollout: "Rollout active",
+    initializing: "Initializing", resetting: "Resetting",
+    finalizing: "Finalizing artifacts", inactive: "Stopped", stopped: "Stopped",
+    unknown: "Pending confirmation", stale: "Stale progress",
+  }[status] || status || "Pending confirmation";
 }
 
 function rolloutView(workspace) {
@@ -1224,7 +1224,7 @@ function rolloutView(workspace) {
     && !workspace.stale && !workspace.error && ["current", "partial"].includes(data.state));
   const partial = available && data.state === "partial";
   const countLabel = available && data.active_count != null
-    ? `${partial ? "已确认 " : ""}${data.active_count} 路` : "未知";
+    ? `${partial ? "confirmed " : ""}${data.active_count}` : "Unknown";
   return { data, available, partial, countLabel };
 }
 
@@ -1236,25 +1236,25 @@ function renderRolloutActivity(workspace) {
   if (panel.hidden) return;
   const data = view.data;
   const isVtla = workspace.integration_id === "n0_vtla";
-  $("rollout-title").textContent = isVtla ? "近期闭环动作" : "正在跑的闭环仿真";
+  $("rollout-title").textContent = isVtla ? "Recent closed-loop actions" : "Active closed-loop simulations";
   $("rollout-count").textContent = view.countLabel;
   $("rollout-count").className = view.available && !view.partial ? "good" : "warn";
   const nodes = asArray(data?.per_node).map((node) => {
     const host = asArray(workspace.hosts).find((host) =>
       asArray(node.gpu_uuids).some((uuid) => asArray(host.gpus).some((gpu) => gpu.uuid === uuid)));
-    const label = node.node === "unreported_current_claims" ? "缺少节点进度的任务" : host?.host || node.node;
-    return `${label}：${view.available && node.active_count != null ? `${node.active_count} 路${isVtla ? "近期动作已确认" : "闭环"}` : "状态未知"}`
-      + (node.unknown_count ? `，${node.unknown_count} 路待确认` : "");
+    const label = node.node === "unreported_current_claims" ? "Tasks without node updates" : host?.host || node.node;
+    return `${label}: ${view.available && node.active_count != null ? `${node.active_count}${isVtla ? " with confirmed recent actions" : " active rollouts"}` : "Status unknown"}`
+      + (node.unknown_count ? `, ${node.unknown_count} pending confirmation` : "");
   });
-  $("rollout-nodes").textContent = nodes.join(" · ") || "等待节点动作进度";
+  $("rollout-nodes").textContent = nodes.join(" · ") || "Waiting for action updates from nodes";
   $("rollout-stages").textContent = view.available
-    ? `初始化 ${data.initializing_count ?? 0} · reset ${data.resetting_count ?? 0} · 工件收尾 ${data.finalizing_count ?? 0} · 待确认 ${data.unknown_count ?? 0}`
-    : "实时数据不可用；缓存记录不计为当前运行。";
+    ? `Initializing ${data.initializing_count ?? 0} · reset ${data.resetting_count ?? 0} · finalizing artifacts ${data.finalizing_count ?? 0} · pending confirmation ${data.unknown_count ?? 0}`
+    : "Live data unavailable. Cached records are excluded from live counts.";
   const age = data?.source_age_seconds;
-  $("rollout-freshness").textContent = `页面每 ${STATUS_POLL_MS / 1000}s 刷新`
-    + (data?.refresh_seconds ? ` · 动作状态采集目标间隔 ${data.refresh_seconds}s` : "")
-    + (Number.isFinite(age) ? ` · 状态快照 ${Math.floor(age)}s 前` : "")
-    + `。仅统计新鲜动作进度；初始化、reset、工件收尾不计入闭环。`;
+  $("rollout-freshness").textContent = `Page refresh every ${STATUS_POLL_MS / 1000}s`
+    + (data?.refresh_seconds ? ` · target action sampling interval ${data.refresh_seconds}s` : "")
+    + (Number.isFinite(age) ? ` · snapshot ${Math.floor(age)}s ago` : "")
+    + `. Only recent action updates count. Initialization, resets and artifact finalization are excluded.`;
 }
 
 function renderEvents(events, workspace = activeWorkspace()) {
@@ -1306,7 +1306,7 @@ function renderWorkspaceFilters(workspace) {
   replaceOptions(
     $("batch-filter"),
     [
-      { value: "all", label: `All batches · ${workspace.selected_campaign ? "当前 campaign" : "累计"}${batches.length ? ` (${batches.length})` : ""}` },
+      { value: "all", label: `All batches · ${workspace.selected_campaign ? "current campaign" : "cumulative"}${batches.length ? ` (${batches.length})` : ""}` },
       ...batches.map((batch) => ({
         value: batchId(batch),
         label: batch.label
@@ -1325,30 +1325,30 @@ function renderWorkspaceFilters(workspace) {
 
 function renderWorkspaceHeader(workspace) {
   const batches = workspace.batches;
-  $("campaign-id").textContent = `${workspace.model} · ${workspace.campaign_label ? `${workspace.campaign_label} · ` : ""}${workspace.campaign_id || "campaign pending"}${batches.length > 1 ? ` · ${workspace.selected_campaign ? "当前 campaign" : "累计"} ${batches.length} 批次` : ""}`;
+  $("campaign-id").textContent = `${workspace.model} · ${workspace.campaign_label ? `${workspace.campaign_label} · ` : ""}${workspace.campaign_id || "campaign pending"}${batches.length > 1 ? ` · ${workspace.selected_campaign ? "current campaign" : "cumulative"} ${batches.length} batches` : ""}`;
   const status = ["error", "stale"].includes(workspace.status)
     ? workspace.manifest_status || "unknown" : workspace.status || workspace.manifest_status || "unknown";
   const runtime = runtimeHealth(workspace);
   const experimentLabel = workspace.status === "blocked" && !workspace.stale && !workspace.error
     && !workspace.historical_campaign && asArray(workspace.runtime_slots).some((slot) => slot.active === true && !slot.stale)
-    ? "运行中 · 存在阻塞组" : String(status).toUpperCase();
-  const progressState = workspace.lifecycle?.terminal_verified ? "已验证终态（非实时遥测）" : state.connectionError ? "保留上次记录" : workspace.error || workspace.stale || workspace.status === "stale" ? workspace.historical_campaign ? "历史旧快照" : "STALE" : "已同步";
-  $("manifest-status").textContent = `${state.connectionError ? "页面 DISCONNECTED" : "页面已连接"} · 进度${progressState} · 实验 ${experimentLabel}${runtime ? ` · Workers ${runtime.label}` : ""}`;
+    ? "Running · some groups blocked" : String(status).toUpperCase();
+  const progressState = workspace.lifecycle?.terminal_verified ? "Verified final record (no live telemetry)" : state.connectionError ? "Last record retained" : workspace.error || workspace.stale || workspace.status === "stale" ? workspace.historical_campaign ? "Historical snapshot" : "STALE" : "Synced";
+  $("manifest-status").textContent = `${state.connectionError ? "Disconnected" : "Connected"} · Progress: ${progressState} · Experiment: ${experimentLabel}${runtime ? ` · Workers ${runtime.label}` : ""}`;
   const generatedAt = workspace.source === "act_scheduler_state_v2"
     ? workspace.generated_at
     : workspace.generated_at || (workspace.selected_campaign ? null : state.snapshot?.generated_at);
   const checkedAt = state.lastStatusCheckAt
-    ? ` · 最近成功读取 ${state.lastStatusCheckAt.toLocaleString()}` : "";
+    ? ` · last successful read ${state.lastStatusCheckAt.toLocaleString()}` : "";
   const sampleMs = Date.parse(generatedAt);
   const sampleAge = Date.now() - sampleMs;
   const mirrorAge = workspace.rollout_activity?.source_age_seconds;
   const freshnessLabel = workspace.integration_id === "n0_vtla"
     && Number.isFinite(mirrorAge) && mirrorAge >= 0
-    ? `镜像同步 ${Math.round(mirrorAge)} 秒前`
-    : sampleAge < 0 ? "采样时间超前，请检查时钟" : `${Math.round(sampleAge / 1000)} 秒前`;
+    ? `Mirror synced ${Math.round(mirrorAge)}s ago`
+    : sampleAge < 0 ? "Future sample time. Check the clock." : `${Math.round(sampleAge / 1000)}s ago`;
   $("updated-at").textContent = Number.isFinite(sampleMs)
-    ? `${workspace.lifecycle?.terminal_verified ? "终态记录" : "采样"} ${new Date(sampleMs).toLocaleString()} · ${freshnessLabel}${checkedAt} · 页面每 ${STATUS_POLL_MS / 1000} 秒刷新${workspace.scheduler_updated_at ? ` · 调度记录 ${new Date(workspace.scheduler_updated_at).toLocaleString()}` : ""}`
-    : `${generatedAt ? "采样时间无效" : "尚无快照"}${checkedAt} · 页面每 ${STATUS_POLL_MS / 1000} 秒刷新`;
+    ? `${workspace.lifecycle?.terminal_verified ? "Final record" : "Sampled"} ${new Date(sampleMs).toLocaleString()} · ${freshnessLabel}${checkedAt} · refresh every ${STATUS_POLL_MS / 1000}s${workspace.scheduler_updated_at ? ` · scheduler record ${new Date(workspace.scheduler_updated_at).toLocaleString()}` : ""}`
+    : `${generatedAt ? "Invalid sample time" : "No snapshot yet"}${checkedAt} · refresh every ${STATUS_POLL_MS / 1000}s`;
   const dot = $("state-dot");
   const upstreamStale = state.snapshot?.stale && !workspace.historical_campaign
     && (workspace.source === "formal_batch_scheduler_v2"
@@ -1359,11 +1359,11 @@ function renderWorkspaceHeader(workspace) {
     ? [workspace.runtime_sync.error, ...asArray(workspace.runtime_sync.hosts).map((host) => host.error)].filter(Boolean)
     : [];
   const messages = [workspace.error, ...workspace.issues.filter((issue) => !runtimeErrors.includes(issue))].filter(Boolean);
-  if (runtime?.warning) messages.push(`Workers 遥测${runtime.label}：${runtime.errors.join("；") || runtime.counts}。未知不代表 GPU 空闲，也不改变已读取的实验进度。`);
+  if (runtime?.warning) messages.push(`Worker telemetry: ${runtime.label}: ${runtime.errors.join(" · ") || runtime.counts}. Unknown worker status implies neither GPU availability nor a change to recorded progress.`);
   if (workspace.stale && !state.connectionError) messages.unshift(workspace.historical_campaign
-    ? "历史 campaign 旧快照：仅供查阅，不能计入新正式 campaign 的 accepted 结果。"
-    : "STALE：存在未更新或不可用的数据；保留最后有效记录，不代表实验正在推进。");
-  if (upstreamStale) messages.unshift("主监控上游暂不可用；正式进度来自独立调度投影，GPU 状态以各主机实测为准。");
+    ? "Historical campaign snapshot for reference only. Excluded from acceptance counts for the new formal campaign."
+    : "STALE · Some data are outdated or unavailable. The last valid records cannot confirm ongoing progress.");
+  if (upstreamStale) messages.unshift("Primary monitoring feed unavailable. Formal progress comes from a separate scheduler view. GPU status comes from host measurements.");
   const distinctMessages = uniqueMessages(messages);
   banner.hidden = distinctMessages.length === 0;
   banner.textContent = distinctMessages.join(" · ");
@@ -1375,26 +1375,26 @@ function renderFailureDiagnostics(workspace) {
   const rows = allRows.filter((row) => state.task === "all" || row.task === state.task);
   $("failure-diagnostics-panel").hidden = allRows.length === 0;
   const counts = new Map();
-  for (const row of rows) counts.set(row.label || "诊断未知", (counts.get(row.label || "诊断未知") || 0) + 1);
+  for (const row of rows) counts.set(row.label || "Unknown diagnosis", (counts.get(row.label || "Unknown diagnosis") || 0) + 1);
   const locallyExplained = diagnostic.local_sidecar_path && !diagnostic.local_sidecar_error
     && allRows.length > 0 && allRows.every((row) => row.source === "attempt_sidecar" && row.category && row.category !== "unknown");
-  $("failure-diagnostics-summary").textContent = `${rows.length} 组 · ${[...counts].map(([label, count]) => `${label} ${count}`).join(" / ")}${locallyExplained ? " · 已用本地绑定证据补充" : diagnostic.sidecar_error || diagnostic.local_sidecar_error ? " · 存在不可用的诊断文件，未匹配项保留未知" : ""}`;
-  $("failure-diagnostics-summary").title = [diagnostic.sidecar_error, diagnostic.local_sidecar_error].filter(Boolean).join("；");
+  $("failure-diagnostics-summary").textContent = `${rows.length} groups · ${[...counts].map(([label, count]) => `${label} ${count}`).join(" / ")}${locallyExplained ? " · supplemented with linked local evidence" : diagnostic.sidecar_error || diagnostic.local_sidecar_error ? " · some diagnostic files unavailable. Unmatched entries remain unknown." : ""}`;
+  $("failure-diagnostics-summary").title = [diagnostic.sidecar_error, diagnostic.local_sidecar_error].filter(Boolean).join(" · ");
   $("failure-diagnostics-body").replaceChildren(...rows.map((row) => {
     const tr = document.createElement("tr");
     const categoryLabels = {
-      no_contact_phase: "未记录 contact phase",
-      insufficient_local_optical_response: "局部光学响应见证不足",
-      no_above_knee_response: "缺少 above-knee 响应见证",
+      no_contact_phase: "No contact phase recorded",
+      insufficient_local_optical_response: "Insufficient local optical response evidence",
+      no_above_knee_response: "No evidence of above-knee response",
     };
     const conditionText = asArray(row.conditions).map((condition) => [
-      `${condition.condition || "未知条件"}: ${condition.label || categoryLabels[condition.category] || "未分类"}`,
-      asArray(condition.validation_codes).join(" / ") || "无分类码",
+      `${condition.condition || "Unknown condition"}: ${condition.label || categoryLabels[condition.category] || "Unclassified"}`,
+      asArray(condition.validation_codes).join(" / ") || "No classification code",
       asArray(condition.evidence_categories).map((category) => categoryLabels[category] || category).join(" / "),
-      Number.isInteger(condition.contact_phase_samples) ? `contact phase 样本 ${condition.contact_phase_samples}` : "",
-      asArray(condition.missing_evidence).length ? `缺少证据：${asArray(condition.missing_evidence).join(" / ")}` : "",
+      Number.isInteger(condition.contact_phase_samples) ? `Contact phase samples: ${condition.contact_phase_samples}` : "",
+      asArray(condition.missing_evidence).length ? `Missing evidence: ${asArray(condition.missing_evidence).join(" / ")}` : "",
       condition.reason || "",
-    ].filter(Boolean).join(" · ")).join("；");
+    ].filter(Boolean).join(" · ")).join(" · ");
     const evidence = row.evidence && typeof row.evidence === "object" ? JSON.stringify(row.evidence) : "";
     const physicalEvidence = [row.evidence || {}, ...asArray(row.conditions)];
     const noiseRelated = [row, ...asArray(row.conditions)].some((item) =>
@@ -1403,34 +1403,34 @@ function renderFailureDiagnostics(workspace) {
     const physicalCaveat = noiseRelated
       && physicalEvidence.some((item) => item.physical_attribution_confirmed === false)
       && !physicalEvidence.some((item) => item.physical_attribution_confirmed === true)
-      ? " · 物理归因未证实；NO_CONTACT_SAMPLE 本身不证明真实物理未接触" : "";
+      ? " · Physical cause unconfirmed. NO_CONTACT_SAMPLE alone cannot rule out physical contact." : "";
     const execution = row.execution_evidence || {};
     const sensor = row.sensor_input_evidence || {};
-    const executionStatus = {complete: "执行完整", incomplete: "执行未完整", unknown: "执行完整性未知"};
+    const executionStatus = {complete: "Execution complete", incomplete: "Execution incomplete", unknown: "Execution completeness unknown"};
     const executionText = [
-      executionStatus[execution.status] || "执行完整性未知",
+      executionStatus[execution.status] || "Execution completeness unknown",
       Number.isInteger(execution.completed_conditions) && Number.isInteger(execution.expected_conditions)
-        ? `条件 ${execution.completed_conditions}/${execution.expected_conditions}` : "",
-      execution.published === true ? "工件已 published" : execution.published === false ? "工件尚未 published" : "发布证据未知",
+        ? `Conditions ${execution.completed_conditions}/${execution.expected_conditions}` : "",
+      execution.published === true ? "Artifacts published" : execution.published === false ? "Artifacts pending publication" : "Publication unknown",
       execution.reason || "",
     ].filter(Boolean).join(" · ");
     const sensorText = [
-      sensor.label || "sensor 输入证据未知",
-      sensor.scope === "failed_conditions" ? "范围：仅失败条件" : "证据范围未注明",
+      sensor.label || "Sensor input evidence unknown",
+      sensor.scope === "failed_conditions" ? "Failed conditions only" : "Evidence scope unspecified",
       asArray(sensor.conditions).join(" / "),
-      sensor.reason || "尚无当前 attempt 的输入诊断",
+      sensor.reason || "No input diagnostics for this attempt",
       sensor.freshness === "unknown" || !sensor.freshness
-        ? "帧 freshness 未确定；RGB 静态本身不能证明 stale"
-        : `帧 freshness：${sensor.freshness}`,
+        ? "Frame freshness unknown. Static RGB alone cannot establish staleness."
+        : `Frame freshness: ${sensor.freshness}`,
     ].filter(Boolean).join(" · ");
     const cells = [
-      `${row.task} / ${row.seed} / ${row.attempt_id || "未知 attempt"}`,
-      `${row.failure_code || "未记录 code"}: ${row.failure_message || row.state || "未知"}`,
+      `${row.task} / ${row.seed} / ${row.attempt_id || "Unknown attempt"}`,
+      `${row.failure_code || "No code recorded"}: ${row.failure_message || row.state || "Unknown"}`,
       executionText,
       sensorText,
-      `${row.label || categoryLabels[row.category] || "诊断未知"} · ${row.reason || ""}${physicalCaveat} · 来源 ${row.source || "unknown"}`,
-      [conditionText, evidence && evidence !== "{}" ? evidence : ""].filter(Boolean).join("；") || "尚无条件诊断证据",
-      `${row.recovery_blocker || row.state || "未知"} · 重试需授权`,
+      `${row.label || categoryLabels[row.category] || "Unknown diagnosis"} · ${row.reason || ""}${physicalCaveat} · source: ${row.source || "unknown"}`,
+      [conditionText, evidence && evidence !== "{}" ? evidence : ""].filter(Boolean).join(" · ") || "No condition diagnostics yet",
+      `${row.recovery_blocker || row.state || "Unknown"} · retries require authorization`,
     ];
     for (const value of cells) {
       const td = document.createElement("td");
@@ -1464,7 +1464,7 @@ function render(snapshot) {
   if (!workspace) {
     const banner = $("error-banner");
     banner.hidden = false;
-    banner.textContent = "状态接口未提供任何可展示的 model workspace。";
+    banner.textContent = "Status endpoint returned no displayable model workspaces.";
     $("state-dot").className = "state-dot bad";
     $("manifest-status").textContent = "NO MODELS";
     return;
@@ -1487,7 +1487,7 @@ async function refresh() {
   window.clearTimeout(statusPollTimer);
   const refreshButton = $("refresh-button");
   refreshButton.disabled = true;
-  refreshButton.textContent = "刷新中…";
+  refreshButton.textContent = "Refreshing…";
   const controller = new AbortController();
   const timeout = window.setTimeout(() => controller.abort(), STATUS_TIMEOUT_MS);
   let previousState = null;
@@ -1497,7 +1497,7 @@ async function refresh() {
     const snapshot = await response.json();
     if (!snapshot || typeof snapshot !== "object" || Array.isArray(snapshot)
         || (!asArray(snapshot.model_workspaces).length && !snapshot.progress && !snapshot.campaign_id)) {
-      throw new Error("状态响应不含有效的 workspace 或 campaign");
+      throw new Error("Status response contains no valid workspace or campaign");
     }
     previousState = { ...state };
     state.connectionError = null;
@@ -1507,8 +1507,8 @@ async function refresh() {
     // Keep the last successfully rendered data and its original source timestamps.
     if (previousState) Object.assign(state, previousState);
     state.connectionError = error.name === "AbortError"
-      ? "看板连接超时（45 秒）；保留最后有效记录"
-      : `看板读取失败：${error.message}；保留最后有效记录`;
+      ? "Dashboard connection timed out after 45 seconds. Last valid records retained."
+      : `Dashboard read failed: ${error.message}. Last valid records retained.`;
     const banner = $("error-banner");
     banner.hidden = false;
     banner.textContent = state.connectionError;
@@ -1521,7 +1521,7 @@ async function refresh() {
   } finally {
     window.clearTimeout(timeout);
     refreshButton.disabled = false;
-    refreshButton.textContent = "立即刷新";
+    refreshButton.textContent = "Refresh now";
     statusRefreshPending = false;
     scheduleStatusRefresh();
   }

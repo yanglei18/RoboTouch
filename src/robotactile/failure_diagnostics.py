@@ -68,40 +68,40 @@ def classify_noise_failure(
         missing_evidence.append("contact_phase_samples")
     if (missing and (additional or artifacts)) or (artifacts and additional):
         category = "mixed_failure"
-        label = "多类验证证据异常"
-        reason = "前提样本、工件或其他验证异常同时存在；需按条件查看，不能统一归因于物理未接触或算子实现错误。"
+        label = "Multiple validation issues"
+        reason = "Several issues affect prerequisite samples, artifacts, or other checks. Review each condition before attributing failures to a lack of physical contact or an operator bug."
     elif missing:
         category = "noise_prerequisite_missing"
-        label = "noise 前提证据不足"
-        reason = "记录缺少算子要求的接触、局部光学响应、卸载或高载荷等见证；应另查 sensor 输入。外层签名失败不证明实现错误，也不证明全程未接触。"
+        label = "Insufficient evidence for fault prerequisites"
+        reason = "The record lacks required evidence of contact, local optical response, unloading, or high load. Check sensor inputs separately. A failed signature check alone establishes neither an implementation error nor a lack of contact throughout the episode."
         if "no_contact_phase" in evidence_categories:
             category = "no_contact_phase"
-            label = "未记录 contact phase"
-            reason = "同一条件记录的 contact phase 样本为 0；仅说明阶段标记中缺少接触见证，真实物理未接触尚未证实。"
+            label = "No contact phase recorded"
+            reason = "This condition has zero samples labeled as contact. The phase labels alone cannot establish whether physical contact occurred."
         elif "insufficient_local_optical_response" in evidence_categories:
             category = "insufficient_local_optical_response"
-            label = "局部光学响应见证不足"
-            reason = "验证器未获得要求的局部光学响应样本；不能据此认定真实物理未接触，也不能确认算子实现错误。"
+            label = "Insufficient evidence of local optical response"
+            reason = "The validator did not receive the required local optical response samples. It cannot determine whether contact was absent or the operator was implemented incorrectly."
         elif "no_above_knee_response" in evidence_categories:
             category = "no_above_knee_response"
-            label = "缺少 above-knee 响应见证"
-            reason = "验证器未获得超过 knee 的光学响应样本；不能据此认定真实物理载荷不足或算子实现错误。"
+            label = "No evidence of an above-knee response"
+            reason = "The validator found no optical response samples above the knee. This alone cannot establish insufficient physical load or an operator bug."
     elif artifacts:
         category = "artifact_missing"
-        label = "验证工件缺失"
-        reason = "明确记录了条件工件缺失；不能据此推断 sensor 输入或算子实现状态。"
+        label = "Missing validation artifacts"
+        reason = "The record explicitly flags missing condition artifacts. Sensor input and operator implementation status remain unknown."
     elif observed & _SPECIFIC_MISMATCHES:
         category = "implementation_inconsistency"
-        label = "实现或投递约束不一致（待定位）"
-        reason = "存在具体的签名、来源、空间保持或调度约束失败；需结合工件定位原因，尚不能确认代码实现错误。"
+        label = "Implementation or delivery constraint violation under investigation"
+        reason = "A signature, provenance, spatial preservation, or scheduling check failed. Inspect the artifacts to identify the cause before attributing the failure to code."
     elif observed == {"OPERATOR_SIGNATURE_MISMATCH"}:
         category = "unknown"
-        label = "签名不匹配，原因未确定"
-        reason = "验证器报告签名不匹配，但失败码不足以区分物理响应不足与实现或投递异常。"
+        label = "Signature mismatch of unknown origin"
+        reason = "The validator reported a signature mismatch. The failure codes cannot distinguish a weak physical response from an implementation or delivery issue."
     else:
         category = "unknown"
-        label = "失败原因证据不足"
-        reason = "现有失败码不足以确定物理前提是否满足或是否存在实现错误；无可见签名本身不能证明未接触。"
+        label = "Insufficient evidence to identify the cause"
+        reason = "The failure codes cannot establish whether physical prerequisites were met or whether the implementation is faulty. A missing signature alone does not rule out contact."
     return {
         "category": category,
         "label": label,

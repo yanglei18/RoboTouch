@@ -5,12 +5,16 @@ build-backend = "hatchling.build"
 [project]
 name = "robotactile-next"
 version = "0.1.0a3"
-description = "Shared, reproducible tactile-fault experiment infrastructure"
+description = "RobTouch tools for benchmarking visuo-tactile manipulation under tactile observation failures"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
 dependencies = ["numpy>=1.24,<2.3", "typing-extensions>=4.7"]
+
+[project.urls]
+Repository = "https://github.com/yanglei18/RobTouch"
+Documentation = "https://github.com/yanglei18/RobTouch/blob/main/docs/benchmark.md"
 
 [project.optional-dependencies]
 dev = ["pytest>=8.3", "ruff>=0.8", "hatchling==1.27.0"]

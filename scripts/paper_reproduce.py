@@ -14,13 +14,20 @@ import subprocess
 import sys
 from fractions import Fraction
 from pathlib import Path
-from statistics import mean
 
 ROOT = Path(__file__).resolve().parents[1]
+# Use the same pure-Python metrics as installed clients without requiring a wheel.
+sys.path.insert(0, str(ROOT / "src"))
+from robotactile import benchmark  # noqa: E402
+
 MATERIALS = ROOT / "examples" / "reproduction"
 MODELS = ("n0_twam", "act", "ftp1", "n0_vtla")
-CONDITIONS = ("Clean", *(f"F{i}-s5" for i in range(1, 8)),
-              "T1-s5", "T2-s5", "T3-s5", "C1-s5", "C2-s5", "A1-s5", "A2-s5")
+# Keep the archival matrix column order. Group by report dimension separately.
+CONDITIONS = (
+    "Clean",
+    *(f for prefix in "FTCA" for f in benchmark.FAULTS if f.startswith(prefix)),
+)
+FTP_SNAPSHOT = "2026-11-12 cumulative (175 historical + 352 ledger)"
 
 
 def read_json(path: Path) -> dict:
@@ -58,55 +65,82 @@ def snapshot_counts(name: str, rows: list[dict], tasks: dict, source: dict) -> d
         if int(row["planned_groups"]) != plan or not (0 <= hits <= n <= plan and n > 0):
             raise ValueError(f"invalid counts for {identity}")
         counts[task][condition] = (hits, n)
-    for task, cells in counts.items():
-        if set(cells) != set(CONDITIONS) or len({n for _, n in cells.values()}) != 1:
-            raise ValueError(f"{name}/{task} needs all 15 conditions with equal n")
+    # benchmark.summarize enforces the complete condition set and equal counts.
     return counts
 
 
-def relative_drop(clean: Fraction, fault: Fraction) -> Fraction | None:
-    return 100 * (clean - fault) / clean if clean else None
+def percent(value: Fraction | None) -> str:
+    return "" if value is None else f"{float(value):.4f}"
 
 
-def maximum_drop(drops: dict) -> tuple[str, str]:
-    # A missing denominator makes the maximum over the full task set undefined.
-    if None in drops.values():
-        return "", ""
-    worst = max(drops.values())
-    return f"{float(worst):.4f}", "|".join(k for k, v in drops.items() if v == worst)
+def drop_fields(result: benchmark.BenchmarkResult) -> dict:
+    worst_fault, fault_names = benchmark.worst(result.faults)
+    worst_task, task_names = benchmark.worst(result.tasks)
+    return {
+        "mRD_percent": percent(result.overall.drop),
+        "wRD_fault_percent": percent(worst_fault), "worst_faults": "|".join(fault_names),
+        "wRD_task_percent": percent(worst_task), "worst_tasks": "|".join(task_names),
+        "undefined_tasks": "|".join(t for t, v in result.tasks.items() if v.drop is None),
+    }
 
 
-def derive_model(name: str, counts: dict, planned: int, source: dict) -> tuple[dict, dict, dict]:
-    rates = {t: {c: Fraction(100 * hits, n) for c, (hits, n) in cells.items()}
-             for t, cells in counts.items()}
+def derive_model(name: str, counts: dict, planned: int, source: dict) -> tuple:
+    result = benchmark.summarize(counts)
     faults = CONDITIONS[1:]
-    macro = {c: mean(task[c] for task in rates.values()) for c in CONDITIONS}
     n = sum(task["Clean"][1] for task in counts.values())
     if n != source["accepted_groups"] or planned != source["planned_groups"]:
         raise ValueError(f"{name} coverage differs from the archived source")
-    clean, noisy = macro["Clean"], mean(macro[c] for c in faults)
     summary = {
-        "model": name, "snapshot": source["snapshot"], "tasks": len(rates),
+        "model": name, "snapshot": source["snapshot"], "tasks": len(counts),
         "accepted_groups": n, "planned_groups": planned, "unaccepted_groups": planned - n,
-        "clean_macro_percent": float(clean), "noise14_macro_percent": float(noisy),
+        "clean_macro_percent": float(result.overall.clean),
+        "noise14_macro_percent": float(result.overall.faulty),
         "clean_micro_percent": 100 * sum(t["Clean"][0] for t in counts.values()) / n,
         "noise14_micro_percent": 100 * sum(t[c][0] for t in counts.values() for c in faults)
         / (n * len(faults)),
         "evidence_type": "measured_accepted_snapshot",
     }
-    fault_drops = {c: relative_drop(clean, macro[c]) for c in faults}
-    task_drops = {t: relative_drop(p["Clean"], mean(p[c] for c in faults))
-                  for t, p in rates.items()}
-    worst_fault, fault_names = maximum_drop(fault_drops)
-    worst_task, task_names = maximum_drop(task_drops)
-    drop = relative_drop(clean, noisy)
-    metrics = {
-        "model": name, "mRD_percent": "" if drop is None else f"{float(drop):.4f}",
-        "wRD_fault_percent": worst_fault, "worst_faults": fault_names,
-        "wRD_task_percent": worst_task, "worst_tasks": task_names,
-        "undefined_tasks": "|".join(t for t, v in task_drops.items() if v is None),
-    }
-    return rates, summary, metrics
+    return result, summary, {"model": name, **drop_fields(result)}
+
+
+def breakdown(name: str, result: benchmark.BenchmarkResult):
+    for axis, comparisons in (("dimension", result.dimensions), ("fault", result.faults),
+                              ("task", result.tasks)):
+        for key, row in comparisons.items():
+            yield {
+                "model": name, "axis": axis, "key": key,
+                "name": benchmark.FAULTS[key] if axis == "fault" else key,
+                "clean_percent": percent(row.clean), "fault_percent": percent(row.faulty),
+                "relative_drop_percent": percent(row.drop),
+            }
+
+
+def task_fault_rows(name: str, result: benchmark.BenchmarkResult, counts: dict):
+    for task, cells in counts.items():
+        for dimension, faults in benchmark.DIMENSIONS.items():
+            for fault, label in faults.items():
+                comparison = result.cell(task, fault)
+                yield {
+                    "model": name, "task": task, "dimension": dimension,
+                    "condition": fault, "fault": label, "n": cells[fault][1],
+                    "clean_successes": cells["Clean"][0], "fault_successes": cells[fault][0],
+                    "clean_percent": percent(comparison.clean),
+                    "fault_percent": percent(comparison.faulty),
+                    "relative_drop_percent": percent(comparison.drop),
+                }
+
+
+def task_scopes(key: str, name: str, counts: dict):
+    for scope, tasks in (("archived", tuple(counts)), ("report_task_subset", benchmark.REPORT_TASKS[key]),
+                         ("shared_five", benchmark.SHARED_TASKS)):
+        result = benchmark.summarize({task: counts[task] for task in tasks})
+        yield {
+            "model": name, "population": "archived_accepted_counts", "scope": scope,
+            "tasks": "|".join(tasks), "task_count": len(tasks),
+            "accepted_groups": sum(counts[t]["Clean"][1] for t in tasks),
+            "clean_percent": percent(result.overall.clean),
+            "fault_percent": percent(result.overall.faulty), **drop_fields(result),
+        }
 
 
 def write_rows(path: Path, rows: list[dict]) -> None:
@@ -134,6 +168,7 @@ def export_tables(model: str, output: Path) -> None:
     all_tasks = sorted({t for info in lineage["models"].values() for t in info["tasks"]})
     inputs = [count_file, source / "provenance.json", MATERIALS / "model-lineage.json"]
     summaries, matrix, drops, links = [], [], [], []
+    by_axis, by_scope, task_faults = [], [], []
     lines = ["# RobTouch · measured snapshots", "",
              "Derived from integer success counts over accepted groups. Unaccepted groups are excluded.",
              "Task sets, weights and observed denominators differ. No projected or manuscript values enter these tables.",
@@ -150,7 +185,17 @@ def export_tables(model: str, output: Path) -> None:
         record = provenance["models"][name]
         counts = snapshot_counts(name, long_rows, tasks, record)
         planned = sum(len(t["science"]["seeds"]) for t in tasks.values())
-        rates, summary, metrics = derive_model(name, counts, planned, record)
+        result, summary, metrics = derive_model(name, counts, planned, record)
+        rates = result.rates
+        by_axis.extend(breakdown(name, result))
+        by_scope.extend(task_scopes(key, name, counts))
+        task_faults.extend(task_fault_rows(name, result, counts))
+        # The immutable FTP archive has a localized snapshot note.
+        if key == "ftp1":
+            summary["snapshot"] = FTP_SNAPSHOT
+            for row in long_rows:
+                if row["model"] == name:
+                    row["snapshot"] = FTP_SNAPSHOT
         summaries.append(summary)
         drops.append(metrics)
         lines += [f"## {name}", "",
@@ -176,7 +221,7 @@ def export_tables(model: str, output: Path) -> None:
             checkpoint = binding["checkpoint"]
             links.append({
                 "model": name, "task": task, "campaign": info["campaign_id"],
-                "source_id": record["source_id"], "snapshot": record["snapshot"],
+                "source_id": record["source_id"], "snapshot": summary["snapshot"],
                 "accepted_groups": n, "planned_groups": len(seeds),
                 "planned_seeds": json.dumps(seeds), "accepted_seed_ids": "unavailable",
                 "checkpoint_sha256": checkpoint["checkpoint_sha256"],
@@ -198,6 +243,9 @@ def export_tables(model: str, output: Path) -> None:
     write_rows(output / "measured-task-matrix-percent.csv", matrix)
     write_rows(output / "measured-model-summary.csv", summaries)
     write_rows(output / "snapshot-relative-drops.csv", drops)
+    write_rows(output / "snapshot-by-axis.csv", by_axis)
+    write_rows(output / "snapshot-task-fault.csv", task_faults)
+    write_rows(output / "snapshot-task-scopes.csv", by_scope)
     write_rows(output / "task-lineage.csv", links)
     write_json(output / "source-provenance.json", provenance)
     (output / "RESULTS.md").write_text("\n".join(lines), encoding="utf-8")
@@ -210,9 +258,12 @@ def export_tables(model: str, output: Path) -> None:
         "canonical_contract_sha256": provenance["canonical_contract_sha256"],
         "per_seed_outcomes_available": False,
         "manuscript_match": "unresolved",
+        "report_task_subset": "archived counts restricted to report task names only",
+        "report_f6_recovery_match": False,
         "source_files_sha256": {str(p.relative_to(MATERIALS)): hashlib.sha256(p.read_bytes()).hexdigest()
                                 for p in inputs},
         "generator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "metrics_sha256": hashlib.sha256(Path(benchmark.__file__).read_bytes()).hexdigest(),
         "files_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                          for p in sorted(output.iterdir()) if p.is_file()},
     })
@@ -297,6 +348,7 @@ def main() -> int:
             export_tables(args.model, args.output)
         elif args.action == "describe":
             document = read_json(MATERIALS / "model-lineage.json")
+            document["models"]["ftp1"]["result_reference"]["snapshot"] = FTP_SNAPSHOT
             print(json.dumps(document if args.model == "all" else document["models"][args.model],
                              ensure_ascii=False, indent=2))
         else:

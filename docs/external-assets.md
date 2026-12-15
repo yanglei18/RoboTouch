@@ -42,64 +42,64 @@ supplied and unverified. See the [file-level notice](../THIRD_PARTY_NOTICES.md).
    from every accepted group to its worker archive. Record Git commits and
    source archive digests separately.
 
-## 外部环境与资产
+## Required inputs and paths
 
-本源码候选提供适配、协议与执行代码；没有随包提供完整模型权重、生产 batch 输入包，
-也没有通用的一键 Isaac／模型环境安装器。以下资产需按对应冻结合同独立准备。
-本页依据当前源码接口整理，未联网核验下载可用性，也未执行模型加载或运行验收。
+Prepare each item against its frozen contract. The source package has no
+universal Isaac or model installer. This inventory records interface requirements.
+It provides no download checks, model load results or runtime acceptance evidence.
 
-## 必需输入与路径
-
-| 资产 | 需要交接的内容 | 显式配置位置 |
+| Asset | Handoff | Configuration |
 |---|---|---|
-| 本项目源码 | Git SHA、本地补丁（若有）、实际 source archive hash | batch `manifest.json:source_sha256` 是 archive hash，不是 Git SHA |
-| UniVTAC 与任务 | 固定 upstream revision、task 源码、机器人／场景资产 | request 的 `upstream_root`、`runtime_dir`；冻结 task registry 与 request |
-| 模拟环境 | Linux、Isaac／IsaacLab、cuRobo、驱动／CUDA／GPU 与 Python 版本 | 节点 `runtime.json` 的 `python`、`pythonpath`、`environment`、`working_directory` |
-| 模型源码与环境 | 模型 checkout、revision、独立解释器与依赖 | component options、integration config 和 artifact manifest |
-| checkpoint 配套文件 | 权重、原生配置、normalizer／dataset stats、encoder、prompt、serving metadata 与 hashes | 各模型 manifest 的真实绝对路径及 digest |
-| 触觉输入证据 | 同 task 的录制输入、Clean rest reference、spatial calibration 与 normalization pin | `tasks/<task>/control/seed-<template-seed>/request.json`、`tasks/<task>/control/rest-reference.json` 及冻结合同 |
-| 批次与节点配置 | 完整 queue／fleet 模板、每节点 runtime／environment、model identity、cohort 与 seeds | 准备器显式参数，见 [部署准备](../examples/deployment/README.md) |
+| RobTouch | Git SHA, local patches if any, and actual archive digest | Batch `manifest.json:source_sha256` identifies the source archive. Record the Git SHA separately. |
+| UniVTAC and tasks | Pinned upstream revision, task source, robot and scene assets | Request `upstream_root` and `runtime_dir`, frozen task registry and request |
+| Simulator | Linux, Isaac/IsaacLab, cuRobo, driver, CUDA, GPU and Python versions | Node `runtime.json` fields `python`, `pythonpath`, `environment` and `working_directory` |
+| Model environment | Checkout, revision, dedicated interpreter and dependencies | Component options, integration config and artifact manifest |
+| Checkpoint bundle | Weights, native config, normalizer or dataset stats, encoder, prompt, serving metadata and hashes | Absolute paths and digests in each model manifest |
+| Tactile evidence | Recordings for the same task, Clean rest reference, spatial calibration and normalization pin | `tasks/<task>/control/seed-<template-seed>/request.json`, `tasks/<task>/control/rest-reference.json` and frozen contract |
+| Batch and nodes | Complete queue and fleet templates, per-node runtime and environment, model identity, cohort and seeds | Explicit [batch preparation arguments](../examples/deployment/README.md) |
 
-`PythonRuntime` 只接受表中的四个 runtime 字段，模型配置不能塞入该对象。
-本地安装不会替远端或独立模型服务环境安装依赖；`deploy` 仅传输声明中列出的文件。
-SSH 路由和 token 保存在外部配置，不随公开源码或复现材料分发。
+Keep model configuration outside `PythonRuntime`. Install dependencies separately
+on remote hosts and in model service environments. `deploy` transfers only
+declared files. Exclude private SSH routes and tokens from shared materials.
 
-## 模型身份与资源
+## Model runtime requirements
 
-源码 pin 的权威位置是
-[assets/io.py](../src/robotactile/model_support/assets/io.py) 与各模型 manifest；
-不能用 upstream 最新版本替代。以下列出接口需求，不承诺权重目前可下载或许可再分发。
+Use the revisions in [assets/io.py](../src/robotactile/model_support/assets/io.py)
+and each model manifest. Keep the pinned revisions even when newer releases exist.
 
-| 路径 | 外部资源与约束 |
+| Model | Runtime and configuration |
 |---|---|
-| N0-TWAM `n0_twam` | 外部源码与 serving bundle；component options 指定 `source_root`、`integration_config`、`model_root`、`n0_python`；`model_root` 匹配 manifest 的 `bundle_root` |
-| ACT `act` | UniVTAC checkout；每 task/profile 的 checkpoint、stats、integration config 与 manifest，以及共享 encoder。官方 `policy_last.ckpt` 与历史 StrictACT `policy_best` 身份分开 |
-| FTP-1 `ftp1` | `ftp1-policy` checkout、task-specific checkpoint、完整服务资源与输入／动作配置；权重许可状态及依赖条款按 notices 和上游说明处理 |
-| N0-VTLA `n0_vtla` | N0-VTLA checkout、任务对应 serving bundle、官方 ZMQ 接口与 manifest；官方适配任务范围由其合同限定 |
-| 可选 Dream-Tac `dream_tac` | Dream-Tac checkout、用户提供的 checkpoint tree、stats、实验配置与服务环境；合同标记 `user_supplied_unverified`，不是本次四模型已评测声明 |
+| N0-TWAM `n0_twam` | Supply the external checkout and serving bundle. Set `source_root`, `integration_config`, `model_root` and `n0_python` in component options. Match `model_root` to manifest `bundle_root`. |
+| ACT `act` | Supply UniVTAC, a shared encoder and separate checkpoint, stats, integration config and manifest per task and profile. Keep official `policy_last.ckpt` and historical StrictACT `policy_best` identities distinct. |
+| FTP-1 `ftp1` | Supply the `ftp1-policy` checkout, per-task checkpoints, complete serving resources, input and action settings. Check weight and dependency terms in the notices and upstream records. |
+| N0-VTLA `n0_vtla` | Supply the N0-VTLA checkout, task-specific serving bundle, official ZMQ interface and manifest. Follow the official adapter contract for task coverage. |
+| Optional Dream-Tac `dream_tac` | Supply the checkout, checkpoint tree, stats, experiment config and serving environment. The contract records `user_supplied_unverified`. |
 
-N0-VTLA **mixed8** 是本地自训最终权重的独立实验身份，仍使用模型名 `n0_vtla`，
-不是单独 registry key。其八任务授权与官方适配的任务范围不同；必须交接实际训练配置、
-checkpoint、对应执行源码和 manifest，不能将本地权重标成官方发布，也不能合并结果归属。
-当前源码包不携带 mixed8 权重或其私有生产批次。
+**N0-VTLA mixed8** shares registry key `n0_vtla` with the official adapter but
+has a distinct experiment identity and eight-task authorization. Supply its
+actual training config, final checkpoint, execution source and manifest.
+Attribute these locally trained weights and results separately from official
+models. The source distribution excludes mixed8 weights and private batches.
 
-N0-TWAM integration config 使用 `integration_id=n0_twam` 与
-`transport=official_websocket`；其他模型使用各自 schema。
-参数接口可通过 `native_config_schema(name)` 查看，运行资源通过
-`native_registry(resources, ...)` 显式注入。
+For N0-TWAM set `integration_id=n0_twam` and `transport=official_websocket`.
+Follow each other model's own schema. Inspect parameters with
+`native_config_schema(name)` and inject resources via `native_registry(resources, ...)`.
 
-## 批次路径与缺口
+## Batch paths and missing inputs
 
-准备时显式传入 `--contract`、`--remote-outputs`、`--remote-source-root` 和
-`--remote-state-root`；后三项必须为规范的绝对 POSIX 路径。输入模板、证据目录、
-模型身份和 normalization pin 的完整调用见 [部署准备](../examples/deployment/README.md)。
-response-v2 的 N0 路径还需显式指定 `--normalization-revision uint8_fixed_255_v1`
-及匹配的 `--normalization-source`，见 [归一化说明](n0-input-normalization.md)。
+Supply `--contract`, `--remote-outputs`, `--remote-source-root` and
+`--remote-state-root` explicitly. Use canonical absolute POSIX paths for the
+three remote roots. The [preparation command](../examples/deployment/README.md#portable-batch-preparation)
+also specifies the template, input evidence, model identities and normalization
+pin. N0 response-v2 requires `--normalization-revision uint8_fixed_255_v1` and a
+matching `--normalization-source`. See [normalization](n0-input-normalization.md).
 
-新正式实验沿用 [v5-response-v2 / S5 / index-1 基准](noise-baseline.md)。缺少模型支持、
-task-bound reference、批准频率派生或原始配置时应记录缺口；不能换任务、改剂量、
-重抽 seeds 或降低证据门槛补齐。历史 worker 和结果继续使用原冻结身份。
+New formal runs use the [v5-response-v2 / S5 / index-1 baseline](noise-baseline.md).
+Record gaps in model support, task-specific references, approved sampling
+conversions and original settings. Preserve tasks, dose, seeds and evidence
+requirements. Historical workers and results retain their frozen identities.
 
-对外复现仍需独立交接完整可共享环境记录、权重与输入包；源码本身不补齐这些资产。
-完整顺序见 [复现部署](reproducible-deployment.md)，来源及分发限制见
-[provenance.md](provenance.md) 与 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)。
+Complete external reproduction still requires shareable environment records,
+weights and input bundles. See [reproducible deployment](reproducible-deployment.md),
+[provenance](provenance.md) and [third-party notices](../THIRD_PARTY_NOTICES.md)
+for setup, attribution and distribution limits.

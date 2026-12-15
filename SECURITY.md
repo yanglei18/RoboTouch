@@ -1,17 +1,26 @@
-# 安全报告与使用边界
+# Security
 
-当前代码处于开发阶段；未声明长期支持版本、响应 SLA 或完整安全审计。
-安全报告应注明 Git SHA、受影响入口、最小复现条件、影响与可行的缓解方式。
+RobTouch is a developer preview. There is no designated security mailbox,
+published response SLA or long-term support policy at this stage.
 
-RobTouch 开发预览阶段尚未指定专用安全邮箱。请通过你已知的维护者私密联系渠道报告；
-如没有私密渠道，可先请求联系方法，不要在公开 issue 中附上漏洞利用细节、token、
-SSH 配置、私有主机地址、模型文件或原始实验数据。未来正式仓库如启用 private
-vulnerability reporting，可使用该入口；这里不假设它已存在。
+## Report a concern
 
-部署示例可能调用进程、加载配置和连接外部 runtime。只执行可信代码及经审查的配置，
-使用隔离环境和最小权限；不要把远端控制入口直接暴露给不受信任的网络。
-模型权重及其加载方式遵循对应 runtime 的安全要求。
+Use an established private channel to contact a maintainer. If you need a
+contact, request one without describing the vulnerability publicly. Include
+the Git commit, affected entry point, minimal reproduction conditions, impact
+and any mitigation you have identified. Redact credentials, host addresses,
+tokens and private data. Keep exploit details, SSH configuration, model files
+and raw run artifacts out of public issues.
 
-三个 `--remote-*` 必填目录参数的绝对 POSIX 路径校验仅约束参数格式，不构成远端目录访问授权、
-资源隔离或 runtime 安全保证。wheel／sdist 内容检查、CPU 测试和未发现明文凭据，
-均不能替代完整安全审查。不要将真实凭据用于测试或提交到 Git。
+## Run trusted inputs
+
+Deployment examples can launch processes and connect to external runtimes.
+Use isolated environments, least privilege and trusted configuration files.
+Keep control endpoints on trusted networks. Follow each model runtime's
+guidance when handling checkpoints.
+
+Validation of absolute POSIX paths for the three required `--remote-*`
+directory options only checks syntax. Operators remain responsible for
+directory permissions, runtime isolation and access control. Keep production
+credentials outside the checkout and all test inputs. Package inspection
+and CPU test results establish only the properties they cover.

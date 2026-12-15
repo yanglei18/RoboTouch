@@ -1,14 +1,17 @@
-## 变更
+## Change
 
-说明问题、最小实现和兼容性影响。涉及 protocol、schema 或 factory path 时注明版本边界。
+What problem does this solve? Describe the observable effect and any change
+to schema, protocol, operator IDs, adapter paths or backward compatibility.
 
-## 验证范围
+## Evidence
 
-列出实际执行的命令和结果；未运行、skip 或未验证的环境明确写出，不引用旧日志代替。
+List the commands actually run, their results and relevant skipped checks.
+Distinguish offline examples, simulation outcomes and accepted results.
 
-## 来源与运行边界
+## Reproducibility and scope
 
-- 新代码或依赖的来源与许可；无私有凭据、外部权重或实验数据。
-- 是否影响 kernel、noise 语义、冻结合同或兼容路径。
-- 是否包含部署／实验操作；源码提交本身不授权这些操作。
-- 保留运行 worker、accepted、历史结果及批准的重试策略。
+- Identify any new dependency, source and license.
+- Explain effects on the frozen protocol, sampling clocks or cohort selection.
+- Keep credentials, external weights and private experiment data out of the diff.
+- Identify any deployment or experiment separately. Preserve existing workers,
+  historical artifacts, accepted groups and approved retry policies.

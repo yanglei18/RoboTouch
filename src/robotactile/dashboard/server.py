@@ -124,7 +124,7 @@ class Dashboard:
                                 historical_campaign=True, hosts=[], gpu_sync={},
                                 error=None, runtime_sync=None,
                                 source="archived_dashboard_snapshot",
-                                label=f"历史归档 · {campaign_id}")
+                                label=f"Historical archive · {campaign_id}")
                 campaign.pop("lifecycle", None)
                 campaign.pop("campaigns", None)
                 campaign.pop("execution_progress", None)
@@ -132,7 +132,7 @@ class Dashboard:
                 campaign["progress"] = {**campaign.get("progress", {}),
                                         "active_lanes": None, "gpu_capacity": None}
                 campaign["issues"] = [*campaign.get("issues", []),
-                                      "迁移前静态历史快照；非实时，不计入当前 campaign。"]
+                                      "Static snapshot from before migration. Excluded from the current campaign and live status."]
                 campaign["capabilities"] = {**campaign.get("capabilities", {}),
                                             "model_scoped_runtime": False}
                 if workspace is None:

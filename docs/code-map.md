@@ -1,37 +1,41 @@
-# 代码地图
+# Code map
 
-统一命令入口是 `robotactile-next`（`robotactile.cli:main`）；开发导入面是
-`robotactile.api`。这是 developer-alpha API，复现应固定源码 SHA 和实际 archive hash。
+Start with [the RoboTouch technical report guide](benchmark.md) and
+`robotactile.benchmark` for the benchmark. The RobTouch CLI is
+`robotactile-next` (`robotactile.cli:main`). The experimental Python API lives
+in `robotactile.api`. Pin the source commit and actual archive hash separately.
 
-| 位置（相对 src/robotactile） | 主要职责 |
+| Path under `src/robotactile/` | Responsibility |
 |---|---|
-| `kernel/` | fault 算子、因果状态、manifest、rest、calibration 与采样网格 |
-| `noise_contract.py`、`noise_baseline.py`、`noise_baseline.json` | 版本合同编译与新批次基准门禁 |
-| `protocol.py`、`engine.py`、`session.py`、`runner.py` | 冻结协议、episode 执行、fault delivery 与运行边界 |
-| `models.py`、`adapter_config.py`、`registry.py` | 显式模型目录、配置解码与运行资源注入 |
-| `model_support/policies/`、`model_support/assets/` | 模型观察／动作适配与外部资产身份校验 |
-| `model_support/closed_loop/`、`model_support/execution/` | policy/backend 接口与 action execution 合同 |
-| `integrations/univtac_backend/` | UniVTAC 任务 registry、模拟器生命周期、观察、reset 与 hooks |
-| `deployment.py`、`fleet.py`、`batch_service.py` | 声明式传输、fleet 与唯一批次服务 |
-| `controller.py`、`coordinator.py`、`supervisor.py`、`worker.py` | 调度推进、RPC、worker 生命周期与资源隔离 |
-| `ledger.py`、`publisher.py`、`batch_records.py` | 执行账本、publication 与 accepted 记录读取 |
-| `noise_validation.py`、`input_validation.py`、`scoring.py` | 输入／delivery 证据校验与离线评分 |
-| `dashboard/`、`operations/` | 只读展示、GPU telemetry 与运维接口 |
+| `kernel/` | Fault operators, causal state, manifests, rest references, calibration and sampling grids |
+| `noise_contract.py`, `noise_baseline.py`, `noise_baseline.json` | Versioned contract compilation and baseline checks for new batches |
+| `protocol.py`, `engine.py`, `session.py`, `runner.py` | Frozen protocols, episode execution, fault delivery and runtime limits |
+| `models.py`, `adapter_config.py`, `registry.py` | Explicit model catalog, configuration decoding and runtime resource injection |
+| `model_support/policies/`, `model_support/assets/` | Observation and action adapters, external asset identity checks |
+| `model_support/closed_loop/`, `model_support/execution/` | Policy and backend interfaces, action execution contracts |
+| `integrations/univtac_backend/` | UniVTAC task registry, simulator lifecycle, observation, reset and hooks |
+| `deployment.py`, `fleet.py`, `batch_service.py` | Declared file transfers, fleet management and the single batch service |
+| `controller.py`, `coordinator.py`, `supervisor.py`, `worker.py` | Scheduling, RPC, worker lifecycle and resource isolation |
+| `ledger.py`, `publisher.py`, `batch_records.py` | Execution ledger, publication and accepted record readers |
+| `noise_validation.py`, `input_validation.py`, `scoring.py` | Input and delivery evidence validation, offline scoring |
+| `dashboard/`, `operations/` | Read-only displays, GPU telemetry and operational interfaces |
 
-仓库的 `examples/deployment/` 和 `examples/preview/` 放置可移植准备／预览示例；
-`examples/protocols/` 保留版本化模板；`tests/` 与 `scripts/` 提供回归和开发／分发检查。
-这些示例不包含完整生产 batch，也不提供外部环境的一键安装。
+Use `examples/deployment/` for portable preparation examples, `examples/preview/`
+for offline previews and `examples/protocols/` for versioned templates.
+`tests/` and `scripts/` contain regressions and development and distribution
+checks. Supply production batches and external environments separately.
 
-控制主流程以当前 `controller.py` 的调用关系为准；`controller_*.py` helper 仍保留，
-不能将历史拆分方案当作当前运行拓扑。历史恢复边界见
-[control-baseline-63f.md](control-baseline-63f.md)，隔离约束见
-[control-lifecycle.md](control-lifecycle.md)。展示和普通轮询不应新增实验修复或重试副作用。
+Follow the call graph in `controller.py` for active control flow. Some
+`controller_*.py` helpers reflect earlier designs. See the [control baseline](control-baseline-63f.md)
+and [lifecycle and isolation rules](control-lifecycle.md). Keep displays and
+routine polling free of recovery and retry side effects.
 
-四模型和 mixed8 身份见 [README](../README.md#模型入口)。
-legacy compatibility namespace 与 factory path 保留，可能被冻结配置、历史 archive
-和外部调用方引用，不能仅按名字包含 legacy 就视为废弃代码。
-原生源码、权重、Isaac 环境与 task-bound 证据属于 [外部资产](external-assets.md)；
-实验结果、环境和私有运维材料不属于源码分发内容。
+See the [README](../README.md) for the four model identities and mixed8.
+Preserve compatibility namespaces and legacy factory paths referenced by
+frozen configurations, archives or external callers. Obtain native source,
+weights, Isaac environments and task-specific evidence as [external assets](external-assets.md).
+Keep full experiment outputs, runtime environments and private operational
+records outside the source distribution.
 
-扩展接口见 [development.md](development.md)，执行顺序见
-[reproducible-deployment.md](reproducible-deployment.md)。
+See [development](development.md) for extension interfaces and
+[reproducible deployment](reproducible-deployment.md) for execution order.

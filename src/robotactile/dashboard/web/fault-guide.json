@@ -2,109 +2,109 @@
   "schema": "robotactile.fault-guide.v1",
   "entries": {
     "Clean": {
-      "title": "Clean · 正常触觉基线",
-      "family": "基线",
-      "principle": "传感器按正常时序提供触觉观测，用来理解当前接触状态及各故障引起的变化。",
-      "input": "delivery 保留当前原始触觉帧。模型 adapter 仍可能进行通道转换等常规输入处理。",
-      "watch": "注入前与 delivery 应一致，像素差值应为零。本批不提供 adapter 重建图，未采集的 encoder tensor 保持未知。"
+      "title": "Clean · Tactile baseline",
+      "family": "Baseline",
+      "principle": "The sensor supplies tactile observations at normal timing. Use these frames to interpret contact and compare fault effects.",
+      "input": "Delivery preserves the current raw tactile frame. The model adapter may still perform routine processing such as channel conversion.",
+      "watch": "The pre-injection and delivered images should match, with zero pixel difference. Check for a separate input capture before drawing conclusions about encoder tensors."
     },
     "F1": {
-      "title": "F1 · 全局响应漂移",
-      "family": "保真度故障",
-      "principle": "模拟光源、相机响应或传感材料变化造成的整体响应偏移，使相同接触产生不同的颜色和响应幅度。",
-      "input": "对 RGB 各通道施加增益与偏置，并裁剪到有效范围：I′ = clip(g ⊙ I + b)。具体变化时序由该次实验的冻结协议决定。",
-      "watch": "观察整幅图的亮度、颜色和对比度变化。用时间轴比较注入前、过渡期与激活后的样本；保持同一传感器进行前后对照。"
+      "title": "F1 · Global Response Drift",
+      "family": "Signal fidelity",
+      "principle": "Changes in illumination, camera response, or sensor material alter color and response magnitude across the image under identical contact.",
+      "input": "Each RGB channel receives a gain and offset before clipping to the valid range, I′ = clip(g ⊙ I + b). The frozen protocol for this run sets the timing.",
+      "watch": "Compare brightness, color, and contrast across the image. Use the timeline to inspect the same sensor before injection, during the transition, and after activation."
     },
     "F2": {
-      "title": "F2 · 局部灵敏度下降",
-      "family": "保真度故障",
-      "principle": "模拟传感表面局部退化：接触仍然存在，但某一区域对接触变化的响应减弱。",
-      "input": "在空间权重覆盖的区域，缩小当前接触响应相对于 rest reference 的变化量；边缘按权重平滑过渡。",
-      "watch": "关注局部接触纹理、颜色变化是否变淡，以及差值集中在哪个区域。该区域仍可有响应，这与 F4 的无响应区域不同。"
+      "title": "F2 · Spatial Sensitivity Attenuation",
+      "family": "Signal fidelity",
+      "principle": "Local surface wear weakens the response to changing contact in one region even while contact persists.",
+      "input": "Spatial weights reduce the deviation from the rest reference within the affected region and smooth the transition at its edges.",
+      "watch": "Look for faded contact texture or color changes and locate the strongest pixel differences. The affected area may retain some sensitivity. F4 removes the local response entirely."
     },
     "F3": {
-      "title": "F3 · 持久表面印迹",
-      "family": "保真度故障",
-      "principle": "模拟持久表面污染或印迹在扰动下发生有界动态形变；不是每帧独立随机噪声。",
-      "input": "本批冻结版本为 pronounced_boundary_v1，基于任务绑定的空间校准施加持久印迹，形状按冻结动态机制变化。展示图片来自实际 rollout 留存，不在页面重放故障。",
-      "watch": "对比相同 sensor 的不同 observation index，观察印迹边界随时间变化；同时对照 clean 与差值，区分原生接触变化和故障形变。"
+      "title": "F3 · Persistent Surface Artifact",
+      "family": "Signal fidelity",
+      "principle": "A persistent surface mark or contaminant deforms within bounds under perturbation. Its shape remains correlated across frames.",
+      "input": "The frozen profile defines the mark and its task-specific calibration. In v5-response-v2 a fixed color artifact has a contact-dependent boundary. Older profiles include pronounced_boundary_v1. The preview displays saved frames.",
+      "watch": "Track the boundary across observation indices for the same sensor. Compare the clean and difference images to separate natural contact changes from deformation of the mark."
     },
     "F4": {
-      "title": "F4 · 无响应区域／大面积遮蔽",
-      "family": "保真度故障",
-      "principle": "模拟局部传感区域失去接触响应能力，接触发生时也无法反映相应变化。",
-      "input": "本批使用 intermittent_boundary_50_80_v1：无响应区域覆盖比例在冻结的 50%–80% 范围内动态变化。",
-      "watch": "对比不同采样时刻无响应区域的边界和面积，以及其余区域仍保留的接触响应；单帧不能代表整个 rollout 的覆盖率。"
+      "title": "F4 · Local Nonresponsive Patch",
+      "family": "Signal fidelity",
+      "principle": "Part of the sensing surface stops responding even when contact occurs.",
+      "input": "The nonresponsive region varies between 50% and 90% of the image under v5-response-v2. The older intermittent_boundary_50_80_v1 profile uses 50% to 80%. Check the selected run's manifest for its profile.",
+      "watch": "Compare the boundary and area across samples and inspect contact responses outside the patch. A single frame cannot establish coverage over the rollout."
     },
     "F5": {
-      "title": "F5 · 接触形状畸变",
-      "family": "保真度故障",
-      "principle": "模拟局部成像几何或弹性形变异常，使真实接触的位置、轮廓和局部形状产生偏差。",
-      "input": "对当前帧进行局部空间变形与插值：输出像素取自同一帧中的偏移位置。变形区域之外保留原图。",
-      "watch": "比较接触边缘、标记位置与局部轮廓是否弯曲或偏移。区别于 C2：F5 是局部非均匀变形，C2 是坐标配准平移。"
+      "title": "F5 · Contact Shape Distortion",
+      "family": "Signal fidelity",
+      "principle": "Local imaging or elastic deformation errors distort the apparent position, contour, and shape of a contact.",
+      "input": "The operator warps the current frame by interpolating pixels at displaced coordinates in that frame. Pixels outside the warped region remain unchanged.",
+      "watch": "Check for bent edges, displaced markers, and changes in local contours. F5 warps the image locally and unevenly. C2 shifts the coordinate frame."
     },
     "F6": {
-      "title": "F6 · 历史残留印迹",
-      "family": "保真度故障",
-      "principle": "模拟触觉材料的记忆与迟滞：旧接触逐渐积累，卸载或移动后仍缓慢恢复。",
-      "input": "维护随源时间更新的接触历史，将当前响应与历史残留按冻结规则混合，因此输入取决于之前的接触过程。",
-      "watch": "播放接触移动或释放前后的序列，关注旧位置的拖影和消退。F6 来源于接触历史，F3 来源于表面印迹；两者都可能变化，不能只用是否动态区分。"
+      "title": "F6 · Residual Imprint",
+      "family": "Signal fidelity",
+      "principle": "Material memory and hysteresis cause contact traces to accumulate and fade slowly after unloading or movement.",
+      "input": "The operator blends two contact histories with the current response in source time. The four archived v5-response-v2 model profiles use 10 s and 20 s recovery constants. The report appendix lists 1.2 s and 2.4 s. Use the run manifest for attribution.",
+      "watch": "Play the sequence across movement or release and look for fading traces at earlier contact positions. F6 depends on contact history and F3 on a surface mark. Both can change over time."
     },
     "F7": {
-      "title": "F7 · 高负载响应饱和",
-      "family": "保真度故障",
-      "principle": "模拟传感器在强接触或高负载下响应趋于饱和：真实变化继续增大，观测变化却逐渐进入平台。",
-      "input": "对超过阈值的光学响应或当前帧细节进行非线性压缩，限制强响应的增长幅度；具体实现取决于冻结 registry。",
-      "watch": "关注接触区域的对比度、强响应层次和细节是否被压平。平均亮度接近也可能丢失细节；应结合注入前图和差值图观察。"
+      "title": "F7 · High-Load Saturation",
+      "family": "Signal fidelity",
+      "principle": "Under strong contact or high load, the observed response approaches a plateau even as the physical stimulus increases.",
+      "input": "Depending on the frozen registry, nonlinear compression limits growth in above-threshold optical responses or compresses detail in the current frame.",
+      "watch": "Compare the pre-injection and difference images for reduced contrast, flattened peaks, or lost detail in contact regions. Mean brightness can stay similar despite detail loss."
     },
     "T1": {
-      "title": "T1 · 源延迟",
-      "family": "时间故障",
-      "principle": "模拟传输或处理延迟：模型在当前时刻收到的是更早时刻的触觉信息。",
-      "input": "按冻结的 source index map 读取历史帧，保留当前 delivery 时刻。若协议使用启动保持规则，历史不足时可保持首帧。",
-      "watch": "重点比较 source index/time 与 delivery index/time，并播放序列。稳态下 source 应随 delivery 推进且保持滞后；启动保持期可能暂时看起来像冻结。"
+      "title": "T1 · Fixed Latency",
+      "family": "Temporal integrity",
+      "principle": "Transmission or processing delays cause the model to receive earlier tactile information at the current time.",
+      "input": "The frozen source index map selects a historical frame while preserving the current delivery time. A startup hold may repeat the first frame when history is insufficient.",
+      "watch": "Compare source and delivery times. In v5-response-v2 the target lag rises from 1.6 s to 2.8 s and returns in cycles. Early in an episode, the buffer may only have the first frame available."
     },
     "T2": {
-      "title": "T2 · 保持最后一帧／冻结",
-      "family": "时间故障",
-      "principle": "模拟传感流停止刷新，但系统持续收到缓存中的同一幅旧图。",
-      "input": "在冻结窗口内重复发送指定的历史源帧，delivery 时刻继续推进；冻结结束后的行为由协议规定。",
-      "watch": "连续样本的 source index/time 和图像保持不变，而 delivery index/time 增长。T1 在正常延迟稳态下仍更新源帧，T2 在保持窗口内固定源帧。"
+      "title": "T2 · Sample and Hold",
+      "family": "Temporal integrity",
+      "principle": "The sensor stream stops refreshing while the system continues to receive the same cached image.",
+      "input": "During the hold window, delivery time advances while the same historical source frame is repeatedly sent. The protocol determines what happens after the hold.",
+      "watch": "Check that the source index, source time, and image stay fixed as delivery indices and times advance. T1 continues to update the source at steady state."
     },
     "T3": {
-      "title": "T3 · 传感器间时间偏斜",
-      "family": "时间故障",
-      "principle": "模拟左右触觉流不同步，使模型组合了不同接触时刻的双侧信息。",
-      "input": "不同 sensor slot 使用不同的 source index map：某侧使用当前帧，另一侧使用滞后的历史帧。",
-      "watch": "在相同 observation index 切换 Left／Right，比较两侧 source time 与接触状态。单独看某一侧可能正常，问题在于双侧时间对应关系。"
+      "title": "T3 · Cross-Sensor Skew",
+      "family": "Temporal integrity",
+      "principle": "Unsynchronized left and right streams cause the model to combine observations from different contact times.",
+      "input": "Each sensor slot uses a separate source index map. One side receives the current frame and the other receives a delayed frame.",
+      "watch": "Switch between Left and Right at the same observation index. Compare source times and contact states. Each side can look normal in isolation."
     },
     "C1": {
-      "title": "C1 · 传感器身份误路由",
-      "family": "上下文故障",
-      "principle": "模拟传感器接线或流标识混淆：图像内容有效，但被放进了错误的逻辑传感器位置。",
-      "input": "按冻结 route map 交换或重新分配物理传感器来源；例如逻辑 left 接收到物理 right 的触觉帧。",
-      "watch": "同时查看左右图像和 Source sensor 信息。图像本身可能清晰，关键是它来自哪一侧、被送入哪个逻辑 slot。"
+      "title": "C1 · Sensor Identity Swap",
+      "family": "Contextual consistency",
+      "principle": "Wiring or stream identification errors send valid images to the wrong logical sensor slot.",
+      "input": "The frozen route map swaps or reassigns physical sensor sources. For example, the logical left slot may receive a frame from the physical right sensor.",
+      "watch": "Inspect both images and the Source sensor field. Even a clear image may come from the wrong side. Compare the physical source with its destination slot."
     },
     "C2": {
-      "title": "C2 · 图像坐标配准错误",
-      "family": "上下文故障",
-      "principle": "模拟传感器图像与模型预期坐标系之间存在偏移，造成接触位置的解释错误。",
-      "input": "按冻结的像素平移量移动图像，移出画面的部分被裁掉，暴露边界使用 rest reference 填充。",
-      "watch": "比较接触中心、标记阵列和边界是否整体平移。rest reference 填充可能形成一条边界带；这与 F5 的局部形状扭曲不同。"
+      "title": "C2 · Frame Misregistration",
+      "family": "Contextual consistency",
+      "principle": "An offset between the sensor image and the coordinate frame expected by the model causes contact localization errors.",
+      "input": "The image shifts according to the frozen profile. The v5-response-v2 profile adds vertical slip and rotation to the horizontal offset. Earlier profiles may use translation alone. The rest reference fills exposed edges.",
+      "watch": "Check whether the contact center, marker grid, and edges move together. The rest reference may leave a visible border strip. F5 distorts shapes locally."
     },
     "A1": {
-      "title": "A1 · 触觉流持续缺失",
-      "family": "可用性故障",
-      "principle": "模拟传感器断开或触觉流中断，指定流在受影响的连续区间内无法提供像素。",
-      "input": "真实 delivery 将 payload 标为缺失。当前 N0-TWAM 批次的 adapter 使用 zero_fill_v1，把缺失输入转换为固定形状的全零图。",
-      "watch": "注入后栏明确显示 payload 缺失，不绘制替代黑图。zero_fill_v1 是冻结的适配配置，不等同于此页面已捕获服务端补零 tensor。"
+      "title": "A1 · Stream Absence",
+      "family": "Observation availability",
+      "principle": "A disconnected sensor or interrupted stream leaves the affected channel without pixels throughout a continuous interval.",
+      "input": "The delivery record marks the payload as missing. An adapter configured with zero_fill_v1 supplies an all-zero image of the expected shape.",
+      "watch": "The post-injection column reports the missing payload without drawing a black substitute. The frozen zero_fill_v1 configuration alone provides no evidence of server-side tensor capture."
     },
     "A2": {
-      "title": "A2 · 间歇性帧擦除",
-      "family": "可用性故障",
-      "principle": "模拟触觉流仍在运行，但部分帧在采集、传输或处理过程中丢失。",
-      "input": "本批按冻结的 60% 丢帧配置将指定帧标为 payload 缺失，其他帧保留；适配配置为 zero_fill_v1。固定离散样本的缺失比例不等于全程丢帧比例。",
-      "watch": "播放或拖动序列，观察有效帧与缺失帧的切换。固定离散抽样可能遗漏某些丢帧位置，应结合缺失状态判断；A1 则是连续区间的流缺失。"
+      "title": "A2 · Frame Erasure",
+      "family": "Observation availability",
+      "principle": "The tactile stream continues running while individual frames are lost during acquisition, transmission, or processing.",
+      "input": "The v5-response-v2 schedule erases 85% of the planned frames in bursts. Some historical runs used 60%. Early termination or sparse sampling can change the observed fraction. Check the recorded delivery flags.",
+      "watch": "Play or scrub the sequence to see transitions between available and missing frames. Check missing-payload flags because fixed sampling can skip losses. A1 affects a continuous interval."
     }
   }
 }
