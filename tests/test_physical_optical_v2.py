@@ -5,11 +5,11 @@ import pytest
 from test_contact_dynamics import OPS, manifest_for
 from test_dynamic_noise import optical_fixture
 
-from robotactile.kernel.contracts import ContactPhase
-from robotactile.kernel.manifests import FaultManifest, Observability
-from robotactile.kernel.optical.contact_dynamics import ContactDynamics
-from robotactile.kernel.optical.delivery import OpticalDelivery
-from robotactile.kernel.optical.dynamics import (
+from robotouch.kernel.contracts import ContactPhase
+from robotouch.kernel.manifests import FaultManifest, Observability
+from robotouch.kernel.optical.contact_dynamics import ContactDynamics
+from robotouch.kernel.optical.delivery import OpticalDelivery
+from robotouch.kernel.optical.dynamics import (
     DYNAMIC_PROFILE,
     LEGACY_DYNAMIC_PROFILE,
     dynamic_contact_warp,
@@ -17,9 +17,9 @@ from robotactile.kernel.optical.dynamics import (
     dynamic_surface_mask,
     realization,
 )
-from robotactile.kernel.optical.fields import OpticalHistorySupportError, spatial_weight
-from robotactile.kernel.optical.stress_templates import ranked_spatial_mask
-from robotactile.kernel.runtime import apply_fault
+from robotouch.kernel.optical.fields import OpticalHistorySupportError, spatial_weight
+from robotouch.kernel.optical.stress_templates import ranked_spatial_mask
+from robotouch.kernel.runtime import apply_fault
 
 
 def v2_manifest(code, rest):

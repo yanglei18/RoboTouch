@@ -12,8 +12,8 @@ import hashlib
 import json
 from pathlib import Path
 
-from robotactile.continuation import AcceptedIndex
-from robotactile.protocol import GroupKey, content_hash, require_sha256
+from robotouch.continuation import AcceptedIndex
+from robotouch.protocol import GroupKey, content_hash, require_sha256
 
 
 def _read_pinned(path: Path, expected: str) -> dict:

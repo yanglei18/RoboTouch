@@ -4,8 +4,8 @@ import argparse
 from importlib import import_module
 from pathlib import Path
 
-from robtouch import evaluate_all
-from robtouch.demo import evaluate_demo
+from robotouch import evaluate_all
+from robotouch.sdk.demo import evaluate_demo
 
 
 def main() -> None:

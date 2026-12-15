@@ -8,20 +8,20 @@ from typing import Any
 import numpy as np
 import pytest
 
-from robotactile.kernel.contracts import (
+from robotouch.kernel.contracts import (
     ContactPhase,
     EvaluationRecord,
     array_sha256,
     build_evaluation_record,
 )
-from robotactile.kernel.fixtures import (
+from robotouch.kernel.fixtures import (
     make_synthetic_episode,
     make_synthetic_rest_references,
 )
-from robotactile.kernel.manifests import FaultManifest, Observability
-from robotactile.kernel.rest_references import RestReferenceBundle
-from robotactile.kernel.runtime import apply_fault
-from robotactile.noise_contract import materialize_noise_contract
+from robotouch.kernel.manifests import FaultManifest, Observability
+from robotouch.kernel.rest_references import RestReferenceBundle
+from robotouch.kernel.runtime import apply_fault
+from robotouch.noise_contract import materialize_noise_contract
 
 PROFILE = "mechanism_driven_v1"
 OPERATORS = {
@@ -166,7 +166,7 @@ def contract_and_inputs(schema="robotactile_shared_noise_contract_v3", start=0):
 
 @pytest.mark.parametrize("start", [0, [0, 1]])
 def test_formal_contract_compiles_nine_mechanisms_without_changing_other_five(start):
-    from robotactile.noise_contract import (
+    from robotouch.noise_contract import (
         LEGACY_FORMAL_DYNAMIC_OPERATORS as FORMAL_DYNAMIC_OPERATORS,
     )
 

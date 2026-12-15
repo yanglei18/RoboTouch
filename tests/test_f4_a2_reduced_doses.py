@@ -7,11 +7,11 @@ import numpy as np
 import pytest
 from test_enhanced_contract_v5 import inputs_and_contract
 
-from robotactile.kernel.constants import F4_70_A2_60_REGISTRY_ID
-from robotactile.kernel.manifests import FaultManifest
-from robotactile.kernel.runtime import apply_fault
-from robotactile.kernel.severity import severity_value
-from robotactile.noise_contract import materialize_noise_contract
+from robotouch.kernel.constants import F4_70_A2_60_REGISTRY_ID
+from robotouch.kernel.manifests import FaultManifest
+from robotouch.kernel.runtime import apply_fault
+from robotouch.kernel.severity import severity_value
+from robotouch.noise_contract import materialize_noise_contract
 
 PROTOCOLS = Path(__file__).parents[1] / "examples/protocols"
 BASE = PROTOCOLS / "mechanism_driven_v3_f3_pronounced.json"

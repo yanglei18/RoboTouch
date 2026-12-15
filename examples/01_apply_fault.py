@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from robtouch import TactileFault
+from robotouch import TactileFault
 
 
 def main():

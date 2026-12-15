@@ -10,19 +10,19 @@ from pathlib import Path
 import numpy as np
 from render_dynamic_noise import SLOTS, file_sha256, load_recorded_source
 
-from robotactile.kernel.contracts import EvaluationRecord, canonical_hash
-from robotactile.kernel.manifests import FaultManifest
-from robotactile.kernel.streaming.session import StreamingFaultSession
-from robotactile.model_support.n0_normalization import LEGACY_NORMALIZATION
-from robotactile.model_support.policies.n0_input_profile import (
+from robotouch.kernel.contracts import EvaluationRecord, canonical_hash
+from robotouch.kernel.manifests import FaultManifest
+from robotouch.kernel.streaming.session import StreamingFaultSession
+from robotouch.model_support.n0_normalization import LEGACY_NORMALIZATION
+from robotouch.model_support.policies.n0_input_profile import (
     N0_LIVE_UNIVTAC_INPUT_PROFILE,
     prepare_n0_image,
 )
-from robotactile.model_support.policies.n0_input_reference import (
+from robotouch.model_support.policies.n0_input_reference import (
     N0TactileProfile,
     N0TactileReference,
 )
-from robotactile.model_support.policies.tactile_availability import (
+from robotouch.model_support.policies.tactile_availability import (
     zero_fill_observation,
 )
 

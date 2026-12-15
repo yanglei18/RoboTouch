@@ -1,6 +1,6 @@
-# Default RobTouch perturbation protocol
+# Default RoboTouch perturbation protocol
 
-RobTouch pairs Clean with 14 faults at severity S5. Frame zero stays clean.
+RoboTouch pairs Clean with 14 faults at severity S5. Frame zero stays clean.
 Each fault window opens at frame one. The SDK, gallery and N0 batch preparer
 select these definitions automatically. The [technical report guide](benchmark.md)
 explains how the benchmark compares policies.
@@ -13,12 +13,12 @@ explains how the benchmark compares policies.
 - **120 Hz** task protocols from the [ACT campaign](paper-model-versions.md#act).
   FTP-1 inherits this approved derivation directly. Do not convert it twice.
 - **Reference video** listed under `video_reference.artifact` in the
-  [baseline record](../src/robotactile/noise_baseline.json). The supplied
+  [baseline record](../src/robotouch/noise_baseline.json). The supplied
   copy matched all 281 decoded frames despite different MP4 container bytes.
   It shows an offline replay of a 60 Hz `lift_bottle` simulation with operator
   seed 17. It contains neither model encoder captures nor physical sensor footage.
 
-[noise_baseline.json](../src/robotactile/noise_baseline.json) records catalog
+[noise_baseline.json](../src/robotouch/noise_baseline.json) records catalog
 and protocol source hashes for both batches, per-task content hashes for all
 materialized manifests, rest and condition-order hashes, cohort and evidence
 requirements. It excludes model weights, addresses and credentials. These
@@ -49,7 +49,7 @@ acceptance results. Never regenerate hashes to admit a deviation.
 
 ## Sampling at 60 Hz and 120 Hz
 
-Use only the [approved 60 Hz to 120 Hz conversion](../src/robotactile/kernel/sampling.py).
+Use only the [approved 60 Hz to 120 Hz conversion](../src/robotouch/kernel/sampling.py).
 Preserve physical durations across grids.
 
 | Parameter | 60 Hz frames | 120 Hz frames | Duration |
@@ -76,7 +76,7 @@ and FTP-1 runs even when their frames differ from the video.
 
 The N0 batch preparer uses the packaged default when you omit `--contract`.
 An explicit JSON file must contain the same definitions. To inspect a fresh
-copy in Python, use `robtouch.load_default_contract()`.
+copy in Python, use `robotouch.load_default_contract()`.
 
 `prepare_noise_batch.py` checks the canonical contract, template noise and
 cohort before creating the output directory. After materialization it checks
@@ -85,7 +85,7 @@ targets N0 at 60 Hz. ACT, FTP-1 and subsequent model preparers must reuse the
 approved frozen manifests and run this check before writing a queue or deploying.
 
 ```python
-from robotactile.noise_baseline import require_baseline_protocol
+from robotouch.noise_baseline import require_baseline_protocol
 
 # Validate the complete single-task protocol bound to the model without changing it.
 baseline_receipt = require_baseline_protocol(document)

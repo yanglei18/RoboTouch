@@ -1,6 +1,6 @@
-# Preparing a RobTouch source release
+# Preparing a RoboTouch source release
 
-RobTouch uses the separate [yanglei18/RobTouch](https://github.com/yanglei18/RobTouch)
+RoboTouch uses the separate [yanglei18/RobTouch](https://github.com/yanglei18/RobTouch)
 repository. The initial snapshot is a private development preview. Its historical
 source baseline is `017689559f0335bc6210d06079c939d573913c83`, tagged locally as
 `cvpr-20261115` in the original repository. The standalone snapshot excludes the
@@ -24,7 +24,7 @@ publication. See Git for subsequent revision history. The package metadata
 - The shared kernel, protocols, adapters, control, monitoring and result readers
   cover N0-TWAM, ACT, FTP-1 and N0-VTLA. The N0-VTLA mixed8 weights were trained
   locally. The optional Dream-Tac adapter falls outside this formal evaluation.
-- Use the [default RobTouch protocol](noise-baseline.md) for formal runs.
+- Use the [default RoboTouch protocol](noise-baseline.md) for formal runs.
   Preserve historical templates, namespaces, factory paths and frozen identities.
 - See [deployment](reproducible-deployment.md), [development](development.md),
   [control baseline](control-baseline-63f.md) and [provenance](provenance.md).
@@ -52,7 +52,7 @@ The following commands describe future authorized operations.
 Export a local snapshot using the standard-library script.
 
 ```sh
-python3 scripts/export_source.py --output /absolute/outside/repo/robotactile-next-source.tar.gz
+python3 scripts/export_source.py --output /absolute/outside/repo/robotouch-source.tar.gz
 ```
 
 The exporter includes allowlisted source paths and a per-file SHA256 manifest.
@@ -64,7 +64,7 @@ excluded both paths from distribution. Historical experiment artifacts remain se
 
 ## Distribution contents
 
-The wheel contains `src/robotactile`, metadata and licenses. The `pyproject.toml`
+The wheel contains `robotouch`, two import aliases, metadata and licenses. The `pyproject.toml`
 sdist allowlist covers code, tests, examples, documentation and notices. Keep
 `.editorconfig` and `.gitattributes` with source distributions. Leave frozen
 source archives unchanged.
@@ -93,10 +93,10 @@ and failure evidence. Stage dependencies in advance for offline builds.
 
 ```bash
 python -m pip install -e '.[dev,preview]'
-python -m ruff check src/robotactile tests examples scripts
+python -m ruff check src tests examples scripts
 python -m pytest -q tests --junitxml=../RoboTactile-next-artifacts/release-candidate/tests.xml
 python scripts/check_test_results.py ../RoboTactile-next-artifacts/release-candidate/tests.xml --allow-missing-torch
-python -m robotactile.cli --help
+python -m robotouch.cli --help
 python examples/deployment/prepare_noise_batch.py --help
 python -m hatchling build -t wheel -t sdist -d ../RoboTactile-next-artifacts/release-candidate/dist
 python scripts/check_release.py ../RoboTactile-next-artifacts/release-candidate/dist

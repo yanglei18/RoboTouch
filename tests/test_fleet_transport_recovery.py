@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 
-from robotactile import fleet
+from robotouch import fleet
 
 
 @pytest.fixture

@@ -29,5 +29,5 @@ RGB, rest and contact phase provide optical proxies only. C2 uses synthetic mech
 
 ```bash
 PYTHONPATH=src .venv/bin/python -m pytest -q tests
-.venv/bin/ruff check src/robotactile tests
+.venv/bin/ruff check src/robotouch tests
 ```

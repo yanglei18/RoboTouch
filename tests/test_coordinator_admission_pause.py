@@ -6,12 +6,12 @@ from copy import deepcopy
 import pytest
 import test_scheduling_transfer as scheduling_tests
 
-from robotactile.artifacts import write_json
-from robotactile.coordinator import Coordinator
-from robotactile.ledger import LeaseConflict
-from robotactile.protocol import content_hash
-from robotactile.results import CleanupReceipt, ConditionResult, ExecutionOwner
-from robotactile.retry import RetryPolicy
+from robotouch.artifacts import write_json
+from robotouch.coordinator import Coordinator
+from robotouch.ledger import LeaseConflict
+from robotouch.protocol import content_hash
+from robotouch.results import CleanupReceipt, ConditionResult, ExecutionOwner
+from robotouch.retry import RetryPolicy
 
 plans = scheduling_tests.plans
 

@@ -10,11 +10,11 @@ from pathlib import Path
 
 import pytest
 
-from robotactile.control_state import _lock
-from robotactile.coordinator import Coordinator
-from robotactile.ledger import LeaseConflict
-from robotactile.protocol import FrozenProtocol, content_hash
-from robotactile.scheduling_transfer import (
+from robotouch.control_state import _lock
+from robotouch.coordinator import Coordinator
+from robotouch.ledger import LeaseConflict
+from robotouch.protocol import FrozenProtocol, content_hash
+from robotouch.scheduling_transfer import (
     reserve_transfer,
     transfer_offline,
     validate_target,

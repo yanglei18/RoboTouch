@@ -13,33 +13,33 @@ from pathlib import Path
 
 from legacy_univtac import components, load_request
 
-import robotactile
-from robotactile.artifacts import read_json, write_json
-from robotactile.compat import validate_n0_request
-from robotactile.kernel.rest_references import RestReferenceBundle
-from robotactile.model_support.execution.contracts import N0ObservedTactileMode
-from robotactile.model_support.n0_assets import load_n0_assets, server_environment
-from robotactile.model_support.n0_normalization import (
+import robotouch
+from robotouch.artifacts import read_json, write_json
+from robotouch.compat import validate_n0_request
+from robotouch.kernel.rest_references import RestReferenceBundle
+from robotouch.model_support.execution.contracts import N0ObservedTactileMode
+from robotouch.model_support.n0_assets import load_n0_assets, server_environment
+from robotouch.model_support.n0_normalization import (
     LEGACY_NORMALIZATION,
     validate_normalization_selection,
     verify_normalization_source,
 )
-from robotactile.model_support.n0_server import server_command
-from robotactile.model_support.policies.n0_input_profile import (
+from robotouch.model_support.n0_server import server_command
+from robotouch.model_support.policies.n0_input_profile import (
     N0_LIVE_UNIVTAC_INPUT_PROFILE,
 )
-from robotactile.model_support.policies.n0_official import OfficialN0Policy
-from robotactile.model_support.policies.tactile_availability import (
+from robotouch.model_support.policies.n0_official import OfficialN0Policy
+from robotouch.model_support.policies.tactile_availability import (
     TactileAvailabilityMode,
     ZeroFillTactilePolicy,
 )
-from robotactile.model_support.transport.n0_input_evidence import EvidenceN0RPC
-from robotactile.model_support.transport.n0_official import (
+from robotouch.model_support.transport.n0_input_evidence import EvidenceN0RPC
+from robotouch.model_support.transport.n0_official import (
     OfficialN0Client,
     load_official_n0_rpc,
 )
-from robotactile.observation_archive import rest_reference_from_dict
-from robotactile.runtime import isolated_environment, start_local_service
+from robotouch.observation_archive import rest_reference_from_dict
+from robotouch.runtime import isolated_environment, start_local_service
 
 
 def create(options: dict, output: Path, *, group_session=None) -> dict:
@@ -109,7 +109,7 @@ def create(options: dict, output: Path, *, group_session=None) -> dict:
         env = isolated_environment(
             env,
             pythonpath=(
-                str(Path(robotactile.__file__).resolve().parent.parent),
+                str(Path(robotouch.__file__).resolve().parent.parent),
                 str(source_root),
             ),
         )

@@ -1,6 +1,6 @@
 # Security
 
-RobTouch is a developer preview. There is no designated security mailbox,
+RoboTouch is a developer preview. There is no designated security mailbox,
 published response SLA or long-term support policy at this stage.
 
 ## Report a concern

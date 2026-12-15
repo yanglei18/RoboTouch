@@ -1,6 +1,6 @@
 """Read-only monitor preserves recovery facts and escapes bounded diagnostics."""
 
-from robotactile.monitor import _PAGE, monitor_view
+from robotouch.monitor import _PAGE, monitor_view
 
 
 def test_monitor_retains_recovery_and_node_diagnostics():

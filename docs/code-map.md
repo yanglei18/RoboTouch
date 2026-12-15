@@ -5,25 +5,33 @@ interface that fits your inputs.
 
 | Your starting point | Entry point | What you supply |
 | --- | --- | --- |
-| RGB arrays | [`robtouch.TactileFault`](data-format.md) | Synchronous finger pairs and any required calibration |
-| Policy and simulator | [`robtouch.evaluate_pair`](policy-adapter.md) | Two adapter factories and an episode specification |
-| PyTorch checkpoint | [`robtouch.TorchPolicy`](pytorch.md) | A module, input transform, action decoder and identity |
-| Clean and all 14 faults | [`robtouch.evaluate_all`](evaluate-all.md) | One `BenchmarkTask` per task and a new output directory |
+| RGB arrays | [`robotouch.TactileFault`](data-format.md) | Synchronous finger pairs and any required calibration |
+| Policy and simulator | [`robotouch.evaluate_pair`](policy-adapter.md) | Two adapter factories and an episode specification |
+| PyTorch checkpoint | [`robotouch.TorchPolicy`](pytorch.md) | A module, input transform, action decoder and identity |
+| Clean and all 14 faults | [`robotouch.evaluate_all`](evaluate-all.md) | One `BenchmarkTask` per task and a new output directory |
 | Local results | [Export guide](result-export.md) | Read the generated HTML, JSON or CSV files offline |
-| Existing deployment | [`robotactile-next`](reproducible-deployment.md) or `robtouch` | A complete execution bundle |
+| Existing deployment | [`robotouch`](reproducible-deployment.md) | A complete execution bundle |
 
-The [`robtouch` package](../src/robtouch/) delegates to the original
-kernel and engine. The array preview and local episode helper do not
+**Migration.** Use `robotouch` for the distribution, imports and CLI.
+Replace `robotactile.*` with `robotouch.*` and `from robtouch import …`
+with `from robotouch import …`. SDK modules such as `robtouch.demo` now
+live under [`robotouch.sdk`](../src/robotouch/sdk/). Both old import names
+and the commands `robotactile-next` and `robtouch` remain compatibility aliases.
+Install the checkout in a fresh environment so an older distribution cannot
+shadow these aliases. Keep recorded schema names, component IDs and hashes
+unchanged when reading existing experiment plans and artifacts.
+
+The array preview and local episode helper do not
 invoke the batch scheduler, publish outcomes or update a ledger.
 
-Follow one tactile
-sample from `optical_record` through `open_fault` to `policy.infer` in the
-[episode engine](../src/robotactile/engine.py). The RobTouch CLI is
-`robotactile-next` (`robotactile.cli:main`). The experimental Python API lives
-in `robotactile.api`. Pin the source commit and actual archive hash separately.
+Follow one tactile sample from `optical_record` through `open_fault` to `policy.infer` in the
+[episode engine](../src/robotouch/engine.py). The RoboTouch CLI is
+`robotouch` (`robotouch.cli:main`). The experimental Python API lives
+in `robotouch.api`. Pin the source commit and actual archive hash separately.
 
-| Path under `src/robotactile/` | Responsibility |
+| Path under `src/robotouch/` | Responsibility |
 |---|---|
+| `sdk/` | Array helpers, demo backend, evaluation and result export |
 | `kernel/` | Fault operators, causal state, manifests, rest references, calibration and sampling grids |
 | `noise_contract.py`, `noise_baseline.py`, `noise_baseline.json` | Versioned contract compilation and baseline checks for new batches |
 | `protocol.py`, `engine.py`, `session.py`, `runner.py` | Frozen protocols, episode execution, fault delivery and runtime limits |

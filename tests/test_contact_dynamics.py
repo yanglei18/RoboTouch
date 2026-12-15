@@ -6,16 +6,16 @@ import numpy as np
 import pytest
 from test_dynamic_noise import optical_fixture
 
-from robotactile.kernel.contracts import ContactPhase
-from robotactile.kernel.manifests import FaultManifest, Observability
-from robotactile.kernel.optical.contact_dynamics import ContactDynamics
-from robotactile.kernel.optical.delivery import OpticalDelivery
-from robotactile.kernel.optical.dynamics import (
+from robotouch.kernel.contracts import ContactPhase
+from robotouch.kernel.manifests import FaultManifest, Observability
+from robotouch.kernel.optical.contact_dynamics import ContactDynamics
+from robotouch.kernel.optical.delivery import OpticalDelivery
+from robotouch.kernel.optical.dynamics import (
     LEGACY_DYNAMIC_PROFILE as DYNAMIC_PROFILE,
 )
-from robotactile.kernel.optical.dynamics import dynamic_contact_warp
-from robotactile.kernel.optical.validation import _contact_reference, measure_optical
-from robotactile.kernel.runtime import apply_fault
+from robotouch.kernel.optical.dynamics import dynamic_contact_warp
+from robotouch.kernel.optical.validation import _contact_reference, measure_optical
+from robotouch.kernel.runtime import apply_fault
 
 OPS = {
     "F1": "F1_global_response_drift",

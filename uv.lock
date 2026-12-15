@@ -670,7 +670,7 @@ wheels = [
 ]
 
 [[package]]
-name = "robotactile-next"
+name = "robotouch"
 version = "0.1.0a3"
 source = { editable = "." }
 dependencies = [

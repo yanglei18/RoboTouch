@@ -12,14 +12,14 @@ import pytest
 import test_controller_local_supervision as local_tests
 import test_scheduling_transfer as scheduling_tests
 
-from robotactile import controller as controller_module
-from robotactile.artifacts import ArtifactStore, StorageBudget, Validation, read_json
-from robotactile.controller import BatchController, _persist_status
-from robotactile.coordinator import Coordinator, QueueLedger, coordinator_server
-from robotactile.protocol import FrozenProtocol, content_hash
-from robotactile.publisher import PublishOutcome
-from robotactile.results import ConditionResult
-from robotactile.supervisor import NodeSupervisor
+from robotouch import controller as controller_module
+from robotouch.artifacts import ArtifactStore, StorageBudget, Validation, read_json
+from robotouch.controller import BatchController, _persist_status
+from robotouch.coordinator import Coordinator, QueueLedger, coordinator_server
+from robotouch.protocol import FrozenProtocol, content_hash
+from robotouch.publisher import PublishOutcome
+from robotouch.results import ConditionResult
+from robotouch.supervisor import NodeSupervisor
 
 local_rig = local_tests.rig
 source_plans = scheduling_tests.plans
@@ -317,7 +317,7 @@ def test_select_reply_rechecks_admission_before_reserving(http_rig, monkeypatch,
 def test_uncertain_claim_capacity_requires_fresh_absence_and_no_owner(
     http_rig, monkeypatch, physical_owner
 ):
-    from robotactile.ledger import LeaseConflict
+    from robotouch.ledger import LeaseConflict
 
     rig, released = http_rig, []
     job = rig.jobs[0]

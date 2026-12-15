@@ -1,6 +1,6 @@
 # Historical results for four models
 
-RobTouch [offline metrics](snapshot-metrics.md) use the accepted counts in the November 2026 archive. See the [benchmark](benchmark.md) for definitions. **These counts cannot reproduce the report’s main table.** The manuscript used a separate integer-percentage matrix corrected by the authors on November 16. Its source campaigns, cell denominators and weights remain unresolved. The offline statistics exclude that matrix.
+RoboTouch [offline metrics](snapshot-metrics.md) use the accepted counts in the November 2026 archive. See the [benchmark](benchmark.md) for definitions. **These counts cannot reproduce the report’s main table.** The manuscript used a separate integer-percentage matrix corrected by the authors on November 16. Its source campaigns, cell denominators and weights remain unresolved. The offline statistics exclude that matrix.
 
 This compact archive was converted from existing CSV and metrics snapshots without querying remote systems, recounting the experiment database, reading individual rollouts or running new experiments, tests or audits. It records partial progress and grants no authority to launch or repeat experiments.
 

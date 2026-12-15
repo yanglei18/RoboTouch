@@ -1,7 +1,7 @@
 # Working with fingertip RGB
 
-Use `robtouch.TactileFault` for offline inspection of a synchronous pair of
-vision-based tactile sensors. Choose a fault by name. RobTouch loads the
+Use `robotouch.TactileFault` for offline inspection of a synchronous pair of
+vision-based tactile sensors. Choose a fault by name. RoboTouch loads the
 [default protocol](noise-baseline.md) automatically.
 The same streaming kernel drives both the preview and the evaluation engine.
 The preview has no policy, task or publication step.
@@ -9,7 +9,7 @@ The preview has no policy, task or publication step.
 ## Feed a sequence
 
 ```python
-from robtouch import TactileFault
+from robotouch import TactileFault
 
 def inspect_skew(sequence):
     skew = TactileFault("T3", fps=60, seed=17)
@@ -44,7 +44,7 @@ If your application already has a PyTorch tensor with shape `[2,3,H,W]`
 in RGB byte format, convert it explicitly before delivery.
 
 ```python
-from robtouch import TactileFault
+from robotouch import TactileFault
 
 skew = TactileFault("T3", fps=60)
 for tensor in tactile_stream:
@@ -78,8 +78,8 @@ For a stored canonical rest bundle, load its serialized object using the
 existing archive reader. Supply only the rest object as `document`.
 
 ```python
-from robotactile.observation_archive import rest_reference_from_dict
-from robtouch import TactileFault
+from robotouch.observation_archive import rest_reference_from_dict
+from robotouch import TactileFault
 
 rest = rest_reference_from_dict(document)
 memory = TactileFault("F6", rest=rest, fps=120)
@@ -92,7 +92,7 @@ below assumes the evaluator observed onset on the left and no contact on
 the right. Use actual per-frame values in a recording.
 
 ```python
-from robtouch import ContactPhase, TactileFault
+from robotouch import ContactPhase, TactileFault
 
 distortion = TactileFault("F5", rest=rest)
 distortion(first_pair, phases=("free", "free"))

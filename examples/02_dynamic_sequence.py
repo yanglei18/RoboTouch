@@ -2,11 +2,11 @@
 
 import numpy as np
 
-from robotactile.kernel.fixtures import (
+from robotouch.kernel.fixtures import (
     make_synthetic_episode,
     make_synthetic_rest_references,
 )
-from robtouch import TactileFault
+from robotouch import TactileFault
 
 
 def main():

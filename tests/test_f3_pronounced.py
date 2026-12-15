@@ -9,14 +9,14 @@ from test_dynamic_noise import optical_fixture
 from test_enhanced_contract_v5 import inputs_and_contract
 from test_physical_optical_v3 import fixture, v3_manifest
 
-from robotactile.kernel.contracts import ContactPhase
-from robotactile.kernel.manifests import FaultManifest
-from robotactile.kernel.optical import validation
-from robotactile.kernel.optical.contact_dynamics import ContactDynamics
-from robotactile.kernel.optical.dynamics import dynamic_surface_mask
-from robotactile.kernel.optical.stress_templates import ranked_spatial_mask
-from robotactile.kernel.runtime import apply_fault
-from robotactile.noise_contract import materialize_noise_contract
+from robotouch.kernel.contracts import ContactPhase
+from robotouch.kernel.manifests import FaultManifest
+from robotouch.kernel.optical import validation
+from robotouch.kernel.optical.contact_dynamics import ContactDynamics
+from robotouch.kernel.optical.dynamics import dynamic_surface_mask
+from robotouch.kernel.optical.stress_templates import ranked_spatial_mask
+from robotouch.kernel.runtime import apply_fault
+from robotouch.noise_contract import materialize_noise_contract
 
 VARIANT = "pronounced_boundary_v1"
 TEMPLATE = (

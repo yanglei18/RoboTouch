@@ -4,11 +4,11 @@ from types import SimpleNamespace
 
 import pytest
 
-from robotactile.controller import BatchController, Job
-from robotactile.linux_executor import GPUState, Limits
-from robotactile.protocol import GroupKey, content_hash
-from robotactile.results import ExecutionBinding
-from robotactile.supervisor import NodeSupervisor
+from robotouch.controller import BatchController, Job
+from robotouch.linux_executor import GPUState, Limits
+from robotouch.protocol import GroupKey, content_hash
+from robotouch.results import ExecutionBinding
+from robotouch.supervisor import NodeSupervisor
 
 
 class NeverStartedExecutor:

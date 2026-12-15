@@ -7,9 +7,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from robotactile.coordinator import QueueLedger, QueueViewPending
-from robotactile.ledger import LeaseConflict
-from robotactile.protocol import content_hash
+from robotouch.coordinator import QueueLedger, QueueViewPending
+from robotouch.ledger import LeaseConflict
+from robotouch.protocol import content_hash
 
 
 @pytest.fixture

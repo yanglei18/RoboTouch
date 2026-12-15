@@ -8,22 +8,22 @@ from test_contact_dynamics import manifest_for
 from test_dynamic_noise import optical_fixture
 from test_physical_optical_v3 import fixture
 
-from robotactile.kernel.contracts import (
+from robotouch.kernel.contracts import (
     ContactPhase,
     array_sha256,
     build_evaluation_record,
 )
-from robotactile.kernel.manifests import FaultManifest
-from robotactile.kernel.optical import validation
-from robotactile.kernel.optical.contact_dynamics import ContactDynamics
-from robotactile.kernel.optical.delivery import OpticalDelivery
-from robotactile.kernel.optical.dynamics import (
+from robotouch.kernel.manifests import FaultManifest
+from robotouch.kernel.optical import validation
+from robotouch.kernel.optical.contact_dynamics import ContactDynamics
+from robotouch.kernel.optical.delivery import OpticalDelivery
+from robotouch.kernel.optical.dynamics import (
     VISIBLE_DYNAMIC_PROFILE,
     dynamic_contact_warp,
     dynamic_surface_mask,
 )
-from robotactile.kernel.optical.stress_templates import ranked_spatial_mask
-from robotactile.kernel.runtime import apply_fault
+from robotouch.kernel.optical.stress_templates import ranked_spatial_mask
+from robotouch.kernel.runtime import apply_fault
 
 
 def visible_manifest(code="F3", rest=None):

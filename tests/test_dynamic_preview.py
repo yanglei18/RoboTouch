@@ -5,9 +5,9 @@ import json
 import pytest
 from test_dynamic_evidence import capture, episode
 
-from robotactile.kernel.contracts import canonical_hash
-from robotactile.observation_preview import extract_preview
-from robotactile.preview_html import render_preview
+from robotouch.kernel.contracts import canonical_hash
+from robotouch.observation_preview import extract_preview
+from robotouch.preview_html import render_preview
 
 
 def test_preview_emits_bound_slider_and_provenance(tmp_path):

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from robotactile import (
+from robotouch import (
     artifacts,
     batch_service,
     coordinator,

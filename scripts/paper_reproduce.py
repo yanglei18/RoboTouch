@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 # Use the same pure-Python metrics as installed clients without requiring a wheel.
 sys.path.insert(0, str(ROOT / "src"))
-from robotactile import benchmark  # noqa: E402
+from robotouch import benchmark  # noqa: E402
 
 MATERIALS = ROOT / "examples" / "reproduction"
 MODELS = ("n0_twam", "act", "ftp1", "n0_vtla")
@@ -312,7 +312,7 @@ def launch(args: argparse.Namespace) -> int:
         raise ValueError("state already exists; use the established service to resume, never this fresh-run entry")
     if not 1 <= args.port <= 65535 or args.max_restarts < 0:
         raise ValueError("invalid coordinator port or control restart limit")
-    command = [sys.executable, "-m", "robotactile.cli", "batch-serve",
+    command = [sys.executable, "-m", "robotouch.cli", "batch-serve",
                "--plan", str(queue_path), "--fleet", str(fleet_path),
                "--state", str(state), "--tokens", str(tokens),
                "--port", str(args.port), "--fleet-status", str(state / "fleet-status.json"),

@@ -175,8 +175,8 @@ def test_nonobject_profile_is_rejected(tmp_path):
 def test_sampled_archive_preserves_per_slot_source_and_delivery_times(tmp_path, label):
     from test_challenge_contract_v7 import make
 
-    from robotactile.kernel.streaming.session import StreamingFaultSession
-    from robotactile.noise_contract import materialize_noise_contract
+    from robotouch.kernel.streaming.session import StreamingFaultSession
+    from robotouch.noise_contract import materialize_noise_contract
 
     _, contract, inputs, clean, rest = make(301)
     manifest = materialize_noise_contract(contract, **inputs)[label]

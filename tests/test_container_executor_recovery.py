@@ -6,12 +6,12 @@ from pathlib import Path
 
 import pytest
 
-from robotactile import container_executor as module
-from robotactile._container_guardian import write_json
-from robotactile.container_executor import ContainerExecutor
-from robotactile.linux_executor import ExecutorUnavailable, Limits, Recipe
-from robotactile.protocol import content_hash
-from robotactile.results import ExecutionOwner
+from robotouch import container_executor as module
+from robotouch._container_guardian import write_json
+from robotouch.container_executor import ContainerExecutor
+from robotouch.linux_executor import ExecutorUnavailable, Limits, Recipe
+from robotouch.protocol import content_hash
+from robotouch.results import ExecutionOwner
 
 GPU = "GPU-12345678-1234-1234-1234-123456789abc"
 

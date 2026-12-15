@@ -6,9 +6,9 @@ from pathlib import Path
 import pytest
 from test_visible_contract_v6 import setup
 
-from robotactile.kernel.manifests import FaultManifest
-from robotactile.kernel.runtime import apply_fault
-from robotactile.noise_contract import materialize_noise_contract
+from robotouch.kernel.manifests import FaultManifest
+from robotouch.kernel.runtime import apply_fault
+from robotouch.noise_contract import materialize_noise_contract
 
 TEMPLATE = Path(__file__).parents[1] / "examples/protocols/mechanism_driven_v5.json"
 

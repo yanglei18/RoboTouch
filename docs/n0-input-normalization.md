@@ -38,7 +38,7 @@ It rejects existing output files, already patched sources and unknown layouts.
 No installed source, frozen pack or running process is modified automatically.
 
 ```sh
-python -m robotactile.model_support.n0_normalization \
+python -m robotouch.model_support.n0_normalization \
   --source /original/N0-TWAM/n0_twam/n0_twam_server.py \
   --source-sha256 ORIGINAL_SHA256 \
   --output /new-pack/N0-TWAM/n0_twam/n0_twam_server.py
@@ -57,7 +57,7 @@ requires agreement between the source's revision marker and the requested flag:
 
 ```sh
 python -m torch.distributed.run --standalone --nproc-per-node=1 \
-  --module robotactile.model_support.n0_server \
+  --module robotouch.model_support.n0_server \
   --port 12345 --save-root /new-output \
   --normalization-revision uint8_fixed_255_v1
 ```
@@ -101,7 +101,7 @@ bytes. Before a future authorized execution, run this read-only preflight in the
 target's existing source environment (paths and hashes must match the descriptor):
 
 ```sh
-python -m robotactile.model_support.n0_normalization \
+python -m robotouch.model_support.n0_normalization \
   --source /original/N0-TWAM/n0_twam/n0_twam_server.py \
   --source-sha256 ORIGINAL_SHA256 \
   --output /new-independent-source/n0_twam_server.py \

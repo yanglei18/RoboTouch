@@ -10,7 +10,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from robotactile.model_support.n0_normalization import (
+from robotouch.model_support.n0_normalization import (
     LEGACY_NORMALIZATION,
     NATIVE_REVISION_ATTRIBUTE,
     UINT8_NORMALIZATION,
@@ -19,12 +19,12 @@ from robotactile.model_support.n0_normalization import (
     patch_native_source,
     verify_normalization_source,
 )
-from robotactile.model_support.n0_server import (
+from robotouch.model_support.n0_server import (
     load_native_server,
     serve,
     server_command,
 )
-from robotactile.model_support.policies.n0_input_reference import (
+from robotouch.model_support.policies.n0_input_reference import (
     N0TactileProfile,
     N0TactileReference,
 )

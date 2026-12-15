@@ -21,17 +21,17 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
-from robotactile.kernel.contracts import ContactPhase, array_sha256, canonical_hash
-from robotactile.kernel.fixtures import make_synthetic_rest_references
-from robotactile.kernel.manifests import FaultManifest
-from robotactile.kernel.optical.contact_dynamics import ContactDynamics
-from robotactile.kernel.optical.dynamics import dynamic_surface_mask
-from robotactile.kernel.optical.stress_templates import ranked_spatial_mask
-from robotactile.kernel.rest_references import ReferenceSplit, RestReferenceBundle
-from robotactile.kernel.streaming.session import StreamingFaultSession
-from robotactile.noise_baseline import require_baseline_contract
-from robotactile.noise_contract import materialize_noise_contract
-from robotactile.observations import OpticalSensor, optical_record
+from robotouch.kernel.contracts import ContactPhase, array_sha256, canonical_hash
+from robotouch.kernel.fixtures import make_synthetic_rest_references
+from robotouch.kernel.manifests import FaultManifest
+from robotouch.kernel.optical.contact_dynamics import ContactDynamics
+from robotouch.kernel.optical.dynamics import dynamic_surface_mask
+from robotouch.kernel.optical.stress_templates import ranked_spatial_mask
+from robotouch.kernel.rest_references import ReferenceSplit, RestReferenceBundle
+from robotouch.kernel.streaming.session import StreamingFaultSession
+from robotouch.noise_baseline import require_baseline_contract
+from robotouch.noise_contract import materialize_noise_contract
+from robotouch.observations import OpticalSensor, optical_record
 
 REPO = Path(__file__).resolve().parents[2]
 DEFAULT_CONTRACT = REPO / "examples/protocols/mechanism_driven_v5_response_v2.json"
@@ -688,7 +688,7 @@ def main():
         "--contract",
         type=Path,
         default=DEFAULT_CONTRACT,
-        help="Use the default RobTouch protocol unless a historical JSON file "
+        help="Use the default RoboTouch protocol unless a historical JSON file "
              "is supplied for offline replay.",
     )
     parser.add_argument("--output", required=True, type=Path)
@@ -710,7 +710,7 @@ def main():
     if uses_default:
         require_baseline_contract(contract)
     onset = contract["fault_timing"]["start_index"]
-    display_name = "RobTouch default" if uses_default else "Selected protocol"
+    display_name = "RoboTouch default" if uses_default else "Selected protocol"
     template_label = f"{display_name} / S{contract['severity_level']} / onset {onset}"
     # Keep the archive identifier in provenance, separate from gallery captions.
     profile = (

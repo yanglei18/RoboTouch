@@ -12,19 +12,19 @@ from types import MethodType, SimpleNamespace
 import pytest
 import test_scheduling_transfer as scheduling_tests
 
-from robotactile import controller as controller_module
-from robotactile import coordinator, fleet
-from robotactile.controller import BatchController, _persist_status
-from robotactile.controller_status import terminal_ready
-from robotactile.coordinator import (
+from robotouch import controller as controller_module
+from robotouch import coordinator, fleet
+from robotouch.controller import BatchController, _persist_status
+from robotouch.controller_status import terminal_ready
+from robotouch.coordinator import (
     Coordinator,
     QueueLedger,
     QueueViewPending,
     coordinator_server,
 )
-from robotactile.ledger import LeaseConflict
-from robotactile.protocol import FrozenProtocol, content_hash
-from robotactile.retry import QueueRecoveryPolicy
+from robotouch.ledger import LeaseConflict
+from robotouch.protocol import FrozenProtocol, content_hash
+from robotouch.retry import QueueRecoveryPolicy
 
 source_plans = scheduling_tests.plans
 

@@ -1,6 +1,6 @@
-# RobTouch fault protocols
+# RoboTouch fault protocols
 
-Use the [default RobTouch contract](mechanism_driven_v5_response_v2.json) for formal evaluations. Pair Clean and all 14 faults at severity S5 using the [shared evaluation rules](../../docs/noise-baseline.md). Each task uses the same 100 test seeds (`2026101021` through `2026101120`) across conditions.
+Use the [default RoboTouch contract](mechanism_driven_v5_response_v2.json) for formal evaluations. Pair Clean and all 14 faults at severity S5 using the [shared evaluation rules](../../docs/noise-baseline.md). Each task uses the same 100 test seeds (`2026101021` through `2026101120`) across conditions.
 
 Frame 0 is clean. All fault windows open at frame 1, subject to contact gates. F1 ramps over six frames at 60 Hz or twelve at 120 Hz. Clean remains unchanged throughout. Changing onset affects exposure, schedules and hashes.
 

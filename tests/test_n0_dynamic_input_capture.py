@@ -2,8 +2,8 @@
 
 import pytest
 
-from robotactile.model_support.transport.input_evidence import SCHEMA
-from robotactile.model_support.transport.n0_input_evidence import (
+from robotouch.model_support.transport.input_evidence import SCHEMA
+from robotouch.model_support.transport.n0_input_evidence import (
     N0TactileEncoderBinding,
     ObservedN0Policy,
 )

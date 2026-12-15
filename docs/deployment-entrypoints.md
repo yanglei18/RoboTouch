@@ -1,6 +1,6 @@
 # Deployment and collection entrypoints
 
-All commands use the installed `robotactile` package (or this checkout's `src`
+All commands use the installed `robotouch` package (or this checkout's `src`
 on `PYTHONPATH`). No Python helper under an artifact `*-inputs` directory is
 required for GPU collection. Artifact directories remain data and evidence.
 
@@ -9,8 +9,8 @@ required for GPU collection. Artifact directories remain data and evidence.
 The existing public CLI is the sole normal deployment/control entrypoint:
 
 ```sh
-python -m robotactile.cli deploy --config /absolute/batch/deployment.json --output /absolute/batch/deployment-receipt.json
-python -m robotactile.cli batch-serve --plan /absolute/batch/queue.json --fleet /absolute/batch/fleet.json --state /absolute/batch/control/batch-state --tokens /absolute/batch/control/node-tokens.json --port "${BATCH_PORT:?set the approved port}" --fleet-status /absolute/batch/control/batch-state/fleet-status.json --recovery-config /absolute/batch/recovery-config.json --max-restarts "${CONTROL_RESTART_LIMIT:?set the approved control restart limit}"
+python -m robotouch.cli deploy --config /absolute/batch/deployment.json --output /absolute/batch/deployment-receipt.json
+python -m robotouch.cli batch-serve --plan /absolute/batch/queue.json --fleet /absolute/batch/fleet.json --state /absolute/batch/control/batch-state --tokens /absolute/batch/control/node-tokens.json --port "${BATCH_PORT:?set the approved port}" --fleet-status /absolute/batch/control/batch-state/fleet-status.json --recovery-config /absolute/batch/recovery-config.json --max-restarts "${CONTROL_RESTART_LIMIT:?set the approved control restart limit}"
 ```
 
 These are templates for an explicitly authorized deployment/new execution, not
@@ -30,7 +30,7 @@ Existing queue, fleet, manifest and retry/accepted evidence remain unchanged.
 ## Local GPU collector
 
 ```sh
-python -m robotactile.cli gpu-collect --batch /absolute/batch --interval 30 --connect-timeout 300 --timeout 120
+python -m robotouch.cli gpu-collect --batch /absolute/batch --interval 30 --connect-timeout 300 --timeout 120
 ```
 
 Optional `--once` collects one sample per host and returns nonzero on a failed
@@ -65,14 +65,14 @@ continue when the control service is unavailable and is not controller health.
 The collector derives host, SSH identity, jump route, remote Python and frozen
 UUIDs from that declared fleet; it owns an independent read-only
 persistent SSH channel per node through
-`robotactile.operations.monitor_channel.MonitorChannel`. It neither borrows nor
+`robotouch.operations.monitor_channel.MonitorChannel`. It neither borrows nor
 closes fleet masters and installs no port forwards. A fleet/host identity change
 rebinds only the corresponding monitor channel. Missing control identity is
 shown as an error with last-known samples retained; it does not become idle GPUs.
 Collection writes only its monitoring outputs; it does not manufacture or update
 service status or legacy launch receipts.
 
-`robotactile.operations.fleet_channels.ExistingFleetChannels` is a separate API
+`robotouch.operations.fleet_channels.ExistingFleetChannels` is a separate API
 for trusted read-only maintenance observations over fleet-owned private masters.
 This maintenance API still requires the legacy launch receipt, exact recorded live service argv,
 its live fleet child, matching batch paths and private socket ownership.

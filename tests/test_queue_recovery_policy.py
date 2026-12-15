@@ -4,8 +4,8 @@ from dataclasses import asdict
 
 import pytest
 
-from robotactile.results import Failure, FailureKind
-from robotactile.retry import QueueRecoveryPolicy, RetryPolicy
+from robotouch.results import Failure, FailureKind
+from robotouch.retry import QueueRecoveryPolicy, RetryPolicy
 
 MISSING = Failure("condition_artifact_missing", FailureKind.PROTOCOL)
 

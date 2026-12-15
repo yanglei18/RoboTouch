@@ -11,8 +11,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from robotactile.kernel.contracts import ContactPhase, array_sha256, canonical_hash
-from robotactile.kernel.rest_references import ReferenceSplit, RestReferenceBundle
+from robotouch.kernel.contracts import ContactPhase, array_sha256, canonical_hash
+from robotouch.kernel.rest_references import ReferenceSplit, RestReferenceBundle
 
 SCRIPT = Path(__file__).parents[1] / "examples/preview/render_dynamic_noise.py"
 

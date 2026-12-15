@@ -1,4 +1,4 @@
-# RobTouch
+# RoboTouch
 
 **RoboTouch: Benchmarking the Robustness of Visuo-Tactile Manipulation under Tactile Observation Failures**
 
@@ -9,7 +9,7 @@ December 2026 technical report · Developer preview
 A robot grasps a bottle. Both fingertip images look plausible, but the left
 image comes from the right finger. Would the policy still hold the bottle?
 
-RobTouch lets you introduce failures like this into the tactile stream of a
+RoboTouch lets you introduce failures like this into the tactile stream of a
 manipulation policy. You can inspect a single observation on a CPU, replay
 a sequence, or study how a policy responds in closed-loop simulation.
 
@@ -53,7 +53,7 @@ destinations from the next frame onward.
 
 ```python
 import numpy as np
-from robtouch import TactileFault
+from robotouch import TactileFault
 
 pair = np.zeros((2, 32, 32, 3), dtype=np.uint8)
 pair[0, :, :, 0] = 255  # Red left fingertip
@@ -96,10 +96,10 @@ For your own simulator, [bind your task and policy](docs/evaluate-all.md)
 in a Python module, then run the full frozen cohort in one command.
 
 ```sh
-python examples/06_evaluate_all.py --tasks my_project.robtouch_job --output ../my-run
+python examples/06_evaluate_all.py --tasks my_project.robotouch_job --output ../my-run
 ```
 
-RobTouch reads each task's approved timing, seeds and condition order.
+RoboTouch reads each task's approved timing, seeds and condition order.
 Only complete matched groups contribute to local scores. The local runner
 never submits jobs or changes the experiment ledger.
 
@@ -109,14 +109,14 @@ Install FFmpeg on your system, then run these commands in the same environment.
 
 ```sh
 python -m pip install -e '.[preview]'
-python examples/preview/render_dynamic_noise.py --output ../robtouch-gallery
+python examples/preview/render_dynamic_noise.py --output ../robotouch-gallery
 ```
 
-Open **`../robtouch-gallery/index.html`**. Watch F6 after the object loses
+Open **`../robotouch-gallery/index.html`**. Watch F6 after the object loses
 contact, then compare the two fingers under T3. The [gallery guide](examples/preview/README.md)
 shows how to supply your own RGB sequence.
 
-The gallery and Python API use the [default RobTouch protocol](docs/noise-baseline.md)
+The gallery and Python API use the [default RoboTouch protocol](docs/noise-baseline.md)
 automatically. Frame zero stays clean and the fault window opens at frame one.
 The gallery uses a 60 Hz synthetic source. Examples 03 and 04 use short
 teaching windows. Use the task's frozen configuration for formal evaluations.
@@ -138,16 +138,16 @@ flowchart LR
     M -->|Actions change the next contact| S
 ```
 
-1. **Choose an adapter.** Use `from robtouch import api` and
+1. **Choose an adapter.** Use `from robotouch import api` and
    `api.native_config_schema("act")` to inspect an existing interface,
    or [implement your own](docs/policy-adapter.md).
 2. **Connect the simulator.** Return clean observations from the backend.
    The [episode engine](docs/development.md#run-one-closed-loop-episode)
    applies the selected fault before inference. Keep the tactile clock
    independent of how often the policy predicts actions.
-3. **Evaluate matched episodes.** Use `robtouch.evaluate_pair` for a
+3. **Evaluate matched episodes.** Use `robotouch.evaluate_pair` for a
    local comparison of Clean and one fault. Use
-   [`robtouch.evaluate_all`](docs/evaluate-all.md) for one Clean episode
+   [`robotouch.evaluate_all`](docs/evaluate-all.md) for one Clean episode
    and all 14 faults at each seed under the [frozen protocol](docs/noise-baseline.md).
    If you already have paired counts, [score them directly](docs/snapshot-metrics.md#use-the-python-api-with-your-own-counts).
 
@@ -155,8 +155,7 @@ A full simulation requires [external assets and runtimes](docs/external-assets.m
 See [deployment](docs/reproducible-deployment.md) and [monitoring](docs/monitoring.md)
 for batch evaluation.
 
-Existing integrations can keep using `robotactile` and `robotactile-next`.
-The `robtouch` command calls the same CLI. The [code map](docs/code-map.md)
-separates the array, policy and batch interfaces.
+Use `robotouch` for Python imports and run `robotouch --help` for CLI commands.
+The [code map](docs/code-map.md) covers migration from older imports and commands.
 
 [Historical data and reproduction limits](docs/benchmark.md#report-and-archive) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [License](LICENSE) · [Notices](THIRD_PARTY_NOTICES.md)

@@ -13,10 +13,10 @@ from pathlib import Path
 
 import pytest
 
-from robotactile.execution_identity import resolve_identity
-from robotactile.protocol import content_hash
-from robotactile.results import ExecutionOwner
-from robotactile.runtime import PythonRuntime
+from robotouch.execution_identity import resolve_identity
+from robotouch.protocol import content_hash
+from robotouch.results import ExecutionOwner
+from robotouch.runtime import PythonRuntime
 
 UUID = "GPU-12345678-1234-1234-1234-123456789abc"
 SOURCE = str(Path(__file__).resolve().parents[1] / "src")
@@ -24,7 +24,7 @@ WRAPPER = r'''
 import json,os,sys,time
 from pathlib import Path
 sys.path.insert(0,sys.argv[1])
-from robotactile import _container_guardian as guardian
+from robotouch import _container_guardian as guardian
 if sys.platform!='linux':
  guardian.set_subreaper=lambda:None
  guardian.process_identity=lambda pid:(os.getppid(),str(pid),'R')
@@ -131,7 +131,7 @@ def test_health_probe_role_bypasses_worker_opt_in_in_real_subprocess(attempt):
     nonce = "a" * 32
     owner = ExecutionOwner(content_hash(nonce), "container-probe", "boot", UUID, 1, "probe-" + nonce, "b" * 64)
     recipe = PythonRuntime(python=str(executable), pythonpath=(SOURCE,)).recipe(
-        "robotactile.linux_executor", ("probe", UUID, "--functional"), workspace=None)
+        "robotouch.linux_executor", ("probe", UUID, "--functional"), workspace=None)
     manifest.update(owner=asdict(owner), owner_sha256=owner.sha256,
                     recipe={**asdict(recipe), "argv": list(recipe.argv)})
     (root.parent / "graphics-profile.json").write_text("malformed worker-only opt-in must not affect probe")

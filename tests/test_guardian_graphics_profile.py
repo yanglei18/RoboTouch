@@ -7,12 +7,12 @@ from types import SimpleNamespace
 
 import pytest
 
-from robotactile import _container_guardian as guardian
-from robotactile.artifacts import read_json, write_json
-from robotactile.execution_identity import ExecutionIdentity
-from robotactile.protocol import GroupKey, content_hash
-from robotactile.results import ExecutionBinding, ExecutionOwner
-from robotactile.runtime import PythonRuntime
+from robotouch import _container_guardian as guardian
+from robotouch.artifacts import read_json, write_json
+from robotouch.execution_identity import ExecutionIdentity
+from robotouch.protocol import GroupKey, content_hash
+from robotouch.results import ExecutionBinding, ExecutionOwner
+from robotouch.runtime import PythonRuntime
 
 UUID = "GPU-12345678-1234-1234-1234-123456789abc"
 OTHER_UUID = "GPU-12345678-1234-1234-1234-123456789def"
@@ -51,7 +51,7 @@ def rig(tmp_path, monkeypatch):
                          "owner_sha256": owner.sha256})
     manifest = {"owner": asdict(owner), "owner_sha256": owner.sha256,
                 "recipe": {"argv": ["/usr/bin/env", "XDG_CACHE_HOME=/original-scratch/cache",
-                                     "/usr/bin/python3", "-m", "robotactile.worker", "--request", str(request)]}}
+                                     "/usr/bin/python3", "-m", "robotouch.worker", "--request", str(request)]}}
     config = {"schema": "robotactile.guardian-graphics-profile.v1", "node_id": "11673",
               "campaign_attempt_prefix": "campaign-20261013-", "source_home": str(home)}
     config_path = state / "graphics-profile.json"
@@ -75,7 +75,7 @@ def probe_manifest(*, functional=False):
     owner = ExecutionOwner(content_hash(nonce), "container-probe", "boot", UUID,
                            1, "probe-" + nonce, "e" * 64)
     recipe = PythonRuntime(python="/usr/bin/python3", pythonpath=("/frozen/probe",)).recipe(
-        "robotactile.linux_executor", ("probe", UUID) + (("--functional",) if functional else ()),
+        "robotouch.linux_executor", ("probe", UUID) + (("--functional",) if functional else ()),
         workspace=None,
     )
     return {"owner": asdict(owner), "owner_sha256": owner.sha256,
@@ -111,7 +111,7 @@ def test_probe_label_cannot_bypass_worker_graphics_contract(rig, damage):
         owner = ExecutionOwner.from_dict({**manifest["owner"], **values[damage]})
         manifest.update(owner=asdict(owner), owner_sha256=owner.sha256)
     elif damage in {"module", "worker"}:
-        argv[module + 1] = "other.module" if damage == "module" else "robotactile.worker"
+        argv[module + 1] = "other.module" if damage == "module" else "robotouch.worker"
     elif damage == "argument":
         argv.append("--other")
     elif damage == "request":

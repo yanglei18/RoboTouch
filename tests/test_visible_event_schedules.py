@@ -5,15 +5,15 @@ from types import SimpleNamespace
 
 import pytest
 
-from robotactile.kernel.fixtures import make_synthetic_episode
-from robotactile.kernel.manifests import Observability
-from robotactile.kernel.streaming.availability_context import apply_availability
-from robotactile.kernel.streaming.event_schedules import (
+from robotouch.kernel.fixtures import make_synthetic_episode
+from robotouch.kernel.manifests import Observability
+from robotouch.kernel.streaming.availability_context import apply_availability
+from robotouch.kernel.streaming.event_schedules import (
     VISIBLE_EVENT_PROFILE,
     extend_event_parameters,
     validate_event_schedule,
 )
-from robotactile.kernel.streaming.temporal import maximum_source_age
+from robotouch.kernel.streaming.temporal import maximum_source_age
 
 SLOTS = ("left", "right")
 

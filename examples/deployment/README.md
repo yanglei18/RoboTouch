@@ -25,7 +25,7 @@ your own SSH credentials, server addresses, checkpoints and queue/fleet configur
 
 ## Portable batch preparation
 
-The N0 60 Hz preparer loads the [default RobTouch protocol](../../docs/noise-baseline.md)
+The N0 60 Hz preparer loads the [default RoboTouch protocol](../../docs/noise-baseline.md)
 automatically. Supply the frozen task templates. If you pass `--contract`
 explicitly, its content must match the default. The preparer rejects changes
 to the cohort or noise parameters. Other model preparers must call

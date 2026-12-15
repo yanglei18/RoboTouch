@@ -1,6 +1,6 @@
-# Historical RobTouch evaluation materials
+# Historical RoboTouch evaluation materials
 
-RobTouch can recompute four historical snapshots from accepted condition counts. **The report’s main table requires a separate source matrix whose lineage remains unresolved.** See the [benchmark](benchmark.md) and [snapshot metrics](snapshot-metrics.md) for the definitions and evidence limits.
+RoboTouch can recompute four historical snapshots from accepted condition counts. **The report’s main table requires a separate source matrix whose lineage remains unresolved.** See the [benchmark](benchmark.md) and [snapshot metrics](snapshot-metrics.md) for the definitions and evidence limits.
 
 The archive was prepared on 2026-11-15 from existing frozen files and summaries without new experiments, tests, audits, deployments or scientific changes. At that point the source was an uncommitted developer-alpha candidate. `source-state.json` preserves the preparation baseline. Git tracks later committed versions.
 

@@ -17,39 +17,40 @@ from dataclasses import replace
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-from robotactile.artifacts import read_json, write_json
-from robotactile.coordinator import validate_queue
-from robotactile.deployment import _install_file, prepare_deployment
-from robotactile.fleet import validate_fleet
-from robotactile.integrations.univtac_requests import load_live_univtac_request
-from robotactile.integrations.univtac_requests.identity import (
+from robotouch import __version__
+from robotouch.artifacts import read_json, write_json
+from robotouch.coordinator import validate_queue
+from robotouch.deployment import _install_file, prepare_deployment
+from robotouch.fleet import validate_fleet
+from robotouch.integrations.univtac_requests import load_live_univtac_request
+from robotouch.integrations.univtac_requests.identity import (
     expected_model_config_sha256,
 )
-from robotactile.integrations.univtac_requests.loading import backend_config_for_request
-from robotactile.integrations.univtac_requests.trials import system_manifest_hash
-from robotactile.kernel.fault_timing import (
+from robotouch.integrations.univtac_requests.loading import backend_config_for_request
+from robotouch.integrations.univtac_requests.trials import system_manifest_hash
+from robotouch.kernel.fault_timing import (
     ZERO_ONE_ONSET_DERIVATION,
     resolve_start_index,
 )
-from robotactile.model_support.action_specs import EE8_ACTION_SPEC
-from robotactile.model_support.n0_normalization import (
+from robotouch.model_support.action_specs import EE8_ACTION_SPEC
+from robotouch.model_support.n0_normalization import (
     LEGACY_NORMALIZATION,
     NORMALIZATION_REVISIONS,
     UINT8_NORMALIZATION,
     validate_normalization_selection,
 )
-from robotactile.noise_baseline import (
+from robotouch.noise_baseline import (
     require_baseline_contract,
     require_baseline_protocol,
 )
-from robotactile.noise_contract import (
+from robotouch.noise_contract import (
     CHALLENGE_FORMAL_CONTRACT_SCHEMA,
     VISIBLE_FORMAL_CONTRACT_SCHEMA,
     materialize_noise_contract,
 )
-from robotactile.observation_archive import rest_reference_from_dict
-from robotactile.planning import build_engineering_supervised_plan, build_shared_queue
-from robotactile.protocol import FrozenProtocol, content_hash
+from robotouch.observation_archive import rest_reference_from_dict
+from robotouch.planning import build_engineering_supervised_plan, build_shared_queue
+from robotouch.protocol import FrozenProtocol, content_hash
 
 
 def digest(path: Path) -> str:
@@ -175,7 +176,7 @@ def noise_protocol_variants(
 
 
 def snapshot(repo: Path, output: Path) -> tuple[str, str]:
-    package = "robotactile_next-0.1.0a3"
+    package = f"robotouch-{__version__}"
     stream = io.BytesIO()
     candidates: list[Path] = []
     for directory in ("src", "examples/deployment", "examples/protocols"):
@@ -215,7 +216,7 @@ def batch_normalization_options(args: argparse.Namespace, contract: dict) -> dic
     )
     if response_v2 and revision != UINT8_NORMALIZATION:
         raise ValueError(
-            "The default RobTouch protocol requires explicit "
+            "The default RoboTouch protocol requires explicit "
             "--normalization-revision uint8_fixed_255_v1"
         )
     validate_normalization_selection(revision, source, require_source=True)
@@ -254,7 +255,7 @@ def prepare(args: argparse.Namespace) -> dict:
         args.template, original, getattr(args, "template_fleet", None)
     )
     if args.contract is None:
-        from robtouch import load_default_contract
+        from robotouch import load_default_contract
 
         contract = load_default_contract()
     else:
@@ -274,8 +275,8 @@ def prepare(args: argparse.Namespace) -> dict:
     source_root = remote_source_root / source_sha
     source_package = source_root / package
     bridge_sha = digest(repo / "examples/deployment/legacy_n0.py")
-    session_sha = digest(repo / "src/robotactile/integrations/univtac.py")
-    runtime_factory_sha = digest(repo / "src/robotactile/qualification_runtime.py")
+    session_sha = digest(repo / "src/robotouch/integrations/univtac.py")
+    runtime_factory_sha = digest(repo / "src/robotouch/qualification_runtime.py")
     runtimes, environments = {}, {}
     for node in original["nodes"]:
         runtime = deepcopy(read_json(args.template / "nodes" / node / "runtime.json"))
@@ -648,7 +649,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--inputs", type=Path, required=True)
     parser.add_argument(
         "--contract", type=Path,
-        help="Optional JSON copy of the default RobTouch protocol. Its content must match.",
+        help="Optional JSON copy of the default RoboTouch protocol. Its content must match.",
     )
     parser.add_argument("--model-identities", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)

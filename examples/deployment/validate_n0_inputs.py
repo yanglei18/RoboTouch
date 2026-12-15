@@ -16,17 +16,18 @@ from dataclasses import asdict
 from functools import partial
 from pathlib import Path
 
-from robotactile.artifacts import read_json, read_publication
-from robotactile.model_support.n0_normalization import NORMALIZATION_REVISIONS
-from robotactile.model_support.policies.n0_input_reference import (
+from robotouch.artifacts import read_json, read_publication
+from robotouch.model_support.n0_normalization import NORMALIZATION_REVISIONS
+from robotouch.model_support.policies.n0_input_reference import (
     N0TactileProfile,
     N0TactileReference,
     WanTactileEncoder,
     validate_n0_observed_tactile_evidence,
 )
-from robotactile.protocol import FrozenProtocol
-from robotactile.results import ExecutionBinding
-from robotactile.worker import load_component
+from robotouch.protocol import FrozenProtocol
+from robotouch.qualification_runtime import CLEAN_VALIDATOR, ENGINEERING_VALIDATOR
+from robotouch.results import ExecutionBinding
+from robotouch.worker import load_component
 
 
 def digest(path: Path) -> str:
@@ -131,10 +132,7 @@ def main() -> None:
     if args.condition not in protocol.document["conditions"]:
         parser.error("condition is outside original plan")
     validator = load_component(plan["validator"], plan["validator_sha256"])
-    if plan["validator"] in {
-        "robotactile.qualification_runtime:validate_clean_attempt",
-        "robotactile.qualification_runtime:validate_engineering_attempt",
-    }:
+    if plan["validator"] in {CLEAN_VALIDATOR, ENGINEERING_VALIDATOR}:
         validator = partial(validator, max_condition_bytes=plan["max_bytes"])
     native = args.source_root / "n0_twam"
     server = native / "n0_twam_server.py"

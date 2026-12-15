@@ -9,15 +9,15 @@ import pytest
 from test_dense_source_clock import request_for_clock
 from test_dynamic_noise import contract_and_inputs, optical_fixture
 
-from robotactile.integrations.univtac_requests import loading
-from robotactile.integrations.univtac_requests.contracts import LivePolicyKind
-from robotactile.integrations.univtac_requests.trials import Condition
-from robotactile.kernel.manifests import FaultManifest
-from robotactile.kernel.optical.f4_area import VISIBLE_F4_AREA_PROFILE, requested_area
-from robotactile.kernel.runtime import apply_fault
-from robotactile.kernel.streaming.context_dynamics import validate_context_schedule
-from robotactile.kernel.streaming.session import StreamingFaultSession
-from robotactile.noise_contract import fault_timing_summary, materialize_noise_contract
+from robotouch.integrations.univtac_requests import loading
+from robotouch.integrations.univtac_requests.contracts import LivePolicyKind
+from robotouch.integrations.univtac_requests.trials import Condition
+from robotouch.kernel.manifests import FaultManifest
+from robotouch.kernel.optical.f4_area import VISIBLE_F4_AREA_PROFILE, requested_area
+from robotouch.kernel.runtime import apply_fault
+from robotouch.kernel.streaming.context_dynamics import validate_context_schedule
+from robotouch.kernel.streaming.session import StreamingFaultSession
+from robotouch.noise_contract import fault_timing_summary, materialize_noise_contract
 
 TEMPLATE = Path(__file__).parents[1] / "examples/protocols/mechanism_driven_v4.json"
 

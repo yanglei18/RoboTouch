@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from robotactile import fleet
+from robotouch import fleet
 
 
 @pytest.fixture

@@ -1,6 +1,6 @@
 # Plug in a PyTorch policy
 
-After installing RobTouch, run the [CPU example](../examples/05_pytorch_policy.py)
+After installing RoboTouch, run the [CPU example](../examples/05_pytorch_policy.py)
 from the repository root. Only PyTorch users need the extra dependency.
 
 ```sh

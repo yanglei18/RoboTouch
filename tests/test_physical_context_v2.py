@@ -6,12 +6,12 @@ import numpy as np
 import pytest
 from test_dynamic_noise import contract_and_inputs, optical_fixture
 
-from robotactile.kernel.contracts import array_sha256, build_evaluation_record
-from robotactile.kernel.manifests import FaultManifest
-from robotactile.kernel.reference_signatures import expected_pixel_payloads
-from robotactile.kernel.runtime import apply_fault
-from robotactile.kernel.streaming import StreamingFaultSession
-from robotactile.noise_contract import materialize_noise_contract
+from robotouch.kernel.contracts import array_sha256, build_evaluation_record
+from robotouch.kernel.manifests import FaultManifest
+from robotouch.kernel.reference_signatures import expected_pixel_payloads
+from robotouch.kernel.runtime import apply_fault
+from robotouch.kernel.streaming import StreamingFaultSession
+from robotouch.noise_contract import materialize_noise_contract
 
 
 def compiled(length=40, period=0.25):

@@ -1,4 +1,4 @@
-# Contributing to RobTouch
+# Contributing to RoboTouch
 
 Start with the [method and operator guide](docs/benchmark.md),
 [code map](docs/code-map.md) and [extension examples](docs/development.md).
@@ -8,7 +8,7 @@ applicable notices when reusing code.
 
 ## Choose the right boundary
 
-- **Policy or simulator** — implement the [public interfaces](src/robotactile/api.py).
+- **Policy or simulator** — implement the [public interfaces](src/robotouch/api.py).
   Keep preprocessing, action execution and checkpoint identity in the adapter.
   Keep fault state in the shared kernel so every policy receives the same
   intervention contract.
@@ -22,7 +22,7 @@ applicable notices when reusing code.
   Keep monitoring read-only and follow the [lifecycle rules](docs/control-lifecycle.md).
   Record scheduling changes separately from the scientific protocol.
 
-Place reusable modules under `src/robotactile` and portable examples under
+Place reusable modules under `src/robotouch` and portable examples under
 `examples`. Preserve historical readers. A change to checkpoints, dose, timing,
 calibration, seeds, acceptance or outcome selection needs a separately
 identified protocol. See the [frozen baseline](docs/noise-baseline.md).
@@ -39,9 +39,9 @@ These are the development commands for an isolated Python 3.10+ environment.
 
 ```sh
 python -m pip install -e '.[dev,preview]'
-python -m ruff check src/robotactile tests examples scripts
+python -m ruff check src tests examples scripts
 python -m pytest -q tests
-python -m robotactile.cli --help
+python -m robotouch.cli --help
 python examples/deployment/prepare_noise_batch.py --help
 ```
 

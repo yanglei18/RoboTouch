@@ -1,11 +1,11 @@
 """CPU toy example: compare Clean and C1 feedback on synthetic observations.
 
-Run with python examples/03_closed_loop.py after installing RobTouch.
+Run with python examples/03_closed_loop.py after installing RoboTouch.
 The fixture ends at its horizon (timeout). It has no task success metric.
 """
 
-from robotactile.synthetic import StepPolicy, SyntheticBackend
-from robtouch import api, evaluate_pair
+from robotouch.synthetic import StepPolicy, SyntheticBackend
+from robotouch import api, evaluate_pair
 
 
 class BalancePolicy(StepPolicy):

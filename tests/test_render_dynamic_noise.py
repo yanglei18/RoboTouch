@@ -8,8 +8,8 @@ import numpy as np
 from test_f3_pronounced import pronounced_manifest
 from test_physical_optical_v3 import fixture
 
-from robotactile.kernel.contracts import ContactPhase
-from robotactile.kernel.optical.contact_dynamics import ContactDynamics
+from robotouch.kernel.contracts import ContactPhase
+from robotouch.kernel.optical.contact_dynamics import ContactDynamics
 
 PREVIEW = runpy.run_path(
     str(Path(__file__).parents[1] / "examples/preview/render_dynamic_noise.py")

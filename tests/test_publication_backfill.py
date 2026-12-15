@@ -6,10 +6,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from robotactile.controller import BatchController, Job
-from robotactile.protocol import GroupKey
-from robotactile.publisher import PublishOutcome
-from robotactile.results import ExecutionBinding
+from robotouch.controller import BatchController, Job
+from robotouch.protocol import GroupKey
+from robotouch.publisher import PublishOutcome
+from robotouch.results import ExecutionBinding
 
 
 @pytest.fixture
@@ -183,7 +183,7 @@ def test_busy_capacity_retains_acknowledged_outcome_and_wakes_only_after_release
 def test_publication_recovery_budget_is_unchanged(
     rig, monkeypatch, error_type, error_errno, prior_failures, delay, count_failure
 ):
-    monkeypatch.setattr("robotactile.controller.time.time", lambda: 100.0)
+    monkeypatch.setattr("robotouch.controller.time.time", lambda: 100.0)
     rig.outcomes.clear()
     binding = rig.jobs[1].binding
     rig.pending[binding.sha256]["failure_count"] = prior_failures

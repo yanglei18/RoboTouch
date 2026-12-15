@@ -6,8 +6,8 @@ from pathlib import Path
 
 import torch
 
-from robtouch import TactileFault, TorchPolicy, api, evaluate_pair
-from robtouch.demo import CenteringBackend, evaluate_demo
+from robotouch import TactileFault, TorchPolicy, api, evaluate_pair
+from robotouch.sdk.demo import CenteringBackend, evaluate_demo
 
 ACTION_SPEC = "qpos8_next_step"
 

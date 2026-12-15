@@ -1,7 +1,7 @@
 # Evaluate Clean and all 14 faults
 
 Use one policy and one simulator to compare all conditions at matching
-initial states. RobTouch selects the default perturbation protocol. You do
+initial states. RoboTouch selects the default perturbation protocol. You do
 not need a version name, a severity flag or a loop over fault IDs.
 
 ## Try the complete workflow on CPU
@@ -28,7 +28,7 @@ file, the denominators and the meaning of an undefined score.
 Both demos use one synthetic seed. Two fingertip images change as the
 controller moves a joint. A ten-second sequence at 60 Hz includes contact,
 motion and release. Success depends on the final joint position. The
-[demo backend](../src/robtouch/demo.py) supplies its own rest images and
+[demo backend](../src/robotouch/sdk/demo.py) supplies its own rest images and
 calibration. Its output carries `mode=synthetic`. It illustrates the
 evaluation flow and cannot establish performance on a benchmark task.
 
@@ -39,7 +39,7 @@ For a real task, prepare the following inputs in your own project.
 | Input | What the runner needs |
 | --- | --- |
 | Task protocol | A complete single-task `FrozenProtocol` JSON file with the approved seeds, condition orders, limits and materialized manifests. |
-| Rest reference | The matching `RestReferenceBundle` JSON produced by `robotactile.observation_archive.rest_reference_to_dict`, including both raw image payloads. |
+| Rest reference | The matching `RestReferenceBundle` JSON produced by `robotouch.observation_archive.rest_reference_to_dict`, including both raw image payloads. |
 | Simulator | A [backend factory](policy-adapter.md#connect-a-simulator) that returns clean observations at the task's recorded cadence and implements the task's success criterion. |
 | Policy | A [PyTorch factory](pytorch.md) or [another policy adapter](policy-adapter.md#connect-a-model) with the correct checkpoint, instruction, preprocessing, and action space. |
 
@@ -53,7 +53,7 @@ demo data.
 
 ### Define the task module
 
-Create `my_project/robtouch_job.py` in your installed Python project. In
+Create `my_project/robotouch_job.py` in your installed Python project. In
 this template `.adapters` is your module. It supplies `make_backend(scope)`
 for this task and `make_policy(scope, *, checkpoint)` for your model.
 Change the file paths, instruction and action space to match your task.
@@ -62,7 +62,7 @@ Change the file paths, instruction and action space to match your task.
 from functools import partial
 from pathlib import Path
 
-from robtouch import BenchmarkTask
+from robotouch import BenchmarkTask
 from .adapters import make_backend, make_policy
 
 
@@ -97,7 +97,7 @@ or pass the condition label to your model.
 With your project importable in the same environment, run one command.
 
 ```sh
-python examples/06_evaluate_all.py --tasks my_project.robtouch_job --output ../my-run
+python examples/06_evaluate_all.py --tasks my_project.robotouch_job --output ../my-run
 ```
 
 Use a trusted local module. The command imports it and calls `build_tasks()`.
@@ -105,8 +105,8 @@ Omitting `--tasks` explicitly selects the CPU demo. You can also call the
 same runner directly from Python instead of using the command.
 
 ```python
-from my_project.robtouch_job import build_tasks
-from robtouch import evaluate_all
+from my_project.robotouch_job import build_tasks
+from robotouch import evaluate_all
 
 summary = evaluate_all(build_tasks(), output_dir="../my-python-run")
 print(summary["coverage"])

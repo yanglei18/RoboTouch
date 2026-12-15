@@ -10,12 +10,12 @@ import pytest
 import test_scheduling_transfer as scheduling_tests
 from test_controller_rpc_nonblocking import SyntheticExecutor, synthetic_validator
 
-from robotactile import controller as control_module
-from robotactile.artifacts import ArtifactStore, read_json
-from robotactile.coordinator import Coordinator, QueueLedger, coordinator_server
-from robotactile.linux_executor import GPUState
-from robotactile.protocol import FrozenProtocol, content_hash
-from robotactile.supervisor import NodeSupervisor
+from robotouch import controller as control_module
+from robotouch.artifacts import ArtifactStore, read_json
+from robotouch.coordinator import Coordinator, QueueLedger, coordinator_server
+from robotouch.linux_executor import GPUState
+from robotouch.protocol import FrozenProtocol, content_hash
+from robotouch.supervisor import NodeSupervisor
 
 source_plans = scheduling_tests.plans
 

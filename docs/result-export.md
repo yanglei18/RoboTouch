@@ -1,4 +1,4 @@
-# Reading a local RobTouch run
+# Reading a local RoboTouch run
 
 After [running all conditions](evaluate-all.md), open `report.html` offline to see
 matched seed counts, the task-by-fault heatmap, task-equal fault drops and a
@@ -74,7 +74,7 @@ comparison has an undefined drop, its wRD is also undefined. JSON uses
 `null`, CSV uses an empty cell and HTML shows a dash. Clean itself has no
 per-condition drop.
 
-The runner calls `robtouch.report.export_results(directory, rows, config)`
+The runner calls `robotouch.sdk.report.export_results(directory, rows, config)`
 once for a single model and mode. It returns the contents of `summary.json`
 and requires an existing empty directory. Each output file is created
 exclusively to protect earlier results.

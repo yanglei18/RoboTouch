@@ -15,21 +15,21 @@ from pathlib import Path
 
 from legacy_univtac import components, load_request
 
-from robotactile.artifacts import write_json
-from robotactile.endpoint import command_with_port
-from robotactile.kernel.contracts import canonical_hash
-from robotactile.model_support.assets.io import file_sha256
-from robotactile.model_support.policies.tactile_availability import (
+from robotouch.artifacts import write_json
+from robotouch.endpoint import command_with_port
+from robotouch.kernel.contracts import canonical_hash
+from robotouch.model_support.assets.io import file_sha256
+from robotouch.model_support.policies.tactile_availability import (
     TactileAvailabilityMode,
     ZeroFillTactilePolicy,
 )
-from robotactile.resources import ResourceScope
-from robotactile.runtime import isolated_environment, start_local_service
+from robotouch.resources import ResourceScope
+from robotouch.runtime import isolated_environment, start_local_service
 
 
 def validate_binding(binding: dict, request: object) -> None:
     """Bind the source request to its source binding, including wrapper identity."""
-    from robotactile.integrations.univtac_requests.identity import (
+    from robotouch.integrations.univtac_requests.identity import (
         expected_model_config_sha256,
     )
 
@@ -156,11 +156,11 @@ def policy_factory(
     wrap = mode is TactileAvailabilityMode.ZERO_FILL and model != "n0_vtla"
     inner = replace(identity, supports_structural_absence=False) if wrap else identity
     if model == "n0_vtla":
-        from robotactile.model_support.policies.n0_vtla import OfficialN0VTLAPolicy
-        from robotactile.model_support.policies.n0_vtla_execution import (
+        from robotouch.model_support.policies.n0_vtla import OfficialN0VTLAPolicy
+        from robotouch.model_support.policies.n0_vtla_execution import (
             n0_vtla_execution_steps,
         )
-        from robotactile.model_support.transport.n0_vtla import OfficialN0VTLAClient
+        from robotouch.model_support.transport.n0_vtla import OfficialN0VTLAClient
 
         size = n0_vtla_execution_steps(request.n0_vtla_execution_profile, task)
 
@@ -175,8 +175,8 @@ def policy_factory(
                 execution_profile=request.n0_vtla_execution_profile,
             )
     elif model == "ftp1_policy":
-        from robotactile.model_support.policies.ftp1_policy import OfficialFTP1Policy
-        from robotactile.model_support.transport.ftp1 import OfficialFTP1PolicyClient
+        from robotouch.model_support.policies.ftp1_policy import OfficialFTP1Policy
+        from robotouch.model_support.transport.ftp1 import OfficialFTP1PolicyClient
 
         size = 1
 
@@ -196,11 +196,11 @@ def policy_factory(
                 use_wrist=entry["use_wrist"],
             )
     else:
-        from robotactile.model_support.policies.dream_tac import (
+        from robotouch.model_support.policies.dream_tac import (
             DreamTacGripperMapping,
             OfficialDreamTacPolicy,
         )
-        from robotactile.model_support.transport.dream_tac import OfficialDreamTacClient
+        from robotouch.model_support.transport.dream_tac import OfficialDreamTacClient
 
         size = 20
 

@@ -1,8 +1,8 @@
 # RoboTouch · from the report to the code
 
 The December 2026 technical report asks how a policy changes its behavior when
-touch becomes unreliable. RobTouch is the repository for the benchmark.
-The historical Python package name remains `robotactile`.
+touch becomes unreliable. RoboTouch is the repository for the benchmark.
+The Python package and CLI are both named `robotouch`.
 
 Try the [array API](data-format.md) to follow a single swap,
 then [visualize all 14 faults](../examples/preview/README.md). When you
@@ -11,12 +11,12 @@ to see how its actions change subsequent contacts.
 
 | Report topic | Implementation | What to inspect |
 | --- | --- | --- |
-| Observation failures | [Operator IDs](../src/robotactile/kernel/constants.py) and [streaming session](../src/robotactile/kernel/streaming/session.py) | Which past or current sample reaches each finger |
-| Fault definitions | [Default protocol](noise-baseline.md) and [sampling](../src/robotactile/kernel/sampling.py) | Dose, event timing, rest image and calibration |
-| Closed-loop evaluation | [Episode engine](../src/robotactile/engine.py) and [UniVTAC backend](../src/robotactile/integrations/univtac_backend/) | Reset, policy calls, executed actions and terminal signals |
-| Vision-tactile models | [Registry](../src/robotactile/models.py) and [policy adapters](../src/robotactile/model_support/policies/) | Camera views, normalization, checkpoint and action semantics |
-| Input evidence | [Input validation](../src/robotactile/input_validation.py) and [noise validation](../src/robotactile/noise_validation.py) | What was delivered and which effects were observable |
-| Robustness metrics | [Scoring counted outcomes](../src/robotactile/benchmark.py) and [exporter](../scripts/paper_reproduce.py) | Success rates, mRD, worst-fault and worst-task drops |
+| Observation failures | [Operator IDs](../src/robotouch/kernel/constants.py) and [streaming session](../src/robotouch/kernel/streaming/session.py) | Which past or current sample reaches each finger |
+| Fault definitions | [Default protocol](noise-baseline.md) and [sampling](../src/robotouch/kernel/sampling.py) | Dose, event timing, rest image and calibration |
+| Closed-loop evaluation | [Episode engine](../src/robotouch/engine.py) and [UniVTAC backend](../src/robotouch/integrations/univtac_backend/) | Reset, policy calls, executed actions and terminal signals |
+| Vision-tactile models | [Registry](../src/robotouch/models.py) and [policy adapters](../src/robotouch/model_support/policies/) | Camera views, normalization, checkpoint and action semantics |
+| Input evidence | [Input validation](../src/robotouch/input_validation.py) and [noise validation](../src/robotouch/noise_validation.py) | What was delivered and which effects were observable |
+| Robustness metrics | [Scoring counted outcomes](../src/robotouch/benchmark.py) and [exporter](../scripts/paper_reproduce.py) | Success rates, mRD, worst-fault and worst-task drops |
 
 ## Where the intervention happens
 
@@ -71,9 +71,9 @@ supply exact task parameters for the archived runs.
 | C1 | Sensor Identity Swap | Exchange left and right images at delivery. | `C1_sensor_identity_misrouting` |
 | C2 | Frame Misregistration | Shift the frame horizontally and vary vertical slip and rotation. | `C2_frame_misregistration` |
 
-The [availability and context handlers](../src/robotactile/kernel/streaming/availability_context.py),
-[optical response](../src/robotactile/kernel/optical/delivery.py) and
-[temporal buffer](../src/robotactile/kernel/streaming/temporal.py) share
+The [availability and context handlers](../src/robotouch/kernel/streaming/availability_context.py),
+[optical response](../src/robotouch/kernel/optical/delivery.py) and
+[temporal buffer](../src/robotouch/kernel/streaming/temporal.py) share
 one streaming session interface. See [F3 and F6 equations](optical-response-v2.md)
 for the raw-image operations. These faults model observation failures.
 Their parameter values do not calibrate physical damage to a real sensor.

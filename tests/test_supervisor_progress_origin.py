@@ -2,10 +2,10 @@
 
 import pytest
 
-from robotactile.linux_executor import GPUState, Limits, Recipe, UnitState
-from robotactile.protocol import GroupKey
-from robotactile.results import ExecutionBinding
-from robotactile.supervisor import AdmissionBlocked, NodeSupervisor
+from robotouch.linux_executor import GPUState, Limits, Recipe, UnitState
+from robotouch.protocol import GroupKey
+from robotouch.results import ExecutionBinding
+from robotouch.supervisor import AdmissionBlocked, NodeSupervisor
 
 
 class Executor:

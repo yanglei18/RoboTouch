@@ -140,7 +140,7 @@ The preparer already performs this check. Repeat only if inputs changed.
 python - "$NEW_BATCH/deployment.json" <<'PY'
 import sys
 from pathlib import Path
-from robotactile.deployment import prepare_deployment
+from robotouch.deployment import prepare_deployment
 
 _, prepared = prepare_deployment(Path(sys.argv[1]))
 print({"local_deployment_declaration": "valid", "nodes": len(prepared), "launches": 0})
@@ -151,7 +151,7 @@ Check SSH, remote files, GPUs, weights and model compatibility separately.
 Once authorized, transfer the declared files.
 
 ```sh
-python -m robotactile.cli deploy \
+python -m robotouch.cli deploy \
   --config "$NEW_BATCH/deployment.json" \
   --output "$NEW_BATCH/deployment-receipt.json"
 ```
@@ -161,7 +161,7 @@ starting workers. Use a new receipt path. Launch with the same batch and
 the frozen coordinator port.
 
 ```sh
-python -m robotactile.cli batch-serve \
+python -m robotouch.cli batch-serve \
   --plan "$NEW_BATCH/queue.json" \
   --fleet "$NEW_BATCH/fleet.json" \
   --state "$NEW_BATCH/control/batch-state" \
@@ -185,7 +185,7 @@ Leave existing executions on their pinned versions and preserve retry grants.
 collector in a separate terminal if no collector already owns this batch.
 
 ```sh
-python -m robotactile.cli gpu-collect --batch "$NEW_BATCH" --interval 30
+python -m robotouch.cli gpu-collect --batch "$NEW_BATCH" --interval 30
 ```
 
 `active_fleet()` reads `fleet_path` from service status and checks the schema,
@@ -214,11 +214,11 @@ See [remote mirror settings](monitoring.md#remote-central-coordinator-json-only-
 With the original node plan and matching ledger, extract and summarize accepted records offline.
 
 ```sh
-python -m robotactile.cli batch-snapshot \
+python -m robotouch.cli batch-snapshot \
   --plan "${NODE_PLAN:?set the original supported batch plan}" \
   --ledger "${LEDGER_PATH:?set its matching ledger}" \
   --output "${SNAPSHOT_OUT:?set a new external snapshot file}"
-python -m robotactile.cli batch-summary --source "$SNAPSHOT_OUT"
+python -m robotouch.cli batch-summary --source "$SNAPSHOT_OUT"
 ```
 
 Use a supported original batch plan for `batch-snapshot`. A queue-node control
@@ -227,7 +227,7 @@ recorded accepted metrics only. For scientific revalidation, supply the original
 frozen protocol, explicitly selected complete publications and a trusted validator.
 
 ```sh
-python -m robotactile.cli score \
+python -m robotouch.cli score \
   --protocol "${PROTOCOL_PATH:?set the original frozen protocol}" \
   --publication "${PUBLICATION_PATH:?set the original publication}" \
   --validator "${VALIDATOR_SPEC:?set the trusted module:callable}" \
@@ -246,7 +246,7 @@ authorized execution that preserves historical results.
 
 ## Scope
 
-RobTouch exposes preparation, transfer, control and artifact readers. Obtain
+RoboTouch exposes preparation, transfer, control and artifact readers. Obtain
 versioned production environments, full templates, input evidence and missing
 checkpoints from the experiment maintainers. This handoff includes no universal
 installer or runtime acceptance record. The service-status-to-collector path

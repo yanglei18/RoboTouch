@@ -49,7 +49,7 @@ def test_package_metadata_and_sdist_paths_match_checkout():
     # stdlib-only on Python 3.10 as well; these fields are simple literal strings.
     text = (ROOT / "pyproject.toml").read_text()
     declared = re.search(r'^version = "([^"]+)"$', text, flags=re.M).group(1)
-    package = ast.parse((ROOT / "src/robotactile/__init__.py").read_text())
+    package = ast.parse((ROOT / "src/robotouch/__init__.py").read_text())
     versions = [
         ast.literal_eval(node.value)
         for node in package.body

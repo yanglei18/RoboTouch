@@ -32,7 +32,7 @@ jobs:
       - name: Install CPU development and preview dependencies
         run: python -m pip install '.[dev,preview]'
       - name: Lint
-        run: python -m ruff check src/robotactile tests examples scripts
+        run: python -m ruff check src tests examples scripts
       - name: CPU contracts (no models, SSH or deployment)
         run: |
           python -m pytest -q --junitxml="$RUNNER_TEMP/cpu-tests.xml"
@@ -51,8 +51,8 @@ jobs:
           python -m venv "$RUNNER_TEMP/wheel-env"
           "$RUNNER_TEMP/wheel-env/bin/python" -m pip install "$RUNNER_TEMP"/release-dist/*.whl
           cd "$RUNNER_TEMP"
-          "$RUNNER_TEMP/wheel-env/bin/python" -I -m robotactile.cli --help
-          "$RUNNER_TEMP/wheel-env/bin/python" -I -c "from robotactile.integrations.univtac_backend.registry import load_registry; load_registry()"
+          "$RUNNER_TEMP/wheel-env/bin/python" -I -m robotouch.cli --help
+          "$RUNNER_TEMP/wheel-env/bin/python" -I -c "from robotouch.integrations.univtac_backend.registry import load_registry; load_registry()"
 
   torch-boundary:
     runs-on: ubuntu-24.04

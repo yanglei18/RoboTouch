@@ -11,17 +11,17 @@ from typing import Any
 import numpy as np
 import pytest
 
-from robotactile.cli import main
-from robotactile.kernel.contracts import canonical_hash
-from robotactile.kernel.fault_timing import resolve_start_index
-from robotactile.kernel.fixtures import (
+from robotouch.cli import main
+from robotouch.kernel.contracts import canonical_hash
+from robotouch.kernel.fault_timing import resolve_start_index
+from robotouch.kernel.fixtures import (
     make_synthetic_episode,
     make_synthetic_rest_references,
 )
-from robotactile.kernel.manifests import FaultManifest
-from robotactile.kernel.optical.delivery import OpticalDelivery
-from robotactile.kernel.runtime import apply_fault
-from robotactile.noise_contract import materialize_noise_contract
+from robotouch.kernel.manifests import FaultManifest
+from robotouch.kernel.optical.delivery import OpticalDelivery
+from robotouch.kernel.runtime import apply_fault
+from robotouch.noise_contract import materialize_noise_contract
 
 PROTOCOLS = Path(__file__).resolve().parents[1] / "examples" / "protocols"
 PROFILE = "s5_immediate_at_onset_v1"
@@ -334,7 +334,7 @@ def cli_files(
         sys,
         "argv",
         [
-            "robotactile-next",
+            "robotouch",
             "noise-manifests",
             "--contract",
             str(contract_path),

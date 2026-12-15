@@ -14,10 +14,10 @@ or install `imageio-ffmpeg` in the same environment.
 
 ```sh
 python -m pip install -e '.[preview]'
-python examples/preview/render_dynamic_noise.py --output ../robtouch-gallery
+python examples/preview/render_dynamic_noise.py --output ../robotouch-gallery
 ```
 
-Choose a new or empty directory. Open **`../robtouch-gallery/index.html`**
+Choose a new or empty directory. Open **`../robotouch-gallery/index.html`**
 in a browser. For a single video, open `all14-overview.mp4`. The gallery
 also writes individual videos and a `provenance.json` record of the source,
 template, clock and seed.
@@ -34,7 +34,7 @@ and release. Then compare the two fingers at the same delivery time.
 | T2 vs T3 | A repeated source frame vs different source times on the two fingers | A plausible image can be stale. |
 | Clean vs C1 | Left and right contact patterns exchange destinations | Sensor identity can change while the pixels remain intact. |
 
-The gallery uses the [default RobTouch protocol](../../docs/noise-baseline.md)
+The gallery uses the [default RoboTouch protocol](../../docs/noise-baseline.md)
 and operator seed 17. The kernel processes 601 consecutive frames at 60 Hz.
 Frame zero stays clean and the active window starts at index one.
 The gallery displays every third frame at 20 fps. Changing `--display-stride`
@@ -55,12 +55,12 @@ For the default window, use `N = 601`.
 | `contact_active` | `[N]` | Boolean contact flag shared by both slots at each sample |
 
 The synthetic gallery writes a compatible example at
-`../robtouch-gallery/source.npz`. Replace the input path below with your
+`../robotouch-gallery/source.npz`. Replace the input path below with your
 own archive when ready.
 
 ```sh
 python examples/preview/render_dynamic_noise.py \
-  --source-npz ../robtouch-gallery/source.npz \
+  --source-npz ../robotouch-gallery/source.npz \
   --output ../robtouch-replay
 ```
 

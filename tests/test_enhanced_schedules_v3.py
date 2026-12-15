@@ -6,14 +6,14 @@ import numpy as np
 import pytest
 from test_physical_events_v2 import OPS, SLOTS, schedule
 
-from robotactile.kernel.streaming.context_dynamics import (
+from robotouch.kernel.streaming.context_dynamics import (
     CONTEXT_PROFILE,
     ENHANCED_CONTEXT_PROFILE,
     extend_context_parameters,
     pose_at,
     validate_context_schedule,
 )
-from robotactile.kernel.streaming.event_schedules import (
+from robotouch.kernel.streaming.event_schedules import (
     ENHANCED_EVENT_PROFILE,
     EVENT_PROFILE,
     validate_event_schedule,

@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import sys
 
-from robotactile.model_support.n0_normalization import LEGACY_NORMALIZATION
-from robotactile.model_support.n0_server import main as _main
-from robotactile.model_support.n0_server import serve as _serve
+from robotouch.model_support.n0_normalization import LEGACY_NORMALIZATION
+from robotouch.model_support.n0_server import main as _main
+from robotouch.model_support.n0_server import serve as _serve
 
 
 def serve(

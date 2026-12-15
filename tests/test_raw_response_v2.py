@@ -8,14 +8,14 @@ import numpy as np
 import pytest
 from test_challenge_contract_v7 import make
 
-from robotactile.kernel.contracts import array_sha256, build_evaluation_record
-from robotactile.kernel.manifests import FaultManifest
-from robotactile.kernel.optical.delivery import OpticalDelivery
-from robotactile.kernel.optical.dynamics import dynamic_surface_mask
-from robotactile.kernel.optical.fields import marker_mask
-from robotactile.kernel.optical.validation import measure_optical
-from robotactile.kernel.runtime import apply_fault
-from robotactile.noise_contract import materialize_noise_contract
+from robotouch.kernel.contracts import array_sha256, build_evaluation_record
+from robotouch.kernel.manifests import FaultManifest
+from robotouch.kernel.optical.delivery import OpticalDelivery
+from robotouch.kernel.optical.dynamics import dynamic_surface_mask
+from robotouch.kernel.optical.fields import marker_mask
+from robotouch.kernel.optical.validation import measure_optical
+from robotouch.kernel.runtime import apply_fault
+from robotouch.noise_contract import materialize_noise_contract
 
 ROOT = Path(__file__).parents[1] / "examples/protocols"
 

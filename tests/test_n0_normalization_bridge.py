@@ -8,7 +8,7 @@ from types import SimpleNamespace
 import pytest
 from test_n0_input_normalization import source_pair
 
-from robotactile.model_support.n0_normalization import (
+from robotouch.model_support.n0_normalization import (
     LEGACY_NORMALIZATION,
     UINT8_NORMALIZATION,
 )

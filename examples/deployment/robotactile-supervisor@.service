@@ -1,7 +1,7 @@
 # Reference template only: review users, permissions, paths and quotas before
 # installation. Nothing in the Python package installs or enables this unit.
 [Unit]
-Description=RoboTactile single-node reference controller (%i)
+Description=RoboTouch single-node reference controller (%i)
 After=local-fs.target
 StartLimitIntervalSec=300
 StartLimitBurst=3
@@ -11,7 +11,7 @@ Type=notify
 NotifyAccess=main
 User=root
 UMask=0077
-ExecStart=/opt/robotactile/venv/bin/robotactile-next supervise --config /etc/robotactile/%i.json --watch
+ExecStart=/opt/robotactile/venv/bin/robotouch supervise --config /etc/robotactile/%i.json --watch
 # After isolated qualification, administrators may add --recover-boot to retire
 # prior-boot attempts automatically on this enrolled machine. It never reboots
 # the host or relaunches an old attempt; cloned machine IDs/state are unsupported.

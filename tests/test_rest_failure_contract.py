@@ -7,9 +7,9 @@ import numpy as np
 import pytest
 from test_challenge_contract_v7 import make
 
-from robotactile.kernel.manifests import FaultManifest
-from robotactile.kernel.runtime import apply_fault
-from robotactile.noise_contract import materialize_noise_contract
+from robotouch.kernel.manifests import FaultManifest
+from robotouch.kernel.runtime import apply_fault
+from robotouch.noise_contract import materialize_noise_contract
 
 TEMPLATE = (
     Path(__file__).parents[1]

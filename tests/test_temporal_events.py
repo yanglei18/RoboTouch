@@ -5,18 +5,18 @@ from types import SimpleNamespace
 
 import pytest
 
-from robotactile.kernel.fixtures import make_synthetic_episode
-from robotactile.kernel.manifests import Observability
-from robotactile.kernel.operator_validators import validate_operator_semantics
-from robotactile.kernel.streaming.event_schedules import (
+from robotouch.kernel.fixtures import make_synthetic_episode
+from robotouch.kernel.manifests import Observability
+from robotouch.kernel.operator_validators import validate_operator_semantics
+from robotouch.kernel.streaming.event_schedules import (
     EVENT_OPERATORS,
     extend_event_parameters,
     validate_event_schedule,
 )
-from robotactile.kernel.streaming.event_schedules import (
+from robotouch.kernel.streaming.event_schedules import (
     LEGACY_EVENT_PROFILE as EVENT_PROFILE,
 )
-from robotactile.kernel.streaming.temporal import apply_temporal, maximum_source_age
+from robotouch.kernel.streaming.temporal import apply_temporal, maximum_source_age
 
 SLOTS = ("left", "right")
 

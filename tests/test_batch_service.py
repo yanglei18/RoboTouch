@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from robotactile import artifacts, batch_service, coordinator, fleet
+from robotouch import artifacts, batch_service, coordinator, fleet
 
 
 @pytest.mark.parametrize("timeline,expected_reason,expected_launches", [

@@ -9,13 +9,13 @@ import numpy as np
 import pytest
 from test_enhanced_contract_v5 import inputs_and_contract
 
-from robotactile.kernel.contracts import delivered_hash
-from robotactile.kernel.manifests import FaultManifest
-from robotactile.kernel.optical.delivery import OpticalDelivery
-from robotactile.kernel.optical.dynamics import realization
-from robotactile.kernel.runtime import apply_fault
-from robotactile.kernel.severity import severity_value
-from robotactile.noise_contract import materialize_noise_contract
+from robotouch.kernel.contracts import delivered_hash
+from robotouch.kernel.manifests import FaultManifest
+from robotouch.kernel.optical.delivery import OpticalDelivery
+from robotouch.kernel.optical.dynamics import realization
+from robotouch.kernel.runtime import apply_fault
+from robotouch.kernel.severity import severity_value
+from robotouch.noise_contract import materialize_noise_contract
 
 PROTOCOLS = Path(__file__).parents[1] / "examples/protocols"
 STEM = "mechanism_driven_v3_f3_pronounced_f4_dynamic50_80_a2_60"

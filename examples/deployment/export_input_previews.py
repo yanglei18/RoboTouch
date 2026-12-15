@@ -20,8 +20,8 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
-from robotactile.noise_contract import fault_timing_summary
-from robotactile.protocol import FrozenProtocol
+from robotouch.noise_contract import fault_timing_summary
+from robotouch.protocol import FrozenProtocol
 
 
 def plan_contexts(plan: dict) -> dict[str, dict]:
@@ -115,7 +115,7 @@ def export(config: dict, *, metadata_only: bool = False) -> dict:
     selected = selected_attempts(plan, Path(config["ledger"]))
     contexts = plan_contexts(plan)
     module = (
-        Path(__file__).resolve().parents[2] / "src/robotactile/observation_preview.py"
+        Path(__file__).resolve().parents[2] / "src/robotouch/observation_preview.py"
     )
     module_hash = hashlib.sha256(module.read_bytes()).hexdigest()
     destination = Path(config["output"])

@@ -3,8 +3,8 @@
 import numpy as np
 from test_physical_optical_v3 import v3_manifest
 
-from robotactile.kernel.contracts import ContactPhase
-from robotactile.kernel.optical.contact_dynamics import ContactDynamics
+from robotouch.kernel.contracts import ContactPhase
+from robotouch.kernel.optical.contact_dynamics import ContactDynamics
 
 
 def test_stop_coincident_with_offset_has_no_sustained_history_borrowing():

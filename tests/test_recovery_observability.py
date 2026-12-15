@@ -9,10 +9,10 @@ from dataclasses import asdict, replace
 import pytest
 import test_scheduling_transfer as scheduling
 
-from robotactile.coordinator import Coordinator, QueueLedger
-from robotactile.protocol import canonical_json, content_hash
-from robotactile.results import CleanupReceipt, ExecutionOwner, Failure, FailureKind
-from robotactile.retry import QueueRecoveryPolicy, RetryPolicy
+from robotouch.coordinator import Coordinator, QueueLedger
+from robotouch.protocol import canonical_json, content_hash
+from robotouch.results import CleanupReceipt, ExecutionOwner, Failure, FailureKind
+from robotouch.retry import QueueRecoveryPolicy, RetryPolicy
 
 plans = scheduling.plans
 

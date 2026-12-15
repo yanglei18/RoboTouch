@@ -10,8 +10,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from robtouch import TactileFault, api, evaluate_pair
-from robtouch.demo import CenteringBackend
+from robotouch import TactileFault, api, evaluate_pair
+from robotouch.sdk.demo import CenteringBackend
 
 ACTION_SPEC = "qpos8_next_step"
 FPS = 60

@@ -6,19 +6,19 @@ from dataclasses import replace
 
 import pytest
 
-from robotactile.engine import EpisodeResult
-from robotactile.kernel.closed_loop.delivery import (
+from robotouch.engine import EpisodeResult
+from robotouch.kernel.closed_loop.delivery import (
     IdentityDeliverySession,
     OnlineFaultSession,
 )
-from robotactile.kernel.constants import LOGICAL_STEP_SECONDS
-from robotactile.kernel.contracts import canonical_hash
-from robotactile.kernel.fixtures import (
+from robotouch.kernel.constants import LOGICAL_STEP_SECONDS
+from robotouch.kernel.contracts import canonical_hash
+from robotouch.kernel.fixtures import (
     make_synthetic_episode,
     make_synthetic_rest_references,
 )
-from robotactile.kernel.manifests import FaultManifest, Observability
-from robotactile.noise_validation import validate_noise_evidence
+from robotouch.kernel.manifests import FaultManifest, Observability
+from robotouch.noise_validation import validate_noise_evidence
 
 
 def capture(op="T2_held_last_freeze", length=11):
@@ -127,7 +127,7 @@ def test_offline_dynamic_binding_and_tamper(monkeypatch):
     # Execution receipts are outside this test; retained observations and all
     # delivery/diagnostic hashes are real and validated by the production path.
     monkeypatch.setattr(
-        "robotactile.noise_validation.validate_episode_receipt", lambda *a, **k: None
+        "robotouch.noise_validation.validate_episode_receipt", lambda *a, **k: None
     )
     manifest, final = capture()
     obs = final.clean_records[0].observation

@@ -139,7 +139,7 @@ and preserves acceptance and retry checks.
 
 Atomically replace `operator-admission.json` under the Coordinator state root
 with a regular file owned by the current user and mode `0600`. Use
-`robotactile.artifacts.write_json(path, document, replace=True)`. Bind
+`robotouch.artifacts.write_json(path, document, replace=True)`. Bind
 `queue_sha256` to the current frozen queue.
 
 ```json

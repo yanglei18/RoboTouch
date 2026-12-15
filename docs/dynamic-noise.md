@@ -31,7 +31,7 @@ Reset optical state per episode. Repeated source timestamps do not advance it. T
 ## Offline preview
 
 ```bash
-PYTHONPATH=src .venv/bin/python -m robotactile.observation_preview \
+PYTHONPATH=src .venv/bin/python -m robotouch.observation_preview \
   condition-result.json new-preview-directory --indices 0 1 5 10 20 40
 ```
 
@@ -41,7 +41,7 @@ Open the exported `index.html` locally for sampled clean and delivered images, d
 
 ```bash
 PYTHONPATH=src .venv/bin/python -m pytest -q tests
-.venv/bin/ruff check src/robotactile tests
+.venv/bin/ruff check src/robotouch tests
 ```
 
 See [historical validation](dynamic-noise-validation.md) for the CPU and preview evidence and its limits.

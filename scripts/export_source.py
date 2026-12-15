@@ -78,7 +78,7 @@ def export_source(root: Path, output: Path) -> dict[str, object]:
         for path in files:
             relative = path.relative_to(root).as_posix()
             payload = path.read_bytes()
-            info = tarfile.TarInfo(f"robotactile-next/{relative}")
+            info = tarfile.TarInfo(f"robotouch/{relative}")
             info.size = len(payload)
             info.mode = 0o644
             archive.addfile(info, io.BytesIO(payload))

@@ -140,7 +140,7 @@ example reads only the ACT rows from the bundled archive.
 import csv
 from pathlib import Path
 
-from robotactile.benchmark import summarize, worst
+from robotouch.benchmark import summarize, worst
 
 path = Path("examples/reproduction/results/measured-task-condition.csv")
 counts = {}

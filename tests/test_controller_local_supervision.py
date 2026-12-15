@@ -11,12 +11,12 @@ from types import SimpleNamespace
 
 import pytest
 
-from robotactile.artifacts import write_json
-from robotactile.controller import BatchController, Job, _LocalSupervision
-from robotactile.linux_executor import GPUState, Limits, Recipe, UnitState
-from robotactile.protocol import GroupKey, content_hash
-from robotactile.results import CleanupReceipt, ExecutionBinding
-from robotactile.supervisor import AdmissionBlocked, NodeSupervisor
+from robotouch.artifacts import write_json
+from robotouch.controller import BatchController, Job, _LocalSupervision
+from robotouch.linux_executor import GPUState, Limits, Recipe, UnitState
+from robotouch.protocol import GroupKey, content_hash
+from robotouch.results import CleanupReceipt, ExecutionBinding
+from robotouch.supervisor import AdmissionBlocked, NodeSupervisor
 
 
 class Executor:
@@ -451,7 +451,7 @@ def test_progress_io_failure_still_ticks_deadline_and_retains_health(rig, monkey
     def unavailable(*args, **kwargs):
         raise OSError("temporary read unavailable")
 
-    monkeypatch.setattr("robotactile.controller.read_json", unavailable)
+    monkeypatch.setattr("robotouch.controller.read_json", unavailable)
     launch(rig)
     eventually(lambda: rig.control._supervision.snapshot()["GPU-0"]["observation_error"] == "OSError")
     assert not rig.executor.closes
@@ -476,7 +476,7 @@ def test_exact_record_read_failure_does_not_suppress_tick(rig, monkeypatch):
 
 
 def test_temporary_read_recovers_without_rebasing_runtime(rig, monkeypatch):
-    from robotactile import controller
+    from robotouch import controller
 
     original_read = controller.read_json
     unavailable = threading.Event()

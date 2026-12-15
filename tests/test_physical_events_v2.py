@@ -4,7 +4,7 @@ from copy import deepcopy
 
 import pytest
 
-from robotactile.kernel.streaming.event_schedules import (
+from robotouch.kernel.streaming.event_schedules import (
     EVENT_PROFILE,
     LEGACY_EVENT_PROFILE,
     extend_event_parameters,
@@ -123,8 +123,8 @@ def test_independent_validator_rejects_schedule_tamper(code):
 def test_streaming_provenance_real_sources_and_bounded_cache(code, profile):
     from test_dynamic_noise import optical_fixture
 
-    from robotactile.kernel.manifests import FaultManifest, Observability
-    from robotactile.kernel.streaming.session import StreamingFaultSession
+    from robotouch.kernel.manifests import FaultManifest, Observability
+    from robotouch.kernel.streaming.session import StreamingFaultSession
 
     manifest = FaultManifest(
         OPS[code],

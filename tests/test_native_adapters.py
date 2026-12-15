@@ -11,13 +11,13 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from robotactile.adapter_config import ConfigField, NativeAdapterSpec
-from robotactile.kernel.contracts import (
+from robotouch.adapter_config import ConfigField, NativeAdapterSpec
+from robotouch.kernel.contracts import (
     ObservationRecord,
     SensorObservation,
     canonical_hash,
 )
-from robotactile.model_support.closed_loop.contracts import (
+from robotouch.model_support.closed_loop.contracts import (
     ACTION_SPEC,
     ActionPlan,
     BackendSignal,
@@ -25,14 +25,14 @@ from robotactile.model_support.closed_loop.contracts import (
     PolicyExecution,
     PolicyIdentity,
 )
-from robotactile.model_support.closed_loop.interfaces import ClosedLoopPolicy
-from robotactile.models import (
+from robotouch.model_support.closed_loop.interfaces import ClosedLoopPolicy
+from robotouch.models import (
     NATIVE_ADAPTERS,
     decode_native_config,
     native_config_schema,
     native_registry,
 )
-from robotactile.registry import AdapterConfig
+from robotouch.registry import AdapterConfig
 
 
 def identity() -> PolicyIdentity:
@@ -48,7 +48,7 @@ def config(name: str = "act", **parameters: object) -> AdapterConfig:
 @pytest.mark.parametrize("name", ["act", "n0_twam", "n0_vtla", "dream_tac", "ftp1"])
 def test_builtin_schema_matches_constructor_defaults(name: str) -> None:
     spec = import_module(
-        "robotactile.model_support.policies." + NATIVE_ADAPTERS[name]
+        "robotouch.model_support.policies." + NATIVE_ADAPTERS[name]
     ).CONFIG
     signature = inspect.signature(spec.constructor)
     public = set(signature.parameters) - {"identity", "input_transform", spec.resource}
@@ -90,9 +90,9 @@ class RejectHeavyImports(importlib.abc.MetaPathFinder):
             raise AssertionError("heavy external import: " + fullname)
 
 sys.meta_path.insert(0, RejectHeavyImports())
-from robotactile.models import native_config_schema, native_registry, decode_native_config
-from robotactile.registry import AdapterConfig
-from robotactile.model_support.closed_loop.contracts import ACTION_SPEC
+from robotouch.models import native_config_schema, native_registry, decode_native_config
+from robotouch.registry import AdapterConfig
+from robotouch.model_support.closed_loop.contracts import ACTION_SPEC
 
 def reject_runtime(*args, **kwargs):
     raise AssertionError("runtime started by config inspection")

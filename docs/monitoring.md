@@ -12,14 +12,14 @@ file named by the service configuration. No legacy repository, model import,
 SSH probe, upstream HTTP service, or port 8876 is required.
 
 ```sh
-python -m robotactile.cli dashboard \
+python -m robotouch.cli dashboard \
   --service-config /path/to/campaign/dashboard/service.json \
   --coordinator-config /path/to/campaign/dashboard/bridge.json \
   --host 127.0.0.1 --port 8878 \
   --input-previews-dir /path/to/input-previews
 ```
 
-The Python integration is `robotactile.dashboard.server.add_arguments(parser)`
+The Python integration is `robotouch.dashboard.server.add_arguments(parser)`
 and `run(args)`; `main(argv=None)` is also available. No additional dependency is
 needed for serving the dashboard. Run it from an installed package or with its
 `src` directory on `PYTHONPATH`.
@@ -55,7 +55,7 @@ set `path` to an independent local monitor mirror (for example,
 to an argv array for a read-only SSH export. The remote command is:
 
 ```sh
-python -m robotactile.dashboard.remote_snapshot \
+python -m robotouch.dashboard.remote_snapshot \
   --status /remote/central/batch-state/status.json \
   --ledger /remote/central/batch-state/ledger.sqlite \
   --campaign-id CAMPAIGN_ID
@@ -136,7 +136,7 @@ Samples older than 90 seconds, or followed by a failed read, remain visible as
 dated last-known measurements. They are excluded from current occupancy totals;
 hosts without a valid sample show unknown values, never inferred idle GPUs.
 
-`python -m robotactile.cli gpu-collect --batch /path/to/campaign` follows the
+`python -m robotouch.cli gpu-collect --batch /path/to/campaign` follows the
 fleet path and hash in `control/batch-state/batch-service-status.json` for node
 addresses, identity files, jump hosts and GPU UUIDs. The public `batch-serve`
 entrypoint writes this declaration; no private launch wrapper is needed. Older

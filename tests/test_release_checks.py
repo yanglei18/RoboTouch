@@ -58,10 +58,10 @@ def test_release_rejects_duplicate_members_and_missing_builds(tmp_path):
 def test_release_includes_runtime_data_and_license_bytes(tmp_path, target, change):
     root, directory = tmp_path / "repo", tmp_path / "dist"
     directory.mkdir()
-    resource = "src/robotactile/integrations/univtac_backend/tasks_v1.json"
+    resource = "src/robotouch/integrations/univtac_backend/tasks_v1.json"
     files = {
         resource: b'{"tasks": []}',
-        "src/robotactile/__init__.py": b'__version__ = "0"',
+        "src/robotouch/__init__.py": b'__version__ = "0"',
     }
     files.update(
         {

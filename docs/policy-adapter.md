@@ -44,7 +44,7 @@ delivery check can pass even when the controller misses the goal.
 ## Connect a model
 
 Copy the file into your own project. The installed package provides the
-engine and the [toy backend](../src/robtouch/demo.py). For a PyTorch
+engine and the [toy backend](../src/robotouch/sdk/demo.py). For a PyTorch
 checkpoint, start with [example 05](pytorch.md). Once the policy and
 backend agree on inputs and actions, [evaluate all 15 conditions](evaluate-all.md).
 
@@ -58,7 +58,7 @@ python my_eval.py
 | A stateless controller compatible with this toy task | Replace `predict(observation)` and update the identity in `make_policy()`. |
 | A checkpoint or a stateful model | Replace `make_policy(scope)`. Bind your model's callbacks as shown below. |
 | A model that needs cameras, different robot state or different actions | Also replace `make_spec()` and supply your simulator. |
-| Existing RobTouch adapters | Pass the two factories directly to `api.EpisodeSpec`. Call `robtouch.evaluate_pair` from your own code. |
+| Existing RoboTouch adapters | Pass the two factories directly to `api.EpisodeSpec`. Call `robotouch.evaluate_pair` from your own code. |
 
 ### Inputs and actions
 
@@ -87,7 +87,7 @@ batch dimension from a model output of shape `[1, H, 8]`. Undo action
 normalization before returning the array. For PyTorch, use inference mode
 and convert the final tensor with `actions.detach().cpu().numpy()`.
 
-Use the same [action specification](../src/robotactile/model_support/action_specs.py)
+Use the same [action specification](../src/robotouch/model_support/action_specs.py)
 in the context, policy identity and backend. The demo uses `qpos8_next_step`
 for absolute next joint targets. `ee8_absolute` uses XYZ, quaternion
 `(w, x, y, z)` and gripper position. A delta action requires your model's
@@ -158,7 +158,7 @@ preprocessing identical across conditions.
 ## Connect a simulator
 
 Replace `CenteringBackend` with an implementation of
-[`SimulationBackend`](../src/robotactile/model_support/closed_loop/interfaces.py).
+[`SimulationBackend`](../src/robotouch/model_support/closed_loop/interfaces.py).
 Give it a `backend_id`, `action_spec` and `success_predicate_id`. Use the toy
 backend as a working example of the synchronous case.
 
@@ -210,7 +210,7 @@ sensor data. Supply the selected manifest to the engine and let it handle
 delivery. Calling `TactileFault` on each image inside either adapter would
 apply an extra intervention.
 
-[`evaluate_pair`](../src/robtouch/evaluation.py) runs Clean first. It reuses the
+[`evaluate_pair`](../src/robotouch/sdk/evaluation.py) runs Clean first. It reuses the
 task, instruction, seeds, action specification and budgets, then checks the
 second reset against the Clean simulator state hash before inference.
 Use distinct episode IDs that reveal no condition information. A matching

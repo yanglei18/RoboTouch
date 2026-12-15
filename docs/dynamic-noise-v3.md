@@ -37,5 +37,5 @@ Exposure can change across profiles. Keep attempts separate. Compare the 293-fra
 
 ```bash
 PYTHONPATH=src .venv/bin/python -m pytest -q tests
-.venv/bin/ruff check src/robotactile tests
+.venv/bin/ruff check src/robotouch tests
 ```

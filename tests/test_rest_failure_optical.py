@@ -6,16 +6,16 @@ import numpy as np
 import pytest
 from test_dynamic_noise import optical_fixture
 
-from robotactile.kernel.contracts import (
+from robotouch.kernel.contracts import (
     ContactPhase,
     array_sha256,
     build_evaluation_record,
 )
-from robotactile.kernel.manifests import FaultManifest, Observability
-from robotactile.kernel.optical.delivery import OpticalDelivery
-from robotactile.kernel.optical.fields import spatial_weight
-from robotactile.kernel.runtime import apply_fault
-from robotactile.kernel.validators import validate_delivery
+from robotouch.kernel.manifests import FaultManifest, Observability
+from robotouch.kernel.optical.delivery import OpticalDelivery
+from robotouch.kernel.optical.fields import spatial_weight
+from robotouch.kernel.runtime import apply_fault
+from robotouch.kernel.validators import validate_delivery
 
 
 def setup(code):
@@ -162,7 +162,7 @@ def test_f7_transition_and_low_response_exact_raw_identity(monkeypatch):
     payload = rest.payload_for("left").copy()
     payload[23:25, 23:25] = 0
     supported = np.ones(payload.shape[:2], dtype=bool)
-    from robotactile.kernel.optical import delivery as module
+    from robotouch.kernel.optical import delivery as module
 
     for amplitude, blend in ((0.001, 0.0), (0.003, 0.5), (0.005, 1.0)):
         field = base.copy()

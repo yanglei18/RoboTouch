@@ -14,16 +14,16 @@ from pathlib import Path
 
 from legacy_univtac import components, load_request
 
-from robotactile.artifacts import write_json
-from robotactile.compat import validate_model_request
-from robotactile.endpoint import command_with_port
-from robotactile.model_support import model_resources
-from robotactile.model_support.policies.tactile_availability import (
+from robotouch.artifacts import write_json
+from robotouch.compat import validate_model_request
+from robotouch.endpoint import command_with_port
+from robotouch.model_support import model_resources
+from robotouch.model_support.policies.tactile_availability import (
     TactileAvailabilityMode,
     ZeroFillTactilePolicy,
 )
-from robotactile.resources import ResourceScope
-from robotactile.runtime import isolated_environment, start_local_service
+from robotouch.resources import ResourceScope
+from robotouch.runtime import isolated_environment, start_local_service
 
 
 def create(options: dict, output: Path, group_session=None) -> dict:

@@ -3,9 +3,9 @@ requires = ["hatchling==1.27.0"]
 build-backend = "hatchling.build"
 
 [project]
-name = "robotactile-next"
+name = "robotouch"
 version = "0.1.0a3"
-description = "RobTouch tools for benchmarking visuo-tactile manipulation under tactile observation failures"
+description = "RoboTouch tools for benchmarking visuo-tactile manipulation under tactile observation failures"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
@@ -23,8 +23,9 @@ zmq = ["pyzmq>=25,<28", "msgpack>=1,<2"]
 preview = ["ijson>=3.3,<4", "Pillow>=10,<13", "opencv-python-headless>=4.10,<5"]
 
 [project.scripts]
-robotactile-next = "robotactile.cli:main"
-robtouch = "robotactile.cli:main"
+robotouch = "robotouch.cli:main"
+robotactile-next = "robotouch.cli:main"
+robtouch = "robotouch.cli:main"
 
 [tool.hatch.build]
 # Never distribute machine-local secrets, weights, runtime state or experiment data.
@@ -41,10 +42,12 @@ exclude = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/robotactile", "src/robtouch"]
+packages = ["src/robotouch"]
 
 [tool.hatch.build.targets.wheel.force-include]
-"examples/protocols/mechanism_driven_v5_response_v2.json" = "robtouch/mechanism_driven_v5_response_v2.json"
+"src/robotactile.py" = "robotactile.py"
+"src/robtouch.py" = "robtouch.py"
+"examples/protocols/mechanism_driven_v5_response_v2.json" = "robotouch/sdk/mechanism_driven_v5_response_v2.json"
 
 [tool.hatch.build.targets.sdist]
 include = ["src", "tests", "docs", "examples", "scripts", ".github", ".gitignore", ".editorconfig", ".gitattributes", "pyproject.toml", "uv.lock", "README.md", "CONTRIBUTING.md", "SECURITY.md", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]

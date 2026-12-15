@@ -8,16 +8,16 @@ import numpy as np
 import pytest
 from test_enhanced_contract_v5 import inputs_and_contract
 
-from robotactile.kernel.constants import F4_AREA_REGISTRY_ID
-from robotactile.kernel.contracts import build_evaluation_record
-from robotactile.kernel.manifests import FaultManifest
-from robotactile.kernel.optical.delivery import OpticalDelivery
-from robotactile.kernel.optical.f4_area import requested_area
-from robotactile.kernel.optical.stress_templates import ranked_spatial_mask
-from robotactile.kernel.optical.validation import measure_optical
-from robotactile.kernel.runtime import apply_fault
-from robotactile.kernel.severity import severity_value
-from robotactile.noise_contract import materialize_noise_contract
+from robotouch.kernel.constants import F4_AREA_REGISTRY_ID
+from robotouch.kernel.contracts import build_evaluation_record
+from robotouch.kernel.manifests import FaultManifest
+from robotouch.kernel.optical.delivery import OpticalDelivery
+from robotouch.kernel.optical.f4_area import requested_area
+from robotouch.kernel.optical.stress_templates import ranked_spatial_mask
+from robotouch.kernel.optical.validation import measure_optical
+from robotouch.kernel.runtime import apply_fault
+from robotouch.kernel.severity import severity_value
+from robotouch.noise_contract import materialize_noise_contract
 
 PROTOCOLS = Path(__file__).parents[1] / "examples/protocols"
 OLD = PROTOCOLS / "mechanism_driven_v3_f3_pronounced_f4_70_a2_60.json"

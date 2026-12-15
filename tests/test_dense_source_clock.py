@@ -6,16 +6,16 @@ from typing import Any
 import numpy as np
 import pytest
 
-from robotactile.integrations.univtac_backend.contracts import UniVTACBackendConfig
-from robotactile.integrations.univtac_backend.conversion import convert_raw_observation
-from robotactile.integrations.univtac_backend.observation import ContactPhaseState
-from robotactile.integrations.univtac_requests.contracts import (
+from robotouch.integrations.univtac_backend.contracts import UniVTACBackendConfig
+from robotouch.integrations.univtac_backend.conversion import convert_raw_observation
+from robotouch.integrations.univtac_backend.observation import ContactPhaseState
+from robotouch.integrations.univtac_requests.contracts import (
     ISAAC_DISABLE_HANG_DETECTOR_KIT_ARG,
     LivePolicyKind,
     LiveUniVTACRunRequest,
 )
-from robotactile.integrations.univtac_requests.loading import backend_config_for_request
-from robotactile.integrations.univtac_requests.trials import Condition
+from robotouch.integrations.univtac_requests.loading import backend_config_for_request
+from robotouch.integrations.univtac_requests.trials import Condition
 
 
 def request_for_clock(

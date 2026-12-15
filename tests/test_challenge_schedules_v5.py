@@ -5,17 +5,17 @@ from copy import deepcopy
 import numpy as np
 import pytest
 
-from robotactile.kernel.optical.f4_area import (
+from robotouch.kernel.optical.f4_area import (
     CHALLENGE_F4_AREA_PROFILE,
     area_dynamics,
     requested_area,
 )
-from robotactile.kernel.streaming.context_dynamics import (
+from robotouch.kernel.streaming.context_dynamics import (
     extend_context_parameters,
     rigid_sample,
     validate_context_schedule,
 )
-from robotactile.kernel.streaming.event_schedules import (
+from robotouch.kernel.streaming.event_schedules import (
     CHALLENGE_EVENT_PROFILE,
     extend_event_parameters,
     validate_event_schedule,

@@ -5,16 +5,16 @@ import pytest
 from test_contact_dynamics import OPS, manifest_for
 from test_dynamic_noise import optical_fixture
 
-from robotactile.kernel.contracts import ContactPhase
-from robotactile.kernel.manifests import FaultManifest
-from robotactile.kernel.optical import validation
-from robotactile.kernel.optical.contact_dynamics import (
+from robotouch.kernel.contracts import ContactPhase
+from robotouch.kernel.manifests import FaultManifest
+from robotouch.kernel.optical import validation
+from robotouch.kernel.optical.contact_dynamics import (
     ContactDynamics,
     _translation_scores,
 )
-from robotactile.kernel.optical.dynamics import ENHANCED_DYNAMIC_PROFILE
-from robotactile.kernel.optical.validation import measure_optical
-from robotactile.kernel.runtime import apply_fault
+from robotouch.kernel.optical.dynamics import ENHANCED_DYNAMIC_PROFILE
+from robotouch.kernel.optical.validation import measure_optical
+from robotouch.kernel.runtime import apply_fault
 
 
 def v3_manifest(code="F3"):

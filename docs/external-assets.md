@@ -1,4 +1,4 @@
-# RobTouch external assets
+# RoboTouch external assets
 
 The source package includes model adapters and reference metadata. For a GPU
 rerun, bring your own software and assets from authorized sources. Download
@@ -10,7 +10,7 @@ availability and redistribution rights remain unverified. See the
 
 Find the full commit and hashes under `models.<key>.tasks.<task>.checkpoint`
 in [model-lineage.json](../examples/reproduction/model-lineage.json).
-[SOURCE_PINS](../src/robotactile/model_support/assets/io.py) lists the source
+[SOURCE_PINS](../src/robotouch/model_support/assets/io.py) lists the source
 revisions for ACT, FTP-1, N0-VTLA and optional Dream-Tac. Compare
 `model_code_commit`, the SHA-256 of the weight file (`checkpoint_sha256`)
 and the recorded companion file hashes. A missing or mismatched file leaves
@@ -50,7 +50,7 @@ It provides no download checks, model load results or runtime acceptance evidenc
 
 | Asset | Handoff | Configuration |
 |---|---|---|
-| RobTouch | Git SHA, local patches if any, and actual archive digest | Batch `manifest.json:source_sha256` identifies the source archive. Record the Git SHA separately. |
+| RoboTouch | Git SHA, local patches if any, and actual archive digest | Batch `manifest.json:source_sha256` identifies the source archive. Record the Git SHA separately. |
 | UniVTAC and tasks | Pinned upstream revision, task source, robot and scene assets | Request `upstream_root` and `runtime_dir`, frozen task registry and request |
 | Simulator | Linux, Isaac/IsaacLab, cuRobo, driver, CUDA, GPU and Python versions | Node `runtime.json` fields `python`, `pythonpath`, `environment` and `working_directory` |
 | Model environment | Checkout, revision, dedicated interpreter and dependencies | Component options, integration config and artifact manifest |
@@ -64,7 +64,7 @@ declared files. Exclude private SSH routes and tokens from shared materials.
 
 ## Model runtime requirements
 
-Use the revisions in [assets/io.py](../src/robotactile/model_support/assets/io.py)
+Use the revisions in [assets/io.py](../src/robotouch/model_support/assets/io.py)
 and each model manifest. Keep the pinned revisions even when newer releases exist.
 
 | Model | Runtime and configuration |
@@ -93,7 +93,7 @@ loads the default fault definitions automatically. Specify the template,
 input evidence, model identities, `--normalization-revision uint8_fixed_255_v1`
 and a matching `--normalization-source`. See [normalization](n0-input-normalization.md).
 
-New formal runs use the [default RobTouch protocol](noise-baseline.md).
+New formal runs use the [default RoboTouch protocol](noise-baseline.md).
 Record gaps in model support, task-specific references, approved sampling
 conversions and original settings. Preserve tasks, dose, seeds and evidence
 requirements. Historical workers and results retain their frozen identities.

@@ -1,8 +1,7 @@
-# Extending RobTouch
+# Extending RoboTouch
 
-Use the [public Python API](../src/robotactile/api.py) from a pinned checkout.
-The examples below use the existing `robotactile` namespace. The API is
-experimental and can change between 0.x releases.
+Use the [public Python API](../src/robotouch/api.py) from a pinned checkout.
+The API is experimental and can change between 0.x releases.
 
 If you already have a stream of tactile observations, begin with
 [fault delivery](#apply-a-fault-to-an-observation-stream). If you are
@@ -18,7 +17,7 @@ when a new sample arrives at each tactile tick. Both functions maintain a
 separate fault history per session.
 
 ```python
-from robotactile.api import open_fault
+from robotouch.api import open_fault
 
 def deliver_episode(clean_records, consume, *, manifest=None, rest=None):
     session = open_fault(manifest, rest_references=rest)
@@ -29,7 +28,7 @@ def deliver_episode(clean_records, consume, *, manifest=None, rest=None):
 ```
 
 - Supply consecutive clean `EvaluationRecord` objects from one episode,
-  starting at index zero. Use [`optical_record`](../src/robotactile/observations.py)
+  starting at index zero. Use [`optical_record`](../src/robotouch/observations.py)
   to pack each pair of fingertip images with its timestamp, sensor identities,
   contact phases, vision and proprioception.
 - Leave `manifest` unset for Clean. For a fault, supply a `FaultManifest`
@@ -47,23 +46,23 @@ Start with the schema for a built-in adapter. This describes the expected
 configuration without constructing the model.
 
 ```python
-from robotactile.api import native_config_schema
+from robotouch.api import native_config_schema
 
 print(native_config_schema("act"))
 ```
 
-1. Implement [ClosedLoopPolicy](../src/robotactile/model_support/closed_loop/interfaces.py).
+1. Implement [ClosedLoopPolicy](../src/robotouch/model_support/closed_loop/interfaces.py).
    Keep model identity explicit. Separate inference from committing executed
    actions. Reset policy state at each condition and release owned resources
    on close. The shared kernel owns the perturbations.
 2. Describe the constructor, injected runtime and validated parameters in a
-   [NativeAdapterSpec](../src/robotactile/adapter_config.py). Pass the same
+   [NativeAdapterSpec](../src/robotouch/adapter_config.py). Pass the same
    adapter mapping to schema discovery and policy creation.
 3. Keep the model checkpoint, stats, action semantics and sampling cadence
    attached to the new experiment identity. Use a separate output directory.
 
 ```python
-from robotactile.api import AdapterConfig, NativeAdapterSpec, native_registry
+from robotouch.api import AdapterConfig, NativeAdapterSpec, native_registry
 
 def build_policy(spec: NativeAdapterSpec, runtime, cfg: AdapterConfig):
     # The caller supplies a trusted constructor and a configuration for "my_policy".
@@ -86,12 +85,12 @@ to replace its controller and simulator.
 Use the lower-level function below for explicit control over one episode.
 
 The following function is an integration example. Supply factories for
-your own [`SimulationBackend` and `ClosedLoopPolicy`](../src/robotactile/model_support/closed_loop/interfaces.py).
+your own [`SimulationBackend` and `ClosedLoopPolicy`](../src/robotouch/model_support/closed_loop/interfaces.py).
 Each factory receives a `ResourceScope` and returns its adapter. The
-[episode engine](../src/robotactile/engine.py) manages their lifetimes.
+[episode engine](../src/robotouch/engine.py) manages their lifetimes.
 
 ```python
-from robotactile.api import run_episode
+from robotouch.api import run_episode
 
 def evaluate(context, limits, make_backend, make_policy, *, fault=None, rest=None):
     result = run_episode(
@@ -125,18 +124,18 @@ def evaluate(context, limits, make_backend, make_policy, *, fault=None, rest=Non
 Read the [contributing guide](../CONTRIBUTING.md) and
 [deployment workflow](reproducible-deployment.md). Develop in a separate checkout
 with external output directories. Pin the exact source commit when importing
-`robotactile.api` or depending on implementation details in `kernel`,
+`robotouch.api` or depending on implementation details in `kernel`,
 `model_support` and the control modules. Preserve existing batches' frozen
 schemas, factory paths, manifests, hashes and result selection rules across refactors.
 
 | Extension | Interfaces and constraints |
 |---|---|
-| Policy | `robotactile.api.ClosedLoopPolicy`, `PolicyIdentity` and `ActionPlan`. Configure with `native_config_schema`, `decode_native_config` and `native_registry`. |
+| Policy | `robotouch.api.ClosedLoopPolicy`, `PolicyIdentity` and `ActionPlan`. Configure with `native_config_schema`, `decode_native_config` and `native_registry`. |
 | Task or simulator | `SimulationBackend`, `ResetReceipt`, `ExecutionBatch` and `EvaluationRecord`. Preserve explicit reset, action and success criteria. |
 | Episode | `EpisodeSpec`, `EpisodeLimits`, `run_episode` and `ResourceScope`. Preserve resource ownership and cleanup. |
 | Tactile input | `OpticalSensor`, `optical_record` and `FaultSession`. Capture actual model inputs via `TorchInputCapture` or the input evidence transport. |
-| Fault or protocol | `src/robotactile/kernel/` and `noise_contract.py`. Use the shared compiler and manifest. Implement each fault once, outside policy adapters. |
-| Native integration | `src/robotactile/integrations/` and `model_support/`. Supply external source and weights separately. Record factory paths and source pins. |
+| Fault or protocol | `src/robotouch/kernel/` and `noise_contract.py`. Use the shared compiler and manifest. Implement each fault once, outside policy adapters. |
+| Native integration | `src/robotouch/integrations/` and `model_support/`. Supply external source and weights separately. Record factory paths and source pins. |
 | Results and monitoring | `scoring.py`, `batch_records.py` and `dashboard/`. Read original artifacts without changing acceptance or retry state. |
 | Control and publication | Per-lane publication in `controller.py` and individual RPCs in `coordinator.py`. See the [control baseline](control-baseline-63f.md). |
 
