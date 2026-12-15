@@ -33,6 +33,8 @@ under Clean and each fault. Three findings guide how to read the scores.
 
 ## One fault, two outcomes
 
+![High-load saturation hides the markers. FTP-1 success falls by 64 percentage points on Insert Hole and one point on Insert Tube.](figures/saturation.svg)
+
 The robot inserts a test tube in both tasks. In **Insert Hole** it has to
 infer the orientation of an inclined hole through contact. In **Insert Tube**
 it starts near the center of an opening just 0.5 mm wider than the tube.
@@ -52,11 +54,9 @@ Several things change between tasks, including the geometry and the
 view for Insert Tube only in this comparison. The two rows alone cannot
 tell us how much each factor contributed.
 
-The [overview figure](../README.md) uses clean task images to orient the
-reader. Its [F7 fingertip pair](fault-atlas.md#signal-fidelity) comes from a
-separate offline replay at frame 75 of *Put Bottle in Shelf*. The success
-rates come from the report. The [historical counts](#report-and-archive)
-cover a different set of runs.
+The task images show the clean scenes. The [F7 fingertip pair](fault-atlas.md#signal-fidelity)
+comes from frame 75 of the [Put Bottle in Shelf replay](fault-atlas.md#reading-the-replay).
+The [historical counts](#report-and-archive) cover a different set of runs.
 
 ## Task coverage
 

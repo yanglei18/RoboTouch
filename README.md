@@ -26,20 +26,23 @@
   <a href="#citation">Citation</a>
 </p>
 
-**Can a robot trust its sense of touch?** RoboTouch is a closed-loop
-benchmark for robot policies that use vision and touch. It measures how
-often a robot can still complete a task when its tactile readings become unreliable.
+**RoboTouch** measures how tactile sensor faults affect manipulation in
+closed loop. The benchmark alters only the tactile observations delivered to
+the policy. Each action still determines what the robot sees and feels next.
 
-[![High-load saturation obscures fingertip markers. FTP-1 success falls from 64% to 0% on Insert Hole and from 79% to 78% on Insert Tube.](docs/figures/saturation.svg)](docs/benchmark.md#one-fault-two-outcomes)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/figures/faults-still.webp">
+  <img src="docs/figures/faults.webp" width="100%" alt="Put Bottle in Shelf. The head and wrist cameras and both clean fingertips play above synchronized views of all 14 faults on the right tactile channel.">
+</picture>
 
-**One fault, two outcomes.** Under high-load saturation, the sensor keeps
-sending images but the contact markers disappear. FTP-1 lost **64 percentage
-points** of success on Insert Hole and just **one point** on Insert Tube.
-An average across tasks would hide that difference.
+**One grasp, 14 tactile faults.** Watch the right fingertip as the gripper
+releases the bottle. In F6, the markers leave a fading imprint. In T2, a
+previous frame stays on screen until the next update.
 
-*The fingertip images come from an [offline replay](docs/fault-atlas.md#signal-fidelity)
-of Put Bottle in Shelf. The insertion scores compare Clean with F7 in
-[Table S4 of the technical report](docs/benchmark.md#one-fault-two-outcomes).*
+*Offline replay of one recorded trajectory at half speed. The clock shows
+simulation time.*
+
+[Full-speed video · 60 fps](docs/figures/faults.mp4) · [Still frame](docs/figures/faults-still.webp) · [Read the timelines](docs/fault-atlas.md#reading-the-replay)
 
 ## How RoboTouch works
 
@@ -54,10 +57,10 @@ of Put Bottle in Shelf. The insertion scores compare Clean with F7 in
    starting state. Read the average loss alongside the worst fault and
    worst task. You can trace each score back to individual episodes.
 
-The [study](docs/benchmark.md#paper-summary) covers **eight tasks** and
-**four policies** (ACT, FTP-1, N0-TWAM and N0-VTLA). Across
-[29 supported policy–task pairs](docs/benchmark.md#task-coverage), that gives
-29 clean baselines and 406 fault conditions.
+The [technical report](docs/benchmark.md#paper-summary) covers **eight tasks**
+and **four policies** across [29 supported policy–task pairs](docs/benchmark.md#task-coverage).
+It compares 406 fault conditions with 29 clean baselines.
+[See how the same fault affected two insertion tasks](docs/benchmark.md#one-fault-two-outcomes).
 
 ## Quick start
 

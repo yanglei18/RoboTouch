@@ -2,15 +2,31 @@
 
 [Project home](../README.md) · [Observation availability](#observation-availability) · [Signal fidelity](#signal-fidelity) · [Temporal integrity](#temporal-integrity) · [Contextual consistency](#contextual-consistency)
 
-Every pair shows the **right fingertip** at one instant. Read across from
-the clean image on the left to the delivered input on the right. The two
-halves show the same channel, even when a fault routes an image from the
-other finger.
+## Reading the replay
 
-These are offline replays of one *Put Bottle in Shelf* simulation. Each
-row uses a frame chosen to show that fault. The robot follows the original
-recording throughout. To measure whether a policy changes its actions,
-[run a closed-loop evaluation](evaluate-all.md).
+[Watch the synchronized overview](../README.md) · [Full-speed MP4](figures/faults.mp4) · [Frame 75](figures/faults-still.webp)
+
+In *Put Bottle in Shelf*, the top row shows the head camera, wrist camera
+and both clean fingertips. Each tile below shows what the **right tactile
+channel** would receive under one fault at the same instant. For C1, look
+at the clean **left** fingertip to find the source of the image.
+
+- **Green ticks under A1 and A2** mark frames where a sample arrives.
+  A white cursor marks the current time. “No sample” represents an absent
+  payload.
+- **Amber bars under T1–T3** span the time between the source frame and
+  delivery. Watch the left end of the bar. It advances under latency and
+  stays fixed while a sample is held.
+
+The MP4 contains all 255 frames of an offline replay of UniVTAC episode 0
+at 60 Hz. The README animation shows every other frame at 15 fps for
+half-speed playback. The clock and bars use the original timestamps.
+All views follow a single recorded trajectory. To measure how a policy
+responds to a fault, [run a closed-loop evaluation](evaluate-all.md).
+
+In the stills below, each pair shows the **right channel** at one instant.
+Read from the clean image on the left to the delivered input on the right.
+Each row uses a frame chosen to illustrate that fault.
 
 ## Observation availability
 
