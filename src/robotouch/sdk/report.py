@@ -199,19 +199,49 @@ def _html(summary: dict, rows: list[dict]) -> str:
     coverage = summary["coverage"]
     overall = summary["overall"]
     omitted = ", ".join(coverage["omitted_tasks"]) or "none"
+    mode = {"synthetic": "Synthetic demo", "frozen_local": "Frozen local", "custom": "Custom"}
+    worst_faults = ", ".join(f"{f} · {FAULTS[f]}" for f in overall["worst_faults"])
+    if not coverage["included_groups"]:
+        finding = "No matched task–seed groups. Success rates and relative drops are undefined."
+    elif not worst_faults:
+        finding = "Worst fault is undefined because no fault has a defined relative drop."
+    else:
+        finding = (f"Worst fault by relative drop · <strong>{escape(worst_faults)}</strong> "
+                   f"({_label(overall['fault_wrd_pct'])})")
     parts = [
-        """<!doctype html><meta charset="utf-8"><title>RoboTouch local results</title>
-        <style>body{font:16px system-ui;color:#172d40;margin:3vw}
-        table{border-collapse:collapse;font-variant-numeric:tabular-nums}
-        th,td{padding:.5em;border-bottom:1px solid #ddd;text-align:right}
-        th:first-child{text-align:left}section{overflow:auto}</style>
+        """<!doctype html><html lang="en"><meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>RoboTouch local results</title>
+        <style>
+        body{font:16px/1.5 system-ui;color:#172d40;max-width:1120px;margin:auto;padding:3vw;
+             font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+        h1,h2{line-height:1.2;margin-bottom:.4rem}h2{margin-top:2rem;font-size:1.3rem}
+        p{margin:.5rem 0 1rem}a{color:#076568}
+        dl{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:#dce8eb}
+        dl div{background:#eff6f7;padding:.8rem}dd{margin:0;font-size:1.5rem;font-weight:650}
+        @media(max-width:720px){dl{grid-template-columns:repeat(2,1fr)}h1{font-size:1.5rem}}
+        section{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.9rem;
+                                    overflow-wrap:normal}
+        th,td{padding:.6em;border-bottom:1px solid #dce4ea;text-align:right}
+        tr:first-child th{background:#eff3f6;white-space:nowrap}
+        tr>:first-child{text-align:left;position:sticky;left:0;background:white;
+                        max-width:40vw;overflow-wrap:anywhere}
+        section:last-of-type td:nth-child(5){text-align:left;min-width:9rem;overflow-wrap:anywhere}
+        </style>
         <h1>RoboTouch · Local results</h1>""",
-        f"<p>{escape(summary['mode'])} · {escape(summary['model'])} · No formal acceptance</p>",
+        f"<p><strong>{mode.get(summary['mode'], 'Local')}</strong> · "
+        f"{escape(summary['mode'])} · {escape(summary['model'])} · No formal acceptance</p>",
+        f"<dl><div><dt>Matched</dt><dd>{coverage['included_groups']}/{coverage['groups']}</dd></div>"
+        f"<div><dt>Clean success</dt><dd>{_label(overall['clean_pct'])}</dd></div>"
+        f"<div><dt>Faulty success</dt><dd>{_label(overall['faulty_pct'])}</dd></div>"
+        f"<div><dt>Relative drop (mRD)</dt><dd>{_label(overall['mrd_pct'])}</dd></div></dl>",
+        f"<p>{finding}</p>",
         f"<p>Matched {coverage['included_groups']} of {coverage['groups']} planned task–seed groups. "
         f"Outside plan: {coverage['unexpected_groups']}. Tasks omitted from averages: {escape(omitted)}.</p>",
-        f"<p>Clean {_label(overall['clean_pct'])} · Faulty {_label(overall['faulty_pct'])} · "
-        f"mRD {_label(overall['mrd_pct'])} · Fault wRD {_label(overall['fault_wrd_pct'])} · "
+        f"<p>Fault wRD {_label(overall['fault_wrd_pct'])} · "
         f"Task wRD {_label(overall['task_wrd_pct'])}</p>",
+        "<nav>" + " · ".join(f'<a href="{name}">{name}</a>' for name in _FILES
+                             if name.endswith((".json", ".csv"))) + "</nav>",
         "<h2>Relative drop by task and fault</h2>"
         "<p>Orange indicates loss and teal indicates improvement. Color saturates at ±100%. "
         "A dash indicates an undefined value. See summary.json for exclusions.</p>"
@@ -228,14 +258,14 @@ def _html(summary: dict, rows: list[dict]) -> str:
         parts.extend(_heat(metrics["conditions"][f]["drop_pct"]) for f in FAULTS)
         parts.append("</tr>")
     parts.append("</table></section><h2>Task-equal fault results</h2>"
-                 "<table><tr><th>Fault</th><th>Success</th><th>Relative drop</th></tr>")
+                 "<section><table><tr><th>Fault</th><th>Success</th><th>Relative drop</th></tr>")
     for f, metrics in summary["faults"].items():
         parts.append(
             f"<tr><th>{f} · {escape(FAULTS[f])}</th><td>{_label(metrics['faulty_pct'])}</td>"
             f"{_heat(metrics['drop_pct'])}</tr>"
         )
     parts.append(
-        "</table><h2>Episode diagnostics</h2>"
+        "</table></section><h2>Episode diagnostics</h2>"
         "<p>All recorded rows, including incomplete groups. See per_seed.csv for individual seeds.</p>"
         "<section><table><tr><th>Task</th><th>Condition</th><th>Status</th>"
         "<th>Outcome</th><th>Reason</th><th>Rows</th></tr>"
@@ -247,7 +277,7 @@ def _html(summary: dict, rows: list[dict]) -> str:
     for labels, n in diagnostics.items():
         cells = "".join(f"<td>{escape(label)}</td>" for label in labels)
         parts.append(f"<tr>{cells}<td>{n}</td></tr>")
-    return "\n".join(parts) + "</table></section>\n"
+    return "\n".join(parts) + "</table></section></html>\n"
 
 
 def _csv(path: Path, fields, rows):

@@ -65,21 +65,22 @@ It compares 406 fault conditions with 29 clean baselines.
 ## Evaluate your model
 
 **Can your robot still insert a part when a fingertip image freezes?**
-Use the [Insert Hole walkthrough](examples/real_task/README.md) to find out.
 
-1. **Connect your model.** Create [`my_policy.py`](examples/real_task/README.md#write-your-entry-point)
-   beside your weights. Your model reads the cameras, fingertip images
-   and joint positions, then returns the next robot action.
-2. **Run [one command](examples/real_task/README.md#evaluate).** RoboTouch
-   repeats the task from 100 starting positions, first with normal touch
-   (Clean) and then with each of the 14 faults.
-3. **Open `report.html`.** Compare each fault's success rate with Clean
-   to see which faults hurt your model most.
+1. **Write one file.** In `my_policy.py`, set `TASK = "insert_hole"` and
+   define `MyPolicy.predict(self, obs)`. Read the cameras, fingertip images
+   and joint positions. Return the next action or a sequence of actions.
+2. **Run one command** after [setting up the simulator and task files](examples/real_task/README.md#prepare-the-inputs).
 
-This example needs Isaac Sim, UniVTAC, the [task files](examples/real_task/README.md#prepare-the-inputs)
-and a model that outputs absolute joint targets at 120 Hz.
+   ```sh
+   robotouch evaluate --model my_policy.py
+   ```
 
-**Just want to try RoboTouch?** The CPU demo below includes a model and a task.
+3. **Open `report.html`** using the link printed at the end. Compare Clean
+   success with each fault and see which one costs your model the most.
+
+The command runs one task from **100 starting states × 15 conditions**.
+The [UniVTAC guide](examples/real_task/README.md) covers all eight task
+names, 120 Hz joint targets and [PyTorch weights](examples/real_task/README.md#connect-a-pytorch-checkpoint).
 
 ## Quick start
 
@@ -93,14 +94,15 @@ cd RoboTouch
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
-robotouch evaluate --demo --output robotouch-output/contact
+robotouch evaluate --model examples/my_policy.py
 ```
 
-Open **`robotouch-output/contact/report.html`** in your browser. Look for
+Open the printed **`report.html`** link in your browser. Look for
 **Matched** first. A count of `1/1` means the starting state has a valid
 outcome for Clean and every fault. For `0/1`, check `exclusions` in
 `summary.json`. With one seed, each condition has just one outcome.
-Use a fresh output directory for the next run.
+Change `predict` in [the example](examples/my_policy.py) to try your own rule.
+Each run writes a fresh folder under `robotouch-output/`.
 
 ### See what the policy receives
 

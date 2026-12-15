@@ -1,9 +1,13 @@
 # Reading a local RoboTouch run
 
-After [running all conditions](evaluate-all.md), open `report.html` offline to see
-matched seed counts, the task-by-fault heatmap, task-equal fault drops and a
-breakdown of episode statuses. Check the mode and coverage before
-comparing scores. `synthetic` uses the teaching setup. `custom` marks an
+Open the `report.html` link printed after [evaluation](local-runs.md).
+You can read the page offline. Start with **Matched**, then compare
+**Clean success** and **Faulty success**. The worst fault is the one with
+the largest relative drop. Ties are shown together. If no groups match,
+the report shows dashes and keeps the episode diagnostics. The links on
+the page open the CSV and JSON files in the same folder.
+
+Check the mode and coverage before comparing scores. `synthetic` uses the teaching setup. `custom` marks an
 exploratory task with user-supplied inputs. `frozen_local` uses the frozen
 task protocol. All three are local results, separate from campaign acceptance.
 

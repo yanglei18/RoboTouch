@@ -1,10 +1,11 @@
 # Run RoboTouch locally
 
-Choose a workflow by the inputs you already have. All three use the same
+Choose a workflow by the inputs you already have. All paths use the same
 episode runner and export format. Local runs leave campaign ledgers untouched.
 
 | Your inputs | Start here | Report mode |
 | --- | --- | --- |
+| A single Python file | [`robotouch evaluate --model my_policy.py`](../examples/real_task/README.md) | `frozen_local` for UniVTAC, `synthetic` for `demo_contact` |
 | A CPU and the repository | `robotouch evaluate --demo --output robotouch-output/contact` | `synthetic` |
 | A new simulator or task | [Custom task and NumPy policy](custom-task.md) | `custom` |
 | Frozen task files, simulator and policy | [UniVTAC insert_hole binding](../examples/real_task/README.md) | `frozen_local` |
@@ -30,17 +31,27 @@ so the first few estimates can change considerably.
 
 ## Use your own model
 
-**Using the supplied 120 Hz Insert Hole task?** Follow the
-[model integration guide](../examples/real_task/README.md). Point
-`ROBOTOUCH_POLICY` at your model factory, for example `my_policy:make_policy`.
-Keep `--factory insert_hole:build_benchmark` to reuse the simulator and suite.
+Use [one Python file](../examples/real_task/README.md) with either a
+`MyPolicy` class or the existing `make_policy(scope)` function. Only run
+trusted files and imports. Set `TASK` in the file or choose a task on the
+command line. Here is the command for a prepared Lift Can task.
+
+```sh
+robotouch evaluate --model my_policy.py --task lift_can --assets assets/lift_can
+```
+
+The task flag overrides `TASK`. The asset folder comes from `--assets`,
+then `ROBOTOUCH_ASSETS`, then `assets/<task>`. A missing task or mismatched
+bundle stops the run. The CPU task `demo_contact` uses its own synthetic
+inputs. Use `--output` to name a new directory, or follow the printed
+`report.html` link. For checkpointing, supply both `--output` and
+[`--run-id`](resume.md) on the first call.
 
 **Bringing your own task binding?** The CLI needs a factory that builds
 the complete benchmark. In an importable module such as `my_project/job.py`,
 define a zero-argument function. Substitute your policy factory, simulator
-factory and task instruction for the imports below. For a working pattern,
-see the
-[complete simulator binding](../examples/real_task/insert_hole.py).
+factory and task instruction for the imports below. See the
+[simulator binding](../src/robotouch/sdk/_univtac.py) for a working pattern.
 
 ```python
 from robotouch import Benchmark

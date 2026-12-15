@@ -8,6 +8,7 @@ from contextlib import AbstractContextManager, nullcontext
 from importlib import import_module
 from pathlib import Path
 from time import monotonic
+from uuid import uuid4
 
 
 def add_arguments(commands):
@@ -25,10 +26,14 @@ def add_arguments(commands):
     assets.add_argument("--assets", type=Path, help="Defaults to assets/TASK")
     evaluate = command("evaluate", "Run one local suite and export matched results")
     source = evaluate.add_mutually_exclusive_group(required=True)
+    source.add_argument("--model", type=Path, metavar="FILE",
+                        help="Trusted Python file defining MyPolicy.predict or make_policy(scope)")
     source.add_argument("--demo", action="store_true", help="Synthetic CPU contact example")
     source.add_argument("--factory", help="Trusted installed module:factory returning a Benchmark")
     source.add_argument("--config", type=Path, help="Trusted local JSON or YAML job file")
-    evaluate.add_argument("--output", type=Path, help="New results directory, or the original for --resume")
+    evaluate.add_argument("--task", help="Override TASK in --model FILE, e.g. lift_can")
+    evaluate.add_argument("--assets", type=Path, help="Task folder for --model (default: ROBOTOUCH_ASSETS or assets/TASK)")
+    evaluate.add_argument("--output", type=Path, help="Fresh directory (automatic for --model), or the original for --resume")
     evaluate.add_argument("--run-id", help="Stable digest of your external inputs for checkpointing")
     evaluate.add_argument("--resume", action="store_true", help="Continue matching unfinished progress")
     evaluate.add_argument("--quiet", action="store_true", help="Hide live condition progress")
@@ -111,9 +116,13 @@ def _progress():
 def _evaluate(args):
     from .benchmark import Benchmark
 
+    if args.model is None and (args.task is not None or args.assets is not None):
+        raise ValueError("--task and --assets require --model FILE")
     job = _config(args.config) if args.config else {}
     output = args.output or job.get("output")
     run_id = args.run_id or job.get("run_id")
+    if args.model is not None and output is None and not args.resume and run_id is None:
+        output = Path("robotouch-output") / f"{args.model.stem}-{uuid4().hex[:12]}"
     if output is None:
         raise ValueError("Specify --output or set output in the job file")
     if args.resume and not run_id:
@@ -122,7 +131,11 @@ def _evaluate(args):
         raise FileExistsError(f"Output already exists: {output}. Choose a new directory")
     if args.resume and not (output / "progress.jsonl").is_file():
         raise ValueError(f"No checkpoint in {output}")
-    if args.demo or job.get("mode") == "demo":
+    if args.model is not None:
+        from ._model_file import model_suite
+
+        scope = model_suite(args.model, task=args.task, assets=args.assets)
+    elif args.demo or job.get("mode") == "demo":
         scope = nullcontext(Benchmark.demo())
     else:
         scope = _factory(args.factory or job["factory"])
@@ -133,9 +146,17 @@ def _evaluate(args):
         if job and suite.mode != expected[job["mode"]]:
             raise ValueError("Factory mode differs from the requested evaluation mode")
         if not args.quiet:
+            if args.model is not None:
+                print(f"{args.model} · {next(iter(suite.task_profiles))}", file=sys.stderr)
             print(f"{suite.mode} · {suite.episodes} planned episodes · {output}", file=sys.stderr)
-        return suite.evaluate(output_dir=output, progress=None if args.quiet else _progress(),
-                              run_id=run_id, resume=args.resume)
+        try:
+            return suite.evaluate(output_dir=output, progress=None if args.quiet else _progress(),
+                                  run_id=run_id, resume=args.resume)
+        except RuntimeError:
+            report = output / "report.html"
+            if args.model is not None and report.is_file():
+                print(f"Partial report · {report.resolve().as_uri()}", file=sys.stderr)
+            raise
 
 
 def run(args):
@@ -168,9 +189,12 @@ def run(args):
     coverage = summary["coverage"]
     print(f"{summary['mode']} · {summary['model']} · matched groups "
           f"{coverage['included_groups']}/{coverage['groups']}")
-    print(json.dumps(summary["overall"], indent=2))
+    model_file = getattr(args, "model", None) is not None
+    if not model_file:
+        print(json.dumps(summary["overall"], indent=2))
     if coverage["included_groups"] < coverage["groups"]:
         print("Inspect exclusions in summary.json and condition outcomes in per_seed.csv.",
               file=sys.stderr)
-    print(f"Open {results.report_path}")
+    location = results.report_path.resolve().as_uri() if model_file else results.report_path
+    print(f"Open {location}")
     return 0

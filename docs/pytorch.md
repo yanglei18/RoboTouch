@@ -1,6 +1,6 @@
 # Plug in a PyTorch policy
 
-**Have a trained checkpoint?** Follow the [Insert Hole walkthrough](../examples/real_task/README.md#connect-a-pytorch-checkpoint)
+**Have a trained checkpoint?** Follow the [UniVTAC walkthrough](../examples/real_task/README.md#connect-a-pytorch-checkpoint)
 to connect your own model to UniVTAC. The CPU demo below uses a fixed
 controller. Its `--checkpoint` flag accepts only that controller's weights.
 
@@ -33,10 +33,10 @@ Open `../torch-demo/report.html` and check [coverage and diagnostics](result-exp
 
 ## Replace the controller
 
-For **UniVTAC Insert Hole**, start with [rgb_policy.py](../examples/real_task/rgb_policy.py).
+For **UniVTAC**, copy [rgb_policy.py](../examples/real_task/rgb_policy.py) to `my_policy.py` and add your model constructor as shown in the [guide](../examples/real_task/README.md#connect-a-pytorch-checkpoint).
 Its `bind_checkpoint` helper turns a network constructor and a raw
 `state_dict` into the `make_policy(scope)` factory that the
-[task binding](../examples/real_task/insert_hole.py) calls for each episode.
+[task binding](../src/robotouch/sdk/_univtac.py) calls for each episode.
 
 | What to match to your checkpoint | Where to adapt it |
 | --- | --- |
