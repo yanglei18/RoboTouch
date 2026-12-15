@@ -1,4 +1,4 @@
-"""Reconstruct RobTouch snapshot metrics or use a supplied execution bundle.
+"""Reconstruct RoboTouch snapshot metrics or use a supplied execution bundle.
 
 The table path is stdlib-only and never contacts a server. The launch path delegates
 to the existing batch service; it does not prepare assets or alter a protocol.
@@ -169,7 +169,7 @@ def export_tables(model: str, output: Path) -> None:
     inputs = [count_file, source / "provenance.json", MATERIALS / "model-lineage.json"]
     summaries, matrix, drops, links = [], [], [], []
     by_axis, by_scope, task_faults = [], [], []
-    lines = ["# RobTouch · measured snapshots", "",
+    lines = ["# RoboTouch · measured snapshots", "",
              "Derived from integer success counts over accepted groups. Unaccepted groups are excluded.",
              "Task sets, weights and observed denominators differ. No projected or manuscript values enter these tables.",
              "The evidence tier remains engineering. Aggregate counts cannot identify accepted seeds.",

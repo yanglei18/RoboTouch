@@ -1,6 +1,6 @@
 # Preparing a RoboTouch source release
 
-RoboTouch uses the separate [yanglei18/RobTouch](https://github.com/yanglei18/RobTouch)
+RoboTouch uses the separate [yanglei18/RoboTouch](https://github.com/yanglei18/RoboTouch)
 repository. The initial snapshot is a private development preview. Its historical
 source baseline is `017689559f0335bc6210d06079c939d573913c83`, tagged locally as
 `cvpr-20261115` in the original repository. The standalone snapshot excludes the

@@ -40,8 +40,8 @@ Use Python 3.10+ on Linux or macOS. The CPU demos need no simulator download,
 weights or FFmpeg. Only example 05 requires PyTorch.
 
 ```sh
-git clone https://github.com/yanglei18/RobTouch.git
-cd RobTouch
+git clone https://github.com/yanglei18/RoboTouch.git
+cd RoboTouch
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .

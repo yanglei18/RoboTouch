@@ -1,6 +1,6 @@
-# RobTouch third-party notices
+# RoboTouch third-party notices
 
-RobTouch retains the RoboTactile attribution in [NOTICE](NOTICE) and the
+RoboTouch retains the RoboTactile attribution in [NOTICE](NOTICE) and the
 existing [LICENSE](LICENSE). The source release includes adapters and model
 identifiers. Obtain the external software, simulation assets and checkpoints
 separately. See [External assets](docs/external-assets.md) for the archived

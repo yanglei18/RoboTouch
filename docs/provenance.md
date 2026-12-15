@@ -1,9 +1,9 @@
 # Source provenance and evidence
 
-## RobTouch developer preview
+## RoboTouch developer preview
 
 The development branch descends from the CVPR-era RoboTactile-next
-commit `017689559f0335bc6210d06079c939d573913c83`. The RobTouch repository
+commit `017689559f0335bc6210d06079c939d573913c83`. The RoboTouch repository
 starts a separate distribution history at `e054aff`. Earlier commit IDs
 below refer to the historical development repositories. The snapshot
 inputs retain their original source identities. See the

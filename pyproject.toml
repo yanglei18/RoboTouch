@@ -13,8 +13,8 @@ license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
 dependencies = ["numpy>=1.24,<2.3", "typing-extensions>=4.7"]
 
 [project.urls]
-Repository = "https://github.com/yanglei18/RobTouch"
-Documentation = "https://github.com/yanglei18/RobTouch/blob/main/docs/benchmark.md"
+Repository = "https://github.com/yanglei18/RoboTouch"
+Documentation = "https://github.com/yanglei18/RoboTouch/blob/main/docs/benchmark.md"
 
 [project.optional-dependencies]
 dev = ["pytest>=8.3", "ruff>=0.8", "hatchling==1.27.0"]
