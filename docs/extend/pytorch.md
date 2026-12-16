@@ -33,7 +33,7 @@ Open `../torch-demo/report.html` and check [coverage and diagnostics](../guides/
 
 ## Replace the controller
 
-For **UniVTAC**, copy [rgb_policy.py](../../examples/real_task/rgb_policy.py) to `my_policy.py` and add your model constructor as shown in the [guide](../../examples/real_task/README.md#connect-a-pytorch-checkpoint).
+For **UniVTAC**, copy [rgb_policy.py](../../examples/real_task/rgb_policy.py) to `../my_model/robotouch_policy.py` and add your model constructor as shown in the [guide](../../examples/real_task/README.md#connect-a-pytorch-checkpoint).
 Its `bind_checkpoint` helper turns a network constructor and a raw
 `state_dict` into the `make_policy(scope)` factory that the
 [task binding](../../src/robotouch/sdk/_univtac.py) calls for each episode.

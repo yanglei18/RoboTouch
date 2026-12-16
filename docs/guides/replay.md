@@ -10,11 +10,11 @@ python -m pip install 'Pillow>=10,<13' imageio-ffmpeg
 python scripts/run_act.py --task insert_hole --record --output run-a
 ```
 
-For your own policy, use the same flag. Add `--no-open` on a server to
+For [your own policy](../../examples/real_task/README.md#write-your-entry-point), use the same flag. Add `--no-open` on a server to
 save the report without launching a browser.
 
 ```bash
-robotouch evaluate --model my_policy.py --first-group --record --no-open --output run-b
+robotouch evaluate --model ../my_model/robotouch_policy.py --first-group --record --no-open --output run-b
 ```
 
 Open `run-a/report.html` and follow the replay link, or open

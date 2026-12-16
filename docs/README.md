@@ -1,4 +1,11 @@
-# Why did the gripper move the wrong way?
+# Evaluate a policy with RoboTouch
+
+**Already have a trained model?** [Copy the adapter and connect your predictor](../examples/real_task/README.md#write-your-entry-point).
+Then [run one starting state](../examples/real_task/README.md#evaluate) and
+[read the results](../examples/real_task/README.md#read-your-results).
+For a first look at what a fault does, follow the CPU walkthrough below.
+
+## Why did the gripper move the wrong way?
 
 Imagine a controller that tries to balance two fingertip readings.
 In this example, the brighter pad represents more load, so the gripper
@@ -6,8 +13,7 @@ moves toward the dimmer pad. Now swap the two sensor labels. The images
 still look plausible. What will the gripper do next?
 
 This walkthrough follows one fault, **C1**, from the delivered image
-to the next action and the final score. If you already have a trained model,
-[go straight to the adapter](../README.md#evaluate-your-model).
+to the next action and the final score.
 
 ## 1. Watch one decision change
 

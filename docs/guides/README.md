@@ -21,23 +21,21 @@ Use `--quiet` to hide progress and time estimates on stderr.
 
 ## Use your own model
 
-Copy [the CPU controller](../../examples/my_policy.py) to `my_policy.py` and edit `MyPolicy.predict`.
-Keep `TASK = "demo_contact"` to try your changes on CPU without assets.
-Rerun the command above with your file and a fresh output directory, or omit
-`--output` for an automatic directory. Existing `make_policy(scope)` factories
-also work. Only run trusted files and factories.
-
-For simulation, use the [trained policy adapter](../../README.md#evaluate-your-model)
-with an Insert Hole checkpoint. In the [simulator environment](../../examples/real_task/README.md),
-try the first seed across all 15 conditions.
+For a trained predictor, copy and edit the [one-file adapter](../../examples/real_task/README.md#write-your-entry-point)
+in your model directory. Run it from the RoboTouch checkout in the
+[simulator environment](../../examples/real_task/README.md#prepare-the-inputs).
+This example selects Insert Hole and the first seed across all 15 conditions.
+Only load files you trust.
 
 ```sh
-robotouch evaluate --model my_policy.py --task insert_hole --assets assets/insert_hole --first-group
+robotouch evaluate --model ../my_model/robotouch_policy.py --task insert_hole --assets assets/insert_hole --first-group
 ```
 
 Remove `--first-group` for all seeds. `--task` overrides `TASK`. RoboTouch looks
 for the bundle in `--assets`, then `ROBOTOUCH_ASSETS`, then `assets/<task>`.
-A missing or mismatched bundle stops the run.
+A missing or mismatched bundle stops the run. For a CPU-only exercise,
+edit a copy of [the demo controller](../../examples/my_policy.py) and keep
+`TASK = "demo_contact"`. Omit `--first-group`, `--task` and `--assets` for that demo.
 
 ## Stop and continue
 
@@ -46,7 +44,7 @@ both `--output` and `--run-id`. Set `ROBOTOUCH_RUN_ID` to a stable digest of
 your code, environment and external inputs.
 
 ```sh
-robotouch evaluate --model my_policy.py --output robotouch-output/long-run \
+robotouch evaluate --model ../my_model/robotouch_policy.py --output robotouch-output/long-run \
   --run-id "${ROBOTOUCH_RUN_ID:?Set the pinned input digest}"
 ```
 
