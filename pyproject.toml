@@ -14,7 +14,7 @@ dependencies = ["numpy>=1.24,<2.3", "typing-extensions>=4.7"]
 
 [project.urls]
 Homepage = "https://yanglei18.github.io/RoboTouch-Project/"
-Paper = "https://yanglei18.github.io/RoboTouch-Project/assets/RoboTouch.pdf"
+Paper = "https://arxiv.org/abs/2612.24575"
 Repository = "https://github.com/yanglei18/RoboTouch"
 Documentation = "https://github.com/yanglei18/RoboTouch/blob/main/docs/benchmark.md"
 

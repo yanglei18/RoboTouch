@@ -3,7 +3,7 @@
 <p align="center">
   <strong>Benchmarking the Robustness of Visuo-Tactile Manipulation<br>
   under Tactile Observation Failures</strong><br>
-  Technical report · December 2026
+  arXiv:2612.24575 · December 2026
 </p>
 
 <p align="center">
@@ -19,7 +19,8 @@
 
 <p align="center">
   <a href="https://yanglei18.github.io/RoboTouch-Project/"><strong>Project Page</strong></a> &nbsp;·&nbsp;
-  <a href="https://yanglei18.github.io/RoboTouch-Project/assets/RoboTouch.pdf"><strong>Paper (PDF)</strong></a> &nbsp;·&nbsp;
+  <a href="https://arxiv.org/abs/2612.24575"><strong>Paper (arXiv)</strong></a> &nbsp;·&nbsp;
+  <a href="https://arxiv.org/pdf/2612.24575">PDF</a> &nbsp;·&nbsp;
   <a href="docs/benchmark.md#paper-summary">Paper Summary</a> &nbsp;·&nbsp;
   <a href="docs/faults/README.md">Fault Atlas</a>
 </p>
@@ -40,7 +41,7 @@ as the bottle leaves the gripper. F6 leaves a fading imprint. T2 holds
 an old frame. The animation runs at half speed.
 [Full-speed video](docs/figures/faults.mp4) · [How to read the replay](docs/faults/README.md#reading-the-replay)
 
-The [technical report](docs/benchmark.md#task-coverage) covers **eight tasks and four policies**.
+The [paper](https://arxiv.org/abs/2612.24575) covers [**eight tasks and four policies**](docs/benchmark.md#task-coverage).
 In your own evaluation, you can trace a score back to each starting state
 and compare how the robot responded under Clean and each fault.
 
@@ -367,19 +368,20 @@ print(run.replay_path)  # None if recording was off
 
 ## Citation
 
-If you use RoboTouch in your research, please cite the [December 2026 technical report](https://yanglei18.github.io/RoboTouch-Project/assets/RoboTouch.pdf).
+If you use RoboTouch in your research, please cite our [paper on arXiv](https://arxiv.org/abs/2612.24575).
 
 ```bibtex
 @misc{yang2026robotouch,
-  title        = {{RoboTouch}: Benchmarking the Robustness of Visuo-Tactile Manipulation under Tactile Observation Failures},
-  author       = {Yang, Lei and Liu, Ziyang and Song, Ziying and
-                 Ye, Lei and Su, Jiangtao and Xu, Zhuoran and
-                 Jin, Jian and Chen, Zhengxian and Xu, Shaoqing and
-                 Gao, Yulu and Yu, Haibao and Chen, Yuanpei},
-  howpublished = {Technical report},
-  month        = dec,
-  year         = {2026},
-  url          = {https://yanglei18.github.io/RoboTouch-Project/assets/RoboTouch.pdf}
+  title         = {{RoboTouch}: Benchmarking the Robustness of Visuo-Tactile Manipulation under Tactile Observation Failures},
+  author        = {Yang, Lei and Liu, Ziyang and Song, Ziying and
+                  Ye, Lei and Su, Jiangtao and Xu, Zhuoran and
+                  Jin, Jian and Chen, Zhengxian and Xu, Shaoqing and
+                  Gao, Yulu and Yu, Haibao and Chen, Yuanpei},
+  year          = {2026},
+  eprint        = {2612.24575},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.24575}
 }
 ```
 

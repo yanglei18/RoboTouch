@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use RoboTouch in your research, please cite the technical report."
+message: "If you use RoboTouch in your research, please cite our paper on arXiv (arXiv:2612.24575)."
 type: software
 version: "0.1.0a4"
 title: RoboTouch
@@ -9,11 +9,10 @@ repository-code: "https://github.com/yanglei18/RoboTouch"
 url: "https://yanglei18.github.io/RoboTouch-Project/"
 license: Apache-2.0
 preferred-citation:
-  # Match the README's @misc entry. The report names seven affiliations
-  # and does not designate a single issuing institution.
   type: generic
-  notes: Technical report
-  url: "https://yanglei18.github.io/RoboTouch-Project/assets/RoboTouch.pdf"
+  notes: "arXiv:2612.24575 [cs.RO]"
+  doi: "10.48550/arXiv.2612.24575"
+  url: "https://arxiv.org/abs/2612.24575"
   title: "RoboTouch: Benchmarking the Robustness of Visuo-Tactile Manipulation under Tactile Observation Failures"
   year: 2026
   month: 12
