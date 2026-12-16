@@ -3,7 +3,8 @@
 RoboTouch pairs Clean with 14 faults at severity S5. Frame zero stays clean.
 Each fault window opens at frame one. The SDK, gallery and N0 batch preparer
 select these definitions automatically. The [technical report guide](benchmark.md)
-explains how the benchmark compares policies.
+explains how the benchmark compares policies. See [fault mechanisms](fault-models.md)
+for the schedules and RGB equations.
 
 ## Reference sources
 
@@ -35,8 +36,8 @@ acceptance results. Never regenerate hashes to admit a deviation.
    from the frozen manifest at the corresponding sampling rate.
 3. Preserve all manifest parameters, including dynamic events, spatial settings,
    time constants, missing-data rules and early-termination prefixes. Examples
-   include F1 gain `[0.04,0.12,0.30]`, F2 retained fraction `0.005`, F3 coverage
-   `0.85`, F4 maximum dynamic area `0.90`, F6 mix `0.97` and A2 erasure `0.85`.
+   include F1 gain `[0.04,0.12,0.30]`, F2 zero core gain and peripheral gain
+   `0.005`, F3 coverage `0.85`, F4 maximum dynamic area `0.90`, F6 mix `0.97` and A2 erasure `0.85`.
    Validation uses the complete manifest hash.
 4. Preserve acceptance rules, input evidence, noise validation and reset pairing.
    Bind model identity, checkpoint and native action implementation to each

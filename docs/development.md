@@ -137,7 +137,7 @@ schemas, factory paths, manifests, hashes and result selection rules across refa
 | Fault or protocol | `src/robotouch/kernel/` and `noise_contract.py`. Use the shared compiler and manifest. Implement each fault once, outside policy adapters. |
 | Native integration | `src/robotouch/integrations/` and `model_support/`. Supply external source and weights separately. Record factory paths and source pins. |
 | Results and monitoring | `scoring.py`, `batch_records.py` and `dashboard/`. Read original artifacts without changing acceptance or retry state. |
-| Control and publication | Per-lane publication in `controller.py` and individual RPCs in `coordinator.py`. See the [control baseline](control-baseline-63f.md). |
+| Control and publication | Per-lane publication in `controller.py` and individual RPCs in `coordinator.py`. See the [control lifecycle](control-lifecycle.md). |
 
 ### Policy and native configuration
 
@@ -185,7 +185,7 @@ frozen factory paths.
 ### Control and versioning
 
 Read the [control lifecycle](control-lifecycle.md) and
-[63f recovery boundaries](control-baseline-63f.md). Pair the controller and
+[control archive identities](provenance.md#historical-control-archives). Pair the controller and
 QueueLedger with the same RPC/Future interface. Keep later batched calls and
 separate helpers out of that loop. Displays have no scheduling or retry authority.
 A missing acknowledgment alone cannot authorize another attempt.
@@ -203,7 +203,7 @@ commands. Bind each result to its actual SHA and environment.
 ### Tactile sampling and buffer ownership
 
 The restored path leaves the former `hooks/sensor_sampling.py` diagnostic hook
-disabled and retains [historical depth buffer aliasing](control-baseline-63f.md).
+disabled and retains [historical depth buffer aliasing](control-lifecycle.md#historical-compatibility).
 The following requirements apply to future changes. Keep raw camera depth in
 meters. Allocate separate storage for millimeter height maps and uint8 display
 images. In-place operations on `view` or `reshape` outputs can overwrite camera

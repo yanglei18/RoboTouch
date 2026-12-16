@@ -82,6 +82,24 @@ b57c882e90403e388df4c1ccb5d565c7e75be7ce6d1cd2d07551d20d42199767  request-source
 66fba3c0f9834e667e366780621809f4e5185367551e19de1e9e5ee353ad8da7  univtac-backend-source-map.json
 ```
 
+## Historical control archives
+
+Match an archived run against the deployed source SHA256 and the queue,
+protocol, factory and runtime pins in its execution receipts. The controller
+and worker can have different identities. A branch name alone cannot
+identify the code that executed a particular group.
+
+| Archive | SHA256 |
+|---|---|
+| Original control archive | `63f431253b10e52efd213d4aef027adba6ae4138bdd647fb4c112dda02b30d2b` |
+| Single-node compatibility archive | `908654276a52021792c50bf8612663023b0eb128ea8a604c9d3f7d6a950238fc` |
+| N0 frozen remote worker | `edd61a0e4f31ea2a663016d87d8cc80e3ec9c4b86214e99f92cfb83b0156bd04` |
+| Control package installed on 11673 | `f920aa4ff09fe0b2dc51c80f9a029ef020cc433dd4553473346616523c1a0920` |
+| ACT 120 Hz worker/control package frozen before consolidation | `879d07ffb0979dc8af6c0ac2fb25dd5be74f1d2a8558b12f4f1f4d7019153d13` |
+
+See [control lifecycle](control-lifecycle.md#historical-compatibility)
+for the interpretation limits of the restored controller.
+
 ## Maintenance and attribution
 
 ### Control module origins

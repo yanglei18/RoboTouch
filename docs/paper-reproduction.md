@@ -1,69 +1,43 @@
-# Historical RoboTouch evaluation materials
+# Reproducing an archived evaluation
 
-RoboTouch can recompute four historical snapshots from accepted condition counts. **The report’s main table requires a separate source matrix whose lineage remains unresolved.** See the [benchmark](benchmark.md) and [snapshot metrics](snapshot-metrics.md) for the definitions and evidence limits.
+Choose the path that matches the evidence you have.
 
-The archive was prepared on 2026-11-15 from existing frozen files and summaries without new experiments, tests, audits, deployments or scientific changes. At that point the source was an uncommitted developer-alpha candidate. `source-state.json` preserves the preparation baseline. Git tracks later committed versions.
-
-## Cohorts
-
-| Model and selector | Planned cohort | Accepted snapshot | Weight identity |
-|---|---|---|---|
-| N0-TWAM / `n0_twam` | 8 tasks × 100 seeds = 800 groups | 790/800 | N0-TWAM serving bundle with task-specific configuration pins |
-| ACT / `act` | 8 × 100 = 800 groups | 793/800 | Official UniVTAC `policy_last.ckpt` for each task |
-| FTP-1 / `ftp1` | 6 × 100 = 600 groups | 527/600 | Official task-specific FTP-1, step 19999 |
-| N0-VTLA mixed8 / `n0_vtla` | 8 × 20 = 160 groups | 135/160 | Locally trained mixed8 / train759, step 160000 |
-
-A group covers Clean and 14 fault conditions for one task and seed. Snapshot times differ across models. See [measured results](reproduction-results.md) for dates and denominators. FTP-1 omits `grasp_classify` and `insert_HDMI`. Keep them outside its macro average. VTLA uses the first 20 of the frozen 100 seeds. A paired comparison requires seed-level records and cannot use the other cohorts’ full 100-seed aggregates. No paired statistics were recomputed.
-
-## Archive contents
-
-| Material | Contents |
+| Goal | Start here |
 |---|---|
-| [model-lineage.json](../examples/reproduction/model-lineage.json) | Task checkpoint, configuration and statistics hashes, upstream code and revision, known execution versions, original protocols and evidence paths |
-| [Model versions](paper-model-versions.md) | Task weights and version history for each model |
-| [frozen/](../examples/reproduction/frozen) | Scientific fields for 30 model-task protocols, including full fault manifests, seeds, condition order, reset pairing, rest hashes and acceptance criteria |
-| [results/](../examples/reproduction/results) | 450 measured condition summaries, a 32-row display matrix over eight tasks, model macro and micro averages and source hashes |
-| [missing-materials.json](../examples/reproduction/missing-materials.json) | Missing assets, licenses and evidence |
-| [source-state.json](../examples/reproduction/source-state.json) | Local preparation commit and uncommitted state, distinct from historical execution sources |
-| [paper_reproduce.py](../scripts/paper_reproduce.py) | Standard-library offline export, metadata lookup and a wrapper around the existing `batch-serve` entry point |
+| Recompute the archived rates on CPU | [Export the tables](../examples/reproduction/README.md) from the included success counts. |
+| Understand which runs the numbers represent | Check the [four snapshots and denominators](snapshot-metrics.md#snapshot-coverage), [model versions](paper-model-versions.md) and [known gaps](../examples/reproduction/missing-materials.json). |
+| Run a new policy locally | Follow the [one-file model guide](../README.md#evaluate-your-model). |
+| Run an independent batch with your own execution bundle | Use the [GPU instructions below](#gpu-evaluation-with-an-independent-execution-bundle). |
 
-Source paths are relative to the authors’ archives and provide no public download URLs. `known_sources` lists versions located so far. It cannot establish which accepted groups used the final version. Distinguish Git commits, source archive SHA256, checkpoint SHA256, protocol file SHA256 and canonical protocol content SHA256.
+The archive covers 30 model–task pairs and 450 condition rows. Its counts
+cannot reconstruct the report's separate source matrix. See
+[report and archive](benchmark.md#report-and-archive) before comparing scores.
 
-The `frozen/*.json` excerpts preserve scientific values and original protocol file and content hashes. They omit `component_cases` tied to private paths. These excerpts cannot serve as launch inputs. The archive left historical files unchanged. A separate execution bundle must supply original protocols, requests, factory pins and complete assets.
+## Identify the inputs
 
-## Faults and sampling
-
-The [default protocol](noise-baseline.md) uses severity S5 and begins the fault window at frame 1. Its contract file has SHA256 `e2b0346fff4a8f1b5b49d164438ed18e9e3308df39356ed209dac0d57a11ec2c`.
-
-- N0-TWAM uses the frozen N0 60 Hz fault manifests.
-- ACT uses the approved `physical_60_to_120hz_v1` derivation.
-- FTP-1 copies ACT’s frozen 120 Hz manifests without further retiming.
-- N0-VTLA mixed8 uses 10 Hz actions, independent 60 Hz tactile sampling and 120 Hz simulation. It retains the approved first 20 seeds and N0 60 Hz perturbations. Do not retime faults to 10 Hz.
-
-Preserve per-task rest and spatial calibration, operator seeds, dynamics, windows, condition order and acceptance rules. Shared fault definitions allow differences in contact trajectories, exposure, action rates and task success. Screenshots cannot substitute for input evidence.
-
-All 30 task protocols retain **`evidence_tier=engineering`**. These simulation summaries use existing ledger acceptance. They provide no independent `live` qualification. Respect the evidence restrictions of `score` without changing tiers or bypassing validation.
-
-## Offline snapshot export
-
-Run from the repository root with Python 3.10 or later. This path requires no GPU, Isaac, Torch or package installation.
-
-```sh
-python3 -B scripts/paper_reproduce.py tables \
-  --model all --output ../robotactile-paper-tables
-```
-
-The command writes **eight CSV files**, including `snapshot-by-axis.csv`, `snapshot-task-scopes.csv` and `snapshot-task-fault.csv`, plus `RESULTS.md`, `export.json` and `source-provenance.json`. It refuses to overwrite an existing output directory. Replace `all` with `n0_twam`, `act`, `ftp1` or `n0_vtla` for a single model.
-
-The exporter reads `successes` and `n` from the original long table to derive matrices, model summaries, relative drops, task provenance and [additional snapshot metrics](snapshot-metrics.md). Archived short tables remain historical references. Hashes in `source-provenance.json` refer to original files. `export.json` identifies the derived export. The command cannot rescore trajectories, recover deleted observations or create accepted groups.
-
-Inspect the weights, configuration, sources and missing materials for one model with the following command.
+From the repository root, inspect a model's weights, configuration,
+source pins and missing materials. The selectors are `n0_twam`, `act`,
+`ftp1` and `n0_vtla`.
 
 ```sh
 python3 -B scripts/paper_reproduce.py describe --model n0_vtla
 ```
 
-`sr_pct` uses the accepted task and condition denominator `n`. Exclude unaccepted groups. For the fault macro, average 14 conditions within each task and then weight supported tasks equally. Exclude manuscript Clean projections, clipped drops and the specified 73% Lift Bottle baseline.
+The [frozen excerpts](../examples/reproduction/frozen/) retain scientific
+settings and protocol hashes. They omit machine-specific `component_cases`.
+A runnable bundle needs full protocols, requests and factory pins.
+
+| Policy | Frozen tactile sampling |
+|---|---|
+| N0-TWAM | 60 Hz |
+| ACT | 120 Hz, converted once from 60 Hz to preserve physical durations |
+| FTP-1 | ACT's 120 Hz manifests, with no further conversion |
+| N0-VTLA mixed8 | 60 Hz touch, 10 Hz actions and 120 Hz simulation, first 20 seeds |
+
+Keep the [default protocol](noise-baseline.md), task-specific rest images,
+calibration, operator seeds, windows, condition order and acceptance rules
+fixed. Contact trajectories and exposure can still differ. All 30 archived
+protocols use the `engineering` evidence tier.
 
 ## GPU evaluation with an independent execution bundle
 
@@ -92,10 +66,13 @@ For an authorized new evaluation, append `--execute` to the same command. The wr
 
 ## Remaining gaps
 
-1. Weights, task assets, normalizers, encoders, rest references and environment images remain outside the source release. Hashes alone cannot establish public availability.
-2. Known worker and controller archives and model code pins do not resolve every accepted group. Neither current HEAD nor the final worker SHA can fill historical gaps.
-3. `uv.lock` does not cover the full external Isaac, CUDA, driver and model stack. Complete version records and redistributable installers remain outstanding.
-4. The authorized 2026-11-15 deletion removed 63 A800 artifact directories across 24 batches, including raw accepted outputs and unique failure evidence. Summaries, protocols, ledgers and partial H800 artifacts cannot restore the deleted frame evidence or establish a complete backup.
-5. FTP records `upstream_unspecified` and Gemma-related terms. Other checkpoint hashes also convey no redistribution rights. The project code license does not extend to external weights.
+Consult the [external asset inventory](external-assets.md) and
+[missing materials](../examples/reproduction/missing-materials.json)
+before provisioning a new environment. The Python lockfile covers only
+part of the Isaac, CUDA, driver and model stack. Confirm redistribution
+rights separately for external assets, including FTP-1 and Gemma components.
+A hash identifies a file without conferring permission to share it.
 
-The machine-readable inventory records these gaps. The archive supports snapshot calculations, parameter comparisons and source reuse. Full closed-loop evaluation still requires missing assets and separately authorized environment validation. Archive preparation did not publish code. Branch delivery remained subject to separate authorization.
+The [raw evidence limits](snapshot-metrics.md#raw-evidence-limits) apply
+even if all dependencies are available. The archive cannot recover every
+original trajectory or bind every group to an exact worker revision.

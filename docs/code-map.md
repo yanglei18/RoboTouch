@@ -58,7 +58,7 @@ for offline previews and `examples/protocols/` for versioned templates.
 checks. Supply production batches and external environments separately.
 
 Follow the call graph in `controller.py` for active control flow. Some
-`controller_*.py` helpers reflect earlier designs. See the [control baseline](control-baseline-63f.md)
+`controller_*.py` helpers reflect earlier designs. See the [archive identities](provenance.md#historical-control-archives)
 and [lifecycle and isolation rules](control-lifecycle.md). Keep displays and
 routine polling free of recovery and retry side effects.
 

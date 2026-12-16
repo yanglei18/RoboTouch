@@ -153,7 +153,7 @@ supply exact task parameters for the archived runs.
 The [availability and context handlers](../src/robotouch/kernel/streaming/availability_context.py),
 [optical response](../src/robotouch/kernel/optical/delivery.py) and
 [temporal buffer](../src/robotouch/kernel/streaming/temporal.py) share
-one streaming session interface. See [F3 and F6 equations](optical-response-v2.md)
+one streaming session interface. See [optical equations](fault-models.md#optical-response)
 for the raw-image operations. These faults model observation failures.
 Their parameter values do not calibrate physical damage to a real sensor.
 

@@ -261,39 +261,29 @@ complete group, expect `[15/15]` followed by `matched groups 1/1`.
 
 ### Write your entry point
 
-Create `my_policy.py`. Replace `my_training` and the call to `predict`
-with your own inference code. If you have a raw PyTorch checkpoint,
-you can instead use the [PyTorch template](#connect-a-pytorch-checkpoint).
+Use the [one-file adapter](../../README.md#evaluate-your-model) for an
+existing predictor or the [PyTorch template](#connect-a-pytorch-checkpoint)
+for a raw state dictionary. Define exactly one entry point in `my_policy.py`.
 
-```python
-from pathlib import Path
-from my_training import load_model
+| Entry point | When to use it |
+|---|---|
+| `class MyPolicy` with `predict(self, obs)` | Your model consumes the delivered observation and returns NumPy joint targets. RoboTouch constructs the class with no arguments for each episode. |
+| `make_policy(scope)` | Your adapter already produces a closed-loop policy with an explicit identity. The factory owns model setup and uses the provided scope to manage resources. |
 
-TASK = "insert_hole"
-CHECKPOINT = Path(__file__).with_name("policy.pt")
-SUPPORTS_MISSING_TOUCH = True  # This model accepts None for a missing finger.
+For `MyPolicy`, set `TASK` and point `CHECKPOINT` at the file your loader
+uses. A relative path resolves beside the adapter for hashing. `MODEL_ID`
+defaults to the adapter filename without its extension. Include inference
+settings in `MODEL_CONFIG` when they affect the model's behavior.
 
+Treat observations as read-only. Keep the left and right slots separate.
+Under A1 and A2 a fingertip can be `None`. Set `SUPPORTS_MISSING_TOUCH`
+only if your model supports that input. Keep the missing-input behavior
+from training. Never substitute a clean image or apply a second fault.
 
-class MyPolicy:
-    def __init__(self):
-        self.model = load_model(CHECKPOINT)
-
-    def predict(self, obs):
-        return self.model.predict(
-            head=obs.vision["top"],
-            wrist=obs.vision["wrist_l"],
-            left=obs.sensor("left").payload,
-            right=obs.sensor("right").payload,
-            qpos=obs.proprio,
-        )
-```
-
-Return a floating NumPy array of shape **`[8]`** for one action or
-**`[H, 8]`** for H consecutive actions. Each row gives seven arm positions
-and one gripper position in simulator units. Reuse the transforms from
-training. Under A1 and A2 a fingertip can be `None`. Use your model's own
-missing-input handling and declare support accurately. Never fill in a
-clean image or apply a second fault.
+Return absolute joint targets in simulator units, with seven arm positions
+followed by the gripper. Use a floating NumPy array of shape `[8]` or
+`[H, 8]`. If your policy tracks actions or needs the task instruction, see
+[episode callbacks](../../docs/policy-adapter.md#connect-a-model).
 
 ## Evaluate
 
@@ -368,8 +358,7 @@ This is a local report (`frozen_local`). Formal campaign acceptance is separate.
 ## Connect a PyTorch checkpoint
 
 For a stateless `torch.nn.Module` with a raw `state_dict`, start with the
-[RGB adapter](rgb_policy.py). Copy it **once** instead of writing the class
-above. Run this command only when creating a new file.
+[RGB adapter](rgb_policy.py). Copy it **once** to create the factory entry point. Run this command only when creating a new file.
 
 ```sh
 cp -n examples/real_task/rgb_policy.py my_policy.py

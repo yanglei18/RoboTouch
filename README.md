@@ -26,6 +26,7 @@
 
 <p align="center">
   <a href="#quick-start">CPU quick start</a> &nbsp;·&nbsp;
+  <a href="#python-api">Python API</a> &nbsp;·&nbsp;
   <a href="#gpu-setup">GPU setup</a> &nbsp;·&nbsp;
   <a href="#try-a-trained-policy">Run ACT</a> &nbsp;·&nbsp;
   <a href="#evaluate-your-model">Your model</a> &nbsp;·&nbsp;
@@ -110,6 +111,52 @@ Look for **`synthetic`** and **`matched groups 1/1`**. On a desktop, RoboTouch
 opens `robotouch-output/first-run/report.html`. On a server, add `--no-open`
 and open the saved file locally. For the next run, choose a new output
 folder or omit `--output` to get a fresh one automatically.
+
+<a id="python-api"></a>
+
+### Call RoboTouch from Python
+
+Run the built-in CPU benchmark from a script or notebook. Each call to
+`evaluate()` creates a new run. To inspect an existing run, go straight to
+[`Results.load()`](#read-results).
+
+```python
+from robotouch import Benchmark
+
+results = Benchmark.demo().evaluate()
+coverage = results.summary()["coverage"]
+print(coverage["included_groups"], "of", coverage["groups"], "matched")
+print(results.report_path)  # Open this HTML file in your browser.
+```
+
+Bring your own code with [a Python function on CPU](docs/local-runs.md#pass-your-own-prediction-function)
+or [a trained policy in the simulator](#evaluate-your-model).
+
+<details>
+<summary>Apply one fault to your own fingertip images</summary>
+
+Use `TactileFault` to preview a stream without running a policy. Here C1
+swaps the left and right images after the clean first frame.
+
+```python
+import numpy as np
+from robotouch import TactileFault
+
+left = np.zeros((64, 64, 3), dtype=np.uint8)
+right = np.full_like(left, 255)
+pair = np.stack([left, right])  # [2, H, W, 3], RGB
+
+swap = TactileFault("C1", fps=60)
+first = swap(pair)
+second = swap(pair)
+print(first.left.mean(), second.left.mean())  # 0.0 255.0
+```
+
+Pass one pair per sensor tick in time order. Call `swap.reset()` between
+episodes. See [image formats and calibration](docs/data-format.md) for
+faults that need a rest image or contact phase.
+
+</details>
 
 <details>
 <summary>See a tactile fault change the robot's next move</summary>
@@ -202,34 +249,81 @@ even if the shell returned zero.
 
 ## 5. Connect your own policy in one file
 
-You can skip ACT. In the GPU environment, prepare the task once if you
-have not already done so.
+**RoboTouch calls `predict(obs)` on your `MyPolicy` instance whenever it needs a new action plan.**
+You load the checkpoint and translate between your model and the simulator.
+RoboTouch resets the scene, applies each fault, executes the actions and
+writes the report.
+
+After [GPU setup](#gpu-setup), prepare Insert Hole once if you skipped ACT.
 
 ```bash
 python scripts/prepare_assets.py --task insert_hole
 ```
 
-Create **`my_policy.py`** in the repository root. Start with the
-[existing predictor example](examples/real_task/README.md#write-your-entry-point)
-or [PyTorch checkpoint template](examples/real_task/README.md#connect-a-pytorch-checkpoint).
-Replace the model import and weights with yours.
+Save this adapter as **`my_policy.py`** in the repository root. Place your
+`policy.pt` beside it.
+Replace `my_training.load_model` and `self.model.predict` with your own
+loader and inference call. This example assumes your predictor accepts
+missing fingertip images and returns joint targets in simulator units.
 
-| In your file | What RoboTouch expects |
-|---|---|
-| `TASK = "insert_hole"` | A task your model supports. |
-| `MyPolicy.predict(self, obs)` | Read head and wrist images, left and right touch, and joint positions. Handle missing touch as your policy does at inference time. |
-| Return value | A floating-point NumPy array of absolute joint targets at 120 Hz, shaped `[8]` for one action or `[H, 8]` for a sequence. |
+```python
+from pathlib import Path
 
-Run one starting state first. The terminal should show your model and
-`insert_hole`, then 15 planned episodes.
+import numpy as np
+from my_training import load_model  # Your inference package
 
-```bash
-robotouch evaluate --model my_policy.py --first-group
+TASK = "insert_hole"
+CHECKPOINT = Path(__file__).with_name("policy.pt")
+SUPPORTS_MISSING_TOUCH = True  # Only if the predictor handles None
+
+
+class MyPolicy:
+    def __init__(self):
+        self.model = load_model(CHECKPOINT)
+
+    def predict(self, obs):
+        targets = self.model.predict(
+            head=obs.vision["top"],
+            wrist=obs.vision["wrist_l"],
+            left=obs.sensor("left").payload,
+            right=obs.sensor("right").payload,
+            qpos=obs.proprio,
+        )
+        return np.asarray(targets, dtype=np.float32)
 ```
 
-When you are ready for all **100 starting states**, run
-`robotouch evaluate --model my_policy.py`. Both commands include Clean and
-all 14 faults. RoboTouch selects the seeds and fault settings automatically.
+| What crosses the interface | What your adapter should do |
+|---|---|
+| `MyPolicy()` | RoboTouch creates a fresh instance for each episode. It hashes `CHECKPOINT` for the report. Load the weights in your code. |
+| Head and wrist cameras | Read RGB `uint8` images in `[H, W, 3]` order. Apply your training transforms. The CPU demo has no cameras. |
+| Left and right touch | Each image is an RGB `uint8` array of shape `[H, W, 3]`. A1 and A2 can deliver `None`. Use your policy's missing-input behavior. The fault has already been applied. |
+| State and action | Read `obs.proprio`. Return absolute positions for seven arm joints and the gripper as a floating NumPy array. Use `[8]` for one step or `[H, 8]` for H steps at 120 Hz. |
+
+For a PyTorch output, undo action normalization, remove any batch dimension
+and call `targets.detach().cpu().numpy()` before returning it.
+The [PyTorch template](examples/real_task/README.md#connect-a-pytorch-checkpoint)
+also covers loading a state dictionary.
+
+**Start with one seed.** From the repository root, run the command below.
+Use only a trusted adapter because Python executes its contents.
+
+```bash
+robotouch evaluate --model my_policy.py --first-group --output robotouch-output/my-first
+```
+
+Expect **15 episodes** and check **`matched groups 1/1`** in
+`robotouch-output/my-first/report.html`. Add `--no-open` on a headless
+server. For a [recorded replay](docs/replay.md), install the preview
+dependencies and add `--record` to the first-group command.
+
+**Run the full task** in a fresh directory with the same adapter.
+The default protocol selects 100 seeds × (Clean + 14 faults) = 1,500 episodes.
+
+```bash
+robotouch evaluate --model my_policy.py
+```
+
+[Run from Python](docs/local-runs.md#run-a-prepared-task-from-python) · [Add policy state](docs/policy-adapter.md#connect-a-model) · [Use another simulator or action space](docs/custom-task.md)
 
 <a id="read-results"></a>
 
@@ -258,22 +352,22 @@ python - <<'PY'
 from robotouch import Results
 
 run = Results.load("robotouch-output/first-run")
+print(run.summary()["coverage"])
+print(run.replay_path)  # None for a run without a recording
 run.export("robotouch-output/shared-report")
 PY
 ```
 
 The new folder contains `report.html`, `summary.json`, `config.json` and
-three CSV tables by task, fault and seed. Share the folder together so the
-links in the report work offline. [How to read each field](docs/result-export.md)
+three CSV tables by task, fault and seed. Recordings and checkpoints stay
+in the original run directory. To share a [replay](docs/replay.md), include
+the complete original run folder.
 
 ## Repository guide
 
-- **Understand the method** · [Fault definitions](docs/benchmark.md#fault-definitions) · [Sensor timing](docs/noise-baseline.md) · [Model interfaces](docs/benchmark.md#policy-interfaces-in-the-report)
-- **Work with images** · [Use your own RGB arrays](docs/data-format.md) · [Render a video gallery](examples/preview/README.md)
-- **Run experiments** · [CLI and Python](docs/local-runs.md) · [Resume a run](docs/resume.md) · [Batch deployment](examples/deployment/README.md)
-- **Adapt a policy** · [Python interface](docs/policy-adapter.md) · [PyTorch weights and state](docs/pytorch.md) · [Custom environments](docs/custom-task.md) · [All 15 conditions](docs/evaluate-all.md)
-- **Extend RoboTouch** · [Code map](docs/code-map.md) · [Fault operators](src/robotouch/kernel/) · [Episode loop](src/robotouch/engine.py) · [SDK](src/robotouch/sdk/)
-- **Read previous results** · [Recompute archived metrics](examples/reproduction/README.md) · [How the archive differs from the report](docs/benchmark.md#report-and-archive)
+- [Documentation index](docs/README.md) · [CLI and Python](docs/local-runs.md) · [Report fields](docs/result-export.md)
+- [Fault mechanisms](docs/fault-models.md) · [Sensor timing](docs/noise-baseline.md) · [Recorded examples](docs/fault-atlas.md)
+- [Code map](docs/code-map.md) · [Custom tasks](docs/custom-task.md) · [Batch deployment](examples/deployment/README.md)
 
 ## Citation
 

@@ -152,3 +152,65 @@ saved.export("robotouch-output/report-copy")
 Without an explicit path, each `evaluate()` call creates a fresh directory
 under `robotouch-output/`. Checkpointing requires an explicit path. Use a new
 destination for each export. Reading and copying the reports starts no episodes.
+
+### Pass your own prediction function
+
+For a stateless policy you can pass a callable directly. This complete
+CPU example uses the same synthetic contact task as the quick start. Its
+controller moves toward the dimmer finger and holds position when a sample
+is absent. Run it in the Python environment where you installed RoboTouch.
+
+```python
+import numpy as np
+from robotouch import Benchmark, Policy, api
+
+step = 0.125
+
+
+def predict(obs):
+    target = obs.proprio.copy()
+    left = obs.sensor("left").payload
+    right = obs.sensor("right").payload
+    if left is not None and right is not None:
+        target[0] -= step * np.sign(left.mean() - right.mean())
+    return target
+
+
+identity = api.PolicyIdentity(
+    system_id="balance-fingertips",
+    checkpoint_sha256=api.canonical_hash("demo-no-weights"),
+    config_sha256=api.canonical_hash({"step": step, "absent": "hold"}),
+    action_spec="qpos8_next_step",
+    consumes_tactile=True,
+    supports_structural_absence=True,
+)
+policy = Policy.from_callable(predict, identity=identity)
+results = Benchmark.demo(model=policy).evaluate()
+print(results.summary()["coverage"])
+print(results.report_path)
+```
+
+`Policy.from_callable` shares one function across episodes. The demo has
+no checkpoint, so its identity records that fact. For trained models, bind
+the actual file digest and inference settings. If the model retains history,
+use a [fresh instance per episode](../README.md#evaluate-your-model) or
+[implement the lifecycle callbacks](policy-adapter.md#connect-a-model).
+
+### Run a prepared task from Python
+
+If you already implemented [`build_benchmark()`](#use-your-own-model)
+above, import it from your own project. For a single frozen task, select
+the first seed before calling `evaluate()`.
+
+```python
+from my_project.job import build_benchmark
+
+bench = build_benchmark()
+results = bench.first_group().evaluate()
+print(results.report_path)
+print(results.summary()["exclusions"])
+```
+
+Use `bench.evaluate()` for a fresh run with all seeds. If your factory
+returns a context manager, run the evaluation inside
+`with build_benchmark() as bench:` so the simulator closes afterward.

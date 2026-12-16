@@ -21,6 +21,22 @@ Keep the measured snapshots separate from manuscript numbers and values
 projected onto a reference Clean score. A projection assumes that a relative
 drop transfers between settings. It cannot establish a measured success count.
 
+## Snapshot coverage
+
+| Model | Snapshot (UTC+8) | Tasks | Accepted / planned groups | Unaccepted | Clean macro % | 14-fault macro % |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| N0-TWAM | 2026-10-26 20:42:42 | 8 | 790 / 800 | 10 | 70.0278 | 64.7946 |
+| ACT | 2026-10-28 10:56:33 | 8 | 793 / 800 | 7 | 35.5376 | 21.7063 |
+| FTP-1 | 2026-11-12 cumulative | 6 | 527 / 600 | 73 | 59.0474 | 45.9371 |
+| N0-VTLA mixed8 | 2026-11-15 10:23:09 | 8 | 135 / 160 | 25 | 52.1354 | 51.0975 |
+
+These [archived summaries](../examples/reproduction/results/measured-model-summary.csv)
+weight supported tasks equally. The fault macro averages the 14 faults in
+each task before averaging across tasks. The [source records](../examples/reproduction/results/provenance.json)
+give the capture times and file hashes. FTP-1 combines 175 earlier groups
+with 352 from the continuation. At the mixed8 snapshot, the remaining
+25 groups comprised 10 blocked, 6 finalizing, 3 retryable and 6 running.
+
 | Snapshot | Weight identity | Planned seeds per task | Actual denominator per task |
 | --- | --- | ---: | --- |
 | N0-TWAM · Oct 26 | Serving bundle with task-specific normalization | 100 | 100 except `lift_can` 90 |
@@ -166,6 +182,18 @@ drop the API returns `None`. The maximum over a set containing an undefined
 drop is also undefined. Ensure that all 15 conditions use the same accepted
 episodes before aggregating your records. The API can enforce matching
 counts but cannot reconstruct the seed identities from those counts.
+
+## Raw evidence limits
+
+The archived protocols use the `engineering` evidence tier. Acceptance
+describes the recorded ledger state. The archive contains measured
+summaries and excludes Clean-normalized projections.
+
+On 15 November 2026 the `permanent-deletion-20261115` receipt recorded
+removal of 63 artifact directories across 24 A800 batches, including raw
+accepted outputs, frame and video evidence and failure records. Smaller
+ledgers, summaries and H800 files outside that scope cannot reconstruct
+the deleted trajectories or independently validate every group.
 
 ## What remains to connect the report
 

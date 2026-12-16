@@ -8,11 +8,11 @@ F3 applies a raw RGB scar. F6 uses the full raw residual from rest. Neither rest
 
 Bind the task, cohort and references explicitly. Use `materialize_noise_contract()` to compile the contract. New model preparers must call `require_baseline_protocol()` before queue creation or deployment, as in the [N0 batch preparer](../deployment/prepare_noise_batch.py). Keep input and execution records separate.
 
-See the [repository guide](../../README.md), [fault schedules](../../docs/dynamic-noise-v5.md) and [optical response](../../docs/optical-response-v2.md). [N0 uint8/255 normalization](../../docs/n0-input-normalization.md) is tracked separately and leaves historical batches unchanged.
+See the [repository guide](../../README.md), [fault schedules and optical equations](../../docs/fault-models.md). [N0 uint8/255 normalization](../../docs/n0-input-normalization.md) is tracked separately and leaves historical batches unchanged.
 
 ## Historical templates
 
-These files document earlier runs and compatibility. They do not authorize new runs or establish reproduction. For background, see the [earlier variants](../../docs/dynamic-noise-v3.md), [source clock](../../docs/dynamic-noise-v4.md) and [earlier optical response](../../docs/optical-response-v1.md).
+Use these templates to interpret older manifests. For a new evaluation, use the default contract above.
 
 | Template | Scope |
 |---|---|

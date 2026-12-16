@@ -2,10 +2,8 @@
 
 See [deployment entry points](deployment-entrypoints.md) and [monitoring](monitoring.md).
 This guide describes source behavior. Establish the behavior of a specific batch
-from its frozen artifacts and execution version. The controller descends from
-`63f431253b10e52e` with single-node, single-writer and later compatibility changes.
-The 2026-10-19 consolidation recorded no tests, deployment or experiment launch.
-See the [control baseline](control-baseline-63f.md) for archive identities.
+from its frozen artifacts and execution version. See the
+[archive identities](provenance.md#historical-control-archives) for source pins.
 
 ## Maintenance entry points
 
@@ -224,3 +222,17 @@ throughput and finalization latency may differ.
 Network failures pause assignments that need central confirmation while the
 control loop and local supervision continue. Keep the controller lock during
 shutdown until all I/O with side effects has finished.
+
+## Historical compatibility
+
+The single-node controller descends from `63f431253b10e52e`. It retains
+the historical supervision, reporting and publication loop with one
+writable ledger. A local read-only monitor must never replace that ledger.
+
+The October 2026 restoration reinstated the UniVTAC factory, cadence hook
+and qualification runtime from that archive. It retained the historical
+depth display buffer aliasing and left the later sensor sampling hook
+disabled. See [buffer ownership](development.md#tactile-sampling-and-buffer-ownership)
+before changing camera processing. The earlier 24-GPU run alone cannot
+establish sustained utilization, reset recovery, correct tactile response
+or resolution of the ten blocked groups.
