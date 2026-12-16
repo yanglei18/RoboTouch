@@ -4,10 +4,10 @@
 
 **RoboTouch: Benchmarking the Robustness of Visuo-Tactile Manipulation under Tactile Observation Failures**
 
-[Project Page](https://yanglei18.github.io/RoboTouch-Project/) · [Paper (PDF)](https://yanglei18.github.io/RoboTouch-Project/assets/RoboTouch.pdf) · [Authors and affiliations](../README.md) · [Fault atlas](fault-atlas.md) · [Code map](#from-the-report-to-the-code) · [BibTeX](../README.md#citation)
+[Project Page](https://yanglei18.github.io/RoboTouch-Project/) · [Paper (PDF)](https://yanglei18.github.io/RoboTouch-Project/assets/RoboTouch.pdf) · [Authors and affiliations](../README.md) · [Fault atlas](faults/README.md) · [Code map](#from-the-report-to-the-code) · [BibTeX](../README.md#citation)
 
 A robot grasps a bottle. Its left fingertip reports contact now, while the
-right fingertip shows a contact from [1.8 seconds ago](fault-atlas.md#temporal-integrity).
+right fingertip shows a contact from [1.8 seconds ago](faults/README.md#temporal-integrity).
 Both images look plausible. Will the policy adjust its grip in time?
 
 RoboTouch studies this question with **14 tactile observation faults**.
@@ -54,8 +54,8 @@ Several things change between tasks, including the geometry and the
 view for Insert Tube only in this comparison. The two rows alone cannot
 tell us how much each factor contributed.
 
-The task images show the clean scenes. The [F7 fingertip pair](fault-atlas.md#signal-fidelity)
-comes from frame 75 of the [Put Bottle in Shelf replay](fault-atlas.md#reading-the-replay).
+The task images show the clean scenes. The [F7 fingertip pair](faults/README.md#signal-fidelity)
+comes from frame 75 of the [Put Bottle in Shelf replay](faults/README.md#reading-the-replay).
 The [historical counts](#report-and-archive) cover a different set of runs.
 
 ## Task coverage
@@ -82,9 +82,9 @@ tasks reflect different task mixes.
 
 ## From the report to the code
 
-Try the [array API](data-format.md) to follow a single swap,
+Try the [array API](faults/images.md) to follow a single swap,
 then [visualize all 14 faults](../examples/preview/README.md). When you
-have a simulator, [connect a policy](development.md#run-one-closed-loop-episode)
+have a simulator, [connect a policy](extend/engine.md#run-one-closed-loop-episode)
 to see how its actions change subsequent contacts.
 
 | Report topic | Implementation | What to inspect |
@@ -127,7 +127,7 @@ mechanism reliably.
 
 ## Fault definitions
 
-Use the [visual atlas](fault-atlas.md) to compare each fault with Clean.
+Use the [visual atlas](faults/README.md) to compare each fault with Clean.
 The table maps the report names to the kernel's stable identifiers.
 Archived condition labels append `-s5`, as in `F6-s5`. The descriptions
 summarize the mechanism. The [frozen manifests](../examples/reproduction/frozen/)
@@ -153,7 +153,7 @@ supply exact task parameters for the archived runs.
 The [availability and context handlers](../src/robotouch/kernel/streaming/availability_context.py),
 [optical response](../src/robotouch/kernel/optical/delivery.py) and
 [temporal buffer](../src/robotouch/kernel/streaming/temporal.py) share
-one streaming session interface. See [optical equations](fault-models.md#optical-response)
+one streaming session interface. See [optical equations](faults/mechanisms.md#optical-response)
 for the raw-image operations. These faults model observation failures.
 Their parameter values do not calibrate physical damage to a real sensor.
 
@@ -181,7 +181,7 @@ after different contacts or early episode termination.
 The report specifies 100 episodes per condition with shared initial seeds.
 Its action limits are 300 by default, 600 for Insert HDMI and 500 for Lift
 Bottle. These describe the report design. For any archived observation, use
-the [model pins](paper-model-versions.md) and recorded protocol for that task.
+the [model pins](archive/checkpoints.md) and recorded protocol for that task.
 
 | Question | Report | Released historical counts |
 | --- | --- | --- |
@@ -189,7 +189,7 @@ the [model pins](paper-model-versions.md) and recorded protocol for that task.
 | Which VTLA model? | Seven tasks, excluding Lift Bottle. Checkpoint attribution remains open. | Locally trained mixed8, train759 step 160000, eight tasks |
 | What is the denominator? | 100 planned per cell | Accepted groups per task. VTLA planned 20 per task. Some cohorts are incomplete. |
 | How long does F6 persist? | Fast and slow recovery constants 1.2 s and 2.4 s | 10 s and 20 s in all four frozen model records |
-| Can a table be regenerated? | Source runs for the report matrix remain unresolved | Integer successes and accepted counts support the [snapshot metrics](snapshot-metrics.md) |
+| Can a table be regenerated? | Source runs for the report matrix remain unresolved | Integer successes and accepted counts support the [snapshot metrics](archive/metrics.md) |
 
 **Why F6 matters.** Longer recovery can carry a previous contact into the
 next one. Equal mixing weights and rise time do not remove this difference.

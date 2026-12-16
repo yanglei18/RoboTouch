@@ -317,7 +317,7 @@ def evaluate_all(
     """Run each frozen task once in its recorded order and export matched local metrics.
 
     Each group has a single Clean reset and fourteen independent fault sessions.
-    A stable run_id enables local checkpoints. See docs/resume.md for its scope.
+    A stable run_id enables local checkpoints. See docs/guides/resume.md for its scope.
     On a fresh run without checkpoints, record=True saves the first group per task.
     No worker, ledger, job submission, automatic retry or formal acceptance.
     """

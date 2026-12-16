@@ -21,9 +21,9 @@ new directory. This path uses only the standard library.
 python3 -B scripts/paper_reproduce.py tables --model all --output ../robtouch-results
 ```
 
-See [metrics and output columns](../../docs/snapshot-metrics.md) for task
+See [metrics and output columns](../../docs/archive/metrics.md) for task
 scope, the four dimensions, individual faults and cell-level relative drops.
 The archived summaries and matrix are historical references. Original
 source labels and paths remain intact to preserve file digests.
-The [execution guide](../../docs/paper-reproduction.md) describes the
+The [execution guide](../../docs/archive/README.md) describes the
 additional inputs needed for a separate closed-loop evaluation.

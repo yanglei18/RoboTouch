@@ -53,7 +53,7 @@ def _assets(task: str, assets: str | Path | None) -> dict[str, Path]:
     if missing:
         raise FileNotFoundError(
             "Missing task assets: " + ", ".join(missing)
-            + ". Supply the complete protocol and original rest bundle. See docs/external-assets.md."
+            + ". Supply the complete protocol and original rest bundle. See docs/guides/assets.md."
         )
     return paths
 

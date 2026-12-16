@@ -1,12 +1,12 @@
 # Deployment examples
 
-Use [deploy, batch-serve, dashboard and gpu-collect](../../docs/deployment-entrypoints.md)
+Use [deploy, batch-serve, dashboard and gpu-collect](../../docs/operations/commands.md)
 for routine operations. These scripts prepare protocols and connect external models.
 Running `--help` only displays arguments.
 
-Follow [Reproducible deployment](../../docs/reproducible-deployment.md) to pin source
+Follow [Reproducible deployment](../../docs/operations/README.md) to pin source
 and dependencies, prepare a batch, check local files, transfer, launch and read results.
-See [Development](../../docs/development.md) for extension interfaces. Use a separate
+See [Development](../../docs/extend/engine.md) for extension interfaces. Use a separate
 output directory for each new operation and leave existing batches in place.
 
 ## Files
@@ -33,7 +33,7 @@ to the cohort or noise parameters. Other model preparers must call
 ACT derivation for 120 Hz to preserve physical timing.
 
 Set the remaining variables to the inputs for your batch. Keep the
-[N0 normalization](../../docs/n0-input-normalization.md) source pinned separately.
+[N0 normalization](../../docs/archive/n0-inputs.md) source pinned separately.
 
 ```sh
 python examples/deployment/prepare_noise_batch.py \

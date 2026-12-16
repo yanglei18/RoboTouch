@@ -1,6 +1,6 @@
 # Connect a NumPy model and a simulator
 
-With RoboTouch installed, run [the complete example](../examples/07_custom_task.py)
+With RoboTouch installed, run [the complete example](../../examples/07_custom_task.py)
 from the repository root. Choose a new output directory for each run.
 
 ```sh
@@ -45,7 +45,7 @@ soon as they open.
 
 Swap `lambda scope: ContactSimulator(rest)` for your simulator factory. Give
 `Environment` your backend ID, action specification and success predicate ID.
-Use [ContactSimulator](../src/robotouch/sdk/demo.py) as a reference for these
+Use [ContactSimulator](../../src/robotouch/sdk/demo.py) as a reference for these
 four members.
 
 | Member | Contract |

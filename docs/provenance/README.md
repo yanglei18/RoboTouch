@@ -7,7 +7,7 @@ commit `017689559f0335bc6210d06079c939d573913c83`. The RoboTouch repository
 starts a separate distribution history at `e054aff`. Earlier commit IDs
 below refer to the historical development repositories. The snapshot
 inputs retain their original source identities. See the
-[report crosswalk](benchmark.md) for the benchmark and open differences.
+[report crosswalk](../benchmark.md) for the benchmark and open differences.
 
 This record began on 2026-10-11. The update on 2026-10-14 added surviving migration records and the standalone Git history. It documents source identity and known history. It provides no independent copyright verification, upstream license audit or authorization to publish external models.
 
@@ -54,9 +54,9 @@ The restoration notes explain the missing migration directory. They cannot estab
 
 Six JSON files were located under `RoboTactile-backups/20261010-before-oct04-restore-v1/RoboTactile-next/migration/`. They record legacy RoboTactile paths, target paths, hashes and some transformations.
 
-The [normalized excerpts](provenance/historical-source-map-excerpts.json) preserve relative source and target paths, source hashes, recorded target hashes and byte comparisons with the initial Git commit. They omit transformation notes, auxiliary sources, line ranges and other metadata. Unknown sources remain `null`.
+The [normalized excerpts](historical-source-map-excerpts.json) preserve relative source and target paths, source hashes, recorded target hashes and byte comparisons with the initial Git commit. They omit transformation notes, auxiliary sources, line ranges and other metadata. Unknown sources remain `null`.
 
-The repository also includes the [complete JSON contents](provenance/historical-source-records.json) of all six maps, covering 125 file records with `changes`, `additional_sources`, `source_ranges`, `revisions` and top-level historical notes wherever present. Only JSON formatting changed. The original hashes below identify historical file bytes. The reformatted embedded JSON has a separate byte representation. Both files can be read without access to the maintainer’s backups. The excerpts preserve comparisons and the complete records retain transformation details.
+The repository also includes the [complete JSON contents](historical-source-records.json) of all six maps, covering 125 file records with `changes`, `additional_sources`, `source_ranges`, `revisions` and top-level historical notes wherever present. Only JSON formatting changed. The original hashes below identify historical file bytes. The reformatted embedded JSON has a separate byte representation. Both files can be read without access to the maintainer’s backups. The excerpts preserve comparisons and the complete records retain transformation details.
 
 Fields such as `validation`, `quality_cleanup` and old `runs/` paths describe historical work. They imply neither fresh checks nor public access to private artifacts. The historical comparison used the SHA256 of each target path in the initial commit and the recorded `target_sha256` or `revisions[].target_sha256`. The old project source files were not independently rehashed.
 
@@ -97,7 +97,7 @@ identify the code that executed a particular group.
 | Control package installed on 11673 | `f920aa4ff09fe0b2dc51c80f9a029ef020cc433dd4553473346616523c1a0920` |
 | ACT 120 Hz worker/control package frozen before consolidation | `879d07ffb0979dc8af6c0ac2fb25dd5be74f1d2a8558b12f4f1f4d7019153d13` |
 
-See [control lifecycle](control-lifecycle.md#historical-compatibility)
+See [control lifecycle](../operations/controller.md#historical-compatibility)
 for the interpretation limits of the restored controller.
 
 ## Maintenance and attribution
@@ -112,7 +112,7 @@ The existing batch service state also records `fleet_path` so the packaged GPU c
 
 ### Gaps in provenance
 
-All six maps survive in full but cover only part of the early tree. Documentation cannot recover `source: null` entries, undocumented transformations or lost pre-baseline history. Git records changes after the standalone baseline. The repository excludes upstream code, weights and simulators. See the [third-party notices](../THIRD_PARTY_NOTICES.md) and the [deployment guide](reproducible-deployment.md). Model and data versions need their own records alongside source provenance.
+All six maps survive in full but cover only part of the early tree. Documentation cannot recover `source: null` entries, undocumented transformations or lost pre-baseline history. Git records changes after the standalone baseline. The repository excludes upstream code, weights and simulators. See the [third-party notices](../../THIRD_PARTY_NOTICES.md) and the [deployment guide](../operations/README.md). Model and data versions need their own records alongside source provenance.
 
 ### Baseline committed on 2026-10-14 at `1162c1f`
 
@@ -130,6 +130,6 @@ Read-only GPU collection and fleet channel reuse in `src/robotactile/operations/
 
 The local baseline also included earlier changes to controller lifecycle, rendering isolation, admission and separate execution/publication capacity, together with existing related tests. No tests, builds or audits were added or run during that consolidation. The commit provided no release qualification and left active worker archives, scientific settings, accepted records and retry limits unchanged.
 
-[THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) preserves the permission statement dated 2026-09-28, upstream revisions, license retrieval records and Dream-Tac file-level concerns already present in the initial commit. These statements were carried forward without independent review or upstream access. They remain historical statements and provide no current legal determination.
+[THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) preserves the permission statement dated 2026-09-28, upstream revisions, license retrieval records and Dream-Tac file-level concerns already present in the initial commit. These statements were carried forward without independent review or upstream access. They remain historical statements and provide no current legal determination.
 
 A source release can disclose this partial history. Incomplete mapping alone does not establish a blanket restriction on distribution. Maintainers remain responsible for the files they distribute, including reviewing specific third-party concerns individually and preserving applicable notices. Any later additions of external code, weights, data or runtimes require their own source, revision, license and redistribution records. Existing hashes cannot replace that review.

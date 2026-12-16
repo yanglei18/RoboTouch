@@ -1,12 +1,12 @@
 # Model code and checkpoint versions
 
-This summary uses existing metadata. [model-lineage.json](../examples/reproduction/model-lineage.json) includes full hashes for the assets and original evidence files. Missing versions remain unidentified. Checkpoint names alone do not establish versions. Upstream sites were not consulted and assets were not downloaded again.
+This summary uses existing metadata. [model-lineage.json](../../examples/reproduction/model-lineage.json) includes full hashes for the assets and original evidence files. Missing versions remain unidentified. Checkpoint names alone do not establish versions. Upstream sites were not consulted and assets were not downloaded again.
 
 Framework archive SHA256 hashes, Git commits, model code revisions and weight revisions identify different artifacts. These records cover part of the history and do not map each accepted group to a worker version.
 
 ## N0-TWAM
 
-[Archived campaign ID](../examples/reproduction/model-lineage.json#L15)
+[Archived campaign ID](../../examples/reproduction/model-lineage.json#L15)
 
 **Sampling record** `"60hz_frozen_parent"`
 
@@ -43,7 +43,7 @@ The eight tasks share weights. Normalizers, prompts and serving bundles may diff
 
 ## ACT
 
-[Archived campaign ID](../examples/reproduction/model-lineage.json#L468)
+[Archived campaign ID](../../examples/reproduction/model-lineage.json#L468)
 
 **Sampling record** `"physical_60_to_120hz_v1"`
 
@@ -78,7 +78,7 @@ All task protocols retain their original `evidence_tier=engineering` classificat
 
 ## FTP-1
 
-[Archived campaign ID](../examples/reproduction/model-lineage.json#L916)
+[Archived campaign ID](../../examples/reproduction/model-lineage.json#L916)
 
 **Sampling record** `"native_120hz_act_manifests_copied_without_retiming"`
 
@@ -114,7 +114,7 @@ These are the official six-task checkpoints at step 19999. The earlier locally t
 
 ## N0-VTLA mixed8
 
-[Archived campaign ID](../examples/reproduction/model-lineage.json#L1493)
+[Archived campaign ID](../../examples/reproduction/model-lineage.json#L1493)
 
 **Sampling record** `"independent_tactile_60hz_action10hz_v1"`
 

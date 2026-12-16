@@ -1,7 +1,7 @@
 # Contributing to RoboTouch
 
 Start with the [method and operator guide](docs/benchmark.md),
-[code map](docs/code-map.md) and [extension examples](docs/development.md).
+[code map](docs/extend/README.md) and [extension examples](docs/extend/engine.md).
 Write code, examples, comments and documentation in English. Keep upstream
 identifiers and recorded metadata intact. Credit upstream sources and retain
 applicable notices when reusing code.
@@ -16,10 +16,10 @@ applicable notices when reusing code.
   observable effect. Document its rest, calibration and missing-input rules.
   Preserve existing manifests, registry keys and factory paths.
 - **Metric** — expose the numerator, denominator and task set. Follow the
-  [snapshot conventions](docs/snapshot-metrics.md) for accepted groups, missing
+  [snapshot conventions](docs/archive/metrics.md) for accepted groups, missing
   coverage, ties and zero Clean. Label derived or synthetic data clearly.
 - **Infrastructure** — use the existing deployment and batch service interfaces.
-  Keep monitoring read-only and follow the [lifecycle rules](docs/control-lifecycle.md).
+  Keep monitoring read-only and follow the [lifecycle rules](docs/operations/controller.md).
   Record scheduling changes separately from the scientific protocol.
 
 Place reusable modules under `src/robotouch` and portable examples under
@@ -49,7 +49,7 @@ The preview extra installs headless OpenCV for resizing and normalization.
 Torch-dependent paths require a compatible environment. In the pull request,
 list what ran, what was skipped and what remains unverified. Distinguish
 offline results, input captures, closed-loop runs and formal acceptance.
-See [release preparation](docs/release.md) for distribution checks.
+See [release preparation](docs/operations/release.md) for distribution checks.
 
 Keep credentials, private configurations, external weights, logs, video and
 run artifacts outside the repository. Code review and deployment are separate

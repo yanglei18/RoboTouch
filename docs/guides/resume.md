@@ -1,8 +1,14 @@
 # Resume a local evaluation
 
-Use a fresh output directory on a local POSIX filesystem. Pass a stable
+To resume a run, you need the original output directory and the same
+run ID you supplied at launch. If you used the CLI, [follow these steps](README.md#stop-and-continue).
+If you only want to read finished results, [open the saved report](results.md).
+
+## Python checkpoints
+
+Start with a fresh directory on a local POSIX filesystem. Pass a stable
 `run_id` **on the first call**. Set `resume=True` only when continuing
-that same interrupted run.
+that interrupted run.
 
 ```python
 from robotouch import evaluate_all

@@ -1,6 +1,6 @@
 # Reading a local RoboTouch run
 
-Open the `report.html` link printed after [evaluation](local-runs.md).
+Open the `report.html` link printed after [evaluation](README.md).
 You can read the page offline. Start with **Matched**, then compare
 **Clean success** and **Faulty success**. The worst fault is the one with
 the largest relative drop. Ties are shown together. If no groups match,
@@ -11,20 +11,22 @@ Check the mode and coverage before comparing scores. `synthetic` uses the teachi
 exploratory task with user-supplied inputs. `frozen_local` uses the frozen
 task protocol. All three are local results, separate from campaign acceptance.
 
-Read an existing run with `robotouch report --input robotouch-output/contact`
+Read an existing run with `robotouch report --input robotouch-output/first-run`
 or load the saved files in Python.
 
 ```python
 from robotouch import Results
 
-results = Results.load("robotouch-output/contact")
+results = Results.load("robotouch-output/first-run")
 print(results.summary()["coverage"])
 print(results.report_path)
-results.export("robotouch-output/share-contact")
+results.export("robotouch-output/shared-report")
 ```
 
-Export copies only the six report files into a fresh directory. It leaves
-any local [checkpoint](resume.md) behind. No policy or simulator is created.
+Export copies six report files to a new directory. The original run keeps
+the [checkpoint](resume.md) and any [recording](replay.md). To share the
+interactive replay, copy the whole original run folder. Loading or
+exporting a report starts no new episodes.
 
 ## Files in one run directory
 

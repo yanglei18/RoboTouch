@@ -1,15 +1,15 @@
 # RoboTouch external assets
 
-For a first GPU run, follow the [Insert Hole walkthrough](../examples/real_task/README.md#prepare-the-inputs).
-The [CPU example](../README.md#quick-start) needs no external files.
+For a first GPU run, follow the [Insert Hole walkthrough](../../examples/real_task/README.md#prepare-the-inputs).
+The [CPU example](../../README.md#quick-start) needs no external files.
 
 ## Task files for local evaluation
 
 | What you need | How to get it |
 |---|---|
-| Simulator and scene | Prepare [UniVTAC at the pinned revision](https://github.com/univtac/UniVTAC/tree/05bcd3edb92237107efa40105292a24f1a9fd761), Isaac Sim, Isaac Lab, cuRobo and TacEx. See [standalone setup](../examples/real_task/README.md#1-set-up-the-simulator-environment). |
-| Task protocol and tactile reference | The [120 Hz task bundle](../resources/RoboTouch-120Hz-tasks.zip) comes with the Git checkout. |
-| ACT weights | [Run ACT](../examples/real_task/README.md#check-one-seed-with-the-released-act-model) or provide your own [model file](../examples/real_task/README.md#write-your-entry-point). |
+| Simulator and scene | Prepare [UniVTAC at the pinned revision](https://github.com/univtac/UniVTAC/tree/05bcd3edb92237107efa40105292a24f1a9fd761), Isaac Sim, Isaac Lab, cuRobo and TacEx. See [standalone setup](../../examples/real_task/README.md#1-set-up-the-simulator-environment). |
+| Task protocol and tactile reference | The [120 Hz task bundle](../../resources/RoboTouch-120Hz-tasks.zip) comes with the Git checkout. |
+| ACT weights | [Run ACT](../../examples/real_task/README.md#check-one-seed-with-the-released-act-model) or provide your own [model file](../../examples/real_task/README.md#write-your-entry-point). |
 
 To prepare every task without a simulator, run this in your installed checkout.
 
@@ -18,8 +18,8 @@ python scripts/prepare_assets.py --all
 ```
 
 For just one task, replace `--all` with `--task insert_hole`.
-The [installer](../scripts/prepare_assets.py) checks the bundled ZIP against
-[its hash](../examples/real_task/task-inputs.json) and falls back to the
+The [installer](../../scripts/prepare_assets.py) checks the bundled ZIP against
+[its hash](../../examples/real_task/task-inputs.json) and falls back to the
 pinned release on GitHub if the ZIP is absent. It reads only
 `<task>/protocol.json` and `<task>/rest-reference.json`. It checks the
 protocol, task, seeds, condition order, manifests and rest reference
@@ -42,8 +42,8 @@ SDK binds its model and environment directly. It never launches a historical
 worker from those paths. No worker requests or server credentials are included.
 
 This changes the file and protocol hashes. The installer recognizes both
-[portable file hashes](../examples/real_task/task-inputs.json) and
-[original file hashes](../examples/reproduction/model-lineage.json).
+[portable file hashes](../../examples/real_task/task-inputs.json) and
+[original file hashes](../../examples/reproduction/model-lineage.json).
 Both copies use the same manifests, seeds, order, limits, acceptance rules
 and rest bytes. Use the same copy throughout a resumable run. Formal
 campaigns retain their original protocol identities and deployment inputs.
@@ -52,7 +52,7 @@ campaigns retain their original protocol identities and deployment inputs.
 
 [UniVTAC on Hugging Face](https://huggingface.co/datasets/byml/UniVTAC/tree/e1aee7b0c95543b535e0146b2de3ee1bc6ddaabd/checkpoints)
 provides all eight task-specific checkpoint and statistics pairs plus
-a shared encoder. The [ACT helper](../scripts/prepare_act.py) downloads
+a shared encoder. The [ACT helper](../../scripts/prepare_act.py) downloads
 only `<task>/univtac/policy_last.ckpt`, `<task>/univtac/dataset_stats.pkl`
 and `encoder.pth` for the selected task. The first download is about 548 MB.
 Subsequent tasks reuse the encoder. The published SHA-256 values match the
@@ -65,17 +65,17 @@ python scripts/prepare_act.py --task lift_can --download
 
 The helper checks file contents before writing a manifest. It leaves
 existing weights untouched. For a machine without internet access,
-[prepare ACT from local files](../examples/real_task/README.md#check-one-seed-with-the-released-act-model).
+[prepare ACT from local files](../../examples/real_task/README.md#check-one-seed-with-the-released-act-model).
 Use trusted model files. Inference loads serialized weights and statistics.
-Check the [upstream terms](../THIRD_PARTY_NOTICES.md) before redistributing
-external assets. The [historical inventory](../examples/reproduction/missing-materials.json)
+Check the [upstream terms](../../THIRD_PARTY_NOTICES.md) before redistributing
+external assets. The [historical inventory](../../examples/reproduction/missing-materials.json)
 describes what was available when the reference data was assembled.
 
 ## Match the archived experiment variant
 
 Find the full commit and hashes under `models.<key>.tasks.<task>.checkpoint`
-in [model-lineage.json](../examples/reproduction/model-lineage.json).
-[SOURCE_PINS](../src/robotouch/model_support/assets/io.py) lists the source
+in [model-lineage.json](../../examples/reproduction/model-lineage.json).
+[SOURCE_PINS](../../src/robotouch/model_support/assets/io.py) lists the source
 revisions for ACT, FTP-1, N0-VTLA and optional Dream-Tac. Compare
 `model_code_commit`, the SHA-256 of the weight file (`checkpoint_sha256`)
 and the recorded companion file hashes. A missing or mismatched file leaves
@@ -90,7 +90,7 @@ that task unreproduced. Keep alternative checkpoints in a separate run.
 
 Dream-Tac (`dream_tac`, `14bab51d`) is an optional adapter outside the four
 paper models. Its checkpoint tree, stats and experiment config are user
-supplied and unverified. See the [file-level notice](../THIRD_PARTY_NOTICES.md).
+supplied and unverified. See the [file-level notice](../../THIRD_PARTY_NOTICES.md).
 
 ## Prepare the execution environment
 
@@ -102,7 +102,7 @@ supplied and unverified. See the [file-level notice](../THIRD_PARTY_NOTICES.md).
    `python`, `pythonpath`, `environment` and `working_directory`.
 3. Supply trusted task requests, Clean rest references, spatial calibration,
    normalization pins and the frozen cohort. Follow the
-   [deployment example](../examples/deployment/README.md) for queue and fleet
+   [deployment example](../../examples/deployment/README.md) for queue and fleet
    inputs. The public records lack a complete execution bundle and a mapping
    from every accepted group to its worker archive. Record Git commits and
    source archive digests separately.
@@ -121,7 +121,7 @@ It provides no download checks, model load results or runtime acceptance evidenc
 | Model environment | Checkout, revision, dedicated interpreter and dependencies | Component options, integration config and artifact manifest |
 | Checkpoint bundle | Weights, native config, normalizer or dataset stats, encoder, prompt, serving metadata and hashes | Absolute paths and digests in each model manifest |
 | Tactile evidence | Recordings for the same task, Clean rest reference, spatial calibration and normalization pin | `tasks/<task>/control/seed-<template-seed>/request.json`, `tasks/<task>/control/rest-reference.json` and frozen contract |
-| Batch and nodes | Complete queue and fleet templates, per-node runtime and environment, model identity, cohort and seeds | Explicit [batch preparation arguments](../examples/deployment/README.md) |
+| Batch and nodes | Complete queue and fleet templates, per-node runtime and environment, model identity, cohort and seeds | Explicit [batch preparation arguments](../../examples/deployment/README.md) |
 
 Keep model configuration outside `PythonRuntime`. Install dependencies separately
 on remote hosts and in model service environments. `deploy` transfers only
@@ -129,7 +129,7 @@ declared files. Exclude private SSH routes and tokens from shared materials.
 
 ## Model runtime requirements
 
-Use the revisions in [assets/io.py](../src/robotouch/model_support/assets/io.py)
+Use the revisions in [assets/io.py](../../src/robotouch/model_support/assets/io.py)
 and each model manifest. Keep the pinned revisions even when newer releases exist.
 
 | Model | Runtime and configuration |
@@ -153,17 +153,17 @@ Follow each other model's own schema. Inspect parameters with
 ## Batch paths and missing inputs
 
 Supply `--remote-outputs`, `--remote-source-root` and `--remote-state-root` as
-canonical absolute POSIX paths. The [N0 preparation command](../examples/deployment/README.md#portable-batch-preparation)
+canonical absolute POSIX paths. The [N0 preparation command](../../examples/deployment/README.md#portable-batch-preparation)
 loads the default fault definitions automatically. Specify the template,
 input evidence, model identities, `--normalization-revision uint8_fixed_255_v1`
-and a matching `--normalization-source`. See [normalization](n0-input-normalization.md).
+and a matching `--normalization-source`. See [normalization](../archive/n0-inputs.md).
 
-New formal runs use the [default RoboTouch protocol](noise-baseline.md).
+New formal runs use the [default RoboTouch protocol](../noise-baseline.md).
 Record gaps in model support, task-specific references, approved sampling
 conversions and original settings. Preserve tasks, dose, seeds and evidence
 requirements. Historical workers and results retain their frozen identities.
 
 Complete external reproduction still requires shareable environment records,
-weights and input bundles. See [reproducible deployment](reproducible-deployment.md),
-[provenance](provenance.md) and [third-party notices](../THIRD_PARTY_NOTICES.md)
+weights and input bundles. See [reproducible deployment](../operations/README.md),
+[provenance](../provenance/README.md) and [third-party notices](../../THIRD_PARTY_NOTICES.md)
 for setup, attribution and distribution limits.

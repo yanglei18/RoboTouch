@@ -3,15 +3,15 @@
 RoboTouch pairs Clean with 14 faults at severity S5. Frame zero stays clean.
 Each fault window opens at frame one. The SDK, gallery and N0 batch preparer
 select these definitions automatically. The [technical report guide](benchmark.md)
-explains how the benchmark compares policies. See [fault mechanisms](fault-models.md)
+explains how the benchmark compares policies. See [fault mechanisms](faults/mechanisms.md)
 for the schedules and RGB equations.
 
 ## Reference sources
 
 - [Default contract](../examples/protocols/mechanism_driven_v5_response_v2.json)
   SHA256 `e2b0346fff4a8f1b5b49d164438ed18e9e3308df39356ed209dac0d57a11ec2c`.
-- **60 Hz** task protocols from the [N0-TWAM campaign](paper-model-versions.md#n0-twam).
-- **120 Hz** task protocols from the [ACT campaign](paper-model-versions.md#act).
+- **60 Hz** task protocols from the [N0-TWAM campaign](archive/checkpoints.md#n0-twam).
+- **120 Hz** task protocols from the [ACT campaign](archive/checkpoints.md#act).
   FTP-1 inherits this approved derivation directly. Do not convert it twice.
 - **Reference video** listed under `video_reference.artifact` in the
   [baseline record](../src/robotouch/noise_baseline.json). The supplied

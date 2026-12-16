@@ -2,10 +2,10 @@
 
 RoboTouch retains the RoboTactile attribution in [NOTICE](NOTICE) and the
 existing [LICENSE](LICENSE). The source release includes adapters and model
-identifiers. The [task bundle](docs/external-assets.md#what-the-task-files-contain)
+identifiers. The [task bundle](docs/guides/assets.md#what-the-task-files-contain)
 includes local protocol copies and simulated no-contact tactile references.
 Obtain the external software, scene assets and checkpoints
-separately. See [External assets](docs/external-assets.md) for the archived
+separately. See [External assets](docs/guides/assets.md) for the archived
 variants and the [missing materials](examples/reproduction/missing-materials.json)
 for outstanding access and redistribution questions.
 
@@ -37,7 +37,7 @@ configuration is included in this package.
 
 This checkout has no `migration/` directory. Six historical maps were located in
 a preserved local backup; their hashes and comparison against the standalone Git
-baseline are recorded in [provenance](docs/provenance.md). These maps record local
+baseline are recorded in [provenance](docs/provenance/README.md). These maps record local
 origins and transformations for an earlier tree, with explicit gaps for current
 files. They do not establish copyright ownership or redistribution permission.
 Their complete retained JSON records, including transformations and auxiliary
@@ -95,6 +95,6 @@ were unavailable through the retrieval service; neither proves absent terms or
 permission to redistribute. Their historical entries remain unverified here.
 
 The source-only release procedure and authorization boundary are described in
-[release scope](docs/release.md). External-component checks apply when those
+[release scope](docs/operations/release.md). External-component checks apply when those
 components are proposed for redistribution; they do not imply that this package
 bundles them or that their terms have been cleared.

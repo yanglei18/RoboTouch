@@ -1,10 +1,10 @@
 # How the 14 tactile faults work
 
-The [default protocol](noise-baseline.md) pairs Clean with one fault per
+The [default protocol](../noise-baseline.md) pairs Clean with one fault per
 episode at severity S5. Frame 0 is clean. The window opens at frame 1.
 A contact-dependent fault may first change an image much later. See the
-[fault atlas](fault-atlas.md) for visual examples and the
-[Python interface](data-format.md) for applying a fault to an RGB stream.
+[fault atlas](README.md) for visual examples and the
+[Python interface](images.md) for applying a fault to an RGB stream.
 
 ## Sensor clock
 
@@ -16,7 +16,7 @@ do not set the fault duration.
 
 The table gives frame counts on the **60 Hz** grid. For example, six frames
 of F1 take 0.1 s. ACT and FTP-1 use twelve frames at 120 Hz for the same
-ramp. Use the [frozen sampling rules](noise-baseline.md#sampling-at-60-hz-and-120-hz)
+ramp. Use the [frozen sampling rules](../noise-baseline.md#sampling-at-60-hz-and-120-hz)
 for the other grid. The streaming session checks the declared sensor cadence.
 Keep a mismatched historical manifest separate from any corrected derivation.
 
@@ -114,7 +114,7 @@ Only contact frames in the enabled window qualify. The saturated region may move
 
 ## Replay a recording offline
 
-The [preview tools](../examples/preview/README.md) default to synthetic
+The [preview tools](../../examples/preview/README.md) default to synthetic
 contact. To inspect a native recording, provide its matching receipt,
 calibration and per-side rest references. Replace the paths below with
 your files and use a fresh output directory.
@@ -137,5 +137,5 @@ Use the same recording, sensor rate and seed to compare operators. Raw
 RGB, resized policy inputs, encoder outputs and closed-loop task outcomes
 answer different questions. For N0 with `tactile_denoise=true`, distinguish
 observed global encodings from generated policy conditioning. See
-[N0 input normalization](n0-input-normalization.md) and the
-[historical templates](../examples/protocols/README.md#historical-templates).
+[N0 input normalization](../archive/n0-inputs.md) and the
+[historical templates](../../examples/protocols/README.md#historical-templates).

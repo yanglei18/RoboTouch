@@ -1,6 +1,6 @@
-# Extending RoboTouch
+# Change the engine or add a native adapter
 
-Use the [public Python API](../src/robotouch/api.py) from a pinned checkout.
+Use the [public Python API](../../src/robotouch/api.py) from a pinned checkout.
 The API is experimental and can change between 0.x releases.
 
 If you already have a stream of tactile observations, begin with
@@ -11,7 +11,7 @@ the input twice.
 
 ## Apply a fault to an observation stream
 
-For raw RGB pairs start with [`TactileFault`](data-format.md). For
+For raw RGB pairs start with [`TactileFault`](../faults/images.md). For
 evaluator records use `apply_fault` on an entire sequence or `open_fault`
 when a new sample arrives at each tactile tick. Both functions maintain a
 separate fault history per session.
@@ -28,7 +28,7 @@ def deliver_episode(clean_records, consume, *, manifest=None, rest=None):
 ```
 
 - Supply consecutive clean `EvaluationRecord` objects from one episode,
-  starting at index zero. Use [`optical_record`](../src/robotouch/observations.py)
+  starting at index zero. Use [`optical_record`](../../src/robotouch/observations.py)
   to pack each pair of fingertip images with its timestamp, sensor identities,
   contact phases, vision and proprioception.
 - Leave `manifest` unset for Clean. For a fault, supply a `FaultManifest`
@@ -51,12 +51,12 @@ from robotouch.api import native_config_schema
 print(native_config_schema("act"))
 ```
 
-1. Implement [ClosedLoopPolicy](../src/robotouch/model_support/closed_loop/interfaces.py).
+1. Implement [ClosedLoopPolicy](../../src/robotouch/model_support/closed_loop/interfaces.py).
    Keep model identity explicit. Separate inference from committing executed
    actions. Reset policy state at each condition and release owned resources
    on close. The shared kernel owns the perturbations.
 2. Describe the constructor, injected runtime and validated parameters in a
-   [NativeAdapterSpec](../src/robotouch/adapter_config.py). Pass the same
+   [NativeAdapterSpec](../../src/robotouch/adapter_config.py). Pass the same
    adapter mapping to schema discovery and policy creation.
 3. Keep the model checkpoint, stats, action semantics and sampling cadence
    attached to the new experiment identity. Use a separate output directory.
@@ -74,20 +74,20 @@ def build_policy(spec: NativeAdapterSpec, runtime, cfg: AdapterConfig):
 An explicit catalog replaces the built-in catalog for that registry instance.
 Registrations are local to the Python process. A separate batch-service CLI
 process needs its own deployed adapter and factory bindings. See the
-[deployment guide](reproducible-deployment.md) before preparing a batch.
+[deployment guide](../operations/README.md) before preparing a batch.
 
 ## Run one closed-loop episode
 
-[Example 03](../examples/03_closed_loop.py) traces a matched pair.
-[Example 04](../examples/04_evaluate_policy.py) runs a controller against a
-toy task with success and failure states. Follow the [adapter guide](policy-adapter.md)
+[Example 03](../../examples/03_closed_loop.py) traces a matched pair.
+[Example 04](../../examples/04_evaluate_policy.py) runs a controller against a
+toy task with success and failure states. Follow the [adapter guide](policy.md)
 to replace its controller and simulator.
 Use the lower-level function below for explicit control over one episode.
 
 The following function is an integration example. Supply factories for
-your own [`SimulationBackend` and `ClosedLoopPolicy`](../src/robotouch/model_support/closed_loop/interfaces.py).
+your own [`SimulationBackend` and `ClosedLoopPolicy`](../../src/robotouch/model_support/closed_loop/interfaces.py).
 Each factory receives a `ResourceScope` and returns its adapter. The
-[episode engine](../src/robotouch/engine.py) manages their lifetimes.
+[episode engine](../../src/robotouch/engine.py) manages their lifetimes.
 
 ```python
 from robotouch.api import run_episode
@@ -116,13 +116,13 @@ def evaluate(context, limits, make_backend, make_policy, *, fault=None, rest=Non
 3. Inspect `result.failure` and `result.cleanup_errors` alongside
    `result.outcome`. Distinguish policy queries from executed actions when
    a single prediction contains an action chunk. For batch evaluation use
-   the [deployment workflow](reproducible-deployment.md) and its acceptance
-   rules before [aggregating counts](snapshot-metrics.md#use-the-python-api-with-your-own-counts).
+   the [deployment workflow](../operations/README.md) and its acceptance
+   rules before [aggregating counts](../archive/metrics.md#use-the-python-api-with-your-own-counts).
 
 ## Extension points
 
-Read the [contributing guide](../CONTRIBUTING.md) and
-[deployment workflow](reproducible-deployment.md). Develop in a separate checkout
+Read the [contributing guide](../../CONTRIBUTING.md) and
+[deployment workflow](../operations/README.md). Develop in a separate checkout
 with external output directories. Pin the exact source commit when importing
 `robotouch.api` or depending on implementation details in `kernel`,
 `model_support` and the control modules. Preserve existing batches' frozen
@@ -137,7 +137,7 @@ schemas, factory paths, manifests, hashes and result selection rules across refa
 | Fault or protocol | `src/robotouch/kernel/` and `noise_contract.py`. Use the shared compiler and manifest. Implement each fault once, outside policy adapters. |
 | Native integration | `src/robotouch/integrations/` and `model_support/`. Supply external source and weights separately. Record factory paths and source pins. |
 | Results and monitoring | `scoring.py`, `batch_records.py` and `dashboard/`. Read original artifacts without changing acceptance or retry state. |
-| Control and publication | Per-lane publication in `controller.py` and individual RPCs in `coordinator.py`. See the [control lifecycle](control-lifecycle.md). |
+| Control and publication | Per-lane publication in `controller.py` and individual RPCs in `coordinator.py`. See the [control lifecycle](../operations/controller.md). |
 
 ### Policy and native configuration
 
@@ -184,8 +184,8 @@ frozen factory paths.
 
 ### Control and versioning
 
-Read the [control lifecycle](control-lifecycle.md) and
-[control archive identities](provenance.md#historical-control-archives). Pair the controller and
+Read the [control lifecycle](../operations/controller.md) and
+[control archive identities](../provenance/README.md#historical-control-archives). Pair the controller and
 QueueLedger with the same RPC/Future interface. Keep later batched calls and
 separate helpers out of that loop. Displays have no scheduling or retry authority.
 A missing acknowledgment alone cannot authorize another attempt.
@@ -203,7 +203,7 @@ commands. Bind each result to its actual SHA and environment.
 ### Tactile sampling and buffer ownership
 
 The restored path leaves the former `hooks/sensor_sampling.py` diagnostic hook
-disabled and retains [historical depth buffer aliasing](control-lifecycle.md#historical-compatibility).
+disabled and retains [historical depth buffer aliasing](../operations/controller.md#historical-compatibility).
 The following requirements apply to future changes. Keep raw camera depth in
 meters. Allocate separate storage for millimeter height maps and uint8 display
 images. In-place operations on `view` or `reshape` outputs can overwrite camera
@@ -239,5 +239,5 @@ Convert frame counts and periods to preserve physical duration. Retain dose,
 fractions and physical time constants. Regenerate causal source maps for T1/T3
 instead of doubling every parameter. The conversion leaves model selection,
 task budgets, retry authorization and frozen manifests untouched. See
-[deployment](reproducible-deployment.md#act-sampling-frequency-and-episode-limits)
+[deployment](../operations/README.md#act-sampling-frequency-and-episode-limits)
 for native request and `EpisodeLimits` consistency.

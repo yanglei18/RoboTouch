@@ -1,7 +1,7 @@
 """Run with python examples/04_evaluate_policy.py on CPU.
 
 Copy this file and replace make_policy() to try your own model. Replace
-make_spec() for a real simulator. See docs/policy-adapter.md for both paths.
+make_spec() for a real simulator. See docs/extend/policy.md for both paths.
 The default task, sensors and controller are synthetic teaching examples.
 """
 

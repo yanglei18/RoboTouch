@@ -4,7 +4,7 @@ Use the gallery to see how a fault changes **the same fingertip sequence**
 over time. The default sequence includes contact, motion and release.
 You can generate it without a checkpoint, simulator or GPU.
 For individual arrays or a sequence without video encoding, start with
-[the array interface](../../docs/data-format.md).
+[the array interface](../../docs/faults/images.md).
 
 ## Render the gallery
 
@@ -82,5 +82,5 @@ to replay it directly. The gallery records the exact protocol identities and
 hashes in `provenance.json`.
 
 In offline replay, actions cannot change the next observation. To study
-that feedback, [connect a policy and simulator](../../docs/development.md#run-one-closed-loop-episode)
+that feedback, [connect a policy and simulator](../../docs/extend/engine.md#run-one-closed-loop-episode)
 and record which inputs the policy actually consumed.

@@ -3,7 +3,7 @@
 ## What the numbers describe
 
 This release reconstructs the accepted simulation snapshots from October and
-November 2026. The [condition counts](../examples/reproduction/results/measured-task-condition.csv)
+November 2026. The [condition counts](../../examples/reproduction/results/measured-task-condition.csv)
 provide the only numerical input to the metrics. A row represents one model,
 task and condition. Its denominator counts accepted task–seed groups.
 Each group contributed one Clean outcome and 14 fault outcomes. A failed
@@ -11,7 +11,7 @@ task on an accepted rollout contributes zero successes and one observation.
 An unaccepted group contributes neither.
 
 The snapshots cover 30 model–task pairs and 450 condition rows. The
-[technical report](benchmark.md#report-and-archive) describes 29 pairs.
+[technical report](../benchmark.md#report-and-archive) describes 29 pairs.
 The earlier manuscript table uses a separate, author-corrected
 integer percentage matrix dated 16 November 2026. This checkout does not
 include that matrix. Its upstream run IDs, exact checkpoints, denominators
@@ -30,9 +30,9 @@ drop transfers between settings. It cannot establish a measured success count.
 | FTP-1 | 2026-11-12 cumulative | 6 | 527 / 600 | 73 | 59.0474 | 45.9371 |
 | N0-VTLA mixed8 | 2026-11-15 10:23:09 | 8 | 135 / 160 | 25 | 52.1354 | 51.0975 |
 
-These [archived summaries](../examples/reproduction/results/measured-model-summary.csv)
+These [archived summaries](../../examples/reproduction/results/measured-model-summary.csv)
 weight supported tasks equally. The fault macro averages the 14 faults in
-each task before averaging across tasks. The [source records](../examples/reproduction/results/provenance.json)
+each task before averaging across tasks. The [source records](../../examples/reproduction/results/provenance.json)
 give the capture times and file hashes. FTP-1 combines 175 earlier groups
 with 352 from the continuation. At the mixed8 snapshot, the remaining
 25 groups comprised 10 blocked, 6 finalizing, 3 retryable and 6 running.
@@ -45,7 +45,7 @@ with 352 from the continuation. At the mixed8 snapshot, the remaining
 | N0-VTLA · Nov 15 | Locally trained mixed8, train759, step 160000 | 20 | 10–20 across eight tasks |
 
 The first three models use the planned range 2026101021–2026101120.
-Mixed8 uses its first 20 seeds. The [frozen files](../examples/reproduction/frozen)
+Mixed8 uses its first 20 seeds. The [frozen files](../../examples/reproduction/frozen)
 record the planned seed lists. Counts cannot recover which individual seeds
 were accepted in a partial task, or the outcomes for each seed. Avoid
 paired tests or a single model ranking from these aggregates.
@@ -197,7 +197,7 @@ the deleted trajectories or independently validate every group.
 
 ## What remains to connect the report
 
-The [weight and protocol pins](../examples/reproduction/model-lineage.json)
+The [weight and protocol pins](../../examples/reproduction/model-lineage.json)
 identify the archived tasks. They cannot establish that the manuscript used
 the same weights or that every accepted group ran the same worker revision.
 Each manuscript row needs its original checkpoint, task set, seed selection,
@@ -206,6 +206,6 @@ rule. Any transformed table needs a separate source and formula.
 
 Keep a recovered cohort in a separately identified dataset. Preserve these
 counts and the historical `engineering` evidence tier. A complete simulation
-rerun also needs the [external assets](external-assets.md) and an execution bundle.
-See [known gaps](../examples/reproduction/missing-materials.json) for the
+rerun also needs the [external assets](../guides/assets.md) and an execution bundle.
+See [known gaps](../../examples/reproduction/missing-materials.json) for the
 limitations on per-seed analysis and raw rollout recovery.

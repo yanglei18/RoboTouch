@@ -1,10 +1,30 @@
 # Working with fingertip RGB
 
-Use `robotouch.TactileFault` for offline inspection of a synchronous pair of
-vision-based tactile sensors. Choose a fault by name. RoboTouch loads the
-[default protocol](noise-baseline.md) automatically.
-The same streaming kernel drives both the preview and the evaluation engine.
-The preview has no policy, task or publication step.
+Use `TactileFault` to see exactly what a policy would receive from a pair
+of fingertip cameras. Supply both images at each sensor tick. RoboTouch
+loads the [default protocol](../noise-baseline.md) automatically.
+
+## Swap two fingertip images
+
+Here the left image is black and the right one is white. C1 swaps them
+after the clean first frame, so the mean of the left image goes from 0 to 255.
+
+```python
+import numpy as np
+from robotouch import TactileFault
+
+left = np.zeros((64, 64, 3), dtype=np.uint8)
+right = np.full_like(left, 255)
+pair = np.stack([left, right])  # [2, H, W, 3], RGB
+
+swap = TactileFault("C1", fps=60)
+first = swap(pair)
+second = swap(pair)
+print(first.left.mean(), second.left.mean())  # 0.0 255.0
+```
+
+Replace `left` and `right` with a new pair for every sensor tick. Call
+`swap.reset()` when you start a new episode.
 
 ## Feed a sequence
 
@@ -56,7 +76,7 @@ for tensor in tactile_stream:
 This is a CPU NumPy interface. Start with raw sensor RGB before normalization.
 A model tensor in normalized floating point needs the original sensor data
 or an explicit, documented inverse transform. A single finger cannot establish
-the other finger's reading. Use the [record API](development.md#apply-a-fault-to-an-observation-stream)
+the other finger's reading. Use the [record API](../extend/engine.md#apply-a-fault-to-an-observation-stream)
 when real timestamps, source identities and model input evidence are required.
 
 ## Required inputs by operator
@@ -71,7 +91,7 @@ when real timestamps, source identities and model input evidence are required.
 **Rest images.** Pass a `RestReferenceBundle` with verified no-contact
 references for the two sensors. The native shape and calibration must match
 the stream. Filling the bundle with arbitrary zeros would change the optical
-response. The [F6 example](../examples/02_dynamic_sequence.py) uses a
+response. The [F6 example](../../examples/02_dynamic_sequence.py) uses a
 synthetic pair and matching synthetic references for demonstration.
 
 For a stored canonical rest bundle, load its serialized object using the
@@ -125,9 +145,9 @@ It requires complete source pairs. It cannot recover dropped source samples
 or establish which neural inputs were consumed. Its `manifest` property
 exposes the selected preview parameters. At 120 Hz the compiler derives
 the schedule from the original 60 Hz event draws. For F6, see the
-[recorded recovery constants](benchmark.md#report-and-archive).
+[recorded recovery constants](../benchmark.md#report-and-archive).
 
 For a policy run, supply the original task manifest to the
-[episode engine](policy-adapter.md). Keep the backend clean so the engine
+[episode engine](../extend/policy.md). Keep the backend clean so the engine
 applies the fault only once. Formal batch preparation follows the
-[frozen protocol](noise-baseline.md) and retains its own evidence checks.
+[frozen protocol](../noise-baseline.md) and retains its own evidence checks.

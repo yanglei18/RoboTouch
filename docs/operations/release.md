@@ -8,8 +8,8 @@ original commit history and local tags.
 
 ## v0.1.0a4 · Local evaluation preview
 
-Start with [the CPU example](../README.md#quick-start) or
-[run ACT](../examples/real_task/README.md#check-one-seed-with-the-released-act-model)
+Start with [the CPU example](../../README.md#quick-start) or
+[run ACT](../../examples/real_task/README.md#check-one-seed-with-the-released-act-model)
 on an existing UniVTAC installation. The checkout includes a portable
 120 Hz task bundle for eight tasks. The installer recognizes matching
 original task files as well. Downloaded ACT weights and machine-specific
@@ -17,7 +17,7 @@ manifests stay outside Git. Each invocation of `scripts/run_act.py`
 selects one task and defaults to one seed. Use `--full` for 100 seeds.
 
 This software preview does not establish reproduction of the technical
-report's main table. See [snapshot metrics](snapshot-metrics.md) for the
+report's main table. See [snapshot metrics](../archive/metrics.md) for the
 remaining source and model identity questions.
 
 ### What was checked for this preview
@@ -29,7 +29,7 @@ completed for Insert Hole using existing weights. This check stopped before
 simulator launch. The online installer, automatic weight downloads and full
 eight-task evaluation have not been exercised end to end for this release.
 
-The [portable ZIP](../resources/RoboTouch-120Hz-tasks.zip) has SHA-256
+The [portable ZIP](../../resources/RoboTouch-120Hz-tasks.zip) has SHA-256
 `b2313d5c0defa70b09ae8a370733d3867c8dcc0f4e12edc46ff12b9a3693efe4`.
 It accompanies the Git checkout. A source export without this ZIP retrieves
 it from the version tag at first use. For offline use, provide a local copy
@@ -37,11 +37,11 @@ with `python scripts/prepare_assets.py --all --source /path/to/RoboTouch-120Hz-t
 
 ## Release scope
 
-Preserve [protocol identities](noise-baseline.md), historical factory paths
-and [third-party notices](../THIRD_PARTY_NOTICES.md). Record CPU, PyTorch,
+Preserve [protocol identities](../noise-baseline.md), historical factory paths
+and [third-party notices](../../THIRD_PARTY_NOTICES.md). Record CPU, PyTorch,
 packaging, simulator, encoder and full-cohort checks separately. Include
-known limitations such as [depth buffer ownership](development.md#tactile-sampling-and-buffer-ownership).
-The [reproduction guide](paper-reproduction.md) lists the external inputs
+known limitations such as [depth buffer ownership](../extend/engine.md#tactile-sampling-and-buffer-ownership).
+The [reproduction guide](../archive/README.md) lists the external inputs
 needed to run a new cohort.
 
 ## Source snapshot
@@ -77,7 +77,7 @@ Use `pyproject.toml` for dependencies and extras. Install external models and
 runtimes under their own terms, separately from the Torch test environment.
 
 Review attribution and unresolved source questions against the actual files,
-[provenance.md](provenance.md) and [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+[provenance.md](../provenance/README.md) and [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
 These records grant no additional rights.
 
 ## Local build and validation
@@ -136,6 +136,6 @@ update version metadata and locks, validate the final candidate and perform only
 the approved commit, tag, push or upload steps. Otherwise provide local sources,
 available validation records and limitations. Label unbuilt candidates explicitly.
 
-See [deployment](deployment-entrypoints.md), [monitoring](monitoring.md) and
-[control lifecycle](control-lifecycle.md). Source publication does not require
+See [deployment](commands.md), [monitoring](monitoring.md) and
+[control lifecycle](controller.md). Source publication does not require
 restarting batches or changing frozen queues, manifests or accepted results.

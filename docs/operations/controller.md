@@ -1,9 +1,9 @@
 # Control lifecycle and isolation
 
-See [deployment entry points](deployment-entrypoints.md) and [monitoring](monitoring.md).
+See [deployment entry points](commands.md) and [monitoring](monitoring.md).
 This guide describes source behavior. Establish the behavior of a specific batch
 from its frozen artifacts and execution version. See the
-[archive identities](provenance.md#historical-control-archives) for source pins.
+[archive identities](../provenance/README.md#historical-control-archives) for source pins.
 
 ## Maintenance entry points
 
@@ -40,7 +40,7 @@ wait for pending futures during shutdown. Keep later batched RPC, selection
 and accelerated ACK paths separate.
 
 Underscored methods are internal. For model, task and simulator integration,
-use the [development interfaces](development.md). Control changes must preserve
+use the [development interfaces](../extend/engine.md). Control changes must preserve
 `call()`, the controller loop, deployment entry points, node checks, locks and
 acceptance rules. Recovery leaves timeout, experiment budget and retry authority intact.
 
@@ -232,7 +232,7 @@ writable ledger. A local read-only monitor must never replace that ledger.
 The October 2026 restoration reinstated the UniVTAC factory, cadence hook
 and qualification runtime from that archive. It retained the historical
 depth display buffer aliasing and left the later sensor sampling hook
-disabled. See [buffer ownership](development.md#tactile-sampling-and-buffer-ownership)
+disabled. See [buffer ownership](../extend/engine.md#tactile-sampling-and-buffer-ownership)
 before changing camera processing. The earlier 24-GPU run alone cannot
 establish sustained utilization, reset recovery, correct tactile response
 or resolution of the ten blocked groups.

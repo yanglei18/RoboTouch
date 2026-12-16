@@ -1,9 +1,16 @@
-# Reproducible deployment for an independent run
+# Run a batch across GPUs
 
-Use this workflow for a new authorized execution. Keep preparation, transfer and
-execution outputs outside the checkout in a separate lineage. Leave existing
-batches, source, services and artifacts untouched. This guide describes interfaces
-without claiming a successful build, deployment, model load or experiment.
+Use this guide when you have a complete execution bundle and need a central
+queue and one or more GPU workers. For one policy on a single machine,
+[use the local runner](../guides/README.md) instead.
+
+A new batch needs a separate working directory, pinned code, model weights,
+task inputs and access to the target GPUs. Leave existing services and
+results in place. If a batch is already running, use the
+[read-only dashboard](monitoring.md) to check progress and the
+[controller guide](controller.md) to understand recovery.
+
+[Deployment commands](commands.md) · [Preparation example](../../examples/deployment/README.md)
 
 ## 1. Pin source and environment
 
@@ -86,7 +93,7 @@ Index model identity JSON by task. Match `task_id`, `checkpoint_sha256` and
 `config_sha256` to the template request. Preserve the F1/F3/F6 manifests and
 other required template fields and semantics.
 
-Set all variables and run the [preparation command](../examples/deployment/README.md#portable-batch-preparation).
+Set all variables and run the [preparation command](../../examples/deployment/README.md#portable-batch-preparation).
 The parent directory of `NEW_BATCH` must exist and `NEW_BATCH` must be new.
 Use absolute POSIX paths for all three remote roots. Derive `SEED_START`,
 `TEST_ROLLOUTS` and normalization from the task protocol. The N0 preparer
@@ -96,7 +103,7 @@ condition or cohort.
 
 ### ACT sampling frequency and episode limits
 
-Use the explicit version marker in the [development guide](development.md)
+Use the explicit version marker in the [development guide](../extend/engine.md)
 to convert frozen 60 Hz parameters to 120 Hz while preserving physical durations.
 The kernel conversion leaves model selection, identities and requests to the
 batch preparer. Supply matching templates and external assets. Private ACT
@@ -250,5 +257,5 @@ RoboTouch exposes preparation, transfer, control and artifact readers. Obtain
 versioned production environments, full templates, input evidence and missing
 checkpoints from the experiment maintainers. This handoff includes no universal
 installer or runtime acceptance record. The service-status-to-collector path
-has no execution verification in this handoff. See [development](development.md)
-and [control lifecycle](control-lifecycle.md).
+has no execution verification in this handoff. See [development](../extend/engine.md)
+and [control lifecycle](controller.md).

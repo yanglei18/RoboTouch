@@ -2,7 +2,7 @@ RoboTactile Next
 Copyright 2026 RoboTactile authors
 
 This work retains the existing RoboTactile Apache-2.0 license declaration and
-attribution. The complete license is in LICENSE. docs/provenance.md describes
+attribution. The complete license is in LICENSE. docs/provenance/README.md describes
 the local Git baseline, historical migration records and their coverage limits;
 it is not an independent copyright or licensing assessment. External model
 runtimes, weights, simulators and datasets are not included and are not

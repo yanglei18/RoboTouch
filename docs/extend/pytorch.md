@@ -1,12 +1,12 @@
 # Plug in a PyTorch policy
 
-**Have a trained checkpoint?** Follow the [UniVTAC walkthrough](../examples/real_task/README.md#connect-a-pytorch-checkpoint)
+**Have a trained checkpoint?** Follow the [UniVTAC walkthrough](../../examples/real_task/README.md#connect-a-pytorch-checkpoint)
 to connect your own model to UniVTAC. The CPU demo below uses a fixed
 controller. Its `--checkpoint` flag accepts only that controller's weights.
 
 ## Try the interface on CPU
 
-Run the [CPU example](../examples/05_pytorch_policy.py)
+Run the [CPU example](../../examples/05_pytorch_policy.py)
 from the repository root. Only PyTorch users need the extra dependency.
 
 ```sh
@@ -29,18 +29,18 @@ contact, a moving pressure pattern and release.
 python examples/05_pytorch_policy.py --all-conditions ../torch-demo
 ```
 
-Open `../torch-demo/report.html` and check [coverage and diagnostics](result-export.md).
+Open `../torch-demo/report.html` and check [coverage and diagnostics](../guides/results.md).
 
 ## Replace the controller
 
-For **UniVTAC**, copy [rgb_policy.py](../examples/real_task/rgb_policy.py) to `my_policy.py` and add your model constructor as shown in the [guide](../examples/real_task/README.md#connect-a-pytorch-checkpoint).
+For **UniVTAC**, copy [rgb_policy.py](../../examples/real_task/rgb_policy.py) to `my_policy.py` and add your model constructor as shown in the [guide](../../examples/real_task/README.md#connect-a-pytorch-checkpoint).
 Its `bind_checkpoint` helper turns a network constructor and a raw
 `state_dict` into the `make_policy(scope)` factory that the
-[task binding](../src/robotouch/sdk/_univtac.py) calls for each episode.
+[task binding](../../src/robotouch/sdk/_univtac.py) calls for each episode.
 
 | What to match to your checkpoint | Where to adapt it |
 | --- | --- |
-| Architecture, trained weights, inference settings and device | [Your model entry point](../examples/real_task/README.md#write-your-entry-point) |
+| Architecture, trained weights, inference settings and device | [Your model entry point](../../examples/real_task/README.md#write-your-entry-point) |
 | Camera views, tactile channel order, missing frames and normalization | `preprocess(obs, device)` |
 | Output key, inverse normalization and action horizon | `decode(output)` |
 | Language prompt or history across decisions | [Episode hooks](#weights-and-episode-state) on a fresh `TorchPolicy` |
@@ -49,9 +49,9 @@ The RGB example represents a missing fingertip with a black image. The
 CPU example uses a presence mask. Choose the behavior your policy supports.
 Both examples preserve the missing sample in the benchmark record.
 
-For a [different task](local-runs.md#use-your-own-model), pass your policy
+For a [different task](../guides/README.md#use-your-own-model), pass your policy
 factory as `model` and the corresponding simulator factory as `env` to
-`Benchmark`. See the [policy interface](policy-adapter.md) for observation
+`Benchmark`. See the [policy interface](policy.md) for observation
 fields, reset and executed-action feedback.
 
 ### Tensor conventions

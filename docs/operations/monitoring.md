@@ -1,6 +1,6 @@
 # Standalone monitoring
 
-The [RoboTouch guide](benchmark.md) defines the fault names. The dashboard
+The [RoboTouch guide](../benchmark.md) defines the fault names. The dashboard
 can also display historical profiles. Interpret timing and dose using
 the selected group's manifest. For example, the 85% erasure target for
 A2 applies to the full window in the default protocol. A short episode or a

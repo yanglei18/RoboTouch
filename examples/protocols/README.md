@@ -8,7 +8,7 @@ F3 applies a raw RGB scar. F6 uses the full raw residual from rest. Neither rest
 
 Bind the task, cohort and references explicitly. Use `materialize_noise_contract()` to compile the contract. New model preparers must call `require_baseline_protocol()` before queue creation or deployment, as in the [N0 batch preparer](../deployment/prepare_noise_batch.py). Keep input and execution records separate.
 
-See the [repository guide](../../README.md), [fault schedules and optical equations](../../docs/fault-models.md). [N0 uint8/255 normalization](../../docs/n0-input-normalization.md) is tracked separately and leaves historical batches unchanged.
+See the [repository guide](../../README.md), [fault schedules and optical equations](../../docs/faults/mechanisms.md). [N0 uint8/255 normalization](../../docs/archive/n0-inputs.md) is tracked separately and leaves historical batches unchanged.
 
 ## Historical templates
 

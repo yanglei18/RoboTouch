@@ -1,6 +1,6 @@
 # Record and compare replays
 
-After [setting up ACT](../README.md), run one starting state with recording enabled.
+After [setting up ACT](../../README.md), run one starting state with recording enabled.
 Install Pillow in the evaluation environment. For MP4 export, use FFmpeg on
 your `PATH` or install `imageio-ffmpeg` as shown here. Without FFmpeg, JPEG
 frames and playback in the browser still work.

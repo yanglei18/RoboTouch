@@ -35,7 +35,7 @@ thereafter. Let the adapter handle the first chunk.
 Import the helper from the repository root. Supply a `robotouch.api.PolicyIdentity`
 from your deployment with the actual system ID, checkpoint and config SHA-256
 values, `consumes_tactile=True` and `supports_structural_absence=False`.
-Use the [recorded versions](../../docs/paper-model-versions.md) to match assets.
+Use the [recorded versions](../../docs/archive/checkpoints.md) to match assets.
 
 ### FTP-1
 
@@ -60,7 +60,7 @@ Use `ee8_absolute` and the official WebSocket service. Supply the pinned
 checkout containing `n0_twam/utils` and the running server's host and port.
 The shared checkpoint requires the matching task config, prompts and normalizer.
 Verify those on the server separately. The helper selects the live simulator
-color profile and expects the [fixed normalization](../../docs/n0-input-normalization.md)
+color profile and expects the [fixed normalization](../../docs/archive/n0-inputs.md)
 on the server.
 
 ```python
@@ -77,7 +77,7 @@ It must reset the policy, execute each inferred plan and commit the actual
 execution before requesting the next plan. Construction alone does not check
 server connectivity.
 
-For a full evaluation, prepare the [external assets](../../docs/external-assets.md)
-and [execution bundle](../../docs/paper-reproduction.md#gpu-evaluation-with-an-independent-execution-bundle).
+For a full evaluation, prepare the [external assets](../../docs/guides/assets.md)
+and [execution bundle](../../docs/archive/README.md#gpu-evaluation-with-an-independent-execution-bundle).
 Keep the [frozen S5 manifests](../../docs/noise-baseline.md) at 60 Hz for
 N0-TWAM and use the approved 120 Hz manifests directly for FTP-1.

@@ -1,15 +1,15 @@
-# Evaluate Clean and all 14 faults
+# Build a suite of tasks in Python
 
 Use one policy and one simulator to compare all conditions at matching
 initial states. RoboTouch selects the default perturbation protocol. You do
 not need a version name, a severity flag or a loop over fault IDs.
 
-For a single command or a job file, start with the [local runner](local-runs.md).
+For a single command or a job file, start with the [local runner](../guides/README.md).
 This guide covers the lower-level `BenchmarkTask` and `evaluate_all` APIs.
 
 ## Try the complete workflow on CPU
 
-Follow the [installation steps](../README.md#quick-start). Run either
+Follow the [installation steps](../../README.md#quick-start). Run either
 demo from the repository root. The first uses NumPy only.
 
 ```sh
@@ -25,13 +25,13 @@ python examples/05_pytorch_policy.py --all-conditions ../torch-demo
 
 Each command creates a new directory. Open `report.html` in a browser.
 Read the matched group count first, then look at the fault heatmap and
-episode diagnostics. The [export guide](result-export.md) explains every
+episode diagnostics. The [export guide](../guides/results.md) explains every
 file, the denominators and the meaning of an undefined score.
 
 Both demos use one synthetic seed. Two fingertip images change as the
 controller moves a joint. A ten-second sequence at 60 Hz includes contact,
 motion and release. Success depends on the final joint position. The
-[demo backend](../src/robotouch/sdk/demo.py) supplies its own rest images and
+[demo backend](../../src/robotouch/sdk/demo.py) supplies its own rest images and
 calibration. Its output carries `mode=synthetic`. It illustrates the
 evaluation flow and cannot establish performance on a benchmark task.
 
@@ -43,13 +43,13 @@ For a real task, prepare the following inputs in your own project.
 | --- | --- |
 | Task protocol | A complete single-task `FrozenProtocol` JSON file with the approved seeds, condition orders, limits and materialized manifests. |
 | Rest reference | The matching `RestReferenceBundle` JSON produced by `robotouch.observation_archive.rest_reference_to_dict`, including both raw image payloads. |
-| Simulator | A [backend factory](policy-adapter.md#connect-a-simulator) that returns clean observations at the task's recorded cadence and implements the task's success criterion. |
-| Policy | A [PyTorch factory](pytorch.md) or [another policy adapter](policy-adapter.md#connect-a-model) with the correct checkpoint, instruction, preprocessing, and action space. |
+| Simulator | A [backend factory](policy.md#connect-a-simulator) that returns clean observations at the task's recorded cadence and implements the task's success criterion. |
+| Policy | A [PyTorch factory](pytorch.md) or [another policy adapter](policy.md#connect-a-model) with the correct checkpoint, instruction, preprocessing, and action space. |
 
 Obtain the complete protocol and rest bundle from your prepared task
 assets. The archived science excerpts and the gallery's synthetic
-references cannot replace these files. See [external assets](external-assets.md)
-and the [protocol guide](noise-baseline.md) for the data requirements.
+references cannot replace these files. See [external assets](../guides/assets.md)
+and the [protocol guide](../noise-baseline.md) for the data requirements.
 The local runner checks each supplied protocol and rest reference before
 opening a simulator. It rejects incompatible inputs without substituting
 demo data.
@@ -133,10 +133,10 @@ print(summary["overall"]["mrd_pct"])
    mismatch or cleanup error stops the run and exports partial records.
 4. The runner exports all recorded rows and scores only complete groups.
    Read `coverage` and `exclusions` alongside the scores. Start each run in
-   a fresh directory. To continue an interruption, enable [checkpoints](resume.md)
+   a fresh directory. To continue an interruption, enable [checkpoints](../guides/resume.md)
    with `run_id` from the first call. The runner never retries recorded failures.
 
 `mode=frozen_local` identifies an in-process comparison using the frozen task
 inputs. It does not qualify a new model for the benchmark, establish
 tensor-level input evidence, write to a ledger or grant formal acceptance.
-For managed campaigns use the [deployment workflow](reproducible-deployment.md).
+For managed campaigns use the [deployment workflow](../operations/README.md).

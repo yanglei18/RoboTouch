@@ -1,52 +1,28 @@
-# Evaluate your policy in closed loop
+# Implement policy and simulator callbacks
 
-[Run the example](#run-the-example) · [Connect a model](#connect-a-model) ·
-[Connect a simulator](#connect-a-simulator) · [Interpret the pair](#interpret-the-pair)
-
-[Example 04](../examples/04_evaluate_policy.py) is a single Python file.
-It runs a deterministic task twice with the same controller and initial state.
-The second run swaps the left and right tactile images starting at frame 1.
-Each action changes the images that the controller sees next.
+For a trained model that already returns joint targets, start with the
+[one-file adapter](../../README.md#evaluate-your-model). Use the callbacks
+below when you need to manage a policy's history or connect your own
+simulator to the episode engine.
 
 ## Run the example
 
-From the repository root, use Python 3.10 or newer. If you completed the
-[quick start](../README.md#quick-start), run only the last line.
+From the installed checkout, run the CPU [centering example](../../examples/04_evaluate_policy.py).
 
 ```sh
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e .
 python examples/04_evaluate_policy.py
 ```
 
-The example runs locally on CPU with NumPy. It needs no external simulator,
-checkpoint, dataset, credentials or service. It prints the two outcomes and
-the first coordinate of every executed target.
-
-```text
-Clean: success | queries=3 actions=3 delivery_valid=True
-  Executed q[0]: 0.250 -> 0.125 -> 0.000
-C1_sensor_identity_misrouting: task_failure | queries=3 actions=3 delivery_valid=True
-  Executed q[0]: 0.250 -> 0.375 -> 0.500
-```
-
-**Why the paths diverge.** The first joint starts at 0.375. A positive
-position makes the left fingertip brighter. The controller moves 0.125
-toward the dimmer side. Frame 0 reaches both runs unchanged, so both
-first targets are 0.250. At frame 1, C1 reverses the observed brightness
-difference. The controller now moves away from the center.
-
-The toy backend reports success within 1/64 of zero and task failure at
-an absolute position of 0.5 or greater. Both outcomes are expected. The
-delivery check can pass even when the controller misses the goal.
+The [walkthrough](../README.md) explains why swapping the fingertip labels
+changes the trajectory. In this guide you will replace the controller,
+the simulator or both while keeping the paired comparison.
 
 ## Connect a model
 
 Copy the file into your own project. The installed package provides the
-engine and the [toy backend](../src/robotouch/sdk/demo.py). For a PyTorch
+engine and the [toy backend](../../src/robotouch/sdk/demo.py). For a PyTorch
 checkpoint, start with [example 05](pytorch.md). Once the policy and
-backend agree on inputs and actions, [evaluate all 15 conditions](evaluate-all.md).
+backend agree on inputs and actions, [evaluate all 15 conditions](task-suite.md).
 
 ```sh
 cp examples/04_evaluate_policy.py my_eval.py
@@ -87,7 +63,7 @@ batch dimension from a model output of shape `[1, H, 8]`. Undo action
 normalization before returning the array. For PyTorch, use inference mode
 and convert the final tensor with `actions.detach().cpu().numpy()`.
 
-Use the same [action specification](../src/robotouch/model_support/action_specs.py)
+Use the same [action specification](../../src/robotouch/model_support/action_specs.py)
 in the context, policy identity and backend. The demo uses `qpos8_next_step`
 for absolute next joint targets. `ee8_absolute` uses XYZ, quaternion
 `(w, x, y, z)` and gripper position. A delta action requires your model's
@@ -158,7 +134,7 @@ preprocessing identical across conditions.
 ## Connect a simulator
 
 Replace `CenteringBackend` with an implementation of
-[`SimulationBackend`](../src/robotouch/model_support/closed_loop/interfaces.py).
+[`SimulationBackend`](../../src/robotouch/model_support/closed_loop/interfaces.py).
 Give it a `backend_id`, `action_spec` and `success_predicate_id`. Use the toy
 backend as a working example of the synchronous case.
 
@@ -181,7 +157,7 @@ backend as a working example of the synchronous case.
 The toy backend emits one clean observation per action at 60 Hz. A policy
 query can issue multiple actions. If the source clock is faster than the
 action clock, preserve the intermediate source observations using the
-backend's supported sampling profile. See [sampling and buffer ownership](development.md#tactile-sampling-and-buffer-ownership).
+backend's supported sampling profile. See [sampling and buffer ownership](engine.md#tactile-sampling-and-buffer-ownership).
 
 ### Compare matched episodes
 
@@ -210,7 +186,7 @@ sensor data. Supply the selected manifest to the engine and let it handle
 delivery. Calling `TactileFault` on each image inside either adapter would
 apply an extra intervention.
 
-[`evaluate_pair`](../src/robotouch/sdk/evaluation.py) runs Clean first. It reuses the
+[`evaluate_pair`](../../src/robotouch/sdk/evaluation.py) runs Clean first. It reuses the
 task, instruction, seeds, action specification and budgets, then checks the
 second reset against the Clean simulator state hash before inference.
 Use distinct episode IDs that reveal no condition information. A matching
@@ -233,7 +209,7 @@ reset permits the two trajectories to diverge after the intervention.
 
 The demo illustrates one mechanism with synthetic images and a short window.
 A benchmark group uses the same task and seed across Clean and all 14 faults.
-For that workflow, use the [frozen protocol](noise-baseline.md), the task's
-[rest and calibration inputs](data-format.md#required-inputs-by-operator)
-and the [deployment guide](reproducible-deployment.md). Keep shortened demo
+For that workflow, use the [frozen protocol](../noise-baseline.md), the task's
+[rest and calibration inputs](../faults/images.md#required-inputs-by-operator)
+and the [deployment guide](../operations/README.md). Keep shortened demo
 budgets and synthetic sensor identities out of reported benchmark runs.

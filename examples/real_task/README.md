@@ -12,7 +12,7 @@ It uses a synthetic contact task with one seed and no cameras.
 ## Prepare the inputs
 
 For **Insert Hole**, you need a Linux GPU machine, the UniVTAC simulator
-stack and the [task bundle](../../docs/external-assets.md#task-files-for-local-evaluation).
+stack and the [task bundle](../../docs/guides/assets.md#task-files-for-local-evaluation).
 The ACT example downloads its own model weights on request. You can skip
 ACT entirely when evaluating your policy.
 
@@ -146,7 +146,7 @@ For one task, replace `--all` with `--task insert_hole`. Each
 `assets/<task>/` folder contains two files. The protocol sets the starting
 states, condition order and fault parameters. The rest reference contains
 the matching no-contact tactile images. For other locations and original
-archives, see the [asset guide](../../docs/external-assets.md).
+archives, see the [asset guide](../../docs/guides/assets.md).
 
 ### Check one seed with the released ACT model
 
@@ -255,7 +255,7 @@ complete group, expect `[15/15]` followed by `matched groups 1/1`.
 | `ACT ready` with no episode progress | Check whether you used `--prepare-only`. On a first simulation launch, Isaac Sim may spend several minutes building its caches before Clean finishes. |
 | `libuipc_constitution.so` or `liburdfdom_*.so` is missing | For standalone Kit Python, source `scripts/activate_isaac.sh` in the evaluation shell. It adds the installed UIPC and cmeel library directories. If the files are absent, complete the UniVTAC dependency installation first. |
 | `Output already exists` | Use a new output directory or omit `--output`. Existing reports are preserved. |
-| `[15/15]` with `matched groups 0/1` | Check `exclusions` in `summary.json` and the [episode statuses](../../docs/result-export.md) before comparing scores. |
+| `[15/15]` with `matched groups 0/1` | Check `exclusions` in `summary.json` and the [episode statuses](../../docs/guides/results.md) before comparing scores. |
 
 ## Connect an existing predictor
 
@@ -283,25 +283,32 @@ from training. Never substitute a clean image or apply a second fault.
 Return absolute joint targets in simulator units, with seven arm positions
 followed by the gripper. Use a floating NumPy array of shape `[8]` or
 `[H, 8]`. If your policy tracks actions or needs the task instruction, see
-[episode callbacks](../../docs/policy-adapter.md#connect-a-model).
+[episode callbacks](../../docs/extend/policy.md#connect-a-model).
 
 ## Evaluate
 
-Run the following command in the same shell. Only use model files and
-imports you trust. Python executes them locally.
+From the repository root in your simulator environment, start with one
+seed. Only load an adapter you trust. Python executes the file locally.
+
+```sh
+robotouch evaluate --model my_policy.py --first-group --output robotouch-output/my-first
+```
+
+Open `robotouch-output/my-first/report.html`. **Matched 1/1** means the
+runner collected a usable outcome for Clean and each of the 14 faults.
+If you see **0/1**, start with the [diagnostics](#troubleshooting).
+For other action rates or end-effector targets, use a
+[compatible task binding](../../docs/guides/README.md#run-a-prepared-task-from-python).
+
+When you are ready to evaluate all 100 starting states, start a fresh run.
 
 ```sh
 robotouch evaluate --model my_policy.py
 ```
 
-This schedules **100 starting states × 15 conditions** for one task.
-RoboTouch reads the order and seeds from the frozen protocol. Each group
-starts with Clean, followed by the 14 faults. You do not need to select a
-protocol version.
-
-To start with just the first seed, add `--first-group`. A custom 120 Hz
-policy should return absolute joint targets. For other rates or
-end-effector actions, use a [compatible task binding](../../docs/local-runs.md#use-your-own-model).
+The protocol sets the seeds and order. This command runs 1,500 episodes
+and includes the first seed again. To continue an interrupted run, see
+[checkpointing](../../docs/guides/resume.md).
 
 <details>
 <summary>Choose another task or a different folder</summary>
@@ -322,7 +329,7 @@ Names are case sensitive. Each command selects one task.
 - The task folder comes from `--assets`, then `ROBOTOUCH_ASSETS`, then
   `assets/<task>`. Both bundle files must belong to the selected task.
 - Use `--output PATH` for a specific new results folder. Otherwise each
-  run gets its own folder under `robotouch-output/`. For [resume](../../docs/resume.md)
+  run gets its own folder under `robotouch-output/`. For [resume](../../docs/guides/resume.md)
   set both `--output` and `--run-id` on the first call.
 - Each native launch gets a fresh runtime folder inside `ROBOTOUCH_RUNTIME`
   or `robotouch-output/.runtime/`. Keep it separate from the report.
@@ -344,7 +351,7 @@ folder to your computer and open `report.html` there.
    loss under **Worst fault**.
 3. For incomplete groups, look at **Episode diagnostics** and the
    exclusions in `summary.json`. Compare models on the same matched
-   seeds. See [how the scores are computed](../../docs/result-export.md).
+   seeds. See [how the scores are computed](../../docs/guides/results.md).
 
 For a native paired run, check `per_seed.csv`. Within each seed, Clean
 records one `canonical_reset` and the 14 faults use `snapshot_replay`.
@@ -358,7 +365,8 @@ This is a local report (`frozen_local`). Formal campaign acceptance is separate.
 ## Connect a PyTorch checkpoint
 
 For a stateless `torch.nn.Module` with a raw `state_dict`, start with the
-[RGB adapter](rgb_policy.py). Copy it **once** to create the factory entry point. Run this command only when creating a new file.
+[RGB adapter](rgb_policy.py). Copy it **once** to a new file to create
+the factory entry point.
 
 ```sh
 cp -n examples/real_task/rgb_policy.py my_policy.py
@@ -430,10 +438,10 @@ Use `MODEL_CONFIG` for extra settings such as an external code revision.
 `CONSUMES_TACTILE` defaults to `True` and `SUPPORTS_MISSING_TOUCH` to `False`.
 These flags describe capabilities and do not transform the observations.
 
-If you already implement [`make_policy(scope)`](../../docs/policy-adapter.md),
+If you already implement [`make_policy(scope)`](../../docs/extend/policy.md),
 export it instead of `MyPolicy` and add `TASK` or use `--task`.
 Your factory supplies the identity and returns a fresh `api.ClosedLoopPolicy`.
-For recurrent PyTorch models, see [episode hooks](../../docs/pytorch.md#weights-and-episode-state).
+For recurrent PyTorch models, see [episode hooks](../../docs/extend/pytorch.md#weights-and-episode-state).
 
 </details>
 

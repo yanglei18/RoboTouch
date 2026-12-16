@@ -87,7 +87,7 @@ old one holds the lock. Changing the collector does not authorize redeployment,
 service handoff, worker restart, accepted-result edits or retry-policy changes.
 
 For portable inputs and the retained adapter examples, see
-[deployment examples](../examples/deployment/README.md). The detailed stale-data
+[deployment examples](../../examples/deployment/README.md). The detailed stale-data
 and evidence semantics are in [monitoring](monitoring.md).
 The complete source-to-execution workflow and required external inputs are in
-[reproducible deployment](reproducible-deployment.md).
+[reproducible deployment](README.md).
