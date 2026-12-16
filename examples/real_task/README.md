@@ -170,26 +170,16 @@ archives, see the [asset guide](../../docs/guides/assets.md).
 
 ### Install your model
 
-Run the commands below from the RoboTouch root in the **same Python
-environment as the simulator**. Start with your trained model's checkout
-and its own weights. Replace `../my_model` with that checkout. A simple
-project might look like this.
-
-```text
-RoboTouch/                  Run the commands here
-my_model/
-    inference.py            Your existing loader and predictor
-    policy.pt               Your trained weights
-    robotouch_policy.py     The only new file
-```
-
-Choose the command for your project. Run only the one that matches how
-your model is distributed.
+The [project layout](../../README.md#project-layout) puts your model
+checkout at `../my_model` and its RoboTouch adapter at
+`examples/real_task/my_model_policy.py`. Replace the package name and
+paths with yours. Run commands from the RoboTouch root in the **same
+Python environment as the simulator**.
 
 | Model repository | What to run in the simulator environment |
 |---|---|
 | A Python package with `pyproject.toml` or `setup.py` | `python -m pip install -e ../my_model` |
-| A standalone `inference.py` with a requirements file | `python -m pip install -r ../my_model/requirements.txt` |
+| A standalone `inference.py` with a requirements file | [Keep the adapter beside the script](#standalone-predictor). |
 | A predictor already importable in this environment | Keep that installation and use its normal import in the adapter. |
 
 Installing the code and obtaining a checkpoint are separate steps.
@@ -198,22 +188,36 @@ training output. Point `CHECKPOINT` at that file. Keep the matching
 normalization statistics, tokenizer or encoder with the predictor.
 RoboTouch downloads weights automatically for [the ACT example](#check-one-seed-with-the-released-act-model).
 
-### Write your entry point
+### Standalone predictor
 
-Copy [new_policy.py](new_policy.py) once. If you already copied it from
-the project README, edit that copy.
+If `inference.py` is a plain Python file without an installable package,
+put the adapter in the same directory as that script and `policy.pt`.
+RoboTouch adds the adapter's directory to the import path for the run.
 
 ```bash
+python -m pip install -r ../my_model/requirements.txt
 cp -n examples/real_task/new_policy.py ../my_model/robotouch_policy.py
 ```
 
-**1. Load your policy.** In `robotouch_policy.py` set `TASK`, `MODEL_ID`
-and `CHECKPOINT`. For a standalone model, the line
-`from inference import load_policy` imports the neighboring `inference.py`.
-For an installed package, use its normal import. For example, the
-[included CPU package](../new_model/README.md) uses
-`from tiny_touch.inference import load_policy`. Change the function
-name and arguments to match your project. The file you load must match
+Keep the template's local import and checkpoint path. Use
+`--model ../my_model/robotouch_policy.py` in all commands below.
+Skip the next copy command.
+
+### Write your entry point
+
+For an installed package, copy [new_policy.py](new_policy.py) once beside
+[ACT](act_univtac.py). If you followed the project README, edit that copy.
+
+```bash
+cp -n examples/real_task/new_policy.py examples/real_task/my_model_policy.py
+```
+
+**1. Load your policy.** Set `TASK`, `MODEL_ID` and `CHECKPOINT` in the
+copy. In the [packaged example](../../README.md#your-trained-policy),
+replace the import inside `__init__` with
+`from my_model.inference import load_policy` and set
+`CHECKPOINT = Path("../my_model/policy.pt").resolve()` from the RoboTouch root.
+Use your real loader and arguments. The file it loads must match
 `CHECKPOINT`, which RoboTouch hashes for the report.
 
 If your training project exposes only a PyTorch class and a raw weight
@@ -282,7 +286,7 @@ From the repository root in your simulator environment, start with one
 seed. Only load an adapter you trust. Python executes the file locally.
 
 ```sh
-robotouch evaluate --model ../my_model/robotouch_policy.py --first-group --output robotouch-output/my-first
+robotouch evaluate --model examples/real_task/my_model_policy.py --first-group --output robotouch-output/my-first
 ```
 
 The terminal should show `insert_hole`, `frozen_local` and 15 planned episodes.
@@ -294,7 +298,7 @@ Before scaling up, [look at the first group's rows](#read-your-results).
 When you are ready to evaluate all 100 starting states, start a fresh run.
 
 ```sh
-robotouch evaluate --model ../my_model/robotouch_policy.py
+robotouch evaluate --model examples/real_task/my_model_policy.py
 ```
 
 The protocol sets the seeds and order. This command runs 1,500 episodes
@@ -309,7 +313,7 @@ your model supports. For Lift Can, supply its own trained policy and task
 files.
 
 ```sh
-robotouch evaluate --model ../my_model/robotouch_policy.py --task lift_can --assets assets/lift_can
+robotouch evaluate --model examples/real_task/my_model_policy.py --task lift_can --assets assets/lift_can
 ```
 
 The [task registry](../../src/robotouch/integrations/univtac_backend/tasks_v1.json)
@@ -404,7 +408,8 @@ The adapter calls `model(batch)`. Match `preprocess` and `decode` to your
 training pipeline. If your module takes keyword arguments, adapt its
 `forward` method in a wrapper so it accepts the dictionary shown below. The template uses a black frame for missing touch.
 Keep that behavior only if your model was trained for it. Then run
-[the same evaluation command](#evaluate).
+[the same evaluation command](#evaluate) with
+`--model ../my_model/robotouch_policy.py` to select this factory.
 
 <details>
 <summary>Tensor shapes and action decoding</summary>
@@ -471,6 +476,34 @@ Use one of `grasp_classify`, `insert_HDMI`, `insert_hole`, `insert_tube`,
 `lift_bottle`, `lift_can`, `pull_out_key` or `put_bottle_in_shelf`.
 Each task has its own weights and statistics. All eight share one encoder.
 For FTP-1 and N0-TWAM, use the [server adapter guide](other_models.md).
+
+### Trace one ACT prediction
+
+For Insert Hole, follow the left fingertip from the simulator to the next
+motion. The same code handles Clean and all 14 faults.
+
+1. [`run_act.py`](../../scripts/run_act.py) calls [`prepare_act.py`](../../scripts/prepare_act.py)
+   to prepare and verify the released assets. It sets `ROBOTOUCH_ACT_CONFIG`
+   and passes [`act_univtac.py`](act_univtac.py) to `--model`.
+   Its `make_policy(scope)` creates fresh ACT state for each episode.
+2. [`session.py`](../../src/robotouch/session.py) delivers the tactile
+   observation. If the left image is absent, ACT's
+   [`ZeroFillTactilePolicy`](../../src/robotouch/model_support/policies/tactile_availability.py)
+   supplies a black `240 × 320 × 3` image to the model.
+3. [`OfficialUniVTACACTPolicy._encode`](../../src/robotouch/model_support/policies/univtac_official_act.py)
+   maps the left and right pads to `tac_left` and `tac_right`, the head
+   camera to `cam_high`, and the eight joint positions to `qpos`.
+   [Image preprocessing](../../src/robotouch/model_support/policies/act.py)
+   converts RGB to channel-first arrays. Only the camera uses ImageNet
+   normalization.
+4. [`act_runtime.py`](../../src/robotouch/model_support/act_runtime.py)
+   calls the upstream ACT predictor. It uses a 50-step chunk with temporal
+   aggregation. The adapter returns one `float32[1, 8]` joint target.
+   [`engine.py`](../../src/robotouch/engine.py) sends it to the simulator.
+   The next observation reflects that motion.
+
+When replacing ACT, use your model's camera selection, missing-input
+behavior and action timing. Keep fault delivery and scoring unchanged.
 
 ### Offline ACT
 

@@ -21,14 +21,14 @@ Use `--quiet` to hide progress and time estimates on stderr.
 
 ## Use your own model
 
-For a trained predictor, copy and edit the [one-file adapter](../../examples/real_task/README.md#write-your-entry-point)
-in your model directory. Run it from the RoboTouch checkout in the
+For an installed predictor, copy and edit the [one-file adapter](../../examples/real_task/README.md#write-your-entry-point)
+as shown in the [project layout](../../README.md#project-layout). Run it from the RoboTouch checkout in the
 [simulator environment](../../examples/real_task/README.md#prepare-the-inputs).
 This example selects Insert Hole and the first seed across all 15 conditions.
 Only load files you trust.
 
 ```sh
-robotouch evaluate --model ../my_model/robotouch_policy.py --task insert_hole --assets assets/insert_hole --first-group
+robotouch evaluate --model examples/real_task/my_model_policy.py --task insert_hole --assets assets/insert_hole --first-group
 ```
 
 Remove `--first-group` for all seeds. `--task` overrides `TASK`. RoboTouch looks
@@ -44,7 +44,7 @@ both `--output` and `--run-id`. Set `ROBOTOUCH_RUN_ID` to a stable digest of
 your code, environment and external inputs.
 
 ```sh
-robotouch evaluate --model ../my_model/robotouch_policy.py --output robotouch-output/long-run \
+robotouch evaluate --model examples/real_task/my_model_policy.py --output robotouch-output/long-run \
   --run-id "${ROBOTOUCH_RUN_ID:?Set the pinned input digest}"
 ```
 

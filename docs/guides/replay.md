@@ -14,7 +14,7 @@ For [your own policy](../../examples/real_task/README.md#write-your-entry-point)
 save the report without launching a browser.
 
 ```bash
-robotouch evaluate --model ../my_model/robotouch_policy.py --first-group --record --no-open --output run-b
+robotouch evaluate --model examples/real_task/my_model_policy.py --first-group --record --no-open --output run-b
 ```
 
 Open `run-a/report.html` and follow the replay link, or open

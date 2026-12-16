@@ -1,9 +1,9 @@
 """Adapt an existing predictor to the UniVTAC joint-position benchmark.
 
-Copy this file beside your own inference.py and policy.pt. Edit the three
-numbered sections below. If you installed a package, change the import in
-__init__ to use its real module name. See ../new_model/tiny_touch/inference.py
-for a complete CPU loader and README.md here for the GPU input contract.
+For an installed package, copy this template to examples/real_task/my_model_policy.py.
+Set CHECKPOINT to your trained weights and use your package import in __init__.
+For a standalone predictor, copy it beside inference.py and policy.pt instead.
+Edit the three numbered sections below. See README.md here for the input contract.
 """
 
 from pathlib import Path
