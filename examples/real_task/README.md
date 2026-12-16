@@ -168,11 +168,12 @@ archives, see the [asset guide](../../docs/guides/assets.md).
 
 ## Connect an existing predictor
 
-### Write your entry point
+### Install your model
 
-Suppose your model lives in a directory next to RoboTouch. In the commands
-below, replace `../my_model` with the directory containing your inference
-code. You can keep it outside this checkout.
+Run the commands below from the RoboTouch root in the **same Python
+environment as the simulator**. Start with your trained model's checkout
+and its own weights. Replace `../my_model` with that checkout. A simple
+project might look like this.
 
 ```text
 RoboTouch/                  Run the commands here
@@ -182,21 +183,43 @@ my_model/
     robotouch_policy.py     The only new file
 ```
 
-Copy [new_policy.py](new_policy.py) once. The command leaves an existing
-adapter untouched. If you already copied it from the project README,
-edit that copy.
+Choose the command for your project. Run only the one that matches how
+your model is distributed.
+
+| Model repository | What to run in the simulator environment |
+|---|---|
+| A Python package with `pyproject.toml` or `setup.py` | `python -m pip install -e ../my_model` |
+| A standalone `inference.py` with a requirements file | `python -m pip install -r ../my_model/requirements.txt` |
+| A predictor already importable in this environment | Keep that installation and use its normal import in the adapter. |
+
+Installing the code and obtaining a checkpoint are separate steps.
+Download your trained weights from their original source or use your
+training output. Point `CHECKPOINT` at that file. Keep the matching
+normalization statistics, tokenizer or encoder with the predictor.
+RoboTouch downloads weights automatically for [the ACT example](#check-one-seed-with-the-released-act-model).
+
+### Write your entry point
+
+Copy [new_policy.py](new_policy.py) once. If you already copied it from
+the project README, edit that copy.
 
 ```bash
 cp -n examples/real_task/new_policy.py ../my_model/robotouch_policy.py
 ```
 
 **1. Load your policy.** In `robotouch_policy.py` set `TASK`, `MODEL_ID`
-and `CHECKPOINT`. Replace the import and constructor inside `MyPolicy.__init__`
-with the ones from your project. The template expects your own
-`inference.load_policy(path)`. The path used for loading must match `CHECKPOINT`,
-which RoboTouch hashes for the report. Install your model's dependencies in the
-simulator environment. RoboTouch makes the adapter's directory importable
-while it runs, so a neighboring `inference.py` is enough for a simple project.
+and `CHECKPOINT`. For a standalone model, the line
+`from inference import load_policy` imports the neighboring `inference.py`.
+For an installed package, use its normal import. For example, the
+[included CPU package](../new_model/README.md) uses
+`from tiny_touch.inference import load_policy`. Change the function
+name and arguments to match your project. The file you load must match
+`CHECKPOINT`, which RoboTouch hashes for the report.
+
+If your training project exposes only a PyTorch class and a raw weight
+file, use the [state dictionary loader](#connect-a-pytorch-checkpoint)
+in place of this adapter. It instantiates your class, loads the weights
+and calls your network on a batch of camera, touch and state tensors.
 
 RoboTouch creates a new `MyPolicy()` for every condition. Load the weights
 once in that constructor and reuse them across predictions. For a model
@@ -408,7 +431,7 @@ model for each episode. Include any external normalization file digests in
 
 ## Check one seed with the released ACT model
 
-With the simulator environment active, run this command from the checkout.
+With the [simulator environment](#1-set-up-the-simulator-environment) active, run this command from the RoboTouch checkout.
 
 ```bash
 python scripts/run_act.py --task insert_hole
@@ -419,6 +442,19 @@ RoboTouch prepares the task, fetches the [matching ACT files](https://huggingfac
 same `robotouch evaluate` command as a custom policy. The
 [ACT adapter](act_univtac.py) uses the selected checkpoint's task and fills
 missing fingertip images with zeros at native resolution.
+
+The first run creates these inputs under the RoboTouch checkout.
+
+| Directory | What the script puts there |
+|---|---|
+| `assets/insert_hole/` | Task protocol and paired rest images |
+| `.robotouch/weights/act/` | The shared `encoder.pth` and task-specific `insert_hole/univtac/policy_last.ckpt` and `dataset_stats.pkl` |
+| `.robotouch/act/insert_hole/` | The artifact manifest and ACT integration configuration |
+
+`--prepare-only` stops after preparing those files. To start the evaluation,
+run the command without that flag. The script passes
+`examples/real_task/act_univtac.py` to the same `--model` interface used
+by your own adapter.
 
 Expect **one starting state, Clean and 14 faults**. Open the printed
 `report.html` link. A matched count of `1/1` means the 15 outcomes can be

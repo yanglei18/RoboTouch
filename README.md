@@ -46,88 +46,145 @@ and compare how the robot responded under Clean and each fault.
 
 <a id="evaluate-your-model"></a>
 
-## Evaluate your own model
+## How do I evaluate a new model?
 
-**Add one adapter file to your model’s repository.** Your model reads
-camera images, fingertip images and joint state, then returns the next actions.
-RoboTouch runs the simulator, applies the faults and writes the report.
-You can leave the benchmark code, seeds and fault settings untouched.
+**RoboTouch loads one adapter file.** Your model can live in its own
+repository. The adapter imports the model, loads its weights and passes
+the robot's observations to it. RoboTouch runs the simulation, injects
+the faults and scores the actions.
 
-[Try the CPU demo](#quick-start) · [Run the released ACT model](#try-a-trained-policy) · [Read a report](#read-results)
+- [Run a complete PyTorch example on CPU](#quick-start) with the code and weights recipe in this repository.
+- [Connect your trained policy to UniVTAC](#your-trained-policy) if you already have a checkpoint.
+- [Run the official ACT checkpoint](#try-a-trained-policy) if you want a trained example on a GPU.
 
 <a id="get-the-code"></a>
+<a id="quick-start"></a>
 
-### 1. Get the code
+### Run the complete example on CPU
+
+Copy this block into a Linux or macOS terminal with Python 3.10–3.12.
+It installs RoboTouch and a separate [PyTorch model package](examples/new_model/),
+writes its fixed demonstration weights and runs all 15 conditions.
 
 ```bash
 git clone --depth 1 https://github.com/yanglei18/RoboTouch.git
 cd RoboTouch
+python3 -m venv .venv
+source .venv/bin/activate
+
+python -m pip install -e .
+python -m pip install -e ./examples/new_model
+python examples/new_model/save_weights.py
+
+robotouch evaluate --model examples/new_model/robotouch_policy.py --output robotouch-output/first-run
 ```
 
+Open **`robotouch-output/first-run/report.html`**. Look for `tiny-touch` and
+`matched groups 1/1`. This CPU controller balances two tactile readings in
+a synthetic task. Its fixed weights make the example reproducible without
+training or a simulator installation. [See why a sensor swap changes its actions](docs/README.md).
+
+### How the model gets called
+
+The command above loads [`robotouch_policy.py`](examples/new_model/robotouch_policy.py).
+Here is the connection between the evaluator and the installed model.
+
+```python
+from pathlib import Path
+from tiny_touch.inference import load_policy
+
+TASK = "demo_contact"
+MODEL_ID = "tiny-touch"
+CHECKPOINT = Path(__file__).resolve().with_name("policy.pt")
+SUPPORTS_MISSING_TOUCH = True
+
+
+class MyPolicy:
+    def __init__(self):
+        self.model = load_policy(CHECKPOINT)
+
+    def predict(self, obs):
+        return self.model.predict(
+            left=obs.sensor("left").payload,
+            right=obs.sensor("right").payload,
+            qpos=obs.proprio,
+        )
+```
+
+1. **Once per episode**, RoboTouch creates `MyPolicy()`. [`load_policy`](examples/new_model/tiny_touch/inference.py)
+   builds the network, loads the PyTorch state dictionary and calls `eval()`.
+2. **At each policy query**, RoboTouch calls `predict(obs)` with the delivered
+   tactile images. The model computes the next joint targets. When a finger
+   is missing, this controller holds its current position.
+3. **After each action**, the simulator updates the contact. RoboTouch collects
+   the next observation and repeats until the episode ends.
+
+<a id="your-trained-policy"></a>
 <a id="gpu-setup"></a>
 
-For this example, your policy should be trained for **Insert Hole** and
-predict absolute joint positions at **120 Hz**. Use the [Linux GPU setup](examples/real_task/README.md#1-set-up-the-simulator-environment)
-to prepare UniVTAC and Isaac Sim. Install your model's dependencies in the
-same environment. If your policy uses [another action space or clock](examples/real_task/README.md#does-my-policy-fit),
-check the interface before you run it.
+### Connect your trained policy to UniVTAC
 
-### 2. Connect your predictor
-
-Suppose your model lives in `../my_model/` with its own inference code and
-weights. Replace that path with your directory. If you have a raw PyTorch
-`state_dict`, use the [checkpoint loader](examples/real_task/README.md#connect-a-pytorch-checkpoint).
-For an existing predictor, prepare the task once and copy the
-[adapter template](examples/real_task/new_policy.py) from the RoboTouch checkout.
+For **Insert Hole**, start in a fresh Linux shell with the
+[UniVTAC and Isaac Sim environment](examples/real_task/README.md#1-set-up-the-simulator-environment)
+active. Run the commands from the RoboTouch checkout. Use your own
+model directory in place of `../my_model`.
 
 ```bash
+# Install the benchmark and your model package in the same environment.
+python -m pip install -e .
+python -m pip install -e ../my_model
+
+# Prepare Insert Hole and put the adapter next to your inference code.
 python scripts/prepare_assets.py --task insert_hole
 cp -n examples/real_task/new_policy.py ../my_model/robotouch_policy.py
 ```
 
-**Edit only `robotouch_policy.py`.** The three numbers in the file correspond
-to these steps.
+The second install command assumes your project has a `pyproject.toml`
+or `setup.py`. For a [plain Python project](examples/real_task/README.md#install-your-model),
+install its dependencies and keep its inference module beside the adapter.
 
-| Where | What to change |
+**Edit only [`robotouch_policy.py`](examples/real_task/new_policy.py)** in your
+model folder. The numbers in the file show where to make each change.
+
+| Where | What to supply |
 |---|---|
-| **1. Load** | Set `TASK`, `MODEL_ID` and `CHECKPOINT`. In `__init__`, call your own loader. The template expects your `inference.py` to provide `load_policy(path)`. |
-| **2. Predict** | In `predict(obs)`, map the two cameras, two fingertips and robot state to your inference call. Keep your usual preprocessing and missing-input handling. |
-| **3. Decode** | Return a floating NumPy array of absolute targets for seven arm joints and the gripper. Use `[8]` for one action or `[H, 8]` for H actions before replanning. |
+| 1. `__init__` | Your real import, checkpoint path and loader. Set `TASK` and `MODEL_ID`. |
+| 2. `predict` | Your inference call with [head, wrist, left touch, right touch and joint positions](examples/real_task/README.md#write-your-entry-point). Keep your usual transforms. A1 and A2 can deliver `None` for a fingertip. |
+| 3. `return` | Absolute targets in simulator units for seven arm joints and the gripper. Return a floating NumPy array of shape `[8]` or `[H, 8]` for H steps at 120 Hz. |
 
-Here is the part that connects RoboTouch to your model. Change the argument
-names and the call to match your predictor.
+For example, if your installed model accepts five named inputs and returns
+absolute NumPy joint targets, the call in `MyPolicy` looks like this.
 
 ```python
 def predict(self, obs):
-    targets = self.model.predict(
+    return self.model.predict(
         head=obs.vision["top"],
         wrist=obs.vision["wrist_l"],
         left=obs.sensor("left").payload,
         right=obs.sensor("right").payload,
         qpos=obs.proprio,
     )
-    return np.asarray(targets)  # Already in simulator units in this example
 ```
 
-Touch arrives **after** fault injection. A missing fingertip arrives as
-`None`. Keep `SUPPORTS_MISSING_TOUCH = True` only if your adapter handles it.
-[Input shapes and action order](examples/real_task/README.md#write-your-entry-point) · [Decode an action chunk](examples/real_task/README.md#example-with-a-model-that-predicts-16-steps)
+Match the argument names to your predictor. The two tactile inputs
+already include the selected fault. Pass them through your usual
+preprocessing exactly once.
 
-### 3. Run a robustness evaluation
+[PyTorch checkpoint without a loader](examples/real_task/README.md#connect-a-pytorch-checkpoint) · [Action chunks](examples/real_task/README.md#example-with-a-model-that-predicts-16-steps) · [Other action spaces](examples/real_task/README.md#does-my-policy-fit)
 
-Start with one seed. This runs 15 episodes and opens the HTML report on a desktop.
+**Run one seed.** This evaluates Clean and all 14 faults on the same starting state.
 
 ```bash
 robotouch evaluate --model ../my_model/robotouch_policy.py --first-group --output robotouch-output/my-first
 ```
 
-Open `robotouch-output/my-first/report.html`. **Matched 1/1** means all 15
-outcomes can be compared. [Check the first seed](examples/real_task/README.md#read-your-results)
-for model calls, valid fault delivery and plausible actions. Add `--no-open` on a server or
-[`--record`](docs/guides/replay.md) to save a replay.
+Open `robotouch-output/my-first/report.html`. Check [model calls and fault
+delivery](examples/real_task/README.md#read-your-results) before interpreting
+task success. Use `--no-open` on a server. Add [`--record`](docs/guides/replay.md)
+to a fresh run for frame-by-frame replay.
 
-**Full evaluation** · Run the same adapter on 100 seeds × 15 conditions.
-This creates a fresh report and includes the first seed again.
+**Run all 100 seeds.** The command starts a fresh evaluation of 1,500
+episodes and writes a new report.
 
 ```bash
 robotouch evaluate --model ../my_model/robotouch_policy.py
@@ -135,49 +192,32 @@ robotouch evaluate --model ../my_model/robotouch_policy.py
 
 <a id="try-a-trained-policy"></a>
 
-<details>
-<summary><strong>Need a trained example? Run ACT on Insert Hole</strong></summary>
+### Run ACT with official weights
 
-After [GPU setup](#gpu-setup), run the following command. The script prepares
-the task and downloads the official weights (about 548 MB) on first use.
+In the [GPU environment](examples/real_task/README.md#1-set-up-the-simulator-environment),
+this command prepares Insert Hole, fetches and verifies the official ACT
+weights, and evaluates the first seed.
 
 ```bash
 python scripts/run_act.py --task insert_hole --output robotouch-output/act-first
 ```
 
-`ACT ready` means the inputs are ready. Wait for `[15/15]` and check the
-matched count in `robotouch-output/act-first/report.html`.
-[Offline setup](examples/real_task/README.md#offline-act) · [Other tasks](examples/real_task/README.md#check-one-seed-with-the-released-act-model) · [FTP-1 and N0-TWAM](examples/real_task/other_models.md)
-
-</details>
-
-<a id="quick-start"></a>
-
-## Run your first evaluation on CPU
-
-From the [RoboTouch checkout](#get-the-code), run the synthetic example
-on Linux or macOS with Python 3.10 or later. No weights or simulator required.
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e .
-robotouch evaluate --model examples/my_policy.py --output robotouch-output/first-run
-```
-
-The [example controller](examples/my_policy.py) tries to balance the readings
-between two fingertips in a synthetic task. It moves toward the dimmer
-finger. What happens when the sensor labels are swapped?
-
-Look for **`matched groups 1/1`** and open `robotouch-output/first-run/report.html`
-if your browser did not open automatically. For another run, choose a fresh
-output directory. [Follow the two trajectories](docs/README.md)
-to see why the same controller can move in opposite directions.
+The first download is about 548 MB. [See where the files go](examples/real_task/README.md#check-one-seed-with-the-released-act-model).
+`ACT ready` means the inputs are ready. Wait for `[15/15]` and check
+`robotouch-output/act-first/report.html`.
+[Offline setup](examples/real_task/README.md#offline-act) · [FTP-1 and N0-TWAM](examples/real_task/other_models.md)
 
 <a id="python-api"></a>
 
-**Prefer Python?** From an installed environment, this runs the built-in
-CPU example and prints the location of a fresh report.
+<details>
+<summary>Other ways to try RoboTouch without installing PyTorch</summary>
+
+After installing just RoboTouch, run the [NumPy policy](examples/my_policy.py)
+or use the built-in demo from Python. Each invocation creates a fresh report.
+
+```bash
+robotouch evaluate --model examples/my_policy.py
+```
 
 ```python
 from robotouch import Benchmark
@@ -186,7 +226,9 @@ run = Benchmark.demo().evaluate()
 print(run.report_path)
 ```
 
-[Pass a prediction function](docs/guides/README.md#pass-your-own-prediction-function) · [Apply a fault to RGB images](docs/faults/images.md) · [Load a saved report](#read-results)
+[Pass a prediction function](docs/guides/README.md#pass-your-own-prediction-function) · [Apply a fault to RGB images](docs/faults/images.md)
+
+</details>
 
 <a id="read-results"></a>
 
@@ -209,13 +251,13 @@ each fault with Clean on the same matched starting states. For example,
 a fall from 80% to 60% is **20 percentage points** or a **25% relative drop**.
 When Clean is zero the relative drop is undefined.
 
-Read your first saved report in Python without running the policy again.
-For the CPU demo, use `robotouch-output/first-run` instead.
+Read the CPU report in Python without running the policy again.
+For your trained policy, change the path to `robotouch-output/my-first`.
 
 ```python
 from robotouch import Results
 
-run = Results.load("robotouch-output/my-first")
+run = Results.load("robotouch-output/first-run")
 print(run.summary()["coverage"])
 print(run.replay_path)  # None if recording was off
 ```

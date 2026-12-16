@@ -1,0 +1,13 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "robotouch-example-policy"
+version = "0.1.0"
+description = "A small CPU policy for learning how to connect a model to RoboTouch"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24,<2.3", "torch>=2.6,<3"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["tiny_touch"]

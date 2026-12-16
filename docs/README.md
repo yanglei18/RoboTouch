@@ -1,6 +1,9 @@
 # Evaluate a policy with RoboTouch
 
-**Already have a trained model?** [Copy the adapter and connect your predictor](../examples/real_task/README.md#write-your-entry-point).
+**Want to see a complete integration?** [Install the example PyTorch model](../examples/new_model/README.md)
+and follow one prediction from its weights to the simulator.
+
+**Already have a trained model?** [Install your package and connect the adapter](../examples/real_task/README.md#install-your-model).
 Then [run one starting state](../examples/real_task/README.md#evaluate) and
 [read the results](../examples/real_task/README.md#read-your-results).
 For a first look at what a fault does, follow the CPU walkthrough below.

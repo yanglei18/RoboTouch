@@ -1,8 +1,9 @@
 """Adapt an existing predictor to the UniVTAC joint-position benchmark.
 
 Copy this file beside your own inference.py and policy.pt. Edit the three
-numbered sections below. RoboTouch loads this file with --model and creates
-a fresh MyPolicy for each condition. See README.md in examples/real_task.
+numbered sections below. If you installed a package, change the import in
+__init__ to use its real module name. See ../new_model/tiny_touch/inference.py
+for a complete CPU loader and README.md here for the GPU input contract.
 """
 
 from pathlib import Path
