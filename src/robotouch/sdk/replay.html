@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoboTouch · Episode replay</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: auto; max-width: 1180px; padding: clamp(12px, 3vw, 36px);
+    background: #f5f8f8; color: #172d40; font: 15px/1.45 system-ui; font-variant-numeric: tabular-nums }
+  header, .row, nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px }
+  header, .row { justify-content: space-between }
+  header { margin-bottom: 18px }
+  h1 { margin: 0; font-size: clamp(22px, 3vw, 30px); letter-spacing: -.035em }
+  h1 span { color: #076568 }
+  #mode, label, small { font-size: 13px; font-weight: 600; color: #496272 }
+  section, fieldset { border: 1px solid #dce4ea; background: white; border-radius: 12px;
+    padding: clamp(10px, 1.6vw, 18px); margin: 0 0 12px; min-width: 0 }
+  fieldset { display: grid; grid-template-columns: 1fr 1.2fr .6fr 1.5fr; gap: 12px }
+  label { min-width: 0 }
+  select, button, a { display: inline-block; font: 600 14px system-ui; padding: 9px 12px;
+    color: #076568; background: white; border: 1px solid #bed1d5; border-radius: 7px;
+    cursor: pointer; text-decoration: none }
+  select { display: block; width: 100%; margin-top: 4px; color: #172d40 }
+  :focus-visible { outline: 3px solid #3377cb; outline-offset: 2px }
+  button:enabled:hover, a:hover { background: #eff6f7 }
+  :disabled { opacity: .55; cursor: default }
+  [hidden] { display: none }
+  #play { background: #076568; border-color: #076568; color: white; min-width: 80px }
+  #play:enabled:hover { background: #054f52 }
+  #status, #error, code { overflow-wrap: anywhere }
+  #error { color: #913c18 }
+  #frame { display: block; width: 100%; max-height: 58vh; object-fit: contain;
+    background: #eff3f6; border-radius: 7px; margin: 12px 0 }
+  nav { gap: 6px }
+  #position { font-weight: 650 }
+  #seek { width: 100%; margin: 8px 0 0; accent-color: #076568; cursor: pointer }
+  canvas { display: block; margin: 0 8px; width: calc(100% - 16px); height: 44px }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 8px 0 16px; font-size: 13px }
+  .legend span::before { content: ""; display: inline-block; background: var(--color);
+    width: 10px; height: 10px; margin-right: 6px; border-radius: 2px }
+  dl { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 0;
+    border-top: 1px solid #dce4ea; padding-top: 12px }
+  dt { font-size: 13px; color: #496272 }
+  dd { margin: 2px 0 0; font-weight: 600 }
+  #values { display: block; margin-top: 8px }
+  #missing { color: #913c18; margin-top: 8px }
+  #context, #save-help { font-size: 14px; color: #496272; margin: 10px 0 16px }
+  #rate { width: auto; margin: 0 }
+  .offline .policy, .offline #model-label { display: none }
+  .offline fieldset { grid-template-columns: 1fr .6fr 1.5fr }
+  .offline dl { grid-template-columns: repeat(2,1fr) }
+  @media (max-width: 720px) {
+    fieldset, .offline fieldset { grid-template-columns: 1fr 1fr }
+    .offline label:last-child { grid-column: 1/-1 }
+    #frame { max-height: none }
+    nav { gap: 4px }
+    button, a, select { padding: 9px 8px }
+  }
+</style>
+<header>
+  <div><h1><span>RoboTouch</span> · Episode replay</h1><div id="mode"></div></div>
+  <nav aria-label="Export">
+    <a id="jpg" hidden download>Save frame</a>
+    <a id="mp4" hidden download>Save MP4</a>
+  </nav>
+</header>
+<main>
+  <p id="context">Each column follows the same trajectory. Clean shows the signal before the fault at this step. The query markers identify observations passed to the policy. Compare runs by elapsed simulation time.</p>
+  <p id="save-help" hidden>To save a local file, right-click its link and choose “Save link as…” or open it in a new tab and use Save As.</p>
+  <fieldset aria-label="Episode selection">
+    <label id="model-label">Model<select id="model"></select></label>
+    <label>Task<select id="task"></select></label>
+    <label><span id="seed-label">Seed</span><select id="seed"></select></label>
+    <label>Condition<select id="condition"></select></label>
+  </fieldset>
+  <section aria-label="Synchronized replay">
+    <strong id="status" role="status"></strong>
+    <div id="error" role="alert"></div>
+    <div id="viewer" hidden>
+      <img id="frame" alt="Head and wrist cameras alongside left and right tactile images, clean above delivered">
+      <div class="row">
+        <nav aria-label="Playback">
+          <button id="prev">Previous</button>
+          <button id="play">Play</button>
+          <button id="next">Next</button>
+          <select id="rate" aria-label="Playback speed">
+            <option value="0.1">0.1×</option><option value="0.25" selected>0.25×</option>
+            <option value="0.5">0.5×</option><option value="1">1×</option>
+          </select>
+          <button id="jump">First change</button>
+          <button id="jump-query" class="policy">First changed query</button>
+        </nav>
+        <span id="position"></span>
+      </div>
+      <input id="seek" type="range" min="0" step="1" aria-label="Replay frame">
+      <canvas id="timeline" aria-hidden="true"></canvas>
+      <div class="legend">
+        <span style="--color:#ba5419">Delivered differs from clean</span>
+        <span class="policy" style="--color:#076568" id="queries"></span>
+        <span class="policy" style="--color:#6754ae" id="affected"></span>
+        <span class="policy" style="--color:#36536a">Committed action</span>
+      </div>
+      <dl>
+        <div><dt>Observation</dt><dd id="observation"></dd></div>
+        <div class="policy"><dt>Policy query</dt><dd id="query"></dd></div>
+        <div class="policy"><dt>Committed action</dt><dd id="action"></dd></div>
+        <div id="recorded-step" hidden><dt>Recorded simulator step</dt><dd id="raw-step"></dd></div>
+      </dl>
+      <code id="values"></code>
+      <div id="missing"></div>
+    </div>
+  </section>
+</main>
+<script>
+"use strict";
+const index = __REPLAY_INDEX__;
+const el = id => document.getElementById(id);
+const write = (id, value) => { el(id).textContent = value; };
+const episodes = index.episodes.map(e => ({...e, model: e.model ?? index.model}));
+const fields = ["model", "task", "seed", "condition"];
+const seek = el("seek"), frame = el("frame");
+// Browsers can treat separate file URLs as cross-origin and ignore download.
+const localFiles = location.protocol === "file:";
+if (localFiles) {
+  for (const [id, label] of [["jpg", "Open frame ↗"], ["mp4", "Open MP4 ↗"]]) {
+    const link = el(id);
+    link.removeAttribute("download");
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = label;
+  }
+  el("save-help").hidden = false;
+}
+let frames = [], root, current = 0, timer, generation = 0, episode;
+write("mode", {synthetic:"Synthetic demo",frozen_local:"Local evaluation",custom:"Custom evaluation"}[index.mode] || index.mode);
+if (index.offline) {
+  document.body.classList.add("offline");
+  write("seed-label", "Episode");
+  write("context", "Offline replay of one recorded UniVTAC trajectory. Head and wrist show the same scene across all conditions. Only tactile inputs were reconstructed. No policy ran on these faults, so the replay cannot show how a robot would respond.");
+  el("recorded-step").hidden = false;
+}
+
+function pause() {
+  clearTimeout(timer);
+  timer = null;
+  write("play", "Play");
+}
+
+function selectEpisode(event) {
+  pause();
+  const token = ++generation;
+  const elapsed = frames[current]?.t;
+  frames = [];
+  el("viewer").hidden = el("jpg").hidden = el("mp4").hidden = true;
+  write("error", "");
+  let options = episodes;
+  for (const key of fields) {
+    const select = el(key), previous = select.value, selected = select.selectedIndex;
+    select.replaceChildren();
+    const seen = new Set();
+    for (const e of options) {
+      const value = String(e[key]);
+      if (seen.has(value) && key !== "condition") continue;
+      const label = key === "condition" && e.name && e.name !== value ? value + " · " + e.name : value;
+      const suffix = seen.has(value) ? " · " + e.id.slice(0, 8) : "";
+      select.add(new Option(label + suffix, value));
+      seen.add(value);
+    }
+    if (key === "condition" && !event && seen.has(index.startCondition)) select.value = index.startCondition;
+    else if (key === "condition" && event?.target === select) select.selectedIndex = selected;
+    else if (seen.has(previous)) select.value = previous;
+    if (key !== "condition") options = options.filter(e => String(e[key]) === select.value);
+  }
+  episode = options[el("condition").selectedIndex];
+  if (!episode) return write("status", "No episodes available.");
+  const e = episode;
+  root = (e.base || "") + e.id + "/";
+  const summary = [e.outcome, e.status, e.frames + " frames"].filter(Boolean).join(" · ");
+  write("status", summary);
+  write("error", e.error || "");
+  if (e.video) {
+    el("mp4").href = root + "replay.mp4";
+    if (!localFiles) el("mp4").download = [e.task,e.seed,e.condition,e.id.slice(0,8)].join("-") + ".mp4";
+    el("mp4").hidden = false;
+  }
+  if (!e.frames) return;
+  write("status", summary + " · Loading…");
+  const script = document.createElement("script");
+  script.src = root + "frames.js";
+  script.onload = script.onerror = event => {
+    script.remove();
+    if (token !== generation) return;
+    write("status", summary);
+    const data = window.robotouchFrames;
+    if (event.type === "error" || data?.id !== e.id || !data.frames?.length) {
+      return write("error", "Could not load frame data from " + root + "frames.js");
+    }
+    frames = data.frames;
+    seek.max = frames.length - 1;
+    seek.disabled = el("play").disabled = frames.length < 2;
+    write("queries", "Policy queries (" + e.queries + ")");
+    write("affected", "Queries with changed input (" + e.changed_queries + ")");
+    el("viewer").hidden = false;
+    el("jump").disabled = !frames.some(f => f.changed);
+    el("jump-query").disabled = !frames.some(f => f.query_changed);
+    const match = frames.findIndex(f => f.t >= elapsed);
+    const initial = index.offline && token === 1 ? Math.min(index.startFrame || 0, frames.length - 1) : 0;
+    show(elapsed == null ? initial : match < 0 ? frames.length - 1 : match);
+  };
+  document.head.append(script);
+}
+
+function drawTimeline() {
+  if (!frames.length) return;
+  const canvas = el("timeline"), ctx = canvas.getContext("2d");
+  const width = canvas.width = canvas.clientWidth * devicePixelRatio;
+  const rows = index.offline ? 1 : 4;
+  canvas.style.height = rows * 11 + "px";
+  canvas.height = rows * 11 * devicePixelRatio;
+  ctx.scale(devicePixelRatio, devicePixelRatio);
+  const w = width / devicePixelRatio, dx = w / Math.max(1, frames.length - 1);
+  ctx.fillStyle = "#e4edee";
+  for (let row = 0; row < rows; row++) ctx.fillRect(0, row * 11, w, 8);
+  function mark(i, row, color) {
+    ctx.fillStyle = color;
+    const size = row ? 3 : Math.max(1, dx);
+    ctx.fillRect(Math.min(w - 1, Math.max(0, i * dx - size / 2)), row * 11, size, 8);
+  }
+  frames.forEach((f, i) => {
+    if (f.changed) mark(i, 0, "#ba5419");
+    if (f.query != null) mark(i, 1, "#076568");
+    if (f.query_changed) mark(i, 2, "#6754ae");
+    if (f.action != null) mark(i, 3, "#36536a");
+  });
+  ctx.fillStyle = "#172d40";
+  ctx.fillRect(Math.max(0, current * dx - 1), 0, 2, 44);
+}
+
+function show(i) {
+  current = i;
+  const f = frames[i], file = String(i).padStart(6, "0") + ".jpg";
+  seek.value = i;
+  seek.setAttribute("aria-valuetext", "Step " + f.step + ", " + f.t.toFixed(3) + " seconds");
+  el("prev").disabled = i === 0;
+  el("next").disabled = i === frames.length - 1;
+  write("error", episode.error || "");
+  frame.src = root + file;
+  el("jpg").href = frame.src;
+  if (!localFiles) el("jpg").download = [episode.task,episode.seed,episode.condition,episode.id.slice(0,8),file].join("-");
+  el("jpg").hidden = false;
+  write("position", "Step " + f.step + " · " + f.t.toFixed(3) + " s · " + (i + 1) + " / " + frames.length);
+  write("observation", f.changed ? "Changed" : f.missing.length ? "Incomplete" : "Matches clean");
+  write("query", f.query == null ? "—" : "#" + f.query + (f.query_changed ? " · Changed input" : ""));
+  write("action", f.action == null ? "—" : "#" + f.action);
+  write("raw-step", f.source_step ?? "—");
+  write("values", f.values ? "[" + f.values.map(v => Number(v.toPrecision(5))).join(", ") + "]" : "");
+  write("missing", f.missing.length ? "Missing tactile images · " + f.missing.join(", ") : "");
+  drawTimeline();
+}
+
+function play() {
+  if (current === frames.length - 1) return pause();
+  write("play", "Pause");
+  const interval = frames[current + 1].t - frames[current].t;
+  timer = setTimeout(() => { show(current + 1); play(); }, Math.max(1, interval * 1000 / Number(el("rate").value)));
+}
+el("play").onclick = () => {
+  if (timer != null) return pause();
+  if (current === frames.length - 1) show(0);
+  play();
+};
+el("prev").onclick = () => { pause(); show(current - 1); };
+el("next").onclick = () => { pause(); show(current + 1); };
+el("jump").onclick = () => { pause(); show(frames.findIndex(f => f.changed)); };
+el("jump-query").onclick = () => { pause(); show(frames.findIndex(f => f.query_changed)); };
+seek.oninput = () => { pause(); show(Number(seek.value)); };
+frame.onerror = () => {
+  if (!frames.length) return;
+  pause();
+  el("jpg").hidden = true;
+  write("error", "Image unavailable at step " + frames[current].step);
+};
+window.addEventListener("resize", drawTimeline);
+for (const key of fields) el(key).onchange = selectEpisode;
+selectEpisode();
+</script>
+</html>

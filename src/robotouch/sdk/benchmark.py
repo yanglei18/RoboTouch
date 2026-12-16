@@ -178,11 +178,12 @@ class Benchmark:
 
     def evaluate(
         self, *, output_dir: str | Path | None = None, progress: Progress | None = None,
-        run_id: str | None = None, resume: bool = False,
+        run_id: str | None = None, resume: bool = False, record: bool = False,
     ) -> Results:
-        """Run once and return the saved reports. Supply an explicit path for checkpoints."""
+        """Run once. Optionally record the first seed of each task on a fresh run."""
         if output_dir is None and (run_id is not None or resume):
             raise ValueError("Specify output_dir for a resumable run")
         directory = Path(output_dir) if output_dir is not None else Path("robotouch-output") / uuid4().hex
-        _run(self._plans, directory, self.mode, progress=progress, run_id=run_id, resume=resume)
+        _run(self._plans, directory, self.mode, progress=progress, run_id=run_id,
+             resume=resume, record=record)
         return Results(directory.resolve())

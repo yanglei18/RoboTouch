@@ -6,6 +6,7 @@ import json
 from collections.abc import Callable, Iterable
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from typing import TYPE_CHECKING
 from uuid import uuid4
 
 from robotouch import __version__, api
@@ -18,6 +19,9 @@ from robotouch.protocol import MODEL_TERMINALS, FrozenProtocol, content_hash
 from ._profile import load_default_contract
 from .checkpoint import FATAL, checkpoint
 from .report import export_results
+
+if TYPE_CHECKING:
+    from .replay import Recorder
 
 PolicyFactory = Callable[[api.ResourceScope], api.ClosedLoopPolicy]
 BackendFactory = Callable[[api.ResourceScope], api.SimulationBackend]
@@ -154,7 +158,8 @@ def _status(result: api.EpisodeResult, plan: _Plan) -> tuple[str, str]:
 
 
 def _episode(
-    plan: _Plan, seed: int, label: str, reference: str | None, config: dict
+    plan: _Plan, seed: int, label: str, reference: str | None, config: dict,
+    recorder: Recorder | None = None,
 ) -> tuple[dict, str]:
     task_config = config["tasks"][plan.task]
     fault = plan.manifests[label]
@@ -226,6 +231,10 @@ def _episode(
             witness = pairing["witnesses"][-1]
             row.update(reset_mode=witness["reset_mode"], reset_exact=witness["exact_match"],
                        snapshot_sha256=witness["snapshot_state_sha256"])
+    # Episode scoring and resource cleanup have already finished. Never observe,
+    # invoke the policy or advance the fault a second time to make a preview.
+    if recorder is not None:
+        recorder.capture(row, result)
     # Keep exception text with the caller. Export only structured error codes.
     detail = result.failure.message if result.failure else ""
     return row, detail
@@ -234,9 +243,19 @@ def _episode(
 def _run(
     plans: list[_Plan], directory: Path, mode: str, *,
     resume: bool = False, progress: Progress | None = None, run_id: str | None = None,
+    record: bool = False,
 ) -> dict:
     if not plans or len({p.task for p in plans}) != len(plans):
         raise ValueError("Supply one or more distinct tasks")
+    if type(record) is not bool:
+        raise TypeError("record must be a bool")
+    recorder = None
+    if record:
+        if resume or run_id is not None:
+            raise ValueError("Recording needs a fresh run without run_id or resume")
+        from .replay import Recorder
+
+        recorder = Recorder(directory / "replay")
     config = {
         "mode": mode, "model": "", "package_version": __version__,
         "default_contract_sha256": content_hash(load_default_contract()),
@@ -249,6 +268,8 @@ def _run(
     ]
     rows: list[dict] = []
     with checkpoint(directory, plans, schedule, config, rows, run_id=run_id, resume=resume) as append:
+        if recorder is not None:
+            recorder.directory.mkdir()
         finalize = append is None
         reference = None
         try:
@@ -264,7 +285,8 @@ def _run(
                                status="skipped", outcome="skipped", error="clean_unavailable")
                     detail = ""
                 else:
-                    row, detail = _episode(plan, seed, label, reference, config)
+                    capture = recorder if recorder and seed == next(iter(plan.orders)) else None
+                    row, detail = _episode(plan, seed, label, reference, config, capture)
                 if append is not None:
                     append(row)
                 rows.append(row)
@@ -281,20 +303,24 @@ def _run(
             finalize = True
         finally:
             if finalize:
-                summary = export_results(directory, rows, config, allow_progress=append is not None)
+                ready = recorder.finish(config) if recorder is not None else False
+                summary = export_results(directory, rows, config, allow_progress=append is not None,
+                                         recording=record, replay_ready=ready)
     return summary
 
 
 def evaluate_all(
     tasks: Iterable[BenchmarkTask], *, output_dir: str | Path,
     resume: bool = False, progress: Progress | None = None, run_id: str | None = None,
+    record: bool = False,
 ) -> dict:
     """Run each frozen task once in its recorded order and export matched local metrics.
 
     Each group has a single Clean reset and fourteen independent fault sessions.
     A stable run_id enables local checkpoints. See docs/resume.md for its scope.
+    On a fresh run without checkpoints, record=True saves the first group per task.
     No worker, ledger, job submission, automatic retry or formal acceptance.
     """
     plans = [_frozen_plan(task) for task in tasks]
     return _run(plans, Path(output_dir), "frozen_local",
-                resume=resume, progress=progress, run_id=run_id)
+                resume=resume, progress=progress, run_id=run_id, record=record)

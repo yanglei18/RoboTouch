@@ -18,6 +18,8 @@ def main() -> None:
     parser.add_argument("--weights", type=Path, help="Use an existing ACT root without downloading weights")
     parser.add_argument("--source", help="Alternative task bundle directory, ZIP or HTTPS ZIP URL")
     parser.add_argument("--no-open", action="store_true", help="Save the HTML report without opening it")
+    parser.add_argument("--record", action="store_true",
+                        help="Save a replay of the first seed group, even with --full (requires Pillow)")
     parser.add_argument("--output", type=Path, help="New results folder (default: automatic)")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--prepare-only", action="store_true", help="Prepare inputs without starting Isaac Sim")
@@ -51,6 +53,8 @@ def main() -> None:
         command.append("--first-group")
     if args.no_open:
         command.append("--no-open")
+    if args.record:
+        command.append("--record")
     if args.output:
         command.extend(["--output", str(args.output)])
     os.execv(sys.executable, command)

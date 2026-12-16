@@ -189,6 +189,8 @@ If you see `Partial report`, [check the first error](examples/real_task/README.m
 even if the shell returned zero.
 
 - **Prepare only** with `python scripts/run_act.py --task insert_hole --prepare-only`.
+- **[Record a replay](docs/replay.md)** with `python scripts/run_act.py --task insert_hole --record`.
+  Install Pillow with `pip install -e '.[preview]'` first. Open the replay from `report.html`.
 - **No Hugging Face access on the GPU host?** [Copy three verified files](examples/real_task/README.md#offline-act)
   and add `--weights ../ACT` to the command above.
 - **Run the full task** by adding `--full` and choosing a new output folder

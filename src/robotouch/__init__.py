@@ -14,6 +14,7 @@ if TYPE_CHECKING:
     from .sdk.benchmark import Benchmark as Benchmark
     from .sdk.benchmark import inspect_assets as inspect_assets
     from .sdk.evaluation import evaluate_pair as evaluate_pair
+    from .sdk.replay import combine_replays as combine_replays
     from .sdk.report import Results as Results
     from .sdk.stream import DeliveredFrame as DeliveredFrame
     from .sdk.stream import TactileFault as TactileFault
@@ -35,6 +36,7 @@ _EXPORTS = {
     "Results": ".sdk.report",
     "TactileFault": ".sdk.stream",
     "TorchPolicy": ".sdk.torch_policy",
+    "combine_replays": ".sdk.replay",
     "evaluate_all": ".sdk.suite",
     "evaluate_pair": ".sdk.evaluation",
     "inspect_assets": ".sdk.benchmark",

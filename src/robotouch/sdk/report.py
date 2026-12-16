@@ -17,6 +17,7 @@ _CONDITIONS = ("Clean", *FAULTS)
 _FIELDS = ("task", "seed", "condition", "status", "outcome", "error")
 _MODES = {"synthetic", "frozen_local", "custom"}
 _FILES = ("summary.json", "config.json", "per_seed.csv", "per_task.csv", "per_fault.csv", "report.html")
+_REPLAY_LINK = '<p><a href="replay/index.html">Watch the first seed of each task →</a></p>'
 
 
 @dataclass(frozen=True)
@@ -44,6 +45,12 @@ class Results:
     def report_path(self) -> Path:
         return self.directory / "report.html"
 
+    @property
+    def replay_path(self) -> Path | None:
+        """Return the optional frame viewer for a recorded run."""
+        path = self.directory / "replay" / "index.html"
+        return path if path.is_file() else None
+
     def summary(self) -> dict:
         data = json.loads((self.directory / "summary.json").read_text(encoding="utf-8"))
         if (
@@ -57,13 +64,16 @@ class Results:
         return data
 
     def export(self, destination: str | Path) -> Path:
-        """Copy only published reports to a new directory, excluding checkpoints."""
+        """Copy only the six reports, excluding recordings and checkpoints."""
         target = Path(destination).resolve()
         source = Results.load(self.directory)
         target.mkdir(parents=True, exist_ok=False)
         for name in _FILES:
             with (source.directory / name).open("rb") as inp, (target / name).open("xb") as out:
-                shutil.copyfileobj(inp, out)
+                if name == "report.html":
+                    out.write(inp.read().replace(_REPLAY_LINK.encode(), b"", 1))
+                else:
+                    shutil.copyfileobj(inp, out)
         return target
 
 
@@ -195,7 +205,7 @@ def _heat(value):
     return f'<td style="background:rgba({rgb},{alpha})">{_label(value)}</td>'
 
 
-def _html(summary: dict, rows: list[dict]) -> str:
+def _html(summary: dict, rows: list[dict], *, replay_ready: bool = False) -> str:
     coverage = summary["coverage"]
     overall = summary["overall"]
     omitted = ", ".join(coverage["omitted_tasks"]) or "none"
@@ -233,6 +243,7 @@ def _html(summary: dict, rows: list[dict]) -> str:
         <h1>RoboTouch · Local results</h1>""",
         f"<p><strong>{mode.get(summary['mode'], 'Local')}</strong> · "
         f"{escape(summary['mode'])} · {escape(summary['model'])} · No formal acceptance</p>",
+        *([_REPLAY_LINK] if replay_ready else []),
         f"<dl><div><dt>Matched</dt><dd>{coverage['included_groups']}/{coverage['groups']}</dd></div>"
         f"<div><dt>Clean success</dt><dd>{_label(overall['clean_pct'])}</dd></div>"
         f"<div><dt>Faulty success</dt><dd>{_label(overall['faulty_pct'])}</dd></div>"
@@ -290,10 +301,15 @@ def _csv(path: Path, fields, rows):
 
 
 def export_results(
-    directory: Path, rows: list[dict], config: dict, *, allow_progress: bool = False
+    directory: Path, rows: list[dict], config: dict, *, allow_progress: bool = False,
+    recording: bool = False, replay_ready: bool = False,
 ) -> dict:
     """Write one report set beside its optional progress log and return the summary."""
-    if any(not allow_progress or p.name != "progress.jsonl" for p in directory.iterdir()):
+    for path in directory.iterdir():
+        if allow_progress and path.name == "progress.jsonl":
+            continue
+        if recording and path.name == "replay" and not path.is_symlink() and path.is_dir():
+            continue
         raise FileExistsError(f"expected an empty output directory: {directory}")
     if config["mode"] not in _MODES:
         raise ValueError("unknown local evaluation mode")
@@ -318,5 +334,5 @@ def export_results(
          for f, metrics in summary["faults"].items()),
     )
     with (directory / "report.html").open("x", encoding="utf-8") as stream:
-        stream.write(_html(summary, rows))
+        stream.write(_html(summary, rows, replay_ready=replay_ready))
     return summary

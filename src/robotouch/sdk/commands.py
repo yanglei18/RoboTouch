@@ -39,6 +39,8 @@ def add_arguments(commands):
     evaluate.add_argument("--output", type=Path, help="Fresh directory (automatic for --model), or the original for --resume")
     evaluate.add_argument("--run-id", help="Stable digest of your external inputs for checkpointing")
     evaluate.add_argument("--resume", action="store_true", help="Continue matching unfinished progress")
+    evaluate.add_argument("--record", action="store_true",
+                          help="Save a replay of the first seed group per task (requires Pillow)")
     evaluate.add_argument("--quiet", action="store_true", help="Hide live condition progress")
     evaluate.add_argument("--no-open", action="store_true",
                           help="Save the --model report without opening a browser")
@@ -128,6 +130,8 @@ def _evaluate(args):
     job = _config(args.config) if args.config else {}
     output = args.output or job.get("output")
     run_id = args.run_id or job.get("run_id")
+    if args.record and (args.resume or args.run_id is not None or job.get("run_id") is not None):
+        raise ValueError("--record requires a fresh run. Omit --resume, --run-id and any job file run_id.")
     if args.model is not None and output is None and not args.resume and run_id is None:
         output = Path("robotouch-output") / f"{args.model.stem}-{uuid4().hex[:12]}"
     if output is None:
@@ -160,7 +164,7 @@ def _evaluate(args):
             print(f"{suite.mode} · {suite.episodes} planned episodes · {output}", file=sys.stderr)
         try:
             results = suite.evaluate(output_dir=output, progress=None if args.quiet else _progress(),
-                                     run_id=run_id, resume=args.resume)
+                                     run_id=run_id, resume=args.resume, record=args.record)
         except RuntimeError as error:
             report = output / "report.html"
             if args.model is not None and report.is_file():
@@ -229,6 +233,8 @@ def _show_results(args, results):
               file=sys.stderr)
     location = results.report_path.resolve().as_uri() if model_file else results.report_path
     print(f"Open {location}", flush=True)
+    if results.replay_path is not None:
+        print(f"Replay {results.replay_path.resolve().as_uri()}", flush=True)
     if model_file and not args.no_open:
         _open_report(location)
     return 0
